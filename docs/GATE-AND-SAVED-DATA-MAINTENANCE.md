@@ -1,7 +1,7 @@
 # Entry and saved-data maintenance
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 This guide covers the current production entry and optional persistence behavior. It inherits the precedence rule in [documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -41,5 +41,3 @@ Delete matching `estimates` rows first, then the parent `access_requests` row. D
 - Desktop and mobile journeys remain usable.
 
 Use `npm run test:access`, `npm run test:profiles`, `npm run test:recaptcha` and the opt-in database checks in [Tests](../tests/README.md). Keep database, session and provider secrets server-side.
-
-The retained review/allowlist modes are documented as inactive references under `docs/features/`; they do not define current production entry.

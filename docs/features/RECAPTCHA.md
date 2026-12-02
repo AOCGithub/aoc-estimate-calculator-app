@@ -1,7 +1,7 @@
 # Entry bot protection
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Google reCAPTCHA protects the five-field entry form. Production uses the visible v2 checkbox. reCAPTCHA is bot protection, not email ownership verification or AOC approval.
 

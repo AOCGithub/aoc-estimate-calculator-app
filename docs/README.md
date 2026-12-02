@@ -1,7 +1,7 @@
 # Documentation
 
 Status: operational index
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Start with:
 

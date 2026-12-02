@@ -1,7 +1,7 @@
 # Public runtime assets
 
 Status: operational inventory
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Vite copies this directory into the browser build.
 

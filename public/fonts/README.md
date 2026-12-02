@@ -1,9 +1,9 @@
 # Interface fonts
 
 Status: operational asset inventory
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
-Inter is hosted with the application for interface use. The calculator also retains its configured IBM Plex Sans loading.
+Inter is hosted with the application for interface use.
 
 - `inter-latin.woff2`: Inter variable font, weights 400–700.
 - `noto-sans/`: fonts embedded in generated payment/estimate PDFs.

@@ -3,6 +3,8 @@
 Status: authoritative
 Effective: 25 November 2026
 
+Reviewed: 2 December 2026
+
 This file defines how source conflicts are resolved across the estimator repository.
 
 ## Latest-approved-change rule

@@ -1,7 +1,7 @@
 # Tests
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 `npm test` builds the current client/Worker and runs maintained local regressions with synthetic or mocked providers. Browser checks require Chrome/Chromium permission. Opt-in database/provider suites are separate because they may write synthetic rows or incur provider usage.
 

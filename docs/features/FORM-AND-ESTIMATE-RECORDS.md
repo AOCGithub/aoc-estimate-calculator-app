@@ -1,7 +1,7 @@
 # Form and estimate records
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Database saving is optional and independent from profile remembering. The **Save my details and estimates with AOC** choice starts unchecked.
 
@@ -10,7 +10,6 @@ Database saving is optional and independent from profile remembering. The **Save
 - `public.access_requests`: one entry submission with the five business/contact fields.
 - `public.estimates`: immutable server-calculated snapshots linked by `access_request_id`.
 - `public.client_profiles`: separately consented same-browser profile details.
-- `public.access_invitations`: retained support for the inactive manual-review flow.
 
 Each successful saved calculation creates a new estimate row; editing and recalculating does not overwrite an earlier snapshot. Local fallback results are not saved. A requested write failure leaves the visible calculation available but must say it was not saved.
 

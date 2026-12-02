@@ -1,7 +1,7 @@
 # Current system
 
 Status: authoritative
-Reviewed: 27 November 2026
+Reviewed: 2 December 2026
 Rules version: `simplified-2026-11-25-v7-paid-advertising-coming-soon`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -12,7 +12,7 @@ This is the concise source of truth for the estimator’s current product behavi
 2. Saving business details/estimates and remembering a profile are independent, optional choices that start unchecked.
 3. The visitor describes the work, reviews editable extracted facts and completes the relevant questions.
 4. The server validates the selected route and calculates the estimate from the current rules.
-5. Every supported category can continue to the shared **AI Commerce Discovery & Implementation Plan** checkout flow when the estimate is complete.
+5. Every supported category can continue to the shared **AI Commerce Discovery & Implementation Plan** checkout flow when the estimate is complete and the sandbox payment feature is enabled.
 
 Email ownership verification and mandatory AOC approval remain paused. The current entry flow is not proof of verified identity.
 
@@ -61,23 +61,29 @@ The application must leave unknown or unapproved prices unavailable. It must not
 - Checkout records affirmative acceptance of the exact C10 reference/version before opening Stripe.
 - After verified payment, the email carries separate accepted-C10 and estimate PDF attachments; the Stripe receipt remains a separate link.
 - The accepted C10 and saved estimate use immutable purchase data.
-- Final sender/recipient authorization, live wording and the external rehearsal-project destination remain dependency decisions owned by Vianca/Diana. Sandbox behavior does not authorize a real paid-order email.
+- The hosted sandbox stores the rehearsal record in the private `g2_sandbox.audit_intakes` view. The accepted C10 remains on its purchase record.
+- The client message goes to the Stripe Checkout email or the configured sandbox redirect; the internal message goes to `support@alwaysopencommerce.com`. The sender comes from the configured sandbox mail provider.
+- No external project-system connection or live-order email flow is implemented. Sandbox behavior does not authorize a real paid-order email.
 
 ## Deployment
 
 Production: <https://estimate.alwaysopencommerce.com/>
 Production branch: `main`
-Current G3 application release: `cb8185b` on `main` (documentation-only follow-ups may be newer)
+Current deployed repository commit: `dde9e53` on `main`
+Current application code release: `1c4e125` (later commits in the deployed revision are documentation-only)
+Current Vercel deployment: `dpl_Fdixj6bvESQcYHD4y8krAToY51KL`
 
-Vercel deploys `main` automatically. A release is complete only after Vercel reports **Ready** and the public `approved-pricing.js` exposes the intended rules version.
+The current Vercel project has no Git repository link, so pushing `main` does not deploy it automatically. A release is complete only after an explicit Production deployment reports **Ready**, the custom-domain alias is attached and public `approved-pricing.js` exposes the intended rules version.
 
 ## Canonical implementation
 
 - Editable rules: `data/simplified-calculator-rules.json`
+- Supporting commercial rules: `data/commercial-rules-20261029.json`
 - Compiler: `scripts/build/compile-approved.cjs`
 - Generated browser rules: `public/approved-pricing.js`, `public/approved-bank.js`
-- Shared calculation runtime: `public/journey-engine.js`
+- Shared intake and calculation runtime: `public/journey-contract.js`, `public/journey-calculation.js`, `public/commercial.js`, `public/journey-engine.js`
 - Server calculation entry: `/api/journey/calculate`
+- Entry, profile and estimate persistence: `server/access/`, `server/profiles/`, `server/calculator/`, `supabase/migrations/`
 - Payment implementation: `server/payments/`, `api/payments/`, `src/features/payments/`
 
 Generated rule files must not be edited as independent sources.

@@ -1,7 +1,7 @@
 # Live voice input
 
 Status: operational optional feature
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Voice input writes a transcript into the editable work-description field. It does not fill missing prices or approve inferred business facts. Users must review names, amounts and uncertain wording.
 

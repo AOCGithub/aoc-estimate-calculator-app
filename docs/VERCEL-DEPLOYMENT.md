@@ -1,7 +1,7 @@
 # Vercel deployment
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Production: <https://estimate.alwaysopencommerce.com/>
 Fallback: <https://aoc-estimate-calculator.vercel.app/>
@@ -31,11 +31,14 @@ Never use `VITE_` for a secret. A browser/server feature pair must be changed to
 
 ## Publish
 
+The Vercel project is linked locally but is not connected to a Git repository. Push the reviewed revision, verify the working tree is clean and deploy that revision explicitly:
+
 ```sh
 git push origin HEAD:main
+npx --yes vercel@65.7.0 --prod --scope aocs-projects-b933e3ab --yes
 ```
 
-Wait until the new Production deployment reports **Ready** and the custom-domain alias is attached.
+Do not treat the Git push as a deployment. Wait until the explicit Production deployment reports **Ready** and the custom-domain alias is attached.
 
 ## Required smoke test
 

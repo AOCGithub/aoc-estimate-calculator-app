@@ -1,7 +1,7 @@
 # Payment emails
 
 Status: operational sandbox feature
-Reviewed: 27 November 2026
+Reviewed: 2 December 2026
 
 After Stripe independently confirms a paid sandbox Checkout session, the app sends separate messages:
 
@@ -23,7 +23,7 @@ SMTP uses `AOC_G2_SMTP_HOST`, `AOC_G2_SMTP_PORT`, `AOC_G2_SMTP_USER` and secret 
 
 Microsoft 365 uses `AOC_G2_MS_TENANT_ID`, `AOC_G2_MS_CLIENT_ID`, `AOC_G2_MS_MAILBOX_ID` and secret `AOC_G2_MS_CLIENT_SECRET`. Scope the application to the single approved mailbox using Exchange Online Application RBAC; do not grant organization-wide mail access.
 
-Support is currently routed to `support@alwaysopencommerce.com`. The final G3 sender, recipients, wording and rehearsal-project destination still require Vianca/Diana authorization before any real-order workflow.
+Support is routed to `support@alwaysopencommerce.com`. The client copy goes to the Stripe Checkout email unless `AOC_G2_EMAIL_TEST_CLIENT_TO` redirects it to an approved sandbox inbox. `AOC_G2_EMAIL_FROM` and the selected provider determine the sender. This routing is sandbox-only; no real-order workflow is implemented.
 
 ## Delivery safety
 

@@ -1,7 +1,7 @@
 # Pricing and form maintenance
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. The latest approved source wins; old snapshots and tests are regression evidence only.
 
@@ -13,13 +13,13 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
-Older `commercial-rules-*`, workbook snapshots and legacy modules do not define current category availability or current simplified pricing.
+Workbook snapshots and legacy modules do not define current category availability or current simplified pricing. `commercial-rules-20261029.json` remains a compiler input only for the commercial settings named in [Reference data](../data/README.md); `commercial-rules-20261021.json` is not used by the current build.
 
 ## Apply an approved change
 
 1. Record the exact new wording/value, owner approval, source version/date and affected subjects.
 2. State what it supersedes. A narrow update must not silently replace unrelated current rules.
-3. Update `data/simplified-calculator-rules.json` for pricing/category changes. Update the relevant React question or section for form-only changes.
+3. Update `data/simplified-calculator-rules.json` for active pricing/category changes. Update `data/commercial-rules-20261029.json` only for an approved change to one of its still-consumed commercial settings. Update the relevant React question or section for form-only changes.
 4. Preserve stable field IDs unless a reviewed migration covers stored answers and tests.
 5. Regenerate compiled rule assets:
 
@@ -57,4 +57,4 @@ Check these behaviors manually:
 
 ## Publish
 
-Push the tested commit to `main`, wait for Vercel **Ready**, then check the public rules version and one representative active-category journey. Record the single release result in [Production test results](PRODUCTION-TEST-RESULTS.md).
+Push the tested commit to `main`, create the explicit Vercel Production deployment described in [Vercel deployment](VERCEL-DEPLOYMENT.md), wait for **Ready**, then check the public rules version and one representative active-category journey. Record the single release result in [Production test results](PRODUCTION-TEST-RESULTS.md).
