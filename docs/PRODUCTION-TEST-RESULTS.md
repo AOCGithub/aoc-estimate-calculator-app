@@ -8,6 +8,7 @@ Detailed historical test diaries were removed from the active tree to prevent ob
 ## Current production release
 
 - Application release: `1c4e125` — `Align client C10 with Template V6`
+- Deployed repository revision: `dde9e53` — documentation-only follow-up on the same application build
 - Branch: `main`
 - Vercel deployment: Ready
 - Production URL: <https://estimate.alwaysopencommerce.com/>
@@ -15,7 +16,8 @@ Detailed historical test diaries were removed from the active tree to prevent ob
 
 Verified on the public deployment:
 
-- Vercel deployment `dpl_FLhoLQxS1V1unu7ei3QELarvfmtH` completed Ready and is aliased to the production URL.
+- Application deployment `dpl_FLhoLQxS1V1unu7ei3QELarvfmtH` completed Ready and passed the release checks below.
+- Current deployment `dpl_Fdixj6bvESQcYHD4y8krAToY51KL` completed Ready and is aliased to the production URL; it redeployed the same application code with the documentation-only follow-up.
 - Homepage and public access-status endpoint returned HTTP 200. An unauthenticated payment-status request returned HTTP 401 as expected.
 - The public rules asset reports `simplified-2026-11-25-v7-paid-advertising-coming-soon`, six active categories, five Coming Soon categories, Paid Advertising as Coming Soon and a 15% discovery rate.
 - C10 preserves the Template V6 client wording and five-page structure, fills the accepted order and payment placeholders, and excludes the blank page, AOC-only notes, working-draft wording, extra acceptance wording and additional appendix pages.

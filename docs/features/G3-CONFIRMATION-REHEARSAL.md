@@ -1,11 +1,11 @@
 # G3 C10 confirmation and rehearsal record
 
-Status: implemented for sandbox review; external destination and live authorization deferred
-Reviewed: 27 November 2026
+Status: operational implemented sandbox feature
+Reviewed: 2 December 2026
 
 ## Agreed implementation scope
 
-The G3 branch includes all three requested C10 items:
+The current payment implementation includes all three C10 items:
 
 1. Generate a client-specific C10 order from the immutable saved quote and intake snapshot.
 2. Require affirmative acceptance of the exact C10 reference and version before Stripe Checkout opens.
@@ -15,16 +15,10 @@ The accepted C10 and the estimate are separate PDF attachments. The Stripe recei
 
 The emailed C10 PDF uses the actual client-facing Template V6 page artwork as its background, with accepted-order data overlaid into the template fields. It contains five pages: the cover and four client-facing content pages; the blank source page and AOC-only notes page are omitted. Source placeholders are masked before the page images are bundled, then filled from the immutable accepted order. Client facts, service wording, pricing and terms remain specific to the accepted purchase. Regenerating the sanitized page images requires the original source PDF locally; that source file is intentionally not bundled or tracked.
 
-## Data recorded in C10
+## Accepted order and paid PDF data
 
-- C10 reference, version, content fingerprint, issue time and acceptance time
-- authorized representative and saved company/contact details
-- agreed business area, exact work description, systems and department context
-- included discovery deliverables and exclusions
-- locked fee, currency, sandbox tax treatment and total
-- delivery, eligible build credit, refund and change-control wording
-- submission, work-description, purchase, Stripe Checkout and payment references
-- payment status
+- The immutable accepted-order record contains the C10 reference, version, content fingerprint, issue/acceptance times, representative, company/contact details, business area, saved description, systems, department context, service terms, fee, currency, tax treatment, total, submission reference and work-description reference.
+- The paid PDF adds the purchase reference, Stripe payment confirmation reference and payment date from the verified purchase record.
 
 Internal template instructions are not included in the client PDF. The accepted order JSON is persisted on the purchase so later calculator or template changes cannot alter what was accepted.
 
@@ -37,20 +31,11 @@ Internal template instructions are not included in the client PDF. The accepted 
 - Sandbox messages remain clearly marked and never claim a real charge or booking.
 - Local rehearsal captures the actual `.eml`, C10 PDF and estimate PDF under `artifacts/g2/email-capture/` without contacting a mail provider.
 
-## Decisions still required from Vianca/Diana
+## Current record and routing
 
-Before live use, confirm:
-
-1. Final client and internal email wording and the authorized sender/client/support recipient rules.
-2. Whether the current private `g2_sandbox` rehearsal intake is the required rehearsal record or whether an external project record must be created/linked.
-3. The external destination, required fields and access method if a separate project record is required.
-4. The approved tax/cancellation wording for a real client order; the current C10 truthfully records the sandbox checkout behavior only.
-5. The designated sandbox inboxes for the final receipt test.
-
-The internal `audit_intake_reference` is a private rehearsal intake identifier. It must not be described as an external project record unless Vianca/Diana choose and approve that destination.
-
-## Exact remaining work
-
-If the existing private rehearsal intake is accepted as the destination, the remaining work is database migration, deployment and one designated sandbox inbox rehearsal: approximately **1-2 active hours** after approvals and access are available.
-
-If an external project system is required, its connection and field mapping are deferred. Estimate that work only after the destination and authentication method are supplied.
+- Hosted successful sandbox payments create one private record in `g2_sandbox.audit_intakes`; local rehearsal uses the equivalent local view.
+- The exact accepted order is stored in the purchase `accepted_order` field.
+- The internal message is addressed to `support@alwaysopencommerce.com`.
+- The client message is addressed to the Stripe Checkout email or the configured sandbox redirect.
+- The sender is the configured `AOC_G2_EMAIL_FROM` mailbox through Microsoft 365 or SMTP; local capture writes files only.
+- There is no external project-system integration and no live-payment or real-order email path.

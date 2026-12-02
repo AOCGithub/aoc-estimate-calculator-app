@@ -1,7 +1,7 @@
 # Project commands
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Run commands from the repository root.
 

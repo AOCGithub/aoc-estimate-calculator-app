@@ -1,7 +1,7 @@
 # Optional client profiles
 
 Status: operational
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 Profiles let a visitor explicitly remember business details and selected company facts for review and reuse in the same private browser. Profile consent is independent from saving form submissions/estimates and starts unchecked.
 

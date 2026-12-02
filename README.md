@@ -2,6 +2,8 @@
 
 Status: operational project overview
 
+Reviewed: 2 December 2026
+
 React/Vite estimator with server-validated calculations, editable AI-assisted intake, optional saving, profiles, voice input and a Stripe sandbox rehearsal flow.
 
 Current rules: `simplified-2026-11-25-v7-paid-advertising-coming-soon`
@@ -63,4 +65,4 @@ Do not edit generated rule files independently. Missing or unapproved amounts st
 
 ## Deployment
 
-Push a verified commit to `main`; Vercel deploys automatically. Confirm **Ready**, verify the public rules version and run the release smoke test in [Vercel deployment](docs/VERCEL-DEPLOYMENT.md).
+Push a verified commit to `main`, then create the Production deployment from the clean linked Vercel project. A Git push alone does not deploy this project. Confirm **Ready**, verify the public rules version and run the release smoke test in [Vercel deployment](docs/VERCEL-DEPLOYMENT.md).

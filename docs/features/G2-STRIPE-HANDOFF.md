@@ -1,7 +1,7 @@
 # Stripe sandbox handoff
 
 Status: operational rehearsal feature
-Reviewed: 27 November 2026
+Reviewed: 2 December 2026
 
 The shared payment path applies to every active estimator category. Paid Advertising is Coming Soon and is not a special exception.
 
@@ -71,8 +71,8 @@ Real Stripe keys and live events are intentionally rejected. See [Test-only paym
 | Any active category | Same discovery/payment rules |
 | Coming Soon category | No calculation or checkout |
 
-## G3 boundary
+## G3 outputs
 
-The Stripe receipt, accepted C10, AOC next-step email and rehearsal project record are separate outputs. The exact paid trigger and C10 attachment path are implemented in sandbox. Final email wording, sender/recipient and record destination still require Vianca/Diana approval. Never send a real paid-order confirmation for a sandbox, failed or duplicate payment.
+The Stripe receipt, accepted C10, AOC next-step email and private rehearsal intake are separate outputs. The hosted rehearsal record is the private `g2_sandbox.audit_intakes` view; the accepted order remains on its purchase record. No external project-system connection exists. Never send a real paid-order confirmation for a sandbox, failed or duplicate payment.
 
 Run `npm run test:g2`; the suite covers server calculation, ownership, idempotency, failure/replay protection, email routing, PDF and responsive payment UI with synthetic providers.

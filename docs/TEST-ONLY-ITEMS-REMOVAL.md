@@ -1,7 +1,7 @@
 # Test-only payment boundary
 
 Status: operational safety note
-Reviewed: 25 November 2026
+Reviewed: 2 December 2026
 
 The deployed payment handoff is a Stripe sandbox rehearsal. It is not live billing.
 
