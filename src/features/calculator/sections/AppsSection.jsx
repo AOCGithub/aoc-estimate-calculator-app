@@ -8,10 +8,7 @@ export function AppsSection({ answers, fields }) {
         List only the apps or products this process needs to connect to. Mentioning an app or
         account does not by itself make it a priced connection.
       </p>
-      {fields.input('systems', 'Which apps or products must connect?', 'Enter required products separated by commas. Enter “None” if no app connection is needed, or “Not sure” if this needs review.', 'text', { list: 'appNames' })}
-      <datalist id="appNames">
-        {estimatorBank.appNames.map((name) => <option key={name} value={name} />)}
-      </datalist>
+      {fields.input('systems', 'Which apps or products must connect?', 'Type to search and select each app. For an unlisted app, type its name and press Enter. Add as many as needed. Enter “None” if no connection is needed, or “Not sure” if this needs review.', 'text', { suggestions: estimatorBank.appNames })}
       {fields.select('workspace_context', 'Which business workspace/account do you use?', [
         ['google_workspace', 'Google Workspace'],
         ['microsoft_365', 'Microsoft 365'],

@@ -1,3 +1,66 @@
+import { useState } from 'react';
+
+function AppSelectionField({ id, label, help, value, filled, required, onChange, suggestions }) {
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const selected = (Array.isArray(value) ? value : String(value || '').split(/[,;\n]/))
+    .map(name => name.trim()).filter(Boolean);
+  const matches = suggestions.filter(name => name.toLowerCase().includes(query.trim().toLowerCase())
+    && !selected.some(item => item.toLowerCase() === name.toLowerCase())).slice(0, 8);
+  const add = (text) => {
+    const next = [...selected];
+    for (const name of text.split(/[,;\n]/).map(item => item.trim()).filter(Boolean)) {
+      if (!next.some(item => item.toLowerCase() === name.toLowerCase())) next.push(name);
+    }
+    onChange(id, next.join(', '));
+    setQuery('');
+    setActive(-1);
+  };
+  const missing = required && !selected.length && !query.trim();
+  return (
+    <div className={`field ${missing ? 'field--missing-required' : ''}`}>
+      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} />
+      <div className="app-selection">
+        <div className="app-selection-tags" aria-label="Selected apps">
+          {selected.map((name, index) => (
+            <span className="app-selection-tag" key={`${name}_${index}`}>
+              {name}
+              <button type="button" aria-label={`Remove ${name}`} onClick={() => onChange(id, selected.filter((_, position) => position !== index).join(', '))}>×</button>
+            </span>
+          ))}
+        </div>
+        <input id={`f_${id}`} role="combobox" aria-autocomplete="list"
+          aria-expanded={open && matches.length > 0} aria-controls={`${id}_suggestions`}
+          aria-activedescendant={open && active >= 0 ? `${id}_option_${active}` : undefined}
+          aria-required={required} aria-invalid={missing ? 'true' : undefined}
+          aria-describedby={`${id}_help`} autoComplete="off" value={query}
+          placeholder={selected.length ? 'Add another app…' : 'Type an app name…'}
+          onFocus={() => setOpen(true)}
+          onChange={event => { setQuery(event.target.value); setActive(-1); setOpen(true); }}
+          onBlur={() => { if (query.trim()) add(query); setOpen(false); }}
+          onKeyDown={event => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault(); setOpen(true);
+              setActive(index => matches.length ? (index + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length : -1);
+            } else if (event.key === 'Enter' || event.key === ',' || event.key === ';') {
+              event.preventDefault(); add(open && active >= 0 && matches[active] ? matches[active] : query);
+            } else if (event.key === 'Escape') { setOpen(false); setActive(-1); }
+          }} />
+        {open && matches.length > 0 && (
+          <ul id={`${id}_suggestions`} role="listbox" className="app-selection-suggestions">
+            {matches.map((name, index) => <li key={name} id={`${id}_option_${index}`} role="option"
+              aria-selected={active === index} className={active === index ? 'is-active' : ''}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => { add(name); setOpen(true); }}>{name}</li>)}
+          </ul>
+        )}
+      </div>
+      <p id={`${id}_help`} className="helper">{help}</p>
+    </div>
+  );
+}
+
 function hasAnswer(value) {
   if (Array.isArray(value)) return value.length > 0;
   return value !== null && value !== undefined && value !== '';
@@ -73,7 +136,9 @@ export function InputField({
   onChange,
   list,
   min,
+  suggestions,
 }) {
+  if (suggestions) return <AppSelectionField {...{ id, label, help, value, filled, required, onChange, suggestions }} />;
   const displayValue = Array.isArray(value) ? value.join(', ') : (value ?? '');
   const missing = required && !hasAnswer(value);
   return (

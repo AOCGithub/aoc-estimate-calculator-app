@@ -183,3 +183,10 @@ footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 3
   .result-hero { background: white; color: black; border-bottom: 1px solid var(--line); }
   .result-hero p, .result-hero h3, .result-hero .metric-title { color: #444; }
 }
+.app-selection { position: relative; }
+.app-selection-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.app-selection-tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 18px; background: #f1f5f9; color: #172033; }
+.app-selection-tag button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 2px 5px; font-size: 18px; }
+.app-selection-suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 20; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; color: #172033; border: 1px solid #cbd5e1; border-radius: 8px; max-height: 240px; overflow-y: auto; box-shadow: 0 6px 16px #0002; }
+.app-selection-suggestions li { padding: 10px 12px; cursor: pointer; border-radius: 4px; }
+.app-selection-suggestions li:hover, .app-selection-suggestions li.is-active { background: #e2e8f0; }

@@ -133,6 +133,19 @@ const server = http.createServer((request, response) => {
     await page.locator('#f_action_mode').selectOption('draft');
     await page.getByRole('button', { name: 'Continue →', exact: true }).click();
 
+    await page.locator('#f_systems').fill('Shop');
+    await page.getByRole('option', { name: 'Shopify', exact: true }).click();
+    await page.locator('#f_systems').fill('Gmail');
+    await page.locator('#f_systems').press('ArrowDown');
+    await page.locator('#f_systems').press('Enter');
+    await page.locator('#f_systems').fill('Custom ERP');
+    await page.locator('#f_systems').press('Enter');
+    await page.locator('#f_systems').fill('shopify');
+    await page.locator('#f_systems').press('Enter');
+    assert.equal(await page.locator('.app-selection-tag').count(), 3, 'multiple apps persist and duplicates are ignored');
+    await page.getByRole('button', { name: 'Remove Shopify', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove Gmail', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove Custom ERP', exact: true }).click();
     await page.locator('#f_systems').fill('Wave');
     await page.locator('#f_workspace_context').selectOption('google_workspace');
     await page.locator('#f_ai_account_context').selectOption('chatgpt_business');

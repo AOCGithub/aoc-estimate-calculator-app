@@ -18,6 +18,8 @@ Email ownership verification and mandatory AOC approval remain paused. The curre
 
 ## Supported business areas
 
+The required-apps field supports searchable multiple selections, removable app tags and custom names. Existing comma-separated saved answers remain compatible. This replaces the single-value browser suggestion list (owner approved 4 December 2026). Connection pricing and validation rules are unchanged.
+
 Active:
 
 - Customer service & returns
