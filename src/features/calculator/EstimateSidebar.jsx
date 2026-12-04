@@ -151,6 +151,7 @@ function Result({ state, area }) {
 
 export function EstimateSidebar({ state, area }) {
   const status = !state.result ? 'NOT CALCULATED' : state.dirty ? 'CHANGED · RECALCULATE'
+    : state.calculationSource === 'example' ? 'ILLUSTRATIVE EXAMPLE'
     : state.calculationSource === 'local-preview' ? 'LOCAL PREVIEW · VERIFY'
       : !state.result.commercialReady ? 'CALCULATED · PARTIAL' : 'ESTIMATE CALCULATED';
   return <aside id="estimate" className="estimate-aside" aria-label="Your estimate">

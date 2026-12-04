@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLiveDictation } from '../../description/useLiveDictation.js';
 import { useDescriptionCorrection } from '../../description/useDescriptionCorrection.js';
 import { VoiceInput } from '../../description/VoiceInput.jsx';
+import { categoryExamples } from '../examples.mjs';
 
 const organizingMessages = [
   'Reading the work and outcome you described.',
@@ -10,7 +11,7 @@ const organizingMessages = [
   'Finishing the suggested form details.',
 ];
 
-export function DescriptionSection({ state, area, onDescriptionChange, onOrganize, onContinue }) {
+export function DescriptionSection({ state, area, onDescriptionChange, onLoadExample, onOrganize, onContinue }) {
   const [organizingStage, setOrganizingStage] = useState(0);
   const [composing, setComposing] = useState(false);
   const [inputSource, setInputSource] = useState('typed');
@@ -21,7 +22,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onOrganiz
   } });
   const busy = state.working || voice.active;
   const correction = useDescriptionCorrection({ description: state.description, area: state.area,
-    source: inputSource, blocked: busy || composing, onChange: onDescriptionChange, textareaRef });
+    source: inputSource, blocked: busy || composing || Boolean(state.exampleId), onChange: onDescriptionChange, textareaRef });
 
   useEffect(() => {
     if (!state.working) {
@@ -42,6 +43,12 @@ export function DescriptionSection({ state, area, onDescriptionChange, onOrganiz
       <p className="field-help">
         Include apps, people, teams, frequency, volume, rules, exceptions, and the desired outcome when known. Skip anything you do not know.
       </p>
+      {categoryExamples[state.area] && <div className="description-example">
+        <button id="load-example" type="button" disabled={busy} onClick={onLoadExample}>
+          Use our {categoryExamples[state.area].label} example
+        </button>
+        <p className="helper">Loads an editable sample description and matching answers, including time and cost inputs for ROI. Or describe your own process below.</p>
+      </div>}
       <label htmlFor="description">What happens today, and what should happen instead?</label>
       <textarea
         id="description"

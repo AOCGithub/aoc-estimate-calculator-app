@@ -41,6 +41,11 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
         state={state}
         area={area}
         onDescriptionChange={actions.setDescription}
+        onLoadExample={() => {
+          if ((state.description || Object.keys(state.answers).length)
+            && !window.confirm('Replace this description and the current answers with the illustrative example?')) return;
+          actions.loadExample();
+        }}
         onOrganize={async () => {
           const outcome = await actions.organize();
           if (outcome?.message) notify(outcome.message);
@@ -165,7 +170,12 @@ export default function Calculator({ access, profiles }) {
           <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
         </aside>
       <main className="calculator-main calculator-main--ready">
-        {access.intakeOnly && <p className="session-saving-note" role="note">{access.saveData
+        {state.exampleId && <div className="example-notice" role="note">
+          <strong>You’re exploring an example.</strong>
+          <p>The description, answers and ROI inputs are sample data. Edit them to explore the calculation. Example estimates are not saved and cannot proceed to checkout.</p>
+          <button type="button" onClick={() => setRestartOpen(true)}>Start your own estimate</button>
+        </div>}
+        {access.intakeOnly && !state.exampleId && <p className="session-saving-note" role="note">{access.saveData
           ? `Data saving is on. Your details${access.recordsEnabled ? ' and calculated estimates' : ''} are saved privately with AOC.`
           : profiles.enabled ? 'Estimate recording is off. Company profile details are saved separately only when you choose to remember them.'
             : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
@@ -208,7 +218,7 @@ export default function Calculator({ access, profiles }) {
                   notify={notify}
                   onChooseArea={chooseArea}
                 />
-                {[4, 5].includes(state.step) && <CompanyProfilePanel key={`${state.area}-${state.step}`}
+                {[4, 5].includes(state.step) && !state.exampleId && <CompanyProfilePanel key={`${state.area}-${state.step}`}
                   profiles={profiles} identity={access.currentProfile} state={state} onApply={actions.applyProfileFacts} />}
                 {state.step !== 2 && (
                   <StepActions
@@ -226,6 +236,7 @@ export default function Calculator({ access, profiles }) {
           <EstimateSidebar state={state} area={selectedArea || { label: 'AI Commerce' }} onNavigate={actions.goTo} />
         </div>
         {import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true'
+          && !state.exampleId
           && <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} />}
         <footer>
           <span>Always Open Commerce · USD · Estimates only</span>

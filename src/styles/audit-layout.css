@@ -84,3 +84,42 @@
   .audit-navigation, .audit-progress { display: none; }
   .calculator-layout .calculator-main { padding: 0; background: white; }
 }
+
+/* Readability revision: keep brand colors while removing thin, faded interface text. */
+.calculator-layout { --ink: #111827; --muted: #374151; font-size: 15px; }
+.audit-navigation__intro h2 { font-size: 20px; font-weight: 600; }
+.audit-navigation__intro p, .audit-navigation__note { color: #e5edff; font-size: 14px; }
+.audit-navigation #sections > button, .audit-estimate-link { color: white; font-size: 14px; font-weight: 600; min-height: 52px; }
+.audit-navigation #sections > button > span:first-child, .audit-estimate-link > span { color: #e5edff; font-size: 13px; border-color: #a7befa; }
+.audit-navigation #sections > button:disabled { opacity: 1; color: #d3dffc; cursor: not-allowed; }
+.audit-navigation #sections > button:disabled > span:first-child { border-style: dashed; }
+.calculator-layout .workspace-heading p, .calculator-layout .panel > .section-transition > p { font-size: 16px; }
+.calculator-layout label { color: var(--ink); font-size: 14px; font-weight: 600; }
+.calculator-layout input, .calculator-layout select, .calculator-layout textarea { color: var(--ink); font-size: 15px; }
+.calculator-layout input::placeholder, .calculator-layout textarea::placeholder { color: #5b6472; opacity: 1; }
+.calculator-layout .helper, .calculator-layout .small, .calculator-layout small, .calculator-layout .field-help { font-size: 13px; }
+.calculator-layout .section-kicker, .calculator-layout .eyebrow { font-size: 12px; font-weight: 600; }
+.calculator-layout .area { color: var(--ink); font-size: 15px; font-weight: 600; }
+.calculator-layout .area--coming-soon:disabled { opacity: 1; color: #4b5563; }
+.calculator-layout .area--coming-soon small { color: #4b5563; font-size: 12px; }
+.calculator-layout .audit-progress > div { font-size: 13px; font-weight: 600; }
+.calculator-layout .optional-section > summary, .calculator-layout .compact-details > summary { font-size: 14px; font-weight: 600; }
+.calculator-layout .disclosure-meta, .calculator-layout .proposed { font-size: 12px; }
+.calculator-layout .subtle, .calculator-layout details p, .calculator-layout .check, .calculator-layout .route { font-size: 14px; }
+.calculator-layout .estimate-card__header .eyebrow { font-size: 12px; }
+.calculator-layout .result-empty p, .calculator-layout .result-group__body p, .calculator-layout .result-group__body li, .calculator-layout .aside-note { font-size: 13px; }
+.calculator-layout .result-group > summary { font-size: 14px; }
+.description-example { margin: 20px 0 24px; padding: 18px; border: 1px solid #a7befa; border-radius: 10px; background: #eaf0ff; }
+.description-example button { border-color: #0c41f8; color: #122b6b; font-size: 14px; font-weight: 600; }
+.description-example p { margin-bottom: 0; }
+.example-notice { margin-bottom: 24px; padding: 18px 20px; border: 1px solid #a7befa; border-left: 4px solid #0c41f8; border-radius: 8px; background: white; }
+.example-notice strong { color: #122b6b; }
+.example-notice p { font-size: 14px; margin-bottom: 12px; }
+@media (max-width: 950px) {
+  .audit-navigation__intro h2 { font-size: 18px; }
+  .audit-navigation #sections > button, .audit-estimate-link { font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .audit-navigation .section-picker label { font-size: 13px; color: white; }
+  .calculator-layout .area { font-size: 14px; }
+}

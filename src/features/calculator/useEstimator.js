@@ -3,6 +3,7 @@ import { calculateEstimate, estimatorBank } from '../../lib/domain.js';
 import { normalizeAnswers } from '../../lib/format.js';
 import { numericFields } from './constants.js';
 import { scopeQuestions } from './scopeQuestions.js';
+import { categoryExamples } from './examples.mjs';
 import { mergeCompanyFacts } from '../../../shared/client-profile.mjs';
 
 const createInitialState = (request = 0) => ({
@@ -26,6 +27,7 @@ const createInitialState = (request = 0) => ({
   calculating: false,
   calculationSource: '',
   analysisError: '',
+  exampleId: '',
 });
 
 function markDirty(state) {
@@ -375,6 +377,26 @@ export function useEstimator() {
     }));
   }, []);
 
+  const loadExample = useCallback(() => {
+    const example = categoryExamples[state.area];
+    if (!example) return;
+    const request = ++requestRef.current;
+    const analysis = createLocalAnalysis(state.area, example.description);
+    const area = estimatorBank.areas.find(item => item.id === state.area);
+    const visible = scopeQuestions(area).filter(field => Object.hasOwn(example.answers, field.id)).map(field => field.id);
+    const facts = Object.fromEntries(Object.keys(example.answers).map(id => [id, 'Illustrative example input. Review and edit this value.']));
+    setState({ ...createInitialState(request), area: state.area, step: 2, exampleId: state.area,
+      description: example.description, answers: { ...example.answers }, facts, visible,
+      analysis: { ...analysis, title: `${area.label} example`,
+        summary: 'Illustrative sample process. Every prefilled answer can be edited.',
+        solution: example.answers.solution,
+        classification: { steps: example.answers.steps_band, variations: example.answers.variation_band,
+          decisions: null, reason: 'Sample complexity assumptions, not an AI assessment of your business.' },
+        facts: [], relevantFields: visible, uncertainties: ['Example inputs are illustrative. Start your own estimate for a business-specific assessment.'] },
+      routes: analysis.routes,
+    });
+  }, [state.area]);
+
   const mark = useCallback((key, rawValue) => {
     let value = rawValue;
     if (numericFields.has(key)) {
@@ -493,6 +515,13 @@ export function useEstimator() {
 
   const calculate = useCallback(async () => {
     if (!state.confirmed) return { ok: false, message: 'Please confirm the reviewed scope first.' };
+    if (state.exampleId) {
+      // Sample calculations use the same pricing engine without saving fake customer estimates.
+      const result = calculateEstimate({ ...normalizeAnswers(state.answers), area: state.area,
+        process_confirmed: true, selected_task_count: Math.max(1, state.routes.length) });
+      setState(current => ({ ...current, result, dirty: false, calculating: false, calculationSource: 'example' }));
+      return { ok: true, message: 'Example calculated using sample inputs. Nothing was saved or submitted.' };
+    }
     const request = ++requestRef.current;
     const areaId = state.area;
     const answers = normalizeAnswers(state.answers);
@@ -553,9 +582,13 @@ export function useEstimator() {
           ? 'Estimate calculated and saved.' : 'Estimate calculated and verified by the server.'
         : 'Server calculation is unavailable; showing a local preview that requires server verification.',
     };
-  }, [state.answers, state.area, state.confirmed]);
+  }, [state.answers, state.area, state.confirmed, state.exampleId, state.routes]);
 
   const organize = useCallback(async () => {
+    if (state.exampleId && state.description === categoryExamples[state.exampleId]?.description) {
+      setState(current => ({ ...current, step: 3 }));
+      return { ok: true, message: 'Example answers are ready. Review and edit the sample details.' };
+    }
     if (state.description.trim().length < 30) {
       return { ok: false, message: 'Add a little more detail, or continue with editable fields.' };
     }
@@ -667,7 +700,7 @@ export function useEstimator() {
       }
       return { ok: false, message: error.message };
     }
-  }, [state.area, state.description]);
+  }, [state.area, state.description, state.exampleId]);
 
   const restart = useCallback(() => {
     requestRef.current += 1;
@@ -688,6 +721,7 @@ export function useEstimator() {
     calculate,
     chooseArea,
     goTo,
+    loadExample,
     mark,
     organize,
     applyProfileFacts,
@@ -696,7 +730,7 @@ export function useEstimator() {
     setConfirmed,
     setDescription,
     toggleRoute,
-  }), [addVisibleField, calculate, chooseArea, goTo, mark, organize, applyProfileFacts,
+  }), [addVisibleField, calculate, chooseArea, goTo, loadExample, mark, organize, applyProfileFacts,
     removeVisibleField, restart, setConfirmed, setDescription, toggleRoute]);
 
   return { state, selectedArea, actions };
