@@ -39,7 +39,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
               mouseInteraction={false} intro={false} dpr={1} />
             <div className="access-intro">
               <div className="access-intro__content">
-                <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AI COMMERCE ESTIMATOR' : 'AOC APPROVED ACCESS'}</div>
+                <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE' : 'AOC APPROVED ACCESS'}</div>
                 <h1>A clearer picture<br />of <span>what’s next.</span></h1>
                 <p>
                   Turn a business process into a clear, editable scope and explore the right delivery

@@ -1,14 +1,20 @@
 {
-  "version": "simplified-2026-11-25-v7-paid-advertising-coming-soon",
-  "freeServiceName": "Free AI Commerce Audit & Estimate",
+  "version": "agents-automations-2026-12-04-v8",
+  "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
-  "activeAreaIds": ["area2", "area0", "area1", "area3", "area4", "area5"],
+  "activeAreaIds": [
+    "area2",
+    "area0",
+    "area1",
+    "area3",
+    "area4",
+    "area5"
+  ],
   "comingSoonAreas": [
-    { "id": "area6", "label": "CRO" },
-    { "id": "area7", "label": "Content Machine / social publishing" },
-    { "id": "area8", "label": "SEO / GEO" },
-    { "id": "area9", "label": "Email / lifecycle" },
-    { "id": "area10", "label": "Paid advertising" }
+    {
+      "id": "ai_commerce",
+      "label": "AI Commerce™"
+    }
   ],
   "core": {
     "simple": 1500,
@@ -50,9 +56,18 @@
     "futureOperatingCostsExcluded": true
   },
   "usage": {
-    "simple": { "low": 8, "high": 20 },
-    "moderate": { "low": 15, "high": 45 },
-    "complex": { "low": 30, "high": 90 },
+    "simple": {
+      "low": 8,
+      "high": 20
+    },
+    "moderate": {
+      "low": 15,
+      "high": 45
+    },
+    "complex": {
+      "low": 30,
+      "high": 90
+    },
     "connectionLow": 2,
     "connectionHigh": 4,
     "extraTaskFactor": 0.15,

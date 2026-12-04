@@ -43,9 +43,9 @@ Do not treat the Git push as a deployment. Wait until the explicit Production de
 ## Required smoke test
 
 1. Load the custom domain and complete a synthetic entry.
-2. Confirm the six active categories and five Coming Soon categories.
+2. Confirm the six active categories and one AI Commerce™ Coming Soon card.
 3. Calculate representative Simple, Moderate and Complex routes without process-step availability errors.
-4. Confirm the output rules version equals `simplified-2026-11-25-v7-paid-advertising-coming-soon`.
+4. Confirm the output rules version equals `agents-automations-2026-12-04-v8`.
 5. Confirm the discovery fee is 15% and the payment UI appears for every active category when the sandbox feature is enabled.
 6. Confirm Paid Advertising cannot be calculated.
 7. Confirm unauthenticated payment/status and protected calculation paths reject unauthorized requests.

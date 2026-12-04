@@ -1,11 +1,15 @@
 # Production test results
 
 Status: operational release record
-Latest release: 27 November 2026
+Latest release: 4 December 2026
 
 Detailed historical test diaries were removed from the active tree to prevent obsolete behavior from being mistaken for current requirements. Git history retains earlier evidence.
 
-## Current production release
+## Current presentation release
+
+Owner approved 4 December 2026: Agents and Automations Audit & Estimate; one AI Commerce™ Coming Soon card; estimate and paid-service sections restricted to final review after calculation. Rules version: `agents-automations-2026-12-04-v8`. Numeric pricing and the six active areas are unchanged. Build and domain checks passed before deployment; a DOM component smoke check covers the six examples, hidden early results and preserved results when returning to earlier steps. Vercel readiness and the public entry are checked at release. Full in-browser form review requires the existing reCAPTCHA entry step.
+
+## Previous production baseline (27 November 2026)
 
 - Application release: `1c4e125` — `Align client C10 with Template V6`
 - Deployed repository revision: `dde9e53` — documentation-only follow-up on the same application build

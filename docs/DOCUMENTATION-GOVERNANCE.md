@@ -52,4 +52,4 @@ For every approved system change:
 
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
-- Implemented rule version: `simplified-2026-11-25-v7-paid-advertising-coming-soon`
+- Implemented rule version: `agents-automations-2026-12-04-v8`

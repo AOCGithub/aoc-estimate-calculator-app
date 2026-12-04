@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 4 December 2026
-Rules version: `simplified-2026-11-25-v7-paid-advertising-coming-soon`
+Rules version: `agents-automations-2026-12-04-v8`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -18,9 +18,15 @@ Email ownership verification and mandatory AOC approval remain paused. The curre
 
 ## Audit layout
 
-Owner approved 4 December 2026: use the simplified Sites demo's left navigation and full-page audit structure with Always Open Commerce branding. The desktop sidebar uses navy `#020B22` and primary blue `#0C41F8`; the main form occupies the remaining page width. On mobile, the sidebar becomes a compact section picker. The estimate remains available below the form and from navigation links. The official full-lockup SVG, Lexend Exa headings and Montserrat body text are hosted with the app.
+Owner approved 4 December 2026: use the simplified Sites demo's left navigation and full-page audit structure with Always Open Commerce branding. The desktop sidebar uses navy `#020B22` and primary blue `#0C41F8`; the main form occupies the remaining page width. On mobile, the sidebar becomes a compact section picker. The estimate is available below the final review after calculation, with navigation links shown only there. The official full-lockup SVG, Lexend Exa headings and Montserrat body text are hosted with the app.
 
 Execution checkpoint: preserve the existing intake, seven-step form, pricing, persistence and payment controls. Implement through existing React components and one layout stylesheet, with no new services or database changes. Acceptance: branded logo renders, desktop navigation appears left of a wide form, mobile has no horizontal overflow, existing category/app navigation works, and Production serves the release. Implementation owner: Codex for Steve; expected effort under one hour, no new service cost. Build, domain checks and a DOM component smoke check passed before deployment; production visual verification follows deployment.
+
+## Calculator name and step focus
+
+Owner approved 4 December 2026: the calculator is **Agents and Automations Audit & Estimate**. The title appears at entry, in the browser tab, navigation and audit content through the canonical free-service name. The separate paid Discovery & Implementation Plan keeps its existing product name and terms.
+
+Steps 1–6 show only the current form section. The estimate card appears on Step 7 after calculation, and the paid-service handoff appears only there after a current calculation. Returning to an earlier step hides both sections; it preserves answers and results. Successful calculation scrolls to the estimate. The six active categories and their examples are unchanged.
 
 ## Description continuation
 
@@ -49,15 +55,7 @@ Active:
 - People & HR
 - Back-office administration
 
-Coming soon:
-
-- CRO / storefront and conversion
-- Content Machine / social publishing
-- SEO / GEO
-- Email / lifecycle
-- Paid advertising
-
-“Another area / several areas / not sure” remains a routing choice, not another priced category. Coming-soon areas must not be made calculable by old documentation, fixtures or previously implemented logic.
+Coming soon: one disabled **AI Commerce™** card. This replaces the five separate CRO, Content Machine, SEO/GEO, Email/Lifecycle and Paid Advertising cards. Those historical categories remain inactive and cannot be priced.
 
 ## Current commercial behavior
 

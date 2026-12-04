@@ -91,10 +91,10 @@ const server = http.createServer((request, response) => {
 
     await page.goto(origin, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.area:not(.area--coming-soon)').count(), 6, 'six business areas are active');
-    assert.equal(await page.locator('.area--coming-soon').count(), 5, 'five marketing areas are labelled Coming soon');
-    assert.equal(await page.locator('.area').count(), 11, 'unlisted historical categories are not shown');
-    assert.equal(await page.locator('.area--coming-soon:disabled').count(), 5);
-    assert.equal(await page.locator('#estimateStatus').textContent(), 'NOT CALCULATED');
+    assert.equal(await page.locator('.area--coming-soon').count(), 1, 'one AI Commerce placeholder is labelled Coming soon');
+    assert.equal(await page.locator('.area').count(), 7, 'six active categories plus one future category');
+    assert.equal(await page.locator('.area--coming-soon:disabled').count(), 1);
+    assert.equal(await page.locator('#estimate').count(), 0, 'estimate stays hidden until final calculation');
 
     await page.getByRole('button', { name: 'Finance & billing', exact: true }).click();
     await page.getByRole('button', { name: 'Describe the work →', exact: true }).click();

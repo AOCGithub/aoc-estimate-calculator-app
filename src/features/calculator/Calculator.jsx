@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { estimatorBank } from '../../lib/domain.js';
+import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { useEstimator } from './useEstimator.js';
 import { createFieldProps } from './fields/FormFields.jsx';
 import { StepNavigation } from './StepNavigation.jsx';
@@ -137,6 +137,7 @@ export default function Calculator({ access, profiles }) {
     }
     const outcome = await actions.calculate();
     if (outcome?.message) notify(outcome.message);
+    if (outcome?.ok) requestAnimationFrame(() => document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   return (
@@ -161,11 +162,11 @@ export default function Calculator({ access, profiles }) {
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
           <div className="audit-navigation__intro">
-            <h2>Free AI Commerce<br />Audit &amp; Estimate</h2>
+            <h2>{simplifiedRules.freeServiceName}</h2>
             <p>A practical first step.<br />A clearer picture of the work.</p>
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} onNavigate={actions.goTo} />
-          <a className="audit-estimate-link" href="#estimate"><span>8</span>Your estimate</a>
+          {state.step === 7 && state.result && <a className="audit-estimate-link" href="#estimate"><span>8</span>Your estimate</a>}
           <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
         </aside>
       <main className="calculator-main calculator-main--ready">
@@ -180,11 +181,11 @@ export default function Calculator({ access, profiles }) {
             : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
         <div className="workspace-heading">
           <div>
-            <div className="eyebrow">FREE AI COMMERCE AUDIT &amp; ESTIMATE</div>
+            <div className="eyebrow">{simplifiedRules.freeServiceName}</div>
             <h1>{state.step === 1 ? 'A clearer picture of the work.' : selectedArea?.label || 'Scope your next improvement.'}</h1>
             <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : 'Your scope, your answers. Refine the details as you go.'}</p>
           </div>
-          <a className="estimate-jump" href="#estimate">View your estimate <span aria-hidden="true">↗</span></a>
+          {state.step === 7 && state.result && <a className="estimate-jump" href="#estimate">View your estimate <span aria-hidden="true">↗</span></a>}
         </div>
         <details className="journey-context">
           <summary>About this estimate</summary>
@@ -207,7 +208,7 @@ export default function Calculator({ access, profiles }) {
             <section className="panel">
               <div key={state.step} className="section-transition">
                 <div className="section-kicker">
-                  SECTION {state.step} OF 7 · {selectedArea?.label || 'AI COMMERCE'}
+                  SECTION {state.step} OF 7 · {selectedArea?.label || 'AGENTS AND AUTOMATIONS'}
                 </div>
                 <CurrentSection
                   state={state}
@@ -232,9 +233,10 @@ export default function Calculator({ access, profiles }) {
               </div>
             </section>
           </div>
-          <EstimateSidebar state={state} area={selectedArea || { label: 'AI Commerce' }} onNavigate={actions.goTo} />
+          {state.step === 7 && state.result && <EstimateSidebar state={state} area={selectedArea || { label: 'Agents and Automations' }} onNavigate={actions.goTo} />}
         </div>
         {import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true'
+          && state.step === 7 && state.result && !state.dirty
           && !state.exampleId
           && <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} />}
         <footer>
