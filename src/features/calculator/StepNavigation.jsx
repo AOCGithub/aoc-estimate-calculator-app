@@ -1,6 +1,7 @@
 import { sectionTitles } from './constants.js';
 
-export function StepNavigation({ currentStep, hasArea, onNavigate }) {
+export function StepNavigation({ currentStep, hasArea, hasDescription, onNavigate }) {
+  const unavailable = index => (index > 0 && !hasArea) || (index > 1 && !hasDescription);
   return (
     <nav id="sections" aria-label="Calculator sections">
       <div className="section-picker">
@@ -11,7 +12,7 @@ export function StepNavigation({ currentStep, hasArea, onNavigate }) {
           onChange={(event) => onNavigate(Number(event.target.value))}
         >
           {sectionTitles.map((title, index) => (
-            <option key={title} value={index + 1} disabled={index > 0 && !hasArea}>
+            <option key={title} value={index + 1} disabled={unavailable(index)}>
               {index + 1}. {title}
             </option>
           ))}
@@ -24,7 +25,7 @@ export function StepNavigation({ currentStep, hasArea, onNavigate }) {
             key={title}
             type="button"
             className={currentStep === step ? 'active' : ''}
-            disabled={index > 0 && !hasArea}
+            disabled={unavailable(index)}
             aria-current={currentStep === step ? 'step' : undefined}
             onClick={() => onNavigate(step)}
           >

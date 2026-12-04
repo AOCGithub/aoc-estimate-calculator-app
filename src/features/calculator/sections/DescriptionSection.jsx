@@ -11,7 +11,7 @@ const organizingMessages = [
   'Finishing the suggested form details.',
 ];
 
-export function DescriptionSection({ state, area, onDescriptionChange, onLoadExample, onOrganize, onContinue }) {
+export function DescriptionSection({ state, area, onDescriptionChange, onLoadExample, onOrganize }) {
   const [organizingStage, setOrganizingStage] = useState(0);
   const [composing, setComposing] = useState(false);
   const [inputSource, setInputSource] = useState('typed');
@@ -54,13 +54,16 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         id="description"
         ref={textareaRef}
         maxLength="18000"
+        minLength="30"
+        required
         spellCheck
         autoCorrect="on"
         autoCapitalize="sentences"
         placeholder={area.prompt}
         value={state.description}
         readOnly={busy}
-        aria-describedby={state.working ? 'organizing-status' : 'voice-help'}
+        aria-invalid={Boolean(state.analysisError) && state.description.trim().length < 30}
+        aria-describedby={state.working ? 'organizing-status' : 'description-help voice-help'}
         onChange={(event) => { setInputSource('typed'); onDescriptionChange(event.target.value); }}
         onCompositionStart={() => setComposing(true)}
         onCompositionEnd={() => setComposing(false)}
@@ -104,14 +107,13 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
           aria-busy={state.working}
           onClick={onOrganize}
         >
-          {state.working ? 'Organizing…' : 'Organize my description →'}
+          {state.working ? 'Preparing your answers…' : 'Continue →'}
         </button>
-        <button type="button" disabled={busy} onClick={onContinue}>Continue with editable fields</button>
       </div>
-      <p className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
+      <p id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
         {state.analysisError || (state.analysis
           ? 'Your previous analysis is loaded. Reorganize after changing your explanation.'
-          : 'We’ll prefill the details across Sections 3–7. You check them before calculation.')}
+          : 'Describe your process in at least 30 characters. We’ll organize it into editable answers for you to review.')}
       </p>
     </>
   );

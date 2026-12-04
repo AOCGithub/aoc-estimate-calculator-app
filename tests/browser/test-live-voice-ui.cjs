@@ -149,8 +149,7 @@ function fakeDevices() {
       await page.locator('#description').fill('Existing typed details.');
       await start();
       assert.equal(await page.locator('#description').getAttribute('readonly'), '');
-      assert.equal(await page.getByRole('button', { name: /Organize my description/ }).isDisabled(), true);
-      assert.equal(await page.getByRole('button', { name: /Continue with editable fields/ }).isDisabled(), true);
+      assert.equal(await page.locator('.description-actions .primary').isDisabled(), true);
       await emit({ type: 'conversation.item.input_audio_transcription.delta', item_id: 'turn1', event_id: 'delta1', delta: 'Draft adds on Metta' });
       assert.equal(await page.locator('#description').inputValue(), 'Existing typed details.\n\nDraft adds on Metta');
       await emit({ type: 'conversation.item.input_audio_transcription.delta', item_id: 'turn1', event_id: 'delta1', delta: 'Draft adds on Metta' });
@@ -160,7 +159,7 @@ function fakeDevices() {
       await finalize('Draft ads on Meta.');
       assert.equal(await page.locator('#description').inputValue(), 'Existing typed details.\n\nDraft ads on Meta.');
       await page.locator('#description').fill('Manual correction after voice.');
-      assert.equal(await page.getByRole('button', { name: /Organize my description/ }).isEnabled(), true);
+      assert.equal(await page.locator('.description-actions .primary').isEnabled(), true);
 
       // A final for an earlier turn cannot finish recording before Stop's commit.
       await start();
@@ -362,7 +361,7 @@ function fakeDevices() {
       await description.fill('adverstising during an outage.');
       await page.getByRole('status').filter({ hasText: 'Spelling check is unavailable' }).waitFor();
       assert.equal(await description.inputValue(), 'adverstising during an outage.');
-      assert.equal(await page.getByRole('button', { name: /Continue with editable fields/ }).isEnabled(), true);
+      assert.equal(await page.locator('.description-actions .primary').isEnabled(), true);
       correctionFailure = false;
 
       // The same automatic check runs only after the voice session has finished.
@@ -411,7 +410,7 @@ function fakeDevices() {
     await insecurePage.getByRole('status').filter({ hasText: 'Microphone access needs HTTPS.' }).waitFor();
     assert.equal(await insecurePage.getByRole('button', { name: 'Start live voice input' }).isDisabled(), true);
     await insecurePage.locator('#description').fill('Typing still works on an unsecured local address.');
-    assert.equal(await insecurePage.getByRole('button', { name: /Continue with editable fields/ }).isEnabled(), true);
+    assert.equal(await insecurePage.locator('.description-actions .primary').isEnabled(), true);
     await insecureContext.close();
     console.log('PASS: Unsecured HTTP address explains the HTTPS/localhost requirement and preserves typing.');
   } finally {

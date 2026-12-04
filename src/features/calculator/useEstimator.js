@@ -352,6 +352,9 @@ export function useEstimator() {
   const goTo = useCallback((step) => {
     setState((current) => {
       if (!current.area && step > 1) return current;
+      if (step > 2 && current.description.trim().length < 30) {
+        return { ...current, step: 2, analysisError: 'Please describe your process in at least 30 characters before continuing.' };
+      }
       return { ...current, step };
     });
     requestAnimationFrame(() => {
@@ -590,7 +593,10 @@ export function useEstimator() {
       return { ok: true, message: 'Example answers are ready. Review and edit the sample details.' };
     }
     if (state.description.trim().length < 30) {
-      return { ok: false, message: 'Add a little more detail, or continue with editable fields.' };
+      const message = 'Please describe your process in at least 30 characters before continuing.';
+      setState(current => ({ ...current, analysisError: message }));
+      requestAnimationFrame(() => document.getElementById('description')?.focus());
+      return { ok: false, message };
     }
 
     const request = ++requestRef.current;
@@ -614,7 +620,7 @@ export function useEstimator() {
 
       const analysis = data.localFallback
         ? createLocalAnalysis(areaId, description)
-        : data.analysis;
+        : globalThis.AOCJourneyContract.validate(data.analysis, description, areaId);
       setState((current) => {
         if (current.area !== areaId) return current;
         const answers = { ...current.answers };
@@ -694,11 +700,13 @@ export function useEstimator() {
       if (request === requestRef.current) {
         setState((current) => ({
           ...current,
+          step: 3,
           working: false,
-          analysisError: error.message,
+          analysisError: 'Your description is preserved. Automatic organization was unavailable; complete the editable answers below.',
         }));
+        return { ok: true, message: 'Automatic organization was unavailable. Your description is preserved; complete the editable fields.' };
       }
-      return { ok: false, message: error.message };
+      return { ok: false, stale: true };
     }
   }, [state.area, state.description, state.exampleId]);
 

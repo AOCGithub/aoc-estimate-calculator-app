@@ -22,6 +22,10 @@ Owner approved 4 December 2026: use the simplified Sites demo's left navigation 
 
 Execution checkpoint: preserve the existing intake, seven-step form, pricing, persistence and payment controls. Implement through existing React components and one layout stylesheet, with no new services or database changes. Acceptance: branded logo renders, desktop navigation appears left of a wide form, mobile has no horizontal overflow, existing category/app navigation works, and Production serves the release. Implementation owner: Codex for Steve; expected effort under one hour, no new service cost. Build, domain checks and a DOM component smoke check passed before deployment; production visual verification follows deployment.
 
+## Description continuation
+
+Owner approved 4 December 2026: all six categories use one **Continue** button on the description step. The former manual-skip button is removed. A trimmed description of at least 30 characters is required, including when using the section navigation. Continue organizes the description and opens editable scope answers; unchanged sample descriptions use their prepared answers. If organization is unavailable, the description is preserved and the visitor continues to manual review. Calculation still requires the existing scope confirmation.
+
 ## Readability and illustrative examples
 
 Owner approved 4 December 2026: increase sidebar labels to 14px/600 weight, use white or pale-blue text at full opacity on navy, and use darker main-page body text (`#374151`), darker labels (`#111827`) and larger form text. Locked steps remain disabled, distinguished by dashed number outlines instead of faded text.

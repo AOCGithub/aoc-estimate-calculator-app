@@ -78,7 +78,7 @@ try {
       const description = 'We need a workflow automation to prepare weekly paid advertising reports and draft ad copy for one Shopify store. We use Meta Ads Manager and Google Sheets and advertise in English on Facebook and Instagram. Staff review and publish everything manually. The automation must only prepare drafts: never publish ads, change budgets or change campaigns. We do not know how many people will use it, who will manage the finished workflow, or how much time it will save.';
       await page.locator('#description').fill(description);
       const organized = page.waitForResponse(response => response.url() === baseURL + '/api/journey/analyze', { timeout: 65000 });
-      await page.getByRole('button', { name: /Organize my description/ }).click();
+      await page.locator('.description-actions .primary').click();
       const aiResponse = await organized;
       assert.equal(aiResponse.status(), 200, 'Live AI must return a successful structured response.');
       const ai = await aiResponse.json();
@@ -117,11 +117,12 @@ try {
     assert.equal(records[1].answers.team_time, 90);
     assert.equal(records[2].answers.team_time, '');
     assert.deepEqual(records[2].result, engine.calculate(cleared).result);
-    // Drive the real Calculate button too; no paid organizer call is needed.
+    // Drive the real description and Calculate buttons too.
     stage = `${width}px choose area`;
     await page.locator('.area').first().click();
     await page.getByRole('button', { name: /^Describe the work/ }).click();
-    await page.getByRole('button', { name: /Continue with editable fields/ }).click();
+    await page.locator('#description').fill('We prepare customer replies in Help Scout and review every draft before sending.');
+    await page.locator('.description-actions .primary').click();
     await page.locator('#f_solution').selectOption('workflow');
     stage = `${width}px scope`;
     await page.getByText(/Process complexity/).click();

@@ -36,7 +36,7 @@ if (!executablePath) throw Error('Set CHROME_PATH to run the local pricing brows
     await page.getByRole('button', { name: 'Finance & billing', exact: true }).click();
     await page.getByRole('button', { name: 'Describe the work →', exact: true }).click();
     await page.locator('#description').fill('We send invoices through Wave and review them before sending.');
-    await page.getByRole('button', { name: /Continue with editable fields/ }).click();
+    await page.locator('.description-actions .primary').click();
 
     if (!await page.locator('#f_steps_band').isVisible()) {
       await page.getByText('Process complexity', { exact: true }).click();

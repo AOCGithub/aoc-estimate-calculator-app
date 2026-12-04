@@ -50,7 +50,6 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
           const outcome = await actions.organize();
           if (outcome?.message) notify(outcome.message);
         }}
-        onContinue={() => actions.goTo(3)}
       />
     );
   }
@@ -165,7 +164,7 @@ export default function Calculator({ access, profiles }) {
             <h2>Free AI Commerce<br />Audit &amp; Estimate</h2>
             <p>A practical first step.<br />A clearer picture of the work.</p>
           </div>
-          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} onNavigate={actions.goTo} />
+          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} onNavigate={actions.goTo} />
           <a className="audit-estimate-link" href="#estimate"><span>8</span>Your estimate</a>
           <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
         </aside>

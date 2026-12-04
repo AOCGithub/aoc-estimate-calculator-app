@@ -104,7 +104,7 @@ const server = http.createServer((request, response) => {
       + 'The system prepares drafts for our team to approve. AOC manages the system and hands it over to multiple teams. '
       + 'The app is customized.',
     );
-    await page.getByRole('button', { name: /Organize my description/ }).click();
+    await page.locator('.description-actions .primary').click();
     await page.getByText(/Basic local organization was used/).waitFor();
 
     const prefilled = await page.evaluate(() => globalThis.AOCJourney.getState().answers);
