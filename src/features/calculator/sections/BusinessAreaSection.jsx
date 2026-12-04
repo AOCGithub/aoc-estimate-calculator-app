@@ -17,12 +17,12 @@ export function BusinessAreaSection({ selectedArea, onChoose }) {
   return (
     <>
       <h2>
-        Where should we start?
+        What would you like to improve?
         {!selectedArea && <span className="required-indicator">Required</span>}
       </h2>
       <p>
-        Choose the business area closest to the work. You don’t need to choose between an
-        automation and an AI agent.
+        Get a free initial assessment of one process, with an estimated project cost, potential
+        time savings and ROI. Choose a business area, then describe the work.
       </p>
       <div className="areas">
         {activeAreas.map(area => (

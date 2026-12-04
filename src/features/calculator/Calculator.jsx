@@ -154,6 +154,16 @@ export default function Calculator({ access, profiles }) {
           }}>End session</button>
         )}
       </header>
+      <div className="calculator-layout">
+        <aside className="audit-navigation" aria-label="Free audit journey">
+          <div className="audit-navigation__intro">
+            <h2>Free AI Commerce<br />Audit &amp; Estimate</h2>
+            <p>A practical first step.<br />A clearer picture of the work.</p>
+          </div>
+          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} onNavigate={actions.goTo} />
+          <a className="audit-estimate-link" href="#estimate"><span>8</span>Your estimate</a>
+          <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
+        </aside>
       <main className="calculator-main calculator-main--ready">
         {access.intakeOnly && <p className="session-saving-note" role="note">{access.saveData
           ? `Data saving is on. Your details${access.recordsEnabled ? ' and calculated estimates' : ''} are saved privately with AOC.`
@@ -161,9 +171,9 @@ export default function Calculator({ access, profiles }) {
             : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
         <div className="workspace-heading">
           <div>
-            <div className="eyebrow">YOUR WORKSPACE</div>
-            <h1>{selectedArea?.label || 'Scope your next improvement.'}</h1>
-            <p>{state.step === 1 ? 'Start with one process. Shape the scope. See what’s possible.' : 'Your scope, your answers. Refine the details as you go.'}</p>
+            <div className="eyebrow">FREE AI COMMERCE AUDIT &amp; ESTIMATE</div>
+            <h1>{state.step === 1 ? 'A clearer picture of the work.' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : 'Your scope, your answers. Refine the details as you go.'}</p>
           </div>
           <a className="estimate-jump" href="#estimate">View your estimate <span aria-hidden="true">↗</span></a>
         </div>
@@ -179,8 +189,11 @@ export default function Calculator({ access, profiles }) {
             Do not enter passwords or private customer records.
           </p>
         </details>
+        <div className="audit-progress" aria-label={`Step ${state.step} of 7`}>
+          <div><span>Step {state.step} of 7</span><span>One process at a time</span></div>
+          <progress value={state.step} max="7">Step {state.step} of 7</progress>
+        </div>
         <div className="workspace">
-          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} onNavigate={actions.goTo} />
           <div id="mainPanel">
             <section className="panel">
               <div key={state.step} className="section-transition">
@@ -219,6 +232,7 @@ export default function Calculator({ access, profiles }) {
           <span>{estimatorBank.version}</span>
         </footer>
       </main>
+      </div>
       <RestartDialog open={restartOpen} onCancel={() => setRestartOpen(false)} onConfirm={restart} />
       {toast && <div id="toast" role="status" className="visible">{toast}</div>}
     </>

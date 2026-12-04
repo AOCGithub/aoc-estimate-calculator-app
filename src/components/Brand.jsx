@@ -1,6 +1,5 @@
 export function Brand() {
   return <a className="brand" href="/">
-    <img className="brand-mark" src="/favicon.png" width="32" height="32" alt="" />
-    <span className="brand-name">Always Open Commerce<small>AI Commerce Estimator</small></span>
+    <img className="brand-lockup" src="/aoc-logo.svg" width="254" height="40" alt="Always Open Commerce" />
   </a>;
 }

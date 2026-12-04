@@ -1,7 +1,7 @@
 # Current system
 
 Status: authoritative
-Reviewed: 2 December 2026
+Reviewed: 4 December 2026
 Rules version: `simplified-2026-11-25-v7-paid-advertising-coming-soon`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -15,6 +15,12 @@ This is the concise source of truth for the estimator’s current product behavi
 5. Every supported category can continue to the shared **AI Commerce Discovery & Implementation Plan** checkout flow when the estimate is complete and the sandbox payment feature is enabled.
 
 Email ownership verification and mandatory AOC approval remain paused. The current entry flow is not proof of verified identity.
+
+## Audit layout
+
+Owner approved 4 December 2026: use the simplified Sites demo's left navigation and full-page audit structure with Always Open Commerce branding. The desktop sidebar uses navy `#020B22` and primary blue `#0C41F8`; the main form occupies the remaining page width. On mobile, the sidebar becomes a compact section picker. The estimate remains available below the form and from navigation links. The official full-lockup SVG, Lexend Exa headings and Montserrat body text are hosted with the app.
+
+Execution checkpoint: preserve the existing intake, seven-step form, pricing, persistence and payment controls. Implement through existing React components and one layout stylesheet, with no new services or database changes. Acceptance: branded logo renders, desktop navigation appears left of a wide form, mobile has no horizontal overflow, existing category/app navigation works, and Production serves the release. Implementation owner: Codex for Steve; expected effort under one hour, no new service cost. Build, domain checks and a DOM component smoke check passed before deployment; production visual verification follows deployment.
 
 ## Supported business areas
 
@@ -71,11 +77,7 @@ The application must leave unknown or unapproved prices unavailable. It must not
 
 Production: <https://estimate.alwaysopencommerce.com/>
 Production branch: `main`
-Current deployed repository commit: `dde9e53` on `main`
-Current application code release: `1c4e125` (later commits in the deployed revision are documentation-only)
-Current Vercel deployment: `dpl_Fdixj6bvESQcYHD4y8krAToY51KL`
-
-The current Vercel project has no Git repository link, so pushing `main` does not deploy it automatically. A release is complete only after an explicit Production deployment reports **Ready**, the custom-domain alias is attached and public `approved-pricing.js` exposes the intended rules version.
+The Vercel project is linked to `AOCGithub/aoc-estimate-calculator-app`; the dashboard observed 4 December shows production updates from `main`. This supersedes the older manual-only deployment note. A release is complete only when Vercel reports **Ready**, the custom domain serves the expected assets and the deployed rules version remains correct. Release commits and deployment details remain traceable in GitHub and Vercel.
 
 ## Canonical implementation
 
