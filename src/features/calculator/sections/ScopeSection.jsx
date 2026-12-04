@@ -1,16 +1,4 @@
-import { useState } from 'react';
-import { scopeQuestions } from '../scopeQuestions.js';
-import { QuestionBank } from './QuestionBank.jsx';
-
-export function ScopeSection({ state, area, fields, onToggleRoute, onAddField, onRemoveField }) {
-  const [query, setQuery] = useState('');
-  const candidates = scopeQuestions(area);
-  const chosen = candidates.filter((field) => state.visible.includes(field.id));
-  const allRoutes = [...new Set([...area.routes, ...state.routes])]
-    .filter((route) => route && !/Shared oversight/i.test(route));
-  const displayedRoutes = allRoutes.filter((route, index) =>
-    state.routes.includes(route) || index < 6,
-  );
+export function ScopeSection({ state, fields }) {
   const hasAnswer = (id) =>
     state.answers[id] !== null && state.answers[id] !== undefined && state.answers[id] !== '';
   const complexityIds = [
@@ -27,7 +15,7 @@ export function ScopeSection({ state, area, fields, onToggleRoute, onAddField, o
   return (
     <>
       <h2>Review the connected process.</h2>
-      <p>We organize the work into one scope. Correct anything that’s missing or inaccurate.</p>
+      <p>Review the main pricing factors: process complexity, team size, and approval requirements. Detailed requirements are confirmed during paid discovery.</p>
       {state.analysis ? (
         <div className="subtle">
           <strong>{state.analysis.title}</strong>
@@ -38,7 +26,7 @@ export function ScopeSection({ state, area, fields, onToggleRoute, onAddField, o
         </div>
       ) : (
         <div className="subtle">
-          No AI analysis yet. You can still describe the stages and choose relevant details.
+          Your description is preserved. Review the estimate inputs below; detailed requirements are confirmed during paid discovery.
         </div>
       )}
 
@@ -114,32 +102,6 @@ export function ScopeSection({ state, area, fields, onToggleRoute, onAddField, o
           'Consequential automatic actions need additional safeguards.',
         )}
       </details>
-      <details className="field-bank compact-details" defaultOpen={chosen.length > 0 && !state.analysis}>
-        <summary>
-          Review detailed scope{state.routes.length ? ` (${state.routes.length} selected)` : ' (optional)'}
-        </summary>
-        <p>
-          Add or correct specific responsibilities only when they materially affect this estimate.
-          These remain one connected system unless review identifies separate outcomes.
-        </p>
-        <div className="routes">
-          {displayedRoutes.map((route) => (
-            <button
-              key={route}
-              type="button"
-              className={`route ${state.routes.includes(route) ? 'selected' : ''}`}
-              aria-pressed={state.routes.includes(route)}
-              onClick={() => onToggleRoute(route)}
-            >
-              {route}
-            </button>
-          ))}
-        </div>
-        <div className="scope-fields">{chosen.map((field) => fields.bankField(field, () => {
-          if (onRemoveField(field) !== false) setQuery(field.question);
-        }))}</div>
-      </details>
-      <QuestionBank candidates={candidates} visible={state.visible} onAdd={onAddField} query={query} onQueryChange={setQuery} />
       {state.analysis?.uncertainties?.length > 0 && (
         <div className="warning">
           {state.analysis.uncertainties.map((uncertainty) => <div key={uncertainty}>{uncertainty}</div>)}

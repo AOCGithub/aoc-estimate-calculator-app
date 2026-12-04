@@ -107,6 +107,9 @@ const server = http.createServer((request, response) => {
     await page.locator('.description-actions .primary').click();
     await page.getByText(/Basic local organization was used/).waitFor();
 
+    assert.equal(await page.locator('#scope-question-bank').count(), 0, 'optional question bank is excluded from the free audit');
+    assert.equal(await page.getByText(/Review detailed scope/).count(), 0, 'detailed responsibility checklist is excluded');
+
     const prefilled = await page.evaluate(() => globalThis.AOCJourney.getState().answers);
     assert.deepEqual(prefilled.systems, ['Wave'], 'local analysis only prefills an app tied to an explicit connection action');
     assert.equal(prefilled.people_count, 3);

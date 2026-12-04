@@ -28,6 +28,10 @@ Owner approved 4 December 2026: the calculator is **Agents and Automations Audit
 
 Steps 1–6 show only the current form section. The estimate card appears on Step 7 after calculation, and the paid-service handoff appears only there after a current calculation. Returning to an earlier step hides both sections; it preserves answers and results. Successful calculation scrolls to the estimate. The six active categories and their examples are unchanged.
 
+## Lean scope review
+
+Owner approved 4 December 2026: remove the searchable optional scope-question bank and detailed responsibility checklist from the free calculator across all six categories. Step 3 retains complexity, people/departments, cadence and action/approval inputs. Detailed source banks and any facts already extracted from a description remain intact for discovery and record compatibility. This presentation change does not add fees or change the pricing engine, numeric rules or the six examples.
+
 ## Description continuation
 
 Owner approved 4 December 2026: all six categories use one **Continue** button on the description step. The former manual-skip button is removed. A trimmed description of at least 30 characters is required, including when using the section navigation. Continue organizes the description and opens editable scope answers; unchanged sample descriptions use their prepared answers. If organization is unavailable, the description is preserved and the visitor continues to manual review. Calculation still requires the existing scope confirmation.
