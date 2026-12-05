@@ -151,11 +151,10 @@ export default function Calculator({ access, profiles }) {
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
           <div className="audit-navigation__intro">
-            <h2>{simplifiedRules.freeServiceName}</h2>
-            <p>A practical first step.<br />A clearer picture of the work.</p>
+            <h2><span>Agents &amp; Automations</span>{' '}<span>Audit &amp; Estimate</span></h2>
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={actions.goTo} />
-          <p className="audit-navigation__note">Your free audit is based on your answers. Optional paid discovery assesses feasibility and potential value, then provides a written plan. Implementation is a separate decision.</p>
+          <p className="audit-navigation__note">Your free audit is based on your answers. Paid discovery provides a feasibility assessment, proposed workflow, written implementation plan and a quotation when the project is feasible. You then decide whether to build.</p>
         </aside>
       <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
         {state.exampleId && <div className="example-notice" role="note">
@@ -170,8 +169,8 @@ export default function Calculator({ access, profiles }) {
         <div className="workspace-heading">
           <div>
             <div className="eyebrow">{simplifiedRules.freeServiceName}</div>
-            <h1>{state.step === 1 ? 'A clearer picture of the work.' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
-            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>
+            <h1>{state.step === 1 ? 'Start your free audit & estimate' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            {state.step !== 1 && <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
           </div>
         </div>
         {state.step < 7 && <details className="journey-context">

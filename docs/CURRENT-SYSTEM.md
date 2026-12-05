@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v16`
+Rules version: `agents-automations-2026-12-05-v17`
 
 This is the current owning summary. Git history preserves earlier layouts and pricing
 presentations. Resolve source conflicts through [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -46,7 +46,7 @@ written instructions are complete and an actual video can be added when supplied
 
 Six areas are active: customer service/returns, finance/billing, orders/inventory/
 fulfillment, sales/customer relationships, people/HR, back-office administration.
-One AI Commerce™ Coming Soon card replaces the retired marketing choices. Historical
+One AI Commerce™ card marked Not available for first builds replaces the retired marketing choices. Historical
 banks remain for records; inactive areas cannot calculate.
 
 The branded navy/blue desktop sidebar becomes a mobile section picker. Steps 1–6
@@ -268,3 +268,14 @@ purchases. Owner Steve; implementation Codex; expected effort under one hour, no
 service cost. Acceptance: all six shared-engine totals add exactly, remain close to
 v15 sample totals, 15% cents match checkout/PDF, fixed fees remain fixed, unknown
 answers select matching revised middle allowances, production version verified.
+
+## Approved entry-page copy update, 5 December 2026
+
+Steve approved removing the practical-first-step/clearer-picture taglines from the
+calculator, using consistent ampersands and two readable sidebar title phrases,
+listing all discovery deliverables in introductory step 2, and reserving step 3 for
+the decision whether to build. AI Commerce now reads Not available for first builds
+and remains disabled. No new category eligibility, returning-client or price logic.
+Execution: reuse existing React/CSS and canonical service name; under 30 minutes,
+no service cost or data migration. Verify build, active-category contract and
+unchanged numeric calibration; deploy existing main/Vercel and verify public assets.

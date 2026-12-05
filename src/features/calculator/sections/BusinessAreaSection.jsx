@@ -11,14 +11,14 @@ export function BusinessAreaSection({ selectedArea, onChoose }) {
     <p>Start with a free estimate for one business process. Describe the work and review the suggested answers. No recording or commitment to implementation is required to get an estimate.</p>
     <ol className="journey-explainer">
       <li><strong>1. Free audit and estimate</strong><p>Describe your process to get a preliminary implementation price. Discovery confirms the actual scope and feasibility.</p></li>
-      <li><strong>2. Optional paid discovery</strong><p>Send a complete video walkthrough and the information we request. Receive a feasibility assessment, proposed workflow and written implementation plan.</p></li>
-      <li><strong>3. Decide whether to build</strong><p>Review a separate implementation quotation. Your discovery fee can become a build credit if you meet the 30-day conditions.</p></li>
+      <li><strong>2. Discovery &amp; Implementation Plan</strong><p>If you choose to purchase discovery, send a complete video walkthrough and the information we request. Receive a feasibility assessment, proposed workflow and written implementation plan, plus a fixed-price implementation quotation when the project is feasible and the scope is defined.</p></li>
+      <li><strong>3. Decide whether to build</strong><p>You decide whether to proceed with the proposed build. There is no obligation to continue. If you proceed and meet the 30-day conditions, your discovery fee is credited toward implementation.</p></li>
     </ol>
     <DiscoveryRequirements compact />
     <h3>What would you like to improve? {!selectedArea && <span className="required-indicator">Required</span>}</h3>
     <div className="areas">{activeAreas.map(area => <button key={area.id} type="button" className={`area ${area.id === selectedArea ? 'selected' : ''}`} aria-pressed={area.id === selectedArea} onClick={() => onChoose(area.id)}>
       <span className="icon" aria-hidden="true"><Icon name={areaIcons[area.id]} /></span><span>{area.label}</span><Icon name="chevron" className="area-arrow" />
-    </button>)}{simplifiedRules.comingSoonAreas.map(area => <button key={area.id} type="button" className="area area--coming-soon" disabled><span className="icon" aria-hidden="true"><Icon name="clock" /></span><span>{area.label}<small>Coming soon</small></span></button>)}</div>
+    </button>)}{simplifiedRules.comingSoonAreas.map(area => <button key={area.id} type="button" className="area area--coming-soon" disabled><span className="icon" aria-hidden="true"><Icon name="clock" /></span><span>{area.label}<small>Not available for first builds</small></span></button>)}</div>
     <p className="helper">Start with one process. Broader work can be scoped in phases.</p>
   </>;
 }

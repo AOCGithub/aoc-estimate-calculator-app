@@ -292,3 +292,10 @@
 .technical-review-request:hover { background: #082fbd; color: #fff; }
 .technical-review-request:focus-visible { outline: 3px solid #020b22; outline-offset: 3px; }
 @media (max-width: 500px) { .system-access-screening { padding: 14px; } .technical-review-request { width: 100%; justify-content: center; text-align: center; } }
+
+/* Keep the service name in two readable phrases without the retired taglines. */
+.audit-navigation__intro h2 { font-family: 'Montserrat', var(--font-ui); font-size: 18px; letter-spacing: -.035em; margin-bottom: 24px; }
+.audit-navigation__intro h2 span { display: block; white-space: nowrap; }
+@media (min-width: 701px) and (max-width: 950px) {
+  .audit-navigation__intro h2 { font-size: 17px; }
+}
