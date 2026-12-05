@@ -107,3 +107,31 @@ The Vercel project is linked to `AOCGithub/aoc-estimate-calculator-app`; the das
 - Payment implementation: `server/payments/`, `api/payments/`, `src/features/payments/`
 
 Generated rule files must not be edited as independent sources.
+
+## Five-item pricing draft (5 December 2026)
+
+Steve approved the five presentation groups: Discovery & Implementation Plan;
+Initial Setup & Core Build; Additional Implementation Complexity; Documents &
+Data Preparation; Approvals, Testing & Team Handover. These combine scope answers
+rather than turning every answer into a fee. Discovery is paid first and credited
+once against an eligible build within 30 days. Basic testing, simple review and
+standard handover belong in the core allowance.
+
+The draft branch shows this structure for the six synthetic examples only.
+Steve approved using the existing $1,500 / $3,500 / $6,000 core bands as draft anchors. Each example shows its current core anchor as a reference; final grouped amounts remain unavailable pending calibration. The legacy comparison is labeled
+and collapsed; it still contains the $500/app rule and proposed Launch Support.
+Customer calculations, saved snapshots, checkout and production rules are unchanged.
+This is not a replacement pricing release. Do not merge as finalized pricing.
+
+Next implementation decision: approve core inclusions and effort allowances for
+actual app-specific actions, rules, mapping, custom work, preparation and additional
+safeguards. App name/count alone must not determine price. The six existing example
+answer sets do not describe enough effort to invent these allowances automatically.
+Once calibrated, implement a versioned shared engine result for browser/server,
+snapshots and PDF, remove the flat app and proposed support charges, then verify
+all six categories before production rollout. No new database or service is needed.
+
+Acceptance for this draft: all five groups render for six examples, missing effort
+is not zero-priced, app count does not generate a proposed amount, and discovery
+credit payment arithmetic counts the fee once. Baseline remains commit
+`e8c173b12728b3337ee566852f39e91f5d1c951b` in Git history.

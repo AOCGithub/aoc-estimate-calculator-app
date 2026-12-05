@@ -1,3 +1,4 @@
+import { FiveItemReview } from './FiveItemReview.jsx';
 import { hours, money, normalizeAnswers } from '../../lib/format.js';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { Icon } from '../../components/Icon.jsx';
@@ -149,7 +150,7 @@ function Result({ state, area }) {
   </>;
 }
 
-export function EstimateSidebar({ state, area }) {
+function LegacyEstimateSidebar({ state, area }) {
   const status = !state.result ? 'NOT CALCULATED' : state.dirty ? 'CHANGED · RECALCULATE'
     : state.calculationSource === 'example' ? 'ILLUSTRATIVE EXAMPLE'
     : state.calculationSource === 'local-preview' ? 'LOCAL PREVIEW · VERIFY'
@@ -172,4 +173,11 @@ export function EstimateSidebar({ state, area }) {
     </div>
     <p className="aside-note">Planning estimates only. Unknown savings and future operating costs are not counted.</p>
   </aside>;
+}
+
+export function EstimateSidebar({ state, area }) {
+  const legacy = <LegacyEstimateSidebar state={state} area={area} />;
+  return state.exampleId && state.result
+    ? <FiveItemReview state={state}>{legacy}</FiveItemReview>
+    : legacy;
 }
