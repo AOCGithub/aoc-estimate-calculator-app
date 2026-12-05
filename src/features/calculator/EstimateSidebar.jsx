@@ -1,3 +1,4 @@
+import { ScopeBreakdown } from './ScopeBreakdown.jsx';
 import { hours, money, normalizeAnswers } from '../../lib/format.js';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { Icon } from '../../components/Icon.jsx';
@@ -98,8 +99,10 @@ function Result({ state, area }) {
       {result.pending.length > 0 && <ul>{result.pending.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>}
 
-    <ResultGroup title="One-time build estimate" icon="finance">
-      <p>The estimate uses the approved fixed-price components below. The range is for planning and is not a quote.</p>
+    <ScopeBreakdown answers={state.answers} />
+
+    <ResultGroup title="Current price calculation" icon="finance">
+      <p>The figures below use the current pricing rules. The five scope groups above explain the work; their replacement pricing is still being finalized. Some answers describe requirements without adding a fee. The range is for planning and is not a quote.</p>
       {result.lines.map(line => (
         <div className="line" key={line.label}>
           <span>{line.label}{line.status && <small> — {line.status}</small>}</span>

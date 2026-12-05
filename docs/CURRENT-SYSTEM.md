@@ -107,3 +107,16 @@ The Vercel project is linked to `AOCGithub/aoc-estimate-calculator-app`; the das
 - Payment implementation: `server/payments/`, `api/payments/`, `src/features/payments/`
 
 Generated rule files must not be edited as independent sources.
+
+## Expandable scope breakdown (5 December 2026)
+
+The live result explains five approved scope groups with visible summaries and
+collapsed inclusion bullets. All six business categories use the same component;
+readiness, rule variation, approval behavior, consequential actions and team
+handoffs tailor the details. These are scope explanations, not new monetary lines.
+The existing price calculation remains labeled separately and unchanged, including
+the legacy $500/app and proposed Launch Support components. The five-group pricing
+engine has not been finalized. Context answers do not automatically add charges.
+Replacement effort allowances and base inclusions must be calibrated before changing
+browser/server totals, saved snapshots or PDF pricing. Discovery is described as
+paid first and credited once for an eligible build within 30 days.

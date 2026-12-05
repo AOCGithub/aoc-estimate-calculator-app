@@ -123,3 +123,10 @@
   .audit-navigation .section-picker label { font-size: 13px; color: white; }
   .calculator-layout .area { font-size: 14px; }
 }
+
+/* Scope summaries stay visible; supporting detail is optional. */
+.scope-breakdown { margin-block: 1.75rem; color: var(--ink, #111827); }
+.scope-breakdown .result-group { padding: 1rem; }
+.scope-breakdown h4 { margin: 0 0 .5rem; color: #020b22; font-size: 1rem; }
+.scope-breakdown summary { cursor: pointer; color: #0c41f8; font-weight: 600; padding-block: .5rem; }
+.scope-breakdown li { margin-block: .45rem; }
