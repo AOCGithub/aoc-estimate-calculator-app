@@ -299,3 +299,7 @@
 @media (min-width: 701px) and (max-width: 950px) {
   .audit-navigation__intro h2 { font-size: 17px; }
 }
+
+.audit-navigation #sections > .content-only-tab { margin-top: 18px; border-top: 1px solid #436ddc; border-radius: 0 0 8px 8px; }
+.content-only-page .panel { padding: clamp(20px, 3vw, 36px); }
+.content-only-page .workspace-heading { margin-top: 24px; }

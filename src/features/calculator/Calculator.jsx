@@ -5,6 +5,7 @@ import { createFieldProps } from './fields/FormFields.jsx';
 import { StepNavigation } from './StepNavigation.jsx';
 import { StepActions } from './StepActions.jsx';
 import { EstimateSidebar } from './EstimateSidebar.jsx';
+import { ContentOnlySection } from './ContentOnlySection.jsx';
 import { BusinessAreaSection } from './sections/BusinessAreaSection.jsx';
 import { DescriptionSection } from './sections/DescriptionSection.jsx';
 import { ScopeSection } from './sections/ScopeSection.jsx';
@@ -65,6 +66,7 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
 export default function Calculator({ access, profiles }) {
   const { state, selectedArea, actions } = useEstimator();
   const [toast, setToast] = useState('');
+  const [contentOnly, setContentOnly] = useState(false);
   const [restartOpen, setRestartOpen] = useState(false);
   const [paymentSession, setPaymentSession] = useState(0);
   const [paymentConfiguration, setPaymentConfiguration] = useState(null);
@@ -153,9 +155,14 @@ export default function Calculator({ access, profiles }) {
           <div className="audit-navigation__intro">
             <h2><span>Agents &amp; Automations</span>{' '}<span>Audit &amp; Estimate</span></h2>
           </div>
-          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={actions.goTo} />
+          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>
       <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
+        {contentOnly ? <ContentOnlySection /> : <>
+        {state.step === 1 && <div className="audit-progress" aria-label="Step 1 of 8">
+          <div><span>Step 1 of 8</span><span>One process at a time</span></div>
+          <progress value="1" max="8">Step 1 of 8</progress>
+        </div>}
         {state.exampleId && <div className="example-notice" role="note">
           <strong>You’re exploring an example.</strong>
           <p>The description and answers are sample data. Edit them to explore the estimate, or use this example as the starting point for your own process. Nothing is submitted while you remain in example mode.</p>
@@ -167,9 +174,9 @@ export default function Calculator({ access, profiles }) {
             : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
         <div className="workspace-heading">
           <div>
-            <div className="eyebrow">{state.step === 1 ? 'AI Agents & Automations' : simplifiedRules.freeServiceName}</div>
-            <h1>{state.step === 1 ? 'Start With One High-Value Workflow' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
-            {state.step === 1 ? <p>Choose a process that matters to your business and would deliver measurable value if your team no longer had to perform it manually. We recommend starting with an opportunity that offers a clear return on investment before moving on to more complex AI solutions.</p> : <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
+            {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
+            <h1>{state.step === 1 ? 'Business area' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            {state.step !== 1 && <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
           </div>
         </div>
         {state.step > 1 && state.step < 7 && <details className="journey-context">
@@ -227,6 +234,7 @@ export default function Calculator({ access, profiles }) {
                 : <p>Online payment is unavailable right now. Your estimate remains available on Step 7.</p>}
           </section>}
         </div>
+        </>}
         <footer>
           <span>Always Open Commerce · USD · Estimates only</span>
           <span>{estimatorBank.version}</span>

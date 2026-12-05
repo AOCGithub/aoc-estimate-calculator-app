@@ -297,3 +297,16 @@ prior terms for existing purchases. No videos are fabricated or claimed as ready
 Execution: existing components/shared offer/PDF flow; under one hour, no new cost
 or architecture. Verify entry rendering, unchanged prices, current delivery across
 purchase/PDF and historical order preservation; deploy and verify public source.
+
+## Content Only separation, 5 December 2026
+
+Steve approved moving the edited workflow/ROI/process/discovery introduction to a
+separate Content Only navigation item after step 8. This retains copy for the
+planned WordPress page, without creating step 9 or publishing to WordPress.
+Step 1 now starts with Step 1 of 8 at the top, Business area and category selection.
+Content Only is always reachable on desktop/mobile; returning to an eligible step
+preserves the existing answers, price, saving preferences and payment protections.
+Execution: one display component and a local view toggle, existing navigation/CSS;
+under 45 minutes, no service cost. Validate eight-step count, retained content,
+removed Step-1 marketing copy, unchanged pricing/terms, build and production assets.
+No backend, data migration, new payment action, CMS write or new category behavior.

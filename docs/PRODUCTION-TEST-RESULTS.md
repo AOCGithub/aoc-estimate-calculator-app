@@ -1,27 +1,20 @@
 # Production test results
 
-Release: Steve's edited Step 1 copy, block 58214
-Numeric rules unchanged: agents-automations-2026-12-05-v17
-Offer v6 / agreement v6 / new C10 v5
+Release: separate Content Only view and simplified Business area
 Owner approval: Steve Berke, 5 December 2026
+Rules/offer/agreement and all numeric amounts unchanged
 
-- Production build, domain, Worker and Vercel checks pass.
-- Step-1 rendered markup includes edited ROI introduction, paid plan/quote copy,
-  requirements, 10-business-day delivery and progress before category selection.
-- Navigation step 6 is ROI factors. Sidebar explanation and Step-1 About disclosure
-  are removed. Other-step privacy notices, saving preferences and category eligibility
-  are preserved. AI Commerce remains Not available for first builds.
-- Fixed duplicated "and". Numeric prices, ROI behavior, credit timing/conditions,
-  feasibility refund, client-account ownership and optional screening are unchanged.
-- Detailed instructions/AOC guidance videos are a new discovery delivery commitment;
-  no video asset was fabricated. Required recording/information/access still apply.
-- Current offer and purchase documents use 10 business days after all inputs/access.
-  The saved previous v5 offer retains its 5-day wording, agreement v5 and C10 v4.
-  Historic fingerprint stability is verified. No stored order is recalculated.
-- Six normal/flagged estimate PDFs pass. Purchase PDF/C10 parsing and 27 mocked
-  Stripe/database handler checks pass, preserving references, cents, ownership,
-  consent, exact acceptance, replay and idempotency controls.
-- No real payment, client email, customer-data write, database migration, Make or
-  billing automation change. Stripe remains test mode.
-- No browser/mobile visual walkthrough was run. Publish through existing main/Vercel,
-  verify deployment and public copy, and ask Steve to review the live appearance.
+- Production build, domain suite, Worker and PDF checks pass.
+- Rendered checks verify retained workflow/ROI/process/discovery/delivery copy in
+  ContentOnlySection, removed marketing copy from BusinessAreaSection, six active
+  category buttons plus the disabled AI Commerce card.
+- Navigation retains eight numbered steps. An unnumbered Content Only view follows
+  Discovery payment; mobile picker has eight step options and a separate content
+  option. Correct active page/step labels and existing disabled-step guards pass.
+- Content Only toggles display locally, without changing calculator state, step
+  count, answers, price, profile preferences, purchase snapshot or payment readiness.
+- Step 1 displays Step 1 of 8 before the Business area heading/category page.
+- Copy is preserved in Git; no WordPress page or video was published. No new service,
+  migration, database write, payment, email, Make or billing automation change.
+- No real browser/mobile visual walkthrough was run. Publish through existing
+  main/Vercel and verify the public code/deployment; Steve reviews the live layout.
