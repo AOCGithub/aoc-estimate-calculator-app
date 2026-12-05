@@ -14,8 +14,14 @@ export function buildScopeGroups(answers = {}) {
   const factor = (label, key) => ({ label, value: labels[key]?.[answers[key]] || value(key) });
   return [
     {
-      id: 'core', title: 'Initial Setup & Core Build',
-      summary: 'Routine onboarding, access coordination, environment setup and the main process build.',
+      id: 'foundation', title: 'Initial Setup & Automation Foundation',
+      summary: 'Establish the access, information structure and working arrangements needed for your first automation project.',
+      included: 'This foundation supports future automation projects. For subsequent builds, we assess what can be reused and charge only for additional setup required. Software subscriptions are paid separately.',
+      factors: [],
+    },
+    {
+      id: 'core', title: 'Core Process Build',
+      summary: 'Develop the agreed main workflow and its standard app actions.',
       included: 'Covers standard app configuration and build documentation. Testing, source checks and handover have their own allocations in this estimate. The agreed scope and any additional work are confirmed during discovery.',
       factors: [factor('Main process stages', 'steps_band'), factor('Run frequency', 'cadence')],
     },
@@ -49,9 +55,16 @@ export function scopeInclusions(answers = {}) {
       'Prepare the implementation plan and final fixed-price proposal',
       'Confirm assumptions, exclusions and any discovery credit',
     ],
+    foundation: [
+      'Kickoff and initial Q&A: clarify responsibilities, answer setup questions and collect the information needed to begin',
+      'Account setup guidance: help establish the client-owned accounts and subscriptions required for the approved project',
+      'Access and permissions: coordinate invitations, agency access and user roles, then check that access works',
+      'Documentation setup: establish where instructions, source documents and business rules will be maintained',
+      'Project coordination: setup emails, questions, follow-ups and coordination with your team or existing providers',
+      'Working procedures: agree communication, approvals, testing responsibilities and handover arrangements',
+    ],
     core: [
-      'Project kickoff and coordination',
-      'Account access coordination and environment setup',
+      'Develop the agreed sequence of process steps and handoffs',
       'Configure the agreed main workflow and standard app actions',
       'Document the build and agreed operating behavior',
     ],

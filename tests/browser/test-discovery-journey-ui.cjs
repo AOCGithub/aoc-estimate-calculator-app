@@ -64,7 +64,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    await nav(6);await page.getByRole('button',{name:'View your estimate →',exact:true}).click();
    await page.locator('#estimate').waitFor();
    let state=await page.evaluate(()=>globalThis.AOCJourney.getState());
-   assert.equal(state.result.lines.length,4);
+   assert.equal(state.result.lines.length,5);
    assert.equal(state.result.lines.reduce((a,b)=>a+b.amount,0),state.result.build);
    assert.equal(state.result.discoveryIncluded,false);
    assert.equal(await page.locator('.estimate-invoice__item').count(),4);
@@ -84,7 +84,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    await page.locator('#estimate-preview > summary').press('Enter');
    await checkNoOverflow(area+' desktop');
    if(area==='area0'){
-    assert.equal(state.result.build,14500);assert.equal(state.result.audit,2175);assert.equal(state.result.remainingBuild,12325);
+    assert.equal(state.result.build,16000);assert.equal(state.result.audit,2400);assert.equal(state.result.remainingBuild,13600);
     await page.screenshot({path:'artifacts/discovery-v13/desktop-estimate.png',fullPage:true});
     const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Download estimate PDF',exact:true}).click();
     const download=await downloaded;assert.equal(download.suggestedFilename(),'aoc-project-estimate.pdf');

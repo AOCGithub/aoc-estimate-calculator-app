@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v14`
+Rules version: `agents-automations-2026-12-05-v15`
 
 This is the current owning summary. Git history preserves earlier layouts and pricing
 presentations. Resolve source conflicts through [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -19,7 +19,7 @@ or billing automation is authorized by this release.
 Execution checkpoint: update the existing shared engine, React views, offer, PDF
 helpers and owning documentation. Owner Steve; implementation Codex. Expected effort
 under two hours, no new service cost. Acceptance: all six categories, one build price,
-four rows summing exactly, separate discovery/conditional credit, mandatory video
+five rows summing exactly, separate discovery/conditional credit, mandatory video
 explained before purchase, preserved example edits, readiness/consent/order controls,
 PDF amounts/requirements/terms, build and exact Production source/custom domain.
 
@@ -67,8 +67,9 @@ unknown impact uses $1,000. Additional approval paths, larger teams and extra te
 retain existing allowances. Missing priced tiers use disclosed middle assumptions,
 retaining higher known requirements. Required counts are not invented.
 
-One preliminary **implementation** price is shown, never a build range. Four build
-items sum exactly to that price: Initial Setup & Core Build; Additional Implementation
+One preliminary **implementation** price is shown, never a build range. Five build
+items sum exactly to that price: Initial Setup & Automation Foundation ($1,500);
+Core Process Build; Additional Implementation
 Complexity; Documents & Data Preparation; Approvals, Testing & Team Handover. Base
 core weight is allocated 70%/5%/5%/20%, then owning extra effort is added. There is
 no 85% scaling of these rows and no discovery line inside the build invoice.
@@ -79,10 +80,10 @@ an illustrative balance after eligible credit, not an unconditional debt.
 `combinedBeforeCredit=build+audit`; `eligibleCombinedTotal=build`. If eligibility is
 not met, discovery remains separate. Final implementation price may change.
 
-Calibration: $6,000 core + $3,000 app work + $2,500 rules + $1,000 preparation +
-$2,000 safeguards = **$14,500 implementation estimate**. Four rows: $4,200/$5,800/
-$1,300/$3,200. Separate discovery **$2,175**; estimated build balance after eligible
-credit **$12,325**; combined eligible cost **$14,500**. The finance sample is an
+Calibration: $1,500 foundation + $6,000 core + $3,000 app work + $2,500 rules + $1,000 preparation +
+$2,000 safeguards = **$16,000 implementation estimate**. Five rows: $1,500/$4,200/$5,800/
+$1,300/$3,200. Separate discovery **$2,400**; estimated build balance after eligible
+credit **$13,600**; combined eligible cost **$16,000**. The finance sample is an
 illustrative pricing fixture, not an audit of live billing automation. Billing
 scenarios are never read, changed or run by this work.
 
@@ -231,3 +232,21 @@ cost. Acceptance: manual required question in six categories; Yes-only advisory 
 named system/actions and encoded request; exact unchanged full estimates; missing
 answers cannot purchase; PDF/record consistency; successful build and Vercel status
 for exact commit. Visual review remains separate from rendered-markup checks.
+
+## Approved foundation fee update, 5 December 2026
+
+Steve approved a fixed $1,500 Initial Setup & Automation Foundation fee on every
+new calculator estimate across all six categories. Returning-client recognition
+and reduced setup pricing are explicitly deferred. This is an added implementation
+item, not an extra discovery purchase or immediate charge. Core Process Build
+retains the existing workflow-development allocation and no longer describes
+onboarding, access coordination or general environment setup.
+
+Execution checkpoint: reuse the versioned rules/shared engine, existing invoice
+accordions, estimate/order snapshots and PDF generators. No migration, new service
+or new infrastructure. Owner Steve; implementation Codex; expected effort under
+one hour and no new service cost. Acceptance: $1,500 appears exactly once in all
+six categories, implementation increases $1,500 and discovery increases $225,
+five rows sum exactly, includes agreed setup/Q&A/coordination wording, PDFs match,
+server/client parity and payment guards pass. Historical saved orders retain their
+original amounts and terms. Verify deployment before requesting Steve's live review.

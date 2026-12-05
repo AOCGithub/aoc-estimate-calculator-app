@@ -32,10 +32,14 @@ try{
   assert.ok(html.includes('we will refund your discovery fee in full'));
   assert.ok(html.includes('human involvement remains necessary'));
   assert.ok(html.includes('first required payment within 30 calendar days'));
-  assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,4);
+  assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,5);
   assert.ok(html.includes('Review and purchase discovery'));
+  assert.ok(html.includes('Kickoff and initial Q&amp;A'));
+  assert.ok(html.includes('Project coordination: setup emails'));
+  assert.ok(html.includes('For subsequent builds'));
+  assert.equal(result.lines[0].amount,1500);
   assert.equal((html.match(/<summary>/g)||[]).length>=12,true);
  }
- console.log('PASS: all six categories render two open preview/breakdown sections, ten collapsed sections, preliminary/separate prices, approved refund/credit/human-review copy and four unchanged build items. Native details preserve accessible independent expansion.');
+ console.log('PASS: all six categories render two open preview/breakdown sections, ten collapsed sections, preliminary/separate prices, approved refund/credit/human-review copy and five build items including the fixed foundation. Native details preserve accessible independent expansion.');
 }finally{await rm(dir,{recursive:true,force:true});}
 function modulePaths(){return require('node:module')._nodeModulePaths(process.cwd());}

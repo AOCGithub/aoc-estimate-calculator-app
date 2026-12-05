@@ -14,12 +14,12 @@ for(const[area,example]of Object.entries(categoryExamples)){
  const {result}=Calculation.calculate({area,confirmed:true,answers});prices.add(result.build);
  assert.equal(result.auditPurchasable,true);
  assert.equal(result.discoveryIncluded,false);assert.equal(result.discoverySeparate,true);
- assert.equal(result.lines.length,4);assert.ok(!result.lines.some(line=>line.id==='discovery'));
+ assert.equal(result.lines.length,5);assert.ok(!result.lines.some(line=>line.id==='discovery'));
  assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
  assert.equal(result.combinedBeforeCredit,result.build+result.audit);
  assert.equal(result.remainingBuild+result.audit,result.eligibleCombinedTotal);
  assert.equal(result.eligibleCombinedTotal,result.build);
- if(area==='area0')assert.deepEqual([result.build,result.audit,result.remainingBuild],[14500,2175,12325]);
+ if(area==='area0')assert.deepEqual([result.build,result.audit,result.remainingBuild],[16000,2400,13600]);
  const blocked=Engine.calculate({...answers,area,process_confirmed:true,data_material_restriction:'Restricted'});
  assert.equal(blocked.auditPurchasable,false);assert.ok(blocked.pending.some(x=>x.includes('information restriction')));
  const clientPrep=Engine.calculate({...answers,area,process_confirmed:true,data_preparation_owner:'Our team'});

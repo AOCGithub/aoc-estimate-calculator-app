@@ -1,37 +1,38 @@
 # Production test results
 
-Release: required system screening and conditional technical-check advisory
-Rules: agents-automations-2026-12-05-v14
+Release: fixed initial automation foundation fee
+Rules: agents-automations-2026-12-05-v15
 Owner approval: Steve Berke, 5 December 2026
 
-## Local evidence
+## Verified local evidence
 
-- Client/Worker production build passes.
-- Domain, six-category rendered form, pricing, unknown-tier, API and snapshot tests pass.
-- Required Step-4 manual screening question; Yes adds required system/actions inputs.
-- Missing screening/details remain a complete-price estimate where other price inputs
-  are sufficient, but cannot purchase discovery. UI forward navigation returns to the
-  question with a clear message. No AI-inferred screening response is accepted.
-- All six categories: Yes produces the visible advisory before the project breakdown;
-  No/Not sure do not. Answering Yes does not alter any build line or discovery fee.
-- $14,500 billing calibration and $2,175 discovery retained. Optional $300 technical
-  check is not added to either amount and is not automatically credited or charged.
-- Encoded mailto request has the fixed verified support destination, system and actions;
-  visitor must review/send, and AOC confirms scope before arranging separate payment.
-  No request email, task, charge or booking was actually submitted.
-- All six normal and flagged estimate PDFs preserve amounts, render the advisory and
-  optional-fee explanation, and keep text within page boundaries.
-- Twenty-seven mocked Stripe/database/HTTP checks pass, including missing/partial
-  screening rejection before saving a discovery request and existing exact-order,
-  ownership, snapshot, idempotency, replay and sandbox protections.
-- Saved-estimate and synthetic local-price tests pass. No customer database write,
-  migration, client email, real Stripe payment, Make scenario or billing automation.
+- Production client/Worker build passes.
+- Domain suite passes, including the new six-category foundation checks.
+- Every new estimate adds exactly $1,500 once, independent of complexity and app
+  count. The unchanged 15% discovery rule adds $225 to the separate discovery fee.
+- Existing workflow, complexity, preparation and handover allocations are retained.
+  Five rows sum exactly. General setup/access/Q&A/coordination is described only in
+  the foundation; Core Process Build now describes workflow development.
+- All six prior sample prices increased exactly $1,500. Finance fixture is $16,000
+  implementation, $2,400 discovery and $13,600 balance after eligible credit.
+- Rendered six-category accordions contain five invoice rows and agreed foundation
+  inclusions, with preview and breakdown initially expanded as before.
+- All six normal/flagged PDFs include foundation/inclusions, preserve numeric totals
+  and commercial terms and keep text within page boundaries.
+- Worker and Vercel API tests pass; browser/server share the same versioned formula.
+- Twenty-seven mocked payment checks pass. Discovery is calculated and locked by
+  the server, edits cannot overwrite immutable orders, and payment/reference/origin/
+  ownership/idempotency/replay guards remain intact. No real payment or email.
+- Purchase PDF, saved-estimate and isolated synthetic pricing tests pass. Historical
+  saved orders are not recalculated and retain their original amounts/terms.
+- No Supabase migration or customer-data write, Make change or billing automation.
+- Returning-client recognition and reduced setup logic remain explicitly deferred.
 
-## Limits and release verification
+## Release verification and limits
 
-The browser walkthrough has updated cases for required choices, Yes-only warning,
-No clearing and stable prices, but local Chromium remains unavailable. Rendered
-markup is not a browser/mobile visual walkthrough. Live access/reCAPTCHA is intact.
-Publish through existing main-to-Vercel deployment and verify exact source success;
-record observed outcome in the release conversation. Steve will review the live UX.
-Stripe remains test mode; no live $300 checkout is introduced.
+Publish through the existing main-to-Vercel Production deployment and verify the
+exact source status before reporting live. Record the deployment result in the
+release conversation. Browser test fixtures reflect the new totals; a real browser/
+mobile walkthrough was not run in this environment. Steve will review live UX.
+Stripe remains in test mode. The optional $300 investigation remains request-first
+and separate from implementation/discovery totals.

@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {categoryExamples} from '../../src/features/calculator/examples.mjs';
+import {scopeInclusions,buildScopeGroups} from '../../src/features/calculator/build-scope.mjs';
+const require=createRequire(import.meta.url);
+const Engine=require('../../public/journey-engine.js');
+const Calculation=require('../../public/journey-calculation.js');
+const Commercial=require('../../public/commercial.js');
+const numeric=new Set([...Commercial.numericIds,'rule_count','people_count','department_count','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost','steps_band','variation_band','decision_band']);
+const oldBuilds={area0:14500,area1:10000,area2:8500,area3:8000,area4:8500,area5:5500};
+for(const [area,example] of Object.entries(categoryExamples)){
+ const result=Engine.calculate({...example.answers,area,process_confirmed:true});
+ assert.equal(result.build,oldBuilds[area]+1500,area+' adds the first-project foundation exactly once');
+ assert.equal(result.audit,Math.round(result.build*15)/100);
+ assert.equal(result.audit-oldBuilds[area]*.15,225);
+ assert.equal(result.remainingBuild+result.audit,result.build);
+ assert.equal(result.combinedBeforeCredit,result.build+result.audit);
+ assert.deepEqual(result.lines.map(line=>line.id),['foundation','core','complexity','preparation','handover']);
+ assert.equal(result.lines[0].amount,1500);
+ assert.equal(result.pricingFactors.foundation,1500);
+ assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
+ assert.equal(buildScopeGroups(example.answers)[0].title,result.lines[0].label);
+ assert.ok(!scopeInclusions(example.answers).core.some(item=>/kickoff|access coordination|environment setup/i.test(item)));
+ assert.equal(scopeInclusions(example.answers).foundation.length,6);
+ const variation=Engine.calculate({...example.answers,area,process_confirmed:true,app_work_level:'custom',rule_count_band:'101_plus'});
+ assert.equal(variation.lines[0].amount,1500,'complexity never multiplies the foundation');
+ const answers=Object.fromEntries(Object.entries(example.answers).map(([key,value])=>[key,typeof value==='number'&&!numeric.has(key)?String(value):value]));
+ const server=Calculation.calculate({area,confirmed:true,answers}).result;
+ assert.deepEqual(server,result,'server and browser share the fixed fee');
+ assert.throws(()=>Calculation.calculate({area,confirmed:true,answers:{...answers,initialFoundationFee:0}}),/Unknown calculation field/,'visitor cannot remove the fee');
+}
+console.log('PASS: six baseline deltas, fixed $1,500 once, $225 discovery delta, correct five-line totals, separate scope and no client-controlled fee.');

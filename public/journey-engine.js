@@ -230,16 +230,17 @@
       if (!['yes','no'].includes(input.consequential)) assumptions.push('Business impact was not confirmed; a $1,000 safeguards/testing allowance was used.');
       const rollout = people <= 4 ? 0 : people <= 15 ? effort.rolloutMedium : effort.rolloutLarge;
       pricingFactors = {
-        core: rules.core[level], appWork: effort.appWork[effectiveAppLevel],
+        foundation: rules.initialFoundationFee, core: rules.core[level], appWork: effort.appWork[effectiveAppLevel],
         ruleWork: ruleAllowance, preparation: prepCost, safeguards: controlAllowance,
         additionalApprovals: approvalAllowance, rollout,
         extraTeamHandoffs: Math.max(0, departments - 1) * effort.extraDepartment,
         appWorkLevel: effectiveAppLevel, statedRuleCount: ruleCount, ruleCountBand: countBand || null,
       };
-      // These gross weights preserve the build anchors. Discovery is allocated
-      // from the project total below, never added as a second fee.
+      // Preserve the existing workflow-development anchors. The first-project
+      // foundation is added exactly once; discovery stays a separate service.
       const allocation = rules.baseAllocation;
-      add('Initial Setup & Core Build', pricingFactors.core * allocation.core);
+      add('Initial Setup & Automation Foundation', pricingFactors.foundation);
+      add('Core Process Build', pricingFactors.core * allocation.core);
       add('Additional Implementation Complexity', pricingFactors.core * allocation.complexity + pricingFactors.appWork + pricingFactors.ruleWork);
       add('Documents & Data Preparation', pricingFactors.core * allocation.preparation + pricingFactors.preparation);
       add('Approvals, Testing & Team Handover', pricingFactors.core * allocation.handover + controlAllowance + approvalAllowance + rollout + pricingFactors.extraTeamHandoffs);
@@ -276,9 +277,9 @@
     const low = build; // Compatibility alias; current estimates expose one price.
     const high = build;
     const audit = build === null ? null : roundMoney(build * rules.auditFraction);
-    // Discovery is purchased separately. The four implementation items add to
-    // the unchanged build anchor. An eligible credit reduces the later balance.
-    const ids = ['core', 'complexity', 'preparation', 'handover'];
+    // Discovery is purchased separately. The five implementation items include
+    // the foundation exactly once. An eligible credit reduces the later balance.
+    const ids = ['foundation', 'core', 'complexity', 'preparation', 'handover'];
     let allocated = 0;
     lines.forEach((line, index) => {
       line.id = ids[index];
@@ -298,7 +299,7 @@
     return {
       version: rules.version,
       technicalReview,
-      pricingModel: "four-group-effort-v3-separate-discovery",
+      pricingModel: "five-group-effort-v4-foundation-separate-discovery",
       estimateDisplay: "single-price",
       roiStatus: rules.roi.mode === "discovery-only" ? "To be assessed during discovery" : "Illustrative",
       pricingFactors,

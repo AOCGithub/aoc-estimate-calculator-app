@@ -172,8 +172,8 @@ const server = http.createServer((request, response) => {
     });
 
     const calculated = await page.evaluate(() => globalThis.AOCJourney.getState().result);
-    assert.equal(calculated.build, 7250);
-    assert.equal(calculated.audit, 1087.5);
+    assert.equal(calculated.build, 8750);
+    assert.equal(calculated.audit, 1312.5);
     assert.equal(calculated.monthly, 0);
     assert.equal(calculated.capacity, 1600);
     assert.equal(calculated.cash, null);

@@ -30,7 +30,12 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.ok(text.includes('first required payment'));
  assert.ok(text.includes('Separate Discovery & Implementation Plan'));
  assert.equal(result.discoveryIncluded,false);
- assert.equal(result.lines.length,4);
+ assert.equal(result.lines.length,5);
+ assert.ok(text.includes('Initial Setup & Automation Foundation'));
+ assert.ok(text.includes('Kickoff and initial Q&A'));
+ assert.ok(text.includes('Project coordination: setup emails'));
+ assert.ok(text.includes('For subsequent builds'));
+ assert.equal(result.lines.find(line=>line.id==='foundation').amount,1500);
  assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
  assert.ok(text.includes('How the process works'));
  assert.ok(text.includes(auditService.refund));

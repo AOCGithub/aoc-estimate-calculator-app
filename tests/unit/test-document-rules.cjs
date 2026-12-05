@@ -29,7 +29,7 @@ assert.equal(Pricing.simplified.prep.existing, 1000);
 assert.equal(Pricing.simplified.prep.partial, 1000);
 assert.equal(Pricing.simplified.prep.limited, 2000);
 assert.equal(Pricing.simplified.prep.unknown, 1000);
-assert.equal(baseline.build, 6500);
+assert.equal(baseline.build, 8000);
 assert.ok(baseline.lines.find(line => line.id === 'preparation').amount > 0, 'ready sources still have a priced source-validation allocation');
 assert.equal(baseline.pricingFactors.preparation,0,'clean readiness adds no extra preparation allowance');
 

@@ -3,6 +3,7 @@ import { autoTable } from 'jspdf-autotable';
 import { money } from '../../lib/format.js';
 import { loadPdfAssets } from '../payments/purchase-pdf.js';
 import { technicalReviewDetails, technicalReviewFeeNotice } from './technical-review.mjs';
+import { scopeInclusions } from './build-scope.mjs';
 import { summarizeAnswers } from './answer-summary.mjs';
 import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
 
@@ -35,6 +36,11 @@ export function createEstimatePdf(state, area, service, assets) {
   autoTable(doc,{startY:y,margin:{left:15,right:15,top:38,bottom:20},styles:{font:'AOC',fontSize:10,cellPadding:3,textColor:[17,24,39]},headStyles:{fillColor:[12,65,248]},head:[['Implementation breakdown','Estimated price (USD)']],body:result.lines.map((line,i)=>[`${i+1}. ${line.label}`,money(line.amount,2)]),columnStyles:{1:{halign:'right'}},didDrawPage:header});
   y=doc.lastAutoTable.finalY+12;
   paragraph(`Estimated implementation total: ${money(result.build)} USD`,true);
+  if(result.lines.some(line=>line.id==='foundation')){
+    paragraph('Initial Setup & Automation Foundation: what is included',true);
+    for(const item of scopeInclusions(state.answers).foundation)paragraph(item);
+    paragraph('This foundation supports future automation projects. For subsequent builds, we assess what can be reused and charge only for additional setup required. Software subscriptions are paid separately.');
+  }
   paragraph(`Separate Discovery & Implementation Plan: ${money(result.audit)} USD`,true);
   paragraph(service?.description || discoveryPurchaseIntro);
   paragraph(discoveryQuotationNotice);paragraph(discoveryDecisionNotice);

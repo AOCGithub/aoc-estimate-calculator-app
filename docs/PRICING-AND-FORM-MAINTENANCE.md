@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v14`
+- Implemented version: `agents-automations-2026-12-05-v15`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -51,7 +51,7 @@ Check these behaviors manually:
 - Selected process steps are valid for the chosen active area.
 - Required inputs, cleared answers and manual corrections behave correctly.
 - The server and browser report the same rules version.
-- Discovery is a separate service at 15% of the build estimate; four build lines sum to the implementation total. Eligible credit reduces the later build payment, without raising the combined price.
+- Discovery is a separate service at 15% of the build estimate; five build lines sum to the implementation total. Eligible credit reduces the later build payment, without raising the combined price.
 - Unknown or proposed amounts are not presented as approved.
 - All supported categories expose the same discovery/payment path when configured.
 
@@ -78,7 +78,7 @@ Push the tested commit to `main` for the existing Git-triggered Vercel Productio
 and form. AI can propose a supported effort category with evidence; manual answers
 stay editable. Missing effort gets the documented middle-tier allowance in unknownPolicy, never a hidden zero. For an even number of tiers choose the higher middle. Higher known requirements still apply. Every new priced input must define and test its unknown mapping.
 `pricingFactors` preserves gross effort weights in saved results; `lines` contains
-four implementation-only amounts for the final page and estimate PDF.
+five implementation-only amounts for the final page and estimate PDF.
 Historical saved records must never be recalculated under a newer rule version.
 
 ## Final-step release checks
@@ -113,3 +113,19 @@ changing away from Yes clears details and removes the notice. The optional $300 
 must not appear in build lines or discovery totals. It is a request-first separate
 investigation, routed through the public support email draft, not a checkout.
 The question is excluded from AI-extracted facts; Not sure is not silently No.
+
+## Initial foundation fee, rules v15
+
+Steve approved adding $1,500 to every new implementation estimate, across all six
+categories. The canonical `initialFoundationFee` drives the shared engine, never
+an editable client answer. Five rows now include foundation and Core Process Build
+separately; existing workflow allocations remain unchanged. General account/access,
+Q&A, emails, coordination, source structure and working arrangements belong to the
+foundation; workflow development, source preparation and actual project testing
+retain their respective allocations. Discovery remains separate at 15%, increasing
+$225 with this release. Billing fixture: $16,000 implementation / $2,400 discovery /
+$13,600 balance after eligible credit. Existing stored orders are never recalculated.
+Returning-client discounts and recognition are deferred; no automatic repeat-build
+reduction or login-dependent fee is implemented. Check all six invoice/PDF outputs,
+line sums, fixed foundation, variable remaining lines, client/server parity, and
+immutable purchase safeguards before deployment.

@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-05-v14",
+  "version": "agents-automations-2026-12-05-v15",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -222,5 +222,6 @@
     "handover": 0.2
   },
   "discoveryPricing": "separate-service-conditional-credit",
-  "technicalReviewFee": 300
+  "technicalReviewFee": 300,
+  "initialFoundationFee": 1500
 }

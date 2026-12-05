@@ -3,7 +3,7 @@ import { money } from '../../lib/format.js';
 import { buildScopeGroups, scopeInclusions } from './build-scope.mjs';
 
 export function ScopeBreakdown({ answers, result }) {
-  const groups = buildScopeGroups(answers);
+  const groups = buildScopeGroups(answers).filter(group => result?.lines?.some(line => line.id === group.id));
   const inclusions = scopeInclusions(answers);
   return <section className="scope-breakdown" aria-labelledby="scope-breakdown-title">
     <h3 id="scope-breakdown-title">Estimated implementation breakdown</h3>
