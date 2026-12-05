@@ -202,6 +202,11 @@ export function BankField({ field, value, filled, required, onChange, onRemove }
 }
 
 export function createFieldProps(state, mark) {
+  const ruleCount = state.answers.rule_count;
+  const count = Number(ruleCount);
+  const ruleBand = state.answers.rule_count_band || (ruleCount !== null && ruleCount !== undefined && ruleCount !== '' && Number.isFinite(count)
+    ? count <= 10 ? 'up_to_10' : count <= 30 ? '11_30' : count <= 100 ? '31_100' : '101_plus'
+    : 'unknown');
   const required = requiredFields(state);
   return {
     answers: state.answers,
@@ -213,7 +218,7 @@ export function createFieldProps(state, mark) {
         label={label}
         help={help}
         type={type}
-        value={state.answers[id]}
+        value={id === 'rule_count_band' ? ruleBand : state.answers[id]}
         filled={state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
         required={required.has(id)}
         min={['team_time', 'blended_hourly_cost'].includes(id) ? '0.01' : undefined}
@@ -228,7 +233,7 @@ export function createFieldProps(state, mark) {
         label={label}
         options={options}
         help={help}
-        value={state.answers[id]}
+        value={id === 'rule_count_band' ? ruleBand : state.answers[id]}
         filled={state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
         required={required.has(id)}
         onChange={mark}

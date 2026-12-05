@@ -61,7 +61,7 @@ export function ScopeSection({ state, fields }) {
           [4, 'Plan across systems'],
         ])}
       </section>
-      {fields.input('rule_count', 'About how many business rules or exceptions must it follow?', 'Optional estimate. Count business requirements, such as different client rates or approval rules, not technical steps. Leave blank if unsure.', 'number', { min: '0', step: '1' })}
+      {simplifiedRules.pricingInputs.filter(field => field.id === 'rule_count_band').map(field => <div key={field.id}>{fields.select(field.id, field.question, field.options, 'Think of different rates, approval conditions, customer requirements or exceptions, not technical steps. An approximate range is enough. Not sure yet uses a $1,500 rule-work allowance, or a higher known rule-variation allowance. We confirm this during discovery.')}</div>)}
       <section
         className="optional-section required-section estimate-details"
       >

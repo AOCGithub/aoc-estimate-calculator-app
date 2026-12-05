@@ -40,7 +40,7 @@ export function DataSection({ answers, fields }) {
           ['limited', 'Most of the process knowledge is held by staff.'],
           ['unknown', 'Not sure.'],
         ],
-        'Preparation amounts are provisional and validated during paid discovery.',
+        'Not sure uses the middle preparation allowance, unless known source limitations require more. Preparation is validated during paid discovery.',
       )}
       {fields.select(ownerField.id, ownerField.question, ownerField.options.split(' / '))}
       <details className="field-bank compact-details">

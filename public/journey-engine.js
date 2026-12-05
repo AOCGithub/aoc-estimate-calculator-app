@@ -32,7 +32,7 @@
     if (present.some(value => !Number.isInteger(value) || value < 1 || value > 4)) return null;
     if (present.length !== values.length) {
       assumptions.push('Missing complexity answers were treated as Moderate; higher known answers were retained.');
-      return Math.max(2, ...present);
+      return Math.max(Rules.unknownPolicy.coreBand, ...present);
     }
     return Math.max(...present);
   }
@@ -45,8 +45,12 @@
       return 'existing';
     }
     if (['existing', 'partial', 'limited'].includes(level)) return level;
-    assumptions.push('Preparation readiness was unknown; the explicit $2,000 preparation allowance was used.');
-    return 'unknown';
+    if (input.documentation_readiness === 'Mostly staff knowledge') {
+      assumptions.push('Preparation was unknown, but mostly staff-held knowledge requires the higher limited-source allowance.');
+      return 'limited';
+    }
+    assumptions.push('Preparation readiness was unknown; the $1,000 middle-tier preparation allowance was used.');
+    return Rules.unknownPolicy.preparationLevel;
   }
 
   function monthlyWorkload(input, complexity, connectionCount, assumptions) {
@@ -189,22 +193,28 @@
       const appLevel = input.app_work_level;
       if (appLevel && appLevel !== 'unknown' && !Object.hasOwn(effort.appWork, appLevel)) errors.push('Choose a valid app-work scope.');
       const effectiveAppLevel = connections.length === 0 ? 'basic'
-        : Object.hasOwn(effort.appWork, appLevel) ? appLevel : 'standard';
-      if (connections.length && (!appLevel || appLevel === 'unknown')) assumptions.push('App-specific work was not confirmed; a $1,000 standard-work allowance was used, independent of app count.');
+        : Object.hasOwn(effort.appWork, appLevel) ? appLevel : rules.unknownPolicy.appWorkLevel;
+      if (connections.length && (!appLevel || appLevel === 'unknown')) assumptions.push('App-specific work was not confirmed; a $3,000 middle-tier app-work allowance was used, independent of app count.');
       const ruleCount = number(input.rule_count);
       if (input.rule_count != null && input.rule_count !== '' && (ruleCount === null || !Number.isSafeInteger(ruleCount) || ruleCount < 0)) errors.push('Business-rule count must be a nonnegative safe whole number.');
       const variation = number(input.variation_band);
       if (variation !== null && (!Number.isInteger(variation) || variation < 1 || variation > 4)) errors.push('Rule variation must be a whole number from 1 to 4.');
-      const countAllowance = ruleCount === null ? 0 : effort.ruleThresholds.find(item => item.max === null || ruleCount <= item.max).amount;
-      const variationAllowance = effort.ruleVariation[variation] ?? effort.ruleVariation[2];
-      if (variation === null) assumptions.push('Rule variation was unknown; the few-standard-groups allowance was assumed.');
+      const countBand = input.rule_count_band;
+      if (countBand && countBand !== 'unknown' && !Object.hasOwn(effort.ruleBands, countBand)) errors.push('Choose a valid business-rule range.');
+      const unknownCount = countBand === 'unknown' || (!countBand && ruleCount === null);
+      const countAllowance = countBand ? (effort.ruleBands[countBand] ?? rules.unknownPolicy.ruleWork)
+        : ruleCount === null ? rules.unknownPolicy.ruleWork
+          : effort.ruleThresholds.find(item => item.max === null || ruleCount <= item.max).amount;
+      if (unknownCount) assumptions.push('Business-rule count was not confirmed; the $1,500 middle-tier rule-work allowance was used, or a higher known rule-variation allowance.');
+      const variationAllowance = effort.ruleVariation[variation] ?? effort.ruleVariation[rules.unknownPolicy.ruleVariationBand];
+      if (variation === null) assumptions.push('Rule variation was unknown; the $1,500 middle-tier rule-variation allowance was assumed.');
       const ruleAllowance = Math.max(countAllowance, variationAllowance);
       const approval = input.approval_depth;
       if (approval && approval !== 'unknown' && !Object.hasOwn(effort.extraApprovals, approval)) errors.push('Choose a valid approval approach.');
-      const approvalAllowance = effort.extraApprovals[approval] ?? effort.extraApprovals.multiple;
+      const approvalAllowance = effort.extraApprovals[approval] ?? effort.extraApprovals[rules.unknownPolicy.approvalDepth];
       if (!approval || approval === 'unknown') assumptions.push('Approval paths were not confirmed; a $500 additional-review allowance was used.');
       const controlAllowance = input.consequential === 'yes' ? effort.sensitiveControls
-        : input.consequential === 'no' ? 0 : effort.unknownControls;
+        : input.consequential === 'no' ? 0 : rules.unknownPolicy.safeguards;
       if (!['yes','no'].includes(input.consequential)) assumptions.push('Business impact was not confirmed; a $1,000 safeguards/testing allowance was used.');
       const rollout = people <= 4 ? 0 : people <= 15 ? effort.rolloutMedium : effort.rolloutLarge;
       pricingFactors = {
@@ -212,7 +222,7 @@
         ruleWork: ruleAllowance, preparation: prepCost, safeguards: controlAllowance,
         additionalApprovals: approvalAllowance, rollout,
         extraTeamHandoffs: Math.max(0, departments - 1) * effort.extraDepartment,
-        appWorkLevel: effectiveAppLevel, statedRuleCount: ruleCount,
+        appWorkLevel: effectiveAppLevel, statedRuleCount: ruleCount, ruleCountBand: countBand || null,
       };
       // These gross weights preserve the build anchors. Discovery is allocated
       // from the project total below, never added as a second fee.

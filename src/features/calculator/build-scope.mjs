@@ -29,7 +29,7 @@ export function buildScopeGroups(answers = {}) {
       id: 'complexity', title: 'Additional Implementation Complexity',
       summary: 'Additional work beyond the core build: substantial extra actions, related-record mapping, varying business rules, custom development or multiple entities.',
       included: 'App names and app count do not set the fee. A simple ERP lookup does not imply an enterprise-sized build. Unknown work requires review, not a zero allowance.',
-      factors: [{ label: 'Apps involved', value: apps }, factor('Rule variations', 'variation_band'), ...(answers.solution === 'agent' ? [factor('AI decision scope', 'decision_band')] : [])],
+      factors: [{ label: 'Apps involved', value: apps }, factor('Rule variations', 'variation_band'), factor('Business-rule range', 'rule_count_band'), ...(answers.solution === 'agent' ? [factor('AI decision scope', 'decision_band')] : [])],
     },
     {
       id: 'preparation', title: 'Documents & Data Preparation',

@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v9`
+Rules version: `agents-automations-2026-12-05-v10`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -71,10 +71,10 @@ $15,000 reference. This is an owner-test model, not a validated market tariff.
 - Core bands remain $1,500 / $3,500 / $6,000, based on stages and agent decision scope. Rule variation is separate so it does not also elevate the core.
 - App-specific work: basic $0 beyond core; standard $1,000; coordinated records/calculations/exceptions $3,000; custom development/multiple entities $5,000. App names and counts do not multiply build price.
 - Business-rule count: 0–10 $0; 11–30 $500; 31–100 $1,500; 101+ $2,500. Rule variation has parallel $0/$500/$1,500/$2,500 allowances. Use the greater allowance once, not both. Technical steps are not individual business rules.
-- Preparation retains clean $0, existing/partial $1,000, limited/unknown $2,000, with the existing readiness consistency checks. Preparation-owner answers identify scope; they do not invent a discount.
+- Preparation retains clean $0, existing/partial $1,000, limited $2,000; unknown $1,000, with the existing readiness consistency checks. Preparation-owner answers identify scope; they do not invent a discount.
 - Sensitive outputs require $2,000 of safeguards/testing even for draft/review-first work. Unknown impact uses a disclosed $1,000 allowance.
 - One simple approval, up to four people, one team, basic testing and standard handover are in core. Additional approval paths $500, complex approval paths $1,500; 5–15 people add $500 and larger groups $1,500; each additional team adds $500.
-- Unknown app effort uses a disclosed $1,000 standard allowance; unknown approval paths use $500. Missing is not silently treated as free.
+- Unknown app effort uses the $3,000 higher-middle allowance; unknown rule count or variation uses $1,500; unknown approval paths use $500. Unknown preparation uses $1,000 unless a known source limitation requires $2,000. Missing is not silently treated as free.
 - Flat $500/app and proposed Launch Support charges are removed.
 - Estimate range remains 80%–125%, rounded to $100.
 - The five client-facing amounts sum to the one-time project total. Discovery is a 15% allocation of this total; the four build-stage allocations are 85% of their gross effort weights. This is presentation allocation, not a second discovery fee. If proceeding within 30 days, discovery is credited once; the remaining payment is 85% of the total. Final quote and credit eligibility remain subject to the agreed terms.
@@ -144,3 +144,24 @@ Launch Support card reading the retired configuration on the final step. Existin
 live code was untouched. Decision: simplify within the owner-approved removal,
 remove the card and rerun the six journeys; no new components or controls. Calculation,
 server/API and PDF checks were already passing.
+
+## Standing unknown-estimate policy (owner approved 5 December 2026)
+
+Every unknown priced-tier answer uses its documented middle planning allowance,
+choosing the higher middle when two tiers straddle the center. Unknown is never an
+implicit zero. Keep higher known scope requirements and disclose assumptions.
+This applies to estimate build allowances, not to inventing savings, mandatory
+counts, feasibility approval, account access or accepted quote/contract values.
+The canonical `unknownPolicy` registry records these choices; each new priced field
+must define and test its unknown allowance before publication.
+
+The rule-count field is a dropdown: unknown, up_to_10, 11_30, 31_100, 101_plus.
+Unknown/missing count contributes $1,500; combine it with variation using the higher
+amount, once. Explicit numeric counts from older records or extracted descriptions
+remain compatible and display as ranges. A manual range selection supersedes and
+clears old numeric count evidence. Existing snapshots are never rewritten.
+
+Execution checkpoint: use existing form, configuration and engine only; no new
+service/storage. Verify all five ranges, unknown defaults, higher-known scope,
+legacy counts, manual edits, all six examples, server parity and Vercel deployment.
+Owner: Steve; implementation Codex. Expected effort under one hour; no service cost.

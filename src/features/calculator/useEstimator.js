@@ -413,10 +413,13 @@ export function useEstimator() {
     requestRef.current += 1;
     setState((current) => {
       const answers = { ...current.answers, [key]: value };
+      if (key === 'rule_count_band') delete answers.rule_count;
       const facts = { ...current.facts };
       const profileSources = { ...current.profileSources };
       delete facts[key];
+      if (key === 'rule_count_band') delete facts.rule_count;
       delete profileSources[key];
+      if (key === 'rule_count_band') delete profileSources.rule_count;
       return markDirty({ ...current, answers, facts, profileSources });
     });
     return true;

@@ -35,7 +35,7 @@ function payload() {
 
 (async () => {
   const local = createTestPricing();
-  const expectedBuild = fixture.moderateCore + 500 + 1000 + 500;
+  const expectedBuild = fixture.moderateCore + 1500 + 1000 + 500;
   const localResult = local.calculate(payload()).result;
   assert.equal(local.pricing.simplified.core.moderate, fixture.moderateCore);
   assert.equal(localResult.build, expectedBuild);
@@ -44,7 +44,7 @@ function payload() {
   assert.equal(localResult.monthly, 0);
   assert.ok(localResult.commercialReady);
   assert.match(localResult.commercialNotice, /SYNTHETIC LOCAL TEST DATA/);
-  assert.equal(normalCalculation.calculate(payload()).result.build, 5500, 'normal calculation retains approved pricing');
+  assert.equal(normalCalculation.calculate(payload()).result.build, 6500, 'normal calculation retains approved pricing');
   assert.equal(productionBank.version, version);
   assert.equal(productionPricing.version, version);
 

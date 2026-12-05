@@ -31,10 +31,10 @@ const result = Engine.calculate(base);
 
 assert.deepEqual(Pricing.simplified.activeAreaIds, ['area2', 'area0', 'area1', 'area3', 'area4', 'area5']);
 assert.equal(Bank.areas.length, 12, 'historical banks remain available for references and tests');
-assert.equal(result.build, 8000);
-assert.equal(result.low, 6400);
-assert.equal(result.high, 10000);
-assert.equal(result.audit, 1200);
+assert.equal(result.build, 11000);
+assert.equal(result.low, 8800);
+assert.equal(result.high, 13800);
+assert.equal(result.audit, 1650);
 assert.equal(result.auditRate, 0.15);
 assert.equal(result.buildQuoted, false);
 assert.equal(result.credit.status, 'conditional');
@@ -53,7 +53,7 @@ assert.equal(result.retained, 8);
 assert.equal(result.capacity, 1600);
 assert.equal(result.cash, null, 'unconfirmed savings are not displayed as confirmed $0 savings');
 assert.equal(result.baselineMonthlyBenefit, 1600);
-assert.equal(result.payback, 8000 / 1600);
+assert.equal(result.payback, 11000 / 1600);
 assert.equal(result.usage.monthlyItems, 100, 'unknown workload uses the disclosed planning assumption');
 assert.equal(result.usage.scheduledChecks, 30);
 assert.ok(result.makeBudget.low >= 20);
@@ -67,7 +67,7 @@ for (const areaId of Pricing.simplified.activeAreaIds) {
 }
 
 const noApps = Engine.calculate({ ...base, systems: 'None' });
-assert.equal(noApps.build, result.build - 1000);
+assert.equal(noApps.build, result.build - 3000);
 const unknownApps = Engine.calculate({ ...base, systems: 'Not sure' });
 assert.equal(unknownApps.build, null);
 assert.ok(unknownApps.pending.some(item => /apps involved/i.test(item)));
@@ -144,12 +144,12 @@ const usageBase = {
   blended_hourly_cost: 30,
 };
 const simplifiedRegressions = [
-  ['area2', 'reply_volume', 500, 3, 5, 2, false, 7500, 1125, 21100, 57100, 35, 175],
-  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 7500, 1125, 2500, 6600, 20, 30],
-  ['area1', 'order_volume', 600, 3, 5, 2, false, 7500, 1125, 25300, 68500, 40, 210],
-  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 7500, 1125, 5100, 13800, 20, 45],
-  ['area4', 'hr_013', 8, 2, 2, 2, false, 7500, 1125, 300, 700, 20, 30],
-  ['area5', 'admin_013', 120, 5, 4, 1, true, 5000, 750, 6000, 13100, 20, 40],
+  ['area2', 'reply_volume', 500, 3, 5, 2, false, 10500, 1575, 21100, 57100, 35, 175],
+  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 10500, 1575, 2500, 6600, 20, 30],
+  ['area1', 'order_volume', 600, 3, 5, 2, false, 10500, 1575, 25300, 68500, 40, 210],
+  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 10500, 1575, 5100, 13800, 20, 45],
+  ['area4', 'hr_013', 8, 2, 2, 2, false, 10500, 1575, 300, 700, 20, 30],
+  ['area5', 'admin_013', 120, 5, 4, 1, true, 8500, 1275, 6000, 13100, 20, 40],
 ];
 for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
   build, audit, lowCredits, highCredits, lowBudget, highBudget] of simplifiedRegressions) {

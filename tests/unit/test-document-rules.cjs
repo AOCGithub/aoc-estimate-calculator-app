@@ -28,8 +28,8 @@ assert.equal(Pricing.simplified.prep.clean, 0);
 assert.equal(Pricing.simplified.prep.existing, 1000);
 assert.equal(Pricing.simplified.prep.partial, 1000);
 assert.equal(Pricing.simplified.prep.limited, 2000);
-assert.equal(Pricing.simplified.prep.unknown, 2000);
-assert.equal(baseline.build, 5500);
+assert.equal(Pricing.simplified.prep.unknown, 1000);
+assert.equal(baseline.build, 6500);
 assert.equal(baseline.lines.find(line => line.id === 'preparation').amount, 0, 'clean readiness is included');
 
 for (const level of ['existing', 'partial', 'limited', 'unknown']) {

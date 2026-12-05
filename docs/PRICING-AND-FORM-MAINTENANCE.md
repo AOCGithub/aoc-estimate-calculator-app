@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v9`
+- Implemented version: `agents-automations-2026-12-05-v10`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -65,7 +65,7 @@ Push the tested commit to `main` for the existing Git-triggered Vercel Productio
 | --- | --- |
 | stages / AI decision band | Core anchor |
 | app_work_level | Actual app-work allowance, never app count |
-| rule_count / variation_band | Greater of count or variation allowance, counted once |
+| rule_count_band / legacy rule_count / variation_band | Greater of count or variation allowance, counted once |
 | documentation_readiness / data_preparation_level | One preparation allowance with consistency check |
 | consequential | Sensitive-output safeguards, including drafts |
 | approval_depth | Additional approval paths beyond one simple review |
@@ -76,7 +76,7 @@ Push the tested commit to `main` for the existing Git-triggered Vercel Productio
 
 `pricingInputs` in canonical rules defines the new choices used by the contract
 and form. AI can propose a supported effort category with evidence; manual answers
-stay editable. Missing effort gets a disclosed allowance, never a hidden zero.
+stay editable. Missing effort gets the documented middle-tier allowance in unknownPolicy, never a hidden zero. For an even number of tiers choose the higher middle. Higher known requirements still apply. Every new priced input must define and test its unknown mapping.
 `pricingFactors` preserves gross effort weights in saved results; `lines` contains
 five discovery-inclusive allocated amounts for the final page and estimate PDF.
 Historical saved records must never be recalculated under a newer rule version.
