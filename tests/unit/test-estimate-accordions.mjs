@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdtemp,rm} from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {build} from 'esbuild';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {categoryExamples} from '../../src/features/calculator/examples.mjs';
+import {auditService} from '../../server/payments/audit-service.mjs';
+const require=createRequire(import.meta.url);
+globalThis.AOCBank=require('../../public/approved-bank.js');
+globalThis.AOCPricing=require('../../public/approved-pricing.js');
+globalThis.AOCJourneyEngine=require('../../public/journey-engine.js');
+const dir=await mkdtemp(path.join(os.tmpdir(),'aoc-estimate-accordion-'));
+try{
+ await build({entryPoints:['src/features/calculator/EstimateSidebar.jsx'],outfile:path.join(dir,'estimate.cjs'),bundle:true,platform:'node',format:'cjs',jsx:'automatic',external:['react','react-dom','react/jsx-runtime'],loader:{'.css':'empty'}});
+ // Resolve the application's React rather than a dependency inside the temporary directory.
+ const Module=require('node:module');const compiled=new Module(path.join(dir,'estimate.cjs'));compiled.paths=modulePaths();
+ compiled._compile(await (await import('node:fs/promises')).readFile(path.join(dir,'estimate.cjs'),'utf8'),path.join(dir,'estimate.cjs'));
+ const {EstimateSidebar}=compiled.exports;
+ for(const[area,example]of Object.entries(categoryExamples)){
+  const result=globalThis.AOCJourneyEngine.calculate({...example.answers,area,process_confirmed:true});
+  const state={answers:example.answers,description:example.description,result,exampleId:area,calculationSource:'example',dirty:false};
+  const html=renderToStaticMarkup(React.createElement(EstimateSidebar,{state,area:{label:example.label},service:auditService,onNavigate:()=>{},onRecalculate:()=>{}}));
+  const accordions=[...html.matchAll(/<details\b[^>]*class="estimate-accordion"[^>]*>/g)].map(match=>match[0]);
+  assert.equal(accordions.length,12,area+' has twelve independently expandable sections');
+  assert.deepEqual(accordions.filter(tag=>/\bopen=/.test(tag)).map(tag=>tag.match(/id="([^"]+)"/)[1]),['estimate-preview','estimate-breakdown']);
+  assert.ok(html.indexOf('not a final quotation')<html.indexOf('Estimated implementation breakdown'));
+  assert.ok(html.includes('Separate one-time discovery fee'));
+  assert.ok(html.includes('does not qualify for a refund'));
+  assert.ok(html.includes('we will refund your discovery fee in full'));
+  assert.ok(html.includes('human involvement remains necessary'));
+  assert.ok(html.includes('first required payment within 30 calendar days'));
+  assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,4);
+  assert.ok(html.includes('Review and purchase discovery'));
+  assert.equal((html.match(/<summary>/g)||[]).length>=12,true);
+ }
+ console.log('PASS: all six categories render two open preview/breakdown sections, ten collapsed sections, preliminary/separate prices, approved refund/credit/human-review copy and four unchanged build items. Native details preserve accessible independent expansion.');
+}finally{await rm(dir,{recursive:true,force:true});}
+function modulePaths(){return require('node:module')._nodeModulePaths(process.cwd());}

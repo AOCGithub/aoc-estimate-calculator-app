@@ -240,3 +240,43 @@
 .example-notice button + button { margin-left: 10px; }
 @media (max-width: 850px) { .journey-explainer { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 500px) { .estimate-answer-summary > div { grid-template-columns: minmax(0,1fr); gap: 4px; } .discovery-payments dl > div { flex-wrap: wrap; } }
+
+/* Final estimate: two open previews, with the approved explanation in native accordions. */
+.estimate-accordion { margin: 0 0 14px; border: 1px solid #c9d5e9; border-radius: 10px; background: #fff; overflow: hidden; }
+.estimate-accordion > summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 18px 20px; cursor: pointer; list-style: none; color: #122b6b; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.estimate-accordion > summary::-webkit-details-marker { display: none; }
+.estimate-accordion > summary::marker { content: ''; }
+.estimate-accordion > summary:hover { background: #edf3ff; }
+.estimate-accordion > summary:focus-visible { outline: 3px solid #0c41f8; outline-offset: -3px; }
+.estimate-accordion[open] > summary { background: #f1f5ff; border-bottom: 1px solid #d8e2f3; }
+.estimate-accordion__title { flex: 1 1 auto; min-width: 0; }
+.estimate-accordion__preview { flex: 0 1 auto; color: #334b78; text-align: right; font-size: 14px; font-weight: 500; }
+.estimate-accordion__chevron { width: 9px; height: 9px; flex: 0 0 9px; margin: -4px 2px 0 4px; border-right: 2px solid #0c41f8; border-bottom: 2px solid #0c41f8; transform: rotate(45deg); }
+.estimate-accordion[open] > summary .estimate-accordion__chevron { transform: rotate(225deg); margin-top: 5px; }
+.estimate-accordion__body { padding: 20px 24px; overflow-wrap: anywhere; }
+.estimate-accordion__body > :first-child { margin-top: 0; }
+.estimate-accordion__body > :last-child { margin-bottom: 0; }
+.estimate-preview-prices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-block: 22px; }
+.estimate-preview-prices > div { background: #f5f8ff; border: 1px solid #b8c9ed; border-radius: 8px; padding: 18px; }
+.estimate-preview-prices span { display: block; font-size: 15px; font-weight: 600; color: #17243e; }
+.estimate-preview-prices strong { display: block; margin-block: 6px; font-size: 30px; line-height: 1.4; color: #0c41f8; font-variant-numeric: tabular-nums; }
+.estimate-preview-prices small { font-size: 14px; color: #334b78; }
+.calculator-layout .estimate-preview-prices p, .calculator-layout .estimate-preview-note { font-size: 14px; line-height: 1.6; color: #334155; }
+.estimate-preview-prices p { margin-bottom: 0; }
+.estimate-page .estimate-accordion .scope-breakdown { margin: 0; }
+.estimate-page .estimate-accordion .scope-breakdown > h3 { margin-top: 0; }
+.discovery-plan--accordions { margin: 0; padding: 0; border: 0; background: transparent; }
+.discovery-plan--accordions .discovery-requirements { margin: 0; }
+.discovery-plan--accordions .discovery-fee { font-size: 18px; color: #122b6b; }
+.discovery-next-action { padding: 6px 0 14px; }
+.estimate-supporting { margin-top: 16px; }
+@media (max-width: 600px) {
+  .estimate-preview-prices { grid-template-columns: minmax(0,1fr); }
+  .estimate-accordion > summary { padding: 16px; gap: 10px; flex-wrap: wrap; }
+  .estimate-accordion__title { flex-basis: calc(100% - 24px); }
+  .estimate-accordion__preview { flex-basis: calc(100% - 24px); text-align: left; order: 3; }
+  .estimate-accordion__chevron { margin-left: auto; }
+  .estimate-accordion__body { padding: 18px 16px; }
+  .estimate-page .estimate-invoice th:first-child { width: 60%; }
+  .estimate-page .estimate-invoice tfoot th, .estimate-page .estimate-invoice tfoot td { font-size: 15px; }
+}

@@ -95,3 +95,12 @@ Historical saved records must never be recalculated under a newer rule version.
 - Workload fields are optional and independent of price/payment readiness.
 - Estimate PDF uses current result/offer; purchase PDFs keep immutable old records.
 - Browser/mobile visual tests remain necessary separately from local DOM checks.
+
+## Accordion and offer release
+
+For the 5 December approved final copy, verify two open Step-7 sections (estimate
+preview and project breakdown) and ten collapsed sections. Native details must be
+independently toggleable, keyboard accessible and readable on mobile. Preserve the
+full copy in PDF/purchase review. New feasibility-refund/no-proceed terms are offer
+v5, agreement v5 and C10 v4; old offer v4/C10 v3 snapshots remain unchanged. Numeric
+pricing remains rules v13.

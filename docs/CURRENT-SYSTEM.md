@@ -108,8 +108,8 @@ expiry. No obligation to implement. Discovery is paid, not advertised as free.
 Existing full-refund condition for inability to confirm/deliver a workable approach
 within the purchased scope is retained.
 
-Offer version: `2026-12-05-discovery-v4`; agreement `2026-12-05-discovery-purchase-v4`;
-new C10 order version `C10-2026-12-05-v3`. Saved older service/order terms remain
+Offer version: `2026-12-05-discovery-v5`; agreement `2026-12-05-discovery-purchase-v5`;
+new C10 order version `C10-2026-12-05-v4`. Saved older service/order terms remain
 immutable and are displayed from the saved snapshot. New requirements are not
 retroactively attached to old orders. Every checkout accepts its exact order.
 
@@ -158,3 +158,35 @@ Publish tested main through the existing Git-triggered Vercel deployment; verify
 Ready and exact source/custom domain. Do not claim real payment activation or live
 visual completion from local DOM/PDF checks. Record verification in
 [Production test results](PRODUCTION-TEST-RESULTS.md).
+
+## Final client copy and accordions (owner approved 5 December 2026)
+
+Step 7 presents twelve independently expandable native details sections. Your estimate
+and Project breakdown start open, with the preliminary-estimate explanation first,
+separate implementation/discovery amounts and four unchanged build items. Other
+sections start collapsed: discovery purchase, required inputs, written deliverables,
+credit/payment example, not proceeding, feasibility refund, process/answers, assumptions,
+running costs and workload/value. Summary previews, blue chevrons, dark text, keyboard
+focus and mobile stacking make the expansion clear. Errors remain visible outside
+accordions. The payment CTA remains accessible without requiring every disclosure
+to be opened; explicit purchase review/consents remain on Step 8.
+
+The final approved wording explicitly states that the build amount is preliminary,
+discovery buys assessment/planning only, and an actual fixed-price quotation requires
+review and separate approval. First review is feasibility from the video walkthrough.
+A full refund applies if technical/other constraints prevent a workable solution and
+an implementation quotation. Human review/approvals/exceptions may remain; no 80%
+automation claim is added. Choosing not to buy implementation or allowing the 30-day
+credit to expire does not qualify for a discovery refund. This is a policy disclosure,
+not automatic refund execution. It is included in new offer/agreement snapshots,
+purchase review and PDFs; historical orders keep their exact prior terms/version.
+
+Execution checkpoint: use existing React/native disclosures, stylesheet, shared copy
+and PDF/order snapshot helpers. No pricing-engine or numeric rules change, no database
+or service change, no live payment activation or billing automation. Owner Steve;
+implementation Codex. Expected under one hour, no new service cost. Acceptance: two
+open sections, ten collapsed, all six categories; unchanged invoice calibration;
+consistent new refund/no-proceed/human-review terms; legacy order preservation; PDF
+page bounds; successful build and exact Vercel source/custom domain. Local browser
+installation is unavailable, so static rendered-component tests are distinct from
+visual/browser testing.

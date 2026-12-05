@@ -25,7 +25,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    const calculated=Calculation.calculate(body.calculation).result;
    savedQuote={status:'quoted',amount:Math.round(calculated.audit*100),currency:'usd',submissionReference:'11111111-1111-4111-8111-111111111111',
     scope:{description:body.description,answers:body.calculation.answers,result:calculated,area:body.calculation.area},
-    order:{reference:'C10-EXAMPLE',version:'C10-2026-12-05-v3',fingerprint:'a'.repeat(64)}};
+    order:{reference:'C10-EXAMPLE',version:'C10-2026-12-05-v4',fingerprint:'a'.repeat(64)}};
    return send(res,{quoteRequest:savedQuote});
   }
   if(url.pathname.startsWith('/api/'))return send(res,{enabled:false,configured:false});
@@ -69,10 +69,19 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    assert.equal(state.result.discoveryIncluded,false);
    assert.equal(await page.locator('.estimate-invoice__item').count(),4);
    assert.ok(!(await page.locator('.estimate-invoice').innerText()).includes('Discovery'));
+   assert.deepEqual(await page.locator('.estimate-accordion[open]').evaluateAll(items=>items.map(item=>item.id)),['estimate-preview','estimate-breakdown']);
+   await page.locator('#discovery-requirements > summary').click();
    assert.match(await page.locator('.discovery-requirements').innerText(),/complete video walkthrough is required/i);
+   await page.locator('#discovery-credit > summary').click();
    assert.match(await page.locator('.discovery-payments').innerText(),/30 calendar days/);
    assert.match(await page.locator('.discovery-payments').innerText(),/first required payment/);
    assert.ok(await page.locator('.discovery-payment-cta').isEnabled());
+   await page.locator('#discovery-requirements > summary').click();
+   await page.locator('#discovery-credit > summary').click();
+   await page.locator('#estimate-preview > summary').focus();
+   await page.locator('#estimate-preview > summary').press('Enter');
+   assert.equal(await page.locator('#estimate-preview').getAttribute('open'),null);
+   await page.locator('#estimate-preview > summary').press('Enter');
    await checkNoOverflow(area+' desktop');
    if(area==='area0'){
     assert.equal(state.result.build,14500);assert.equal(state.result.audit,2175);assert.equal(state.result.remainingBuild,12325);

@@ -107,3 +107,16 @@ await assert.rejects(
   /confirmed payment/,
 );
 console.log('PASS: C10 uses the five-page Template V6 client artwork, fills accepted order data and excludes blank/internal/additional pages.');
+
+// New terms are carried by new snapshots; the legacy five-page checks above stay intact.
+const {auditService}=await import('../../server/payments/audit-service.mjs');
+const updated=structuredClone(purchase);Object.assign(updated.acceptedOrder.service,auditService);
+updated.acceptedOrder.version='C10-2026-12-05-v4';
+const updatedResult=await extractPdf(await createC10OrderPdf(updated,{regularFont,boldFont}));
+const updatedText=updatedResult.pages.map(page=>page.text).join(' ').replace(/\s+/g,' ');
+assert.ok(updatedText.includes(auditService.nonProceeding));
+assert.ok(updatedText.includes(auditService.refund));
+assert.ok(updatedText.includes(auditService.humanReview));
+assert.ok(updatedResult.pdf.numPages>=6);
+await updatedResult.task.destroy();
+console.log('PASS: new accepted orders include the full feasibility refund, credit expiry/no-refund condition and human-review explanation without replacing historic terms.');

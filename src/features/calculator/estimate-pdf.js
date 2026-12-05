@@ -3,7 +3,7 @@ import { autoTable } from 'jspdf-autotable';
 import { money } from '../../lib/format.js';
 import { loadPdfAssets } from '../payments/purchase-pdf.js';
 import { summarizeAnswers } from './answer-summary.mjs';
-import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary } from './discovery-copy.mjs';
+import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
 
 export function createEstimatePdf(state, area, service, assets) {
   const result=state.result;
@@ -28,12 +28,13 @@ export function createEstimatePdf(state, area, service, assets) {
   }
   header();paragraph(state.analysis?.title || `${area.label} process`,true);
   paragraph(`Estimated implementation price: ${money(result.build)} USD`,true);
-  paragraph('This is an estimate of implementation, not a purchase or final quotation. Discovery is a separate paid service; implementation requires separate approval.');
+  paragraph(discoveryEstimateNotice);
   autoTable(doc,{startY:y,margin:{left:15,right:15,top:38,bottom:20},styles:{font:'AOC',fontSize:10,cellPadding:3,textColor:[17,24,39]},headStyles:{fillColor:[12,65,248]},head:[['Implementation breakdown','Estimated price (USD)']],body:result.lines.map((line,i)=>[`${i+1}. ${line.label}`,money(line.amount,2)]),columnStyles:{1:{halign:'right'}},didDrawPage:header});
   y=doc.lastAutoTable.finalY+12;
   paragraph(`Estimated implementation total: ${money(result.build)} USD`,true);
   paragraph(`Separate Discovery & Implementation Plan: ${money(result.audit)} USD`,true);
-  paragraph('Discovery is the assessment and planning stage. Building and activation follow a separate approved implementation quotation.');
+  paragraph(service?.description || discoveryPurchaseIntro);
+  paragraph(discoveryQuotationNotice);paragraph(discoveryDecisionNotice);
   for(const [title,copy] of discoveryDeliverables)paragraph(`${title}: ${copy}`);
   paragraph('What we need from you',true);
   for(const item of service?.requiredFromClient || discoveryRequirements.map(([title,copy])=>`${title}: ${copy}`))paragraph(item);
@@ -43,8 +44,9 @@ export function createEstimatePdf(state, area, service, assets) {
   paragraph(`Estimated build balance after eligible credit: ${money(result.remainingBuild)} USD. Estimated combined discovery and implementation cost if eligible: ${money(result.eligibleCombinedTotal ?? result.build)} USD. If you do not qualify, discovery remains a separate fee. The final quotation may change these estimates.`);
   paragraph('How the process works',true);
   for(const [title,copy] of discoveryStages)paragraph(`${title}: ${copy}`);
-  if(service){paragraph('Discovery terms',true);for(const key of ['delivery','credit','refund'])if(service[key])paragraph(service[key]);}
-  else paragraph('Delivery, build-credit and refund terms are provided for review before purchase.');
+  paragraph('If you do not proceed',true);paragraph(service?.nonProceeding || discoveryNonProceeding.join(' '));
+  paragraph('Feasibility and our refund commitment',true);paragraph(service?.refund || discoveryRefund);paragraph(service?.humanReview || discoveryHumanReview);
+  if(service?.delivery){paragraph('Delivery timeline',true);paragraph(service.delivery);}
   paragraph('Your submitted process',true);paragraph(state.description);
   paragraph('Your answers',true);for(const [label,value] of summarizeAnswers(state.answers))paragraph(`${label}: ${value}`);
   paragraph('Assumptions',true);for(const item of [...result.assumptions,...result.warnings,...result.pending,...result.errors])paragraph(item);

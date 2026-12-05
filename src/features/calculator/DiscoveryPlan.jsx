@@ -1,36 +1,55 @@
 import { money } from '../../lib/format.js';
-import { discoveryDeliverables, discoveryStages, discoveryCreditSummary } from './discovery-copy.mjs';
+import { EstimateAccordion } from './EstimateAccordion.jsx';
 import { DiscoveryRequirements } from './DiscoveryRequirements.jsx';
+import { discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice,
+  discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
 
 export function DiscoveryPlan({ state, service, onPayment }) {
   const result = state.result;
   const ready = result.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource);
-  return <section className="discovery-plan" aria-labelledby="discovery-plan-title">
-    <div className="discovery-plan__heading">
-      <div><p className="eyebrow">OPTIONAL NEXT STEP · SEPARATE PURCHASE</p><h2 id="discovery-plan-title">Discovery &amp; Implementation Plan</h2></div>
-      <div className="discovery-plan__price"><strong>{money(result.audit)}</strong><span>USD · one-time discovery fee</span></div>
+  return <div className="discovery-plan discovery-plan--accordions">
+    <EstimateAccordion id="discovery-purchase" title="Your next step: Discovery & Implementation Plan" preview={`${money(result.audit)} USD`}>
+      <p className="discovery-fee"><strong>One-time discovery fee: {money(result.audit)} USD</strong></p>
+      <p>{service?.description || discoveryPurchaseIntro}</p>
+      <p>The discovery fee is 15% of the preliminary implementation estimate and is purchased separately.</p>
+    </EstimateAccordion>
+    <EstimateAccordion id="discovery-requirements" title="What we’ll need from you" preview="After payment">
+      <DiscoveryRequirements service={service} showHeading={false} />
+      <p>{service?.delivery || 'We aim to deliver your plan within five business days after we confirm we have everything required, unless we agree on a different timeline.'}</p>
+    </EstimateAccordion>
+    <EstimateAccordion id="discovery-deliverables" title="What you receive" preview="Written plan + quotation">
+      <p>We first review your walkthrough to check feasibility. We then prepare a written <strong>Discovery &amp; Implementation Plan</strong> covering:</p>
+      <ul>
+        <li>Our findings, risks and recommendations.</li>
+        <li>The proposed workflow, including human review and exception handling.</li>
+        <li>Implementation scope, responsibilities, dependencies and proposed phases.</li>
+      </ul>
+      <p>{discoveryQuotationNotice}</p><p>{discoveryDecisionNotice}</p>
+    </EstimateAccordion>
+    <EstimateAccordion id="discovery-credit" title="Your discovery fee can become an implementation credit" preview="30-day conditions">
+      <p>We’ll credit your discovery fee once toward implementation if you <strong>accept the implementation quotation and make its first required payment within 30 calendar days after we send your completed, approved Discovery &amp; Implementation Plan.</strong></p>
+      <p>Your quotation will show the credit and its expiry date.</p>
+      <div className="discovery-payments">
+        <h3>Example: how your payments could work</h3>
+        <p>Using your current estimate:</p>
+        <dl>
+          <div><dt>Discovery purchase now</dt><dd>{money(result.audit)} USD</dd></div>
+          <div><dt>Remaining implementation cost after eligible credit</dt><dd>{money(result.remainingBuild)} USD</dd></div>
+          <div><dt>Combined discovery and implementation cost if eligible</dt><dd>{money(result.eligibleCombinedTotal ?? result.build)} USD</dd></div>
+        </dl>
+        <p>These figures assume the final implementation quotation matches this estimate. Your actual quotation may change the implementation price and remaining balance.</p>
+      </div>
+    </EstimateAccordion>
+    <EstimateAccordion id="discovery-no-proceed" title="If you don’t proceed" preview="Credit expiry and refunds">
+      {service?.nonProceeding ? <p>{service.nonProceeding}</p> : discoveryNonProceeding.map(item=><p key={item}>{item}</p>)}
+    </EstimateAccordion>
+    <EstimateAccordion id="discovery-feasibility" title="Feasibility and our refund commitment" preview="Full refund if not feasible">
+      <p>{service?.refund || discoveryRefund}</p>
+      <p>{service?.humanReview || discoveryHumanReview}</p>
+    </EstimateAccordion>
+    <div className="discovery-next-action">
+      <button type="button" className="primary discovery-payment-cta" disabled={!ready} onClick={onPayment}>Review and purchase discovery →</button>
+      <p className="helper">{ready ? 'You’ll review the discovery fee, requirements and terms before payment. Implementation is a separate decision.' : 'Resolve the details flagged above before continuing to discovery payment.'}{state.exampleId ? ' This example can preview the payment step but cannot submit a purchase.' : ''}</p>
     </div>
-    <p>Before committing to a build, purchase discovery so we can check feasibility, examine your process and provide an actual written plan. The discovery fee is 15% of the preliminary implementation estimate. It is separate from the build price.</p>
-    <div className="discovery-deliverables">{discoveryDeliverables.map(([title, description]) => <div key={title}><h3>{title}</h3><p>{description}</p></div>)}</div>
-    <DiscoveryRequirements service={service} />
-    <p className="discovery-plan__boundary">This purchase covers assessment and planning. It does not authorize a build. Implementation requires a separate quotation, approval and payment.</p>
-    <h3>What happens after purchase</h3>
-    <ol className="discovery-stages">{discoveryStages.map(([title,description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}</ol>
-    <div className="discovery-payments">
-      <h3>Your discovery fee can become an implementation credit</h3>
-      <p>{service?.credit || discoveryCreditSummary}</p>
-      <dl>
-        <div><dt>Discovery purchase now</dt><dd>{money(result.audit)}</dd></div>
-        <div><dt>Estimated build balance after eligible credit</dt><dd>{money(result.remainingBuild)}</dd></div>
-        <div><dt>Estimated combined cost if you qualify for the credit</dt><dd>{money(result.eligibleCombinedTotal ?? result.build)}</dd></div>
-      </dl>
-      <p>The credit reduces the later implementation payment; it does not make discovery free. If you do not qualify, the discovery fee remains separate. Your final implementation quotation may change these estimates.</p>
-    </div>
-    <details className="estimate-disclosure"><summary>Delivery and refund terms</summary>
-      {service ? <dl className="discovery-terms"><dt>Delivery target</dt><dd>{service.delivery}</dd><dt>Refund</dt><dd>{service.refund}</dd></dl>
-        : <p>We aim to deliver within 5 business days after confirming we have everything required, unless another timeline is agreed. Review the applicable refund terms on the payment page before purchase.</p>}
-    </details>
-    <button type="button" className="primary discovery-payment-cta" disabled={!ready} onClick={onPayment}>Review discovery purchase →</button>
-    <p className="helper">{ready ? 'Review the discovery fee, client requirements and terms before payment. Buying discovery does not commit you to implementation.' : 'Resolve the details flagged above before continuing to discovery payment.'}{state.exampleId ? ' This example can preview the payment step but cannot submit a purchase.' : ''}</p>
-  </section>;
+  </div>;
 }

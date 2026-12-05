@@ -122,7 +122,7 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
   paragraph(purchase.outcome==='paid'
     ? auditNextStep
     : 'We’ll review your discovery request once Stripe confirms payment.');
-  if(service)table([['Credit toward your build',service.credit],['Refund',service.refund]],{labelWidth:42});
+  if(service)table([['Credit toward your build',service.credit],['Refund',service.refund],...(service.nonProceeding ? [['If you do not proceed',service.nonProceeding],['Human involvement',service.humanReview]] : [])],{labelWidth:42});
   if(result.credit?.amount!=null)paragraph('This estimate shows a discovery fee credit of '+money(result.credit.amount)+'. AOC will confirm the credit before applying it.');
   else if(result.credit?.reason)paragraph(result.credit.reason);
 

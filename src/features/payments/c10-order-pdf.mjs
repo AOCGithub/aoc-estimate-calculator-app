@@ -220,7 +220,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     x: 378, y: 640.3, width: 175, height: 12, fontSize: 7.8, minFontSize: 6.8, maxLines: 1,
     color: colors.green, field: 'client contact',
   });
-  drawTextBox(scope, templateText.serviceDescription, regular, {
+  drawTextBox(scope, service.nonProceeding ? service.description : templateText.serviceDescription, regular, {
     x: 60, y: 557.8, width: 493, height: 56, fontSize: 10.2, maxLines: 4,
     color: colors.body, field: 'service description',
   });
@@ -385,18 +385,28 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     color: colors.green, field: 'recorded acceptance time',
   });
   if (separateDiscovery) {
-    const requirementsPage = document.addPage(pageSize);
-    drawInline(requirementsPage, 'Discovery & Implementation Plan', bold, {x:60,y:730,size:17,color:colors.blue});
-    drawInline(requirementsPage, 'Client requirements and separate purchase', bold, {x:60,y:703,size:12,color:colors.ink});
-    let nextY=673;
+    let requirementsPage;
+    let nextY;
+    function termsPage() {
+      requirementsPage = document.addPage(pageSize);
+      drawInline(requirementsPage, 'Discovery & Implementation Plan', bold, {x:60,y:730,size:17,color:colors.blue});
+      drawInline(requirementsPage, 'Client requirements and purchase terms', bold, {x:60,y:703,size:12,color:colors.ink});
+      nextY=673;
+    }
+    termsPage();
     for(const item of [
-      'This is a separate paid discovery purchase. It does not authorize implementation. You receive a feasibility assessment, proposed workflow and written implementation plan; a separate implementation quotation is provided when the scope is feasible and sufficiently defined.',
+      service.description,
       ...service.requiredFromClient,
       'The video walkthrough is required for paid discovery, not the free estimate. The delivery timeline starts after AOC confirms it has all required information.',
       service.credit,
+      ...(service.nonProceeding ? [service.nonProceeding, service.refund, service.humanReview] : []),
     ]) {
-      const layout=drawTextBox(requirementsPage,item,regular,{x:60,y:nextY,width:493,height:140,fontSize:10,minFontSize:10,maxLines:10,color:colors.body,field:'discovery requirements'});
-      nextY-=layout.lines.length*layout.lineHeight+18;
+      for(const row of wrapText(item,regular,10,493)) {
+        if(nextY<70)termsPage();
+        drawInline(requirementsPage,row,regular,{x:60,y:nextY,size:10,color:colors.body});
+        nextY-=14;
+      }
+      nextY-=16;
     }
   }
   drawFooter(document, regular);
