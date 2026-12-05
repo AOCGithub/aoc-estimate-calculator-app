@@ -1,3 +1,4 @@
+import { simplifiedRules } from '../../../lib/domain.js';
 export function ScopeSection({ state, fields }) {
   const hasAnswer = (id) =>
     state.answers[id] !== null && state.answers[id] !== undefined && state.answers[id] !== '';
@@ -30,16 +31,14 @@ export function ScopeSection({ state, fields }) {
         </div>
       )}
 
-      <details
+      <section
         className="optional-section required-section estimate-details"
-        name="estimate-essentials"
-        defaultOpen={answeredCount(complexityIds) < complexityIds.length}
       >
-        <summary>
+        <h3>
           <span>Process complexity</span>
           <span className="disclosure-meta">{progress(complexityIds)} answered</span>
-        </summary>
-        <p className="helper">Approximate answers are enough. Missing complexity answers default to Moderate unless a higher known answer applies.</p>
+        </h3>
+        <p className="helper">Approximate answers are enough. Unknown process stages use the Moderate core band. Rule variation is priced separately.</p>
         {state.analysis?.classification?.reason && (
           <p className="proposed">Proposed classification: {state.analysis.classification.reason}</p>
         )}
@@ -61,19 +60,15 @@ export function ScopeSection({ state, fields }) {
           [3, 'Multiple decisions using tools and knowledge'],
           [4, 'Plan across systems'],
         ])}
-      </details>
-      <details
+      </section>
+      {fields.input('rule_count', 'About how many business rules or exceptions must it follow?', 'Optional estimate. Count business requirements, such as different client rates or approval rules, not technical steps. Leave blank if unsure.', 'number', { min: '0', step: '1' })}
+      <section
         className="optional-section required-section estimate-details"
-        name="estimate-essentials"
-        defaultOpen={
-          answeredCount(complexityIds) === complexityIds.length
-          && answeredCount(rolloutIds) < rolloutIds.length
-        }
       >
-        <summary>
+        <h3>
           <span>2. Team and rollout</span>
           <span className="disclosure-meta">{progress(rolloutIds)} required</span>
-        </summary>
+        </h3>
         <p className="helper">People and departments affect the fixed-price estimate. Unknown workload uses a disclosed planning assumption.</p>
         <div className="grid">
           {fields.input('people_count', 'How many people work on this process?', 'Approximate total people involved.', 'number', { min: '1' })}
@@ -86,22 +81,23 @@ export function ScopeSection({ state, fields }) {
           ['hourly', 'Hourly'],
           ['realtime', 'As events happen'],
         ], 'Used for a planning estimate only; the actual schedule is confirmed during paid discovery.')}
-      </details>
-      <details className="optional-section estimate-details" name="estimate-essentials">
-        <summary>Action and review approach</summary>
+      </section>
+      <section className="optional-section estimate-details">
+        <h3>Action and review approach</h3>
         <p className="helper">If not yet decided, the estimate assumes review-first handling.</p>
         {fields.select('action_mode', 'What should happen before a message is sent or a record changes?', [
           ['draft', 'Prepare a draft for a person to review'],
           ['approved', 'Make the change after a person approves it'],
           ['automatic', 'Allow routine actions within agreed limits'],
         ])}
-        {state.answers.action_mode === 'automatic' && fields.select(
+        {fields.select(
           'consequential',
-          'Could those automatic actions affect money, stock, orders, or sensitive records?',
+          'Could an incorrect result affect money, stock, orders, or sensitive records?',
           [['yes', 'Yes'], ['no', 'No']],
-          'Consequential automatic actions need additional safeguards.',
+          'Sensitive drafts and recommendations also need additional checks and acceptance testing.',
         )}
-      </details>
+      </section>
+      {simplifiedRules.pricingInputs.filter(field => field.id === 'approval_depth').map(field => <div key={field.id}>{fields.select(field.id, field.question, field.options, 'One simple review is included in the core build; additional paths add implementation and testing work.')}</div>)}
       {state.analysis?.uncertainties?.length > 0 && (
         <div className="warning">
           {state.analysis.uncertainties.map((uncertainty) => <div key={uncertainty}>{uncertainty}</div>)}

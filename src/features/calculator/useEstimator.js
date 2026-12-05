@@ -205,6 +205,7 @@ function createLocalAnalysis(areaId, description) {
     addFact('systems', systems.join(', '), description.slice(start, end).trim());
   }
 
+  addMatchedFact('rule_count', /\b(\d+)\s+(?:business\s+)?rules?\b/i);
   addMatchedFact('people_count', /\b(?:team of\s+)?(\d+)\s+(?:people|staff(?: members?)?|employees?|users?)\b/i);
   addMatchedFact('department_count', /\b(\d+)\s+(?:teams?|departments?)\b/i);
   addMatchedFact('team_time', /\b(\d+(?:\.\d+)?)\s+(?:team\s+)?hours?\s+(?:each|per|a)\s+month\b/i);

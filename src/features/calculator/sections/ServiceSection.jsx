@@ -1,7 +1,6 @@
 import { simplifiedRules } from '../../../lib/domain.js';
 
 export function ServiceSection({ confirmed, onConfirm }) {
-  const support = simplifiedRules.launchSupport;
   return (
     <>
       <h2>Your fixed-price next step.</h2>
@@ -21,17 +20,12 @@ export function ServiceSection({ confirmed, onConfirm }) {
         <p>
           If you choose to proceed, AOC reviews the workflow, apps, data, and requirements, then
           prepares an implementation plan and fixed-price proposal. The estimated fee is 15% of
-          the one-time build estimate; any eligible credit is applied once and confirmed by AOC.
+          the one-time project estimate, included within that total and paid first. If you proceed within 30 days, the eligible payment is credited once against the build.
         </p>
       </div>
       <div className="subtle">
-        <strong>Separate costs and proposed launch help</strong>
-        <p>
-          Make usage and other software or AI-provider costs are separate from the build. The
-          estimate includes a proposed ${support.amount} one-time Launch Support allowance for
-          up to {support.days} days or {support.requests} requests, whichever comes first. This
-          proposal is not finalized; AOC confirms any support terms before purchase.
-        </p>
+        <strong>Separate operating costs</strong>
+        <p>Make usage, other software and AI-provider costs are separate from the one-time project. Optional ongoing management is scoped separately.</p>
       </div>
       <label className={`check ${!confirmed ? 'check--missing-required' : ''}`}>
         <input

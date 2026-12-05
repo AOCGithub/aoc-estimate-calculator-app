@@ -10,6 +10,7 @@ export const sectionTitles = [
 
 export const numericFields = new Set([
   ...globalThis.AOCCommercial.numericIds,
+  'rule_count',
   'people_count',
   'department_count',
   'team_time',

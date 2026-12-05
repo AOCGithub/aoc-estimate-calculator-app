@@ -6,7 +6,7 @@ for (const example of Object.values(categoryExamples)) {
   const bullets = scopeInclusions(example.answers);
   assert.deepEqual(groups.map(group => group.id), ['discovery', 'core', 'complexity', 'preparation', 'handover']);
   for (const group of groups) {
-    assert.equal(group.amount, null, 'Scope groups must not invent prices');
+    assert.equal(group.amount, undefined, 'Scope groups must not invent prices');
     assert.ok(bullets[group.id].length >= 3 && bullets[group.id].length <= 5);
   }
 }

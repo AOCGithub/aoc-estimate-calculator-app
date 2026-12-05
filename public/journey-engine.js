@@ -26,7 +26,7 @@
   }
 
   function complexityBand(input, assumptions) {
-    const values = [number(input.steps_band), number(input.variation_band)];
+    const values = [number(input.steps_band)];
     if (input.solution === 'agent') values.push(number(input.decision_band));
     const present = values.filter(value => value !== null);
     if (present.some(value => !Number.isInteger(value) || value < 1 || value > 4)) return null;
@@ -155,7 +155,7 @@
     if (band === null) errors.push('Complexity answers must be whole numbers from 1 to 4.');
     const level = band === null ? 'moderate' : band === 1 ? 'simple' : band === 2 ? 'moderate' : 'complex';
     const connections = getConnections(input.systems);
-    if (connections === null) pending.push('List the apps that must connect, or explicitly choose that no app connection is needed.');
+    if (connections === null) pending.push('List the apps involved, or explicitly choose None.');
     const connectionCount = connections?.length ?? 0;
 
     const people = number(input.people_count);
@@ -183,36 +183,43 @@
     const componentsComplete = band !== null && connections !== null
       && people !== null && people >= 1 && Number.isInteger(people)
       && departments !== null && departments >= 1 && Number.isInteger(departments);
+    let pricingFactors = null;
     if (componentsComplete) {
-      add(`${level[0].toUpperCase()}${level.slice(1)} workflow core`, rules.core[level]);
-      add(prep === 'clean' ? 'Documentation and data preparation' : 'Documentation and data preparation allowance', prepCost);
-      add('Required app/product connections', connectionCount * rules.extraApp);
-      const rollout = people <= 4 ? rules.rolloutBase
-        : people <= 15 ? rules.rolloutBase + rules.rolloutMedium
-          : rules.rolloutBase + rules.rolloutLarge;
-      add('Workflow-user rollout', rollout);
-      add('Department ownership and handoffs', departments * rules.departmentBase);
-
-      if (input.action_mode === 'automatic') {
-        if (input.consequential === 'yes') {
-          add('Consequential automatic-action controls', rules.control);
-        } else if (input.consequential !== 'no') {
-          add('Human review workflow (assumed)', rules.reviewWorkflow);
-          pending.push('Confirm whether automatic actions affect money, stock, orders, or sensitive records.');
-        }
-      } else if (input.action_mode === 'draft' || input.action_mode === 'approved') {
-        add('Human review workflow', rules.reviewWorkflow);
-      } else {
-        add('Human review workflow (assumed)', rules.reviewWorkflow);
-        assumptions.push('Action behavior was unknown; review-first handling was assumed.');
-      }
-
-      add(
-        'Launch Support (proposed; one-time)',
-        rules.launchSupport.amount,
-        'Proposed — not finalized',
-      );
-      warnings.push(rules.notices.launchSupport);
+      const effort = rules.effort;
+      const appLevel = input.app_work_level;
+      if (appLevel && appLevel !== 'unknown' && !Object.hasOwn(effort.appWork, appLevel)) errors.push('Choose a valid app-work scope.');
+      const effectiveAppLevel = connections.length === 0 ? 'basic'
+        : Object.hasOwn(effort.appWork, appLevel) ? appLevel : 'standard';
+      if (connections.length && (!appLevel || appLevel === 'unknown')) assumptions.push('App-specific work was not confirmed; a $1,000 standard-work allowance was used, independent of app count.');
+      const ruleCount = number(input.rule_count);
+      if (input.rule_count != null && input.rule_count !== '' && (ruleCount === null || !Number.isSafeInteger(ruleCount) || ruleCount < 0)) errors.push('Business-rule count must be a nonnegative safe whole number.');
+      const variation = number(input.variation_band);
+      if (variation !== null && (!Number.isInteger(variation) || variation < 1 || variation > 4)) errors.push('Rule variation must be a whole number from 1 to 4.');
+      const countAllowance = ruleCount === null ? 0 : effort.ruleThresholds.find(item => item.max === null || ruleCount <= item.max).amount;
+      const variationAllowance = effort.ruleVariation[variation] ?? effort.ruleVariation[2];
+      if (variation === null) assumptions.push('Rule variation was unknown; the few-standard-groups allowance was assumed.');
+      const ruleAllowance = Math.max(countAllowance, variationAllowance);
+      const approval = input.approval_depth;
+      if (approval && approval !== 'unknown' && !Object.hasOwn(effort.extraApprovals, approval)) errors.push('Choose a valid approval approach.');
+      const approvalAllowance = effort.extraApprovals[approval] ?? effort.extraApprovals.multiple;
+      if (!approval || approval === 'unknown') assumptions.push('Approval paths were not confirmed; a $500 additional-review allowance was used.');
+      const controlAllowance = input.consequential === 'yes' ? effort.sensitiveControls
+        : input.consequential === 'no' ? 0 : effort.unknownControls;
+      if (!['yes','no'].includes(input.consequential)) assumptions.push('Business impact was not confirmed; a $1,000 safeguards/testing allowance was used.');
+      const rollout = people <= 4 ? 0 : people <= 15 ? effort.rolloutMedium : effort.rolloutLarge;
+      pricingFactors = {
+        core: rules.core[level], appWork: effort.appWork[effectiveAppLevel],
+        ruleWork: ruleAllowance, preparation: prepCost, safeguards: controlAllowance,
+        additionalApprovals: approvalAllowance, rollout,
+        extraTeamHandoffs: Math.max(0, departments - 1) * effort.extraDepartment,
+        appWorkLevel: effectiveAppLevel, statedRuleCount: ruleCount,
+      };
+      // These gross weights preserve the build anchors. Discovery is allocated
+      // from the project total below, never added as a second fee.
+      add('Initial Setup & Core Build', pricingFactors.core);
+      add('Additional Implementation Complexity', pricingFactors.appWork + pricingFactors.ruleWork);
+      add('Documents & Data Preparation', pricingFactors.preparation);
+      add('Approvals, Testing & Team Handover', controlAllowance + approvalAllowance + rollout + pricingFactors.extraTeamHandoffs);
     }
 
     if (input.data_material_conflict
@@ -248,10 +255,23 @@
     const low = build === null ? null : rangeMoney(build * rules.rangeLow);
     const high = build === null ? null : rangeMoney(build * rules.rangeHigh);
     const audit = build === null ? null : roundMoney(build * rules.auditFraction);
+    const grossLines = lines.map(line => ({...line}));
+    if (build !== null) {
+      let allocated = audit;
+      const labels = ['Initial Setup & Core Build', 'Additional Implementation Complexity', 'Documents & Data Preparation', 'Approvals, Testing & Team Handover'];
+      lines.length = 0;
+      lines.push({id:'discovery', label:'Discovery & Implementation Plan', amount:audit});
+      labels.forEach((label, index) => {
+        const gross = grossLines.find(line => line.label === label)?.amount || 0;
+        const amount = index === labels.length - 1 ? roundMoney(build - allocated) : roundMoney(gross * (1 - rules.auditFraction));
+        allocated = roundMoney(allocated + amount);
+        lines.push({id:['core','complexity','preparation','handover'][index], label, amount});
+      });
+    }
     const workload = band === null ? null : monthlyWorkload(input, band, connectionCount, assumptions);
     const roiReady = freed !== null && capacity !== null;
     const buildBlockers = pending.some(item =>
-      /apps that must connect|people in scope|departments in scope|automatic actions affect|information conflict|information restriction|confirm the process scope/i.test(item),
+      /apps involved|people in scope|departments in scope|information conflict|information restriction|confirm the process scope/i.test(item),
     );
     const pendingUnique = [...new Set(pending)];
     const eligible = build !== null && !errors.length && !buildBlockers && roiReady
@@ -260,6 +280,10 @@
 
     return {
       version: rules.version,
+      pricingModel: "five-group-effort-v1",
+      pricingFactors,
+      discoveryIncluded: true,
+      remainingBuild: build === null ? null : roundMoney(build - audit),
       lines,
       known: roundMoney(subtotal),
       build,
@@ -302,13 +326,13 @@
       vendor: null,
       usage: workload,
       makeBudget: workload ? { low: workload.lowBudget, high: workload.highBudget } : null,
-      launchSupport: rules.launchSupport,
+      launchSupport: null,
       commercialReady: eligible && pendingUnique.length === 0,
       commercialNotice: rules.notices.estimate,
       feasibility: pendingUnique.some(item => /information conflict|information restriction/i.test(item))
         ? 'Potential blocker'
-        : pendingUnique.some(item => /apps that must connect/i.test(item))
-          ? 'Needs connection review' : 'Needs verification',
+        : pendingUnique.some(item => /apps involved/i.test(item))
+          ? 'Needs app-work review' : 'Needs verification',
     };
   }
 

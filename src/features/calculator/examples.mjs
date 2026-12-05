@@ -2,6 +2,7 @@
 // These are sample inputs, not customer facts, approved quotes or guaranteed savings.
 const sharedAnswers = {
   people_count: 2, department_count: 1, steps_band: 2, variation_band: 2,
+  app_work_level: 'standard', approval_depth: 'simple', consequential: 'no',
   solution: 'workflow', action_mode: 'draft', workspace_context: 'google_workspace',
   documentation_readiness: 'Partial documentation', data_information_location: 'Several places',
   data_preparation_level: 'partial', data_preparation_owner: 'Shared',
@@ -10,10 +11,14 @@ const sharedAnswers = {
 export const categoryExamples = {
   area0: {
     label: 'finance & billing',
-    description: `We prepare around 80 invoices each month for business customers. Two people collect time from Hubstaff Time, apply rates from Google Sheets, prepare a short work summary and create invoice drafts in Wave. Most clients use standard rates, but a few have discounts or monthly budget caps. A manager reviews every draft before anything is sent. This takes 40 combined staff hours per month at an average cost of $30 per hour.
+    description: `Illustrative calibration based on AOC's invoice and work-summary process. We want to collect tracked work from Hubstaff Time, apply the billing rules maintained in Google Sheets, prepare client work summaries and create invoice drafts in Wave.
 
-Some instructions are in Google Docs, but several exceptions are only known by our billing staff. We use Google Workspace and personal ChatGPT accounts. We want to start by preparing the summaries and invoice drafts, with no automatic sending, refunds or payments.`,
-    answers: { ...sharedAnswers, systems: 'Hubstaff Time, Google Sheets, Wave', ai_account_context: 'chatgpt_personal', cadence: 'monthly', team_time: 40, blended_hourly_cost: 30, invoice_volume: 80, customer_type: 'Businesses (B2B)', invoice_cadence: 'Monthly', amount_basis: 'Time/usage', billing_adjustments: 'Discounts, Budget caps/overages', pre_send_review: 'Person approves every invoice' },
+The process has about 150 business rules covering client-specific rates, discounts, budgets, exceptions and checks. It coordinates related records and calculations across these applications. An incorrect invoice or summary could affect client billing, so a person must review every draft. The system must not send invoices, collect payments or issue refunds automatically.
+
+For this sample, assume two people in one billing team, around 80 invoices per month, and instructions that exist but need review and organizing. Source material is in Google Drive and Google Sheets. The team will help confirm and prepare it. We use Google Workspace and personal ChatGPT accounts. Current work takes around 40 combined staff hours per month. The $30 internal hourly cost is a sample ROI input, not a build-price driver.
+
+We want to start with the full invoice and work-summary workflow, including its client-specific rules and financial checks. The team size, invoice volume, source readiness and hourly cost are illustrative calibration assumptions, not an audited account of AOC's live billing automation.`,
+    answers: { ...sharedAnswers, steps_band: 3, variation_band: 4, rule_count: 150, app_work_level: 'advanced', consequential: 'yes', systems: 'Hubstaff Time, Google Sheets, Wave', ai_account_context: 'chatgpt_personal', cadence: 'monthly', team_time: 40, blended_hourly_cost: 30, invoice_volume: 80, customer_type: 'Businesses (B2B)', invoice_cadence: 'Monthly', amount_basis: 'Time/usage', billing_adjustments: 'Discounts, Budget caps/overages', pre_send_review: 'Person approves every invoice' },
   },
   area1: {
     label: 'orders, inventory & fulfillment',

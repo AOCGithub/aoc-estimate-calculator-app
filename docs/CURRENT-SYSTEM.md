@@ -1,8 +1,8 @@
 # Current system
 
 Status: authoritative
-Reviewed: 4 December 2026
-Rules version: `agents-automations-2026-12-04-v8`
+Reviewed: 5 December 2026
+Rules version: `agents-automations-2026-12-05-v9`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -48,7 +48,7 @@ Execution scope: revise the existing stylesheet and React components; no new ser
 
 ## Supported business areas
 
-The required-apps field supports searchable multiple selections, removable app tags and custom names. Existing comma-separated saved answers remain compatible. This replaces the single-value browser suggestion list (owner approved 4 December 2026). Connection pricing and validation rules are unchanged.
+The required-apps field supports searchable multiple selections, removable app tags and custom names. Existing comma-separated saved answers remain compatible. This replaces the single-value browser suggestion list (owner approved 4 December 2026). App count does not determine build pricing; app-specific work is assessed separately.
 
 Active:
 
@@ -63,18 +63,41 @@ Coming soon: one disabled **AI Commerce™** card. This replaces the five separa
 
 ## Current commercial behavior
 
-- Core bands: Simple `$1,500`, Moderate `$3,500`, Complex `$6,000`.
-- Data preparation: Clean `$0`; existing/partial `$1,000`; limited/unknown `$2,000`.
-- Additional connected apps: `$500` each; no apps are included by default.
-- Review workflow: `$500`; control requirement: `$1,500`.
-- Rollout and department amounts use the current versioned rules.
-- Estimate range: 80%–125%, rounded to `$100`.
-- The paid discovery fee is 15% of the complete one-time project estimate.
-- Launch Support is a proposed `$500` mockup item, not an approved fee or finalized service.
-- Future operating costs are excluded from ROI unless explicitly supplied by the client.
-- Make credit and budget figures are planning estimates, not Make tariffs; external AI-provider charges are separate.
+Owner authorized a provisional pricing calibration on 5 December 2026, keeping
+existing price ballparks and using the invoice/work-summary build (about 150 rules,
+multiple applications, financial sensitivity, 40 hours/month) as an approximately
+$15,000 reference. This is an owner-test model, not a validated market tariff.
 
-The application must leave unknown or unapproved prices unavailable. It must not revive older monthly-build packages, fixed audit examples or superseded advertising logic.
+- Core bands remain $1,500 / $3,500 / $6,000, based on stages and agent decision scope. Rule variation is separate so it does not also elevate the core.
+- App-specific work: basic $0 beyond core; standard $1,000; coordinated records/calculations/exceptions $3,000; custom development/multiple entities $5,000. App names and counts do not multiply build price.
+- Business-rule count: 0–10 $0; 11–30 $500; 31–100 $1,500; 101+ $2,500. Rule variation has parallel $0/$500/$1,500/$2,500 allowances. Use the greater allowance once, not both. Technical steps are not individual business rules.
+- Preparation retains clean $0, existing/partial $1,000, limited/unknown $2,000, with the existing readiness consistency checks. Preparation-owner answers identify scope; they do not invent a discount.
+- Sensitive outputs require $2,000 of safeguards/testing even for draft/review-first work. Unknown impact uses a disclosed $1,000 allowance.
+- One simple approval, up to four people, one team, basic testing and standard handover are in core. Additional approval paths $500, complex approval paths $1,500; 5–15 people add $500 and larger groups $1,500; each additional team adds $500.
+- Unknown app effort uses a disclosed $1,000 standard allowance; unknown approval paths use $500. Missing is not silently treated as free.
+- Flat $500/app and proposed Launch Support charges are removed.
+- Estimate range remains 80%–125%, rounded to $100.
+- The five client-facing amounts sum to the one-time project total. Discovery is a 15% allocation of this total; the four build-stage allocations are 85% of their gross effort weights. This is presentation allocation, not a second discovery fee. If proceeding within 30 days, discovery is credited once; the remaining payment is 85% of the total. Final quote and credit eligibility remain subject to the agreed terms.
+- Hours and internal wages affect the existing illustrative ROI only, never build pricing. The broader ROI redesign is outside this release. Future operating costs are excluded from baseline ROI and Make usage remains a separate planning estimate.
+
+Calibration fixture: complex stages $6,000 + advanced app work $3,000 + 150 rules
+$2,500 + partial source preparation $1,000 + financial safeguards $2,000 = $14,500.
+Discovery $2,175; remaining build $12,325. The finance example carries this fixture
+and explicitly labels assumed team size, workload, preparation readiness and staff
+cost as sample inputs. It is not a verified description of the live billing system.
+No billing automation is read, changed, run or deployed as part of this work.
+
+The shared engine produces browser, server, saved-snapshot and estimate-PDF values.
+Older immutable records retain their original rules and amounts. Context fields
+(workspace, AI account, source location, cadence) inform setup, feasibility or usage;
+they are not independent fees. No fee is invented for every question.
+
+Execution checkpoint: change existing rules, contract, shared engine, form and result;
+no new services/database. Owner: Steve for pricing, Codex for implementation.
+Budget: under two hours, no added service cost. Acceptance: all six examples finish,
+server/browser parity, threshold and unknown handling, no flat app or support charge,
+five lines sum to total, discovery counted once, billing fixture near $15k, Vercel
+Ready on the live domain. No real payment, email or billing-system action is in scope.
 
 ## Payment and email status
 
@@ -108,15 +131,16 @@ The Vercel project is linked to `AOCGithub/aoc-estimate-calculator-app`; the das
 
 Generated rule files must not be edited as independent sources.
 
-## Expandable scope breakdown (5 December 2026)
+## Expandable scope breakdown
 
-The live result explains five approved scope groups with visible summaries and
-collapsed inclusion bullets. All six business categories use the same component;
-readiness, rule variation, approval behavior, consequential actions and team
-handoffs tailor the details. These are scope explanations, not new monetary lines.
-The existing price calculation remains labeled separately and unchanged, including
-the legacy $500/app and proposed Launch Support components. The five-group pricing
-engine has not been finalized. Context answers do not automatically add charges.
-Replacement effort allowances and base inclusions must be calibrated before changing
-browser/server totals, saved snapshots or PDF pricing. Discovery is described as
-paid first and credited once for an eligible build within 30 days.
+All six categories share five priced groups with visible summaries and collapsed
+inclusions. Readiness, rule variation, review behavior, business impact and team
+handoffs tailor the wording. Prices come only from the shared engine, never from
+scope-description text or an AI-generated dollar amount. Required scope inputs are
+visible; the free form does not restore the detailed discovery question bank.
+
+Complexity review T5: the local six-example component walkthrough caught an obsolete
+Launch Support card reading the retired configuration on the final step. Existing
+live code was untouched. Decision: simplify within the owner-approved removal,
+remove the card and rerun the six journeys; no new components or controls. Calculation,
+server/API and PDF checks were already passing.

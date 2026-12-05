@@ -21,7 +21,7 @@ export function describeEstimate(result, answers) {
   else if (result.net != null && result.net <= 0) payback = 'No payback under these assumptions';
 
   const paybackNote = result.net != null
-    ? 'Payback and first-year illustrations use the build estimate only; they exclude the separate paid-service fee and any conditional credit.'
+    ? result.discoveryIncluded ? 'Payback and first-year illustrations use the project total with discovery counted once; future operating costs are excluded.' : 'Payback and first-year illustrations use the build estimate only; they exclude the separate paid-service fee and any conditional credit.'
     : '';
   return { support, ongoing, optionalValueInputsMissing, roiNote, payback, paybackNote };
 }

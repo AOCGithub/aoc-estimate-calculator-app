@@ -136,6 +136,7 @@ export function InputField({
   onChange,
   list,
   min,
+  step,
   suggestions,
 }) {
   if (suggestions) return <AppSelectionField {...{ id, label, help, value, filled, required, onChange, suggestions }} />;
@@ -148,7 +149,7 @@ export function InputField({
         id={`f_${id}`}
         type={type}
         min={type === 'number' ? (min ?? '0') : undefined}
-        step={type === 'number' ? 'any' : undefined}
+        step={type === 'number' ? (step ?? 'any') : undefined}
         value={displayValue}
         list={list}
         required={required}

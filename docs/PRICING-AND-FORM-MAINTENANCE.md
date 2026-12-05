@@ -1,7 +1,7 @@
 # Pricing and form maintenance
 
 Status: operational
-Reviewed: 2 December 2026
+Reviewed: 5 December 2026
 
 Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. The latest approved source wins; old snapshots and tests are regression evidence only.
 
@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-04-v8`
+- Implemented version: `agents-automations-2026-12-05-v9`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -47,14 +47,36 @@ Run `npm run test:ui` for form/layout changes and `npm run test:g2` for payment/
 
 Check these behaviors manually:
 
-- Only the six current areas calculate; Paid Advertising and the other five listed items remain Coming Soon.
+- Only the six active business categories calculate; one AI Commerce™ Coming Soon card is disabled.
 - Selected process steps are valid for the chosen active area.
 - Required inputs, cleared answers and manual corrections behave correctly.
 - The server and browser report the same rules version.
-- The paid discovery amount is exactly 15% of the complete one-time estimate.
+- Discovery is exactly 15% of the complete total, included once; five lines sum to that total and the eligible remaining build is 85%.
 - Unknown or proposed amounts are not presented as approved.
 - All supported categories expose the same discovery/payment path when configured.
 
 ## Publish
 
-Push the tested commit to `main`, create the explicit Vercel Production deployment described in [Vercel deployment](VERCEL-DEPLOYMENT.md), wait for **Ready**, then check the public rules version and one representative active-category journey. Record the single release result in [Production test results](PRODUCTION-TEST-RESULTS.md).
+Push the tested commit to `main` for the existing Git-triggered Vercel Production deployment, wait for **Ready**, then check the public rules version and one representative active-category journey. Record the single release result in [Production test results](PRODUCTION-TEST-RESULTS.md).
+
+## V9 field-to-price mapping
+
+| Input | Effect |
+| --- | --- |
+| stages / AI decision band | Core anchor |
+| app_work_level | Actual app-work allowance, never app count |
+| rule_count / variation_band | Greater of count or variation allowance, counted once |
+| documentation_readiness / data_preparation_level | One preparation allowance with consistency check |
+| consequential | Sensitive-output safeguards, including drafts |
+| approval_depth | Additional approval paths beyond one simple review |
+| people_count / department_count | Additional rollout/handoffs beyond base inclusions |
+| apps / workspace / AI account / source location / preparation owner | Scope, access, readiness and feasibility context; no individual charge |
+| monthly workload / cadence | Usage planning |
+| team hours / wage / confirmed eliminated costs | ROI only |
+
+`pricingInputs` in canonical rules defines the new choices used by the contract
+and form. AI can propose a supported effort category with evidence; manual answers
+stay editable. Missing effort gets a disclosed allowance, never a hidden zero.
+`pricingFactors` preserves gross effort weights in saved results; `lines` contains
+five discovery-inclusive allocated amounts for the final page and estimate PDF.
+Historical saved records must never be recalculated under a newer rule version.

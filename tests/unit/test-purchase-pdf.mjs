@@ -48,7 +48,11 @@ for(const section of sections){
  lastSection=position;
 }
 assert.match(text,/Scope classification Complex/);
-assert.match(text,/Proposed Launch Support Proposed one-time item; terms not finalized/);
+assert.doesNotMatch(text,/Proposed Launch Support/);
+assert.match(text,/The five groups add to the project total/);
+assert.ok(text.includes(money(result.remainingBuild)));
+const historicalSupport=structuredClone(original);historicalSupport.snapshot.result.launchSupport={status:'proposed'};
+assert.match((await inspect(historicalSupport)).text,/Proposed Launch Support Proposed one-time item; terms not finalized/);
 assert.doesNotMatch(text,/Recurring cash savings \$0 \/ month/);
 assert.ok(pages>=2&&pages<=8,'The full saved answer appendix has a bounded page count');
 await writeFile('artifacts/g2/payment-estimate-template.pdf',Buffer.from(doc.output('arraybuffer')));

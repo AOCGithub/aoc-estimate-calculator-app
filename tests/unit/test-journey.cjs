@@ -31,10 +31,10 @@ const result = Engine.calculate(base);
 
 assert.deepEqual(Pricing.simplified.activeAreaIds, ['area2', 'area0', 'area1', 'area3', 'area4', 'area5']);
 assert.equal(Bank.areas.length, 12, 'historical banks remain available for references and tests');
-assert.equal(result.build, 6250);
-assert.equal(result.low, 5000);
-assert.equal(result.high, 7800);
-assert.equal(result.audit, 937.5);
+assert.equal(result.build, 8000);
+assert.equal(result.low, 6400);
+assert.equal(result.high, 10000);
+assert.equal(result.audit, 1200);
 assert.equal(result.auditRate, 0.15);
 assert.equal(result.buildQuoted, false);
 assert.equal(result.credit.status, 'conditional');
@@ -43,16 +43,17 @@ assert.equal(result.credit.potentialAmount, result.audit);
 assert.equal(result.monthly, 0, 'the retired monthly service price is not calculated');
 assert.equal(result.monthlyParts.length, 0);
 assert.equal(result.commercialReady, true);
-assert.equal(line(result, 'Department ownership and handoffs').amount, 1000, 'the $500 department rate starts with the first department');
-assert.equal(line(result, 'Human review workflow').amount, 500);
-assert.equal(line(result, 'Launch Support (proposed; one-time)').amount, 500);
-assert.equal(line(result, 'Launch Support (proposed; one-time)').status, 'Proposed — not finalized');
+assert.equal(result.pricingFactors.extraTeamHandoffs, 500, 'first team is included');
+assert.equal(result.pricingFactors.safeguards, 2000, 'sensitive approved outputs need testing too');
+assert.equal(result.launchSupport, null);
+assert.equal(result.lines.length, 5);
+assert.equal(result.lines.reduce((sum, item) => sum + item.amount, 0), result.build);
 assert.equal(result.freed, 32);
 assert.equal(result.retained, 8);
 assert.equal(result.capacity, 1600);
 assert.equal(result.cash, null, 'unconfirmed savings are not displayed as confirmed $0 savings');
 assert.equal(result.baselineMonthlyBenefit, 1600);
-assert.equal(result.payback, 6250 / 1600);
+assert.equal(result.payback, 8000 / 1600);
 assert.equal(result.usage.monthlyItems, 100, 'unknown workload uses the disclosed planning assumption');
 assert.equal(result.usage.scheduledChecks, 30);
 assert.ok(result.makeBudget.low >= 20);
@@ -66,12 +67,12 @@ for (const areaId of Pricing.simplified.activeAreaIds) {
 }
 
 const noApps = Engine.calculate({ ...base, systems: 'None' });
-assert.equal(noApps.build, result.build - 500);
+assert.equal(noApps.build, result.build - 1000);
 const unknownApps = Engine.calculate({ ...base, systems: 'Not sure' });
 assert.equal(unknownApps.build, null);
-assert.ok(unknownApps.pending.some(item => /apps that must connect/i.test(item)));
+assert.ok(unknownApps.pending.some(item => /apps involved/i.test(item)));
 const multipleApps = Engine.calculate({ ...base, systems: ['Wave', 'Stripe'] });
-assert.equal(multipleApps.build, result.build + 500);
+assert.equal(multipleApps.build, result.build);
 
 const existingPrep = Engine.calculate({ ...base, data_preparation_level: 'existing' });
 const limitedPrep = Engine.calculate({ ...base, data_preparation_level: 'limited' });
@@ -110,17 +111,15 @@ assert.ok(Engine.calculate({
 }).errors.some(item => /cannot exceed current cost/i.test(item)));
 
 const autoConsequential = Engine.calculate({ ...base, action_mode: 'automatic', consequential: 'yes' });
-assert.equal(line(autoConsequential, 'Consequential automatic-action controls').amount, 1500);
-assert.equal(line(autoConsequential, 'Human review workflow'), undefined, 'control allowance does not stack with the review fee');
+assert.equal(autoConsequential.pricingFactors.safeguards, 2000);
 const autoNonConsequential = Engine.calculate({ ...base, action_mode: 'automatic', consequential: 'no' });
-assert.equal(line(autoNonConsequential, 'Consequential automatic-action controls'), undefined);
-assert.equal(line(autoNonConsequential, 'Human review workflow'), undefined);
+assert.equal(autoNonConsequential.pricingFactors.safeguards, 0);
 const autoUnknown = Engine.calculate({ ...base, action_mode: 'automatic', consequential: null });
-assert.equal(line(autoUnknown, 'Human review workflow (assumed)').amount, 500);
-assert.ok(autoUnknown.pending.some(item => /automatic actions affect/i.test(item)));
+assert.equal(autoUnknown.pricingFactors.safeguards, 1000);
+assert.ok(autoUnknown.assumptions.some(item => /Business impact was not confirmed/i.test(item)));
 
 const assumedComplexity = Engine.calculate({ ...base, steps_band: null, variation_band: 4 });
-assert.equal(assumedComplexity.level, 'complex', 'retain higher known complexity when another answer is missing');
+assert.equal(assumedComplexity.level, 'moderate', 'rule variation no longer duplicates the core stage allowance');
 assert.ok(assumedComplexity.assumptions.some(item => /higher known answers were retained/i.test(item)));
 const hourly = Engine.calculate({ ...base, cadence: 'hourly' });
 assert.equal(hourly.usage.scheduledChecks, Pricing.simplified.usage.hourlyChecks);
@@ -145,12 +144,12 @@ const usageBase = {
   blended_hourly_cost: 30,
 };
 const simplifiedRegressions = [
-  ['area2', 'reply_volume', 500, 3, 5, 2, false, 7750, 1162.5, 21100, 57100, 35, 175],
-  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 7750, 1162.5, 2500, 6600, 20, 30],
-  ['area1', 'order_volume', 600, 3, 5, 2, false, 7750, 1162.5, 25300, 68500, 40, 210],
-  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 7750, 1162.5, 5100, 13800, 20, 45],
-  ['area4', 'hr_013', 8, 2, 2, 2, false, 7250, 1087.5, 300, 700, 20, 30],
-  ['area5', 'admin_013', 120, 5, 4, 1, true, 6750, 1012.5, 6000, 13100, 20, 40],
+  ['area2', 'reply_volume', 500, 3, 5, 2, false, 7500, 1125, 21100, 57100, 35, 175],
+  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 7500, 1125, 2500, 6600, 20, 30],
+  ['area1', 'order_volume', 600, 3, 5, 2, false, 7500, 1125, 25300, 68500, 40, 210],
+  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 7500, 1125, 5100, 13800, 20, 45],
+  ['area4', 'hr_013', 8, 2, 2, 2, false, 7500, 1125, 300, 700, 20, 30],
+  ['area5', 'admin_013', 120, 5, 4, 1, true, 5000, 750, 6000, 13100, 20, 40],
 ];
 for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
   build, audit, lowCredits, highCredits, lowBudget, highBudget] of simplifiedRegressions) {
@@ -164,8 +163,8 @@ for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
     [volumeId]: volume,
     ...(documentHeavy ? { data_material_format: 'Some PDFs require extraction' } : {}),
   });
-  assert.equal(calculated.build, build, `${areaId} build matches the simplified test sheet`);
-  assert.equal(calculated.audit, audit, `${areaId} paid-discovery fee matches the simplified test sheet`);
+  assert.equal(calculated.build, build, `${areaId} build matches the v9 calibration fixture`);
+  assert.equal(calculated.audit, audit, `${areaId} paid-discovery fee matches the v9 calibration fixture`);
   assert.deepEqual(
     [calculated.usage.lowCredits, calculated.usage.highCredits,
       calculated.makeBudget.low, calculated.makeBudget.high],

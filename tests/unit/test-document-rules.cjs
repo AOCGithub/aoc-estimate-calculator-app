@@ -29,8 +29,8 @@ assert.equal(Pricing.simplified.prep.existing, 1000);
 assert.equal(Pricing.simplified.prep.partial, 1000);
 assert.equal(Pricing.simplified.prep.limited, 2000);
 assert.equal(Pricing.simplified.prep.unknown, 2000);
-assert.equal(baseline.build, 5250);
-assert.ok(!baseline.lines.some(line => /preparation/i.test(line.label)), 'clean readiness adds no preparation charge');
+assert.equal(baseline.build, 5500);
+assert.equal(baseline.lines.find(line => line.id === 'preparation').amount, 0, 'clean readiness is included');
 
 for (const level of ['existing', 'partial', 'limited', 'unknown']) {
   const result = Engine.calculate({ ...base, data_preparation_level: level });

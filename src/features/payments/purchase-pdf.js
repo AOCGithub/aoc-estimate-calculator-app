@@ -99,13 +99,13 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
   }
   if(result.lines?.length){
     section('Planning estimate breakdown');
-    paragraph('Here’s how the calculator estimated the cost of the build. Any quote you entered is listed above.');
+    paragraph(result.discoveryIncluded ? 'The five groups add to the project total. Discovery is included, paid first and credited once for an eligible build within 30 days. Remaining implementation: '+money(result.remainingBuild)+'.' : 'Here’s how the calculator estimated the cost of the build. Any quote you entered is listed above.');
     table(result.lines.filter(row=>row.amount!=null).map(row=>[row.label,money(row.amount)]),{head:['Item','Amount (USD)'],labelWidth:133});
   }
 
   section('Ongoing costs and potential value');
   table([
-    ['Proposed Launch Support',display.support],
+    ...(result.launchSupport ? [['Proposed Launch Support',display.support]] : []),
     ['Future operating costs',display.ongoing],
     ...(result.capacity!=null?[['Value of team time freed',money(result.capacity)+' / month']]:[]),
     ...(result.cash!=null?[['Recurring cash savings',money(result.cash)+' / month']]:[]),

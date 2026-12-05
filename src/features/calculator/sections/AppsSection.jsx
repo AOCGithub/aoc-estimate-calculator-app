@@ -1,14 +1,14 @@
-import { estimatorBank } from '../../../lib/domain.js';
+import { estimatorBank, simplifiedRules } from '../../../lib/domain.js';
 
 export function AppsSection({ answers, fields }) {
   return (
     <>
       <h2>Your apps and account context.</h2>
       <p>
-        List only the apps or products this process needs to connect to. Mentioning an app or
-        account does not by itself make it a priced connection.
+        List the apps involved and the work they need to do. App count and product names do not set the build fee.
       </p>
-      {fields.input('systems', 'Which apps or products must connect?', 'Type to search and select each app. For an unlisted app, type its name and press Enter. Add as many as needed. Enter “None” if no connection is needed, or “Not sure” if this needs review.', 'text', { suggestions: estimatorBank.appNames })}
+      {fields.input('systems', 'Which apps or products are involved?', 'Type to search and select each app. For an unlisted app, type its name and press Enter. Add as many as needed. Enter “None” if no apps are needed, or “Not sure” if this needs review.', 'text', { suggestions: estimatorBank.appNames })}
+      {simplifiedRules.pricingInputs.filter(field => field.id === 'app_work_level').map(field => <div key={field.id}>{fields.select(field.id, field.question, field.options, 'Choose the closest description of the actual work. One ERP lookup can be basic; coordinated calculations and updates can require more work.')}</div>)}
       {fields.select('workspace_context', 'Which business workspace/account do you use?', [
         ['google_workspace', 'Google Workspace'],
         ['microsoft_365', 'Microsoft 365'],

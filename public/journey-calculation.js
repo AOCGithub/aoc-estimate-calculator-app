@@ -4,9 +4,10 @@ const Price=typeof module==='object'?require('./approved-pricing.js'):root.AOCPr
 const Contract=typeof module==='object'?require('./journey-contract.js'):root.AOCJourneyContract;
 const Engine=typeof module==='object'?require('./journey-engine.js'):root.AOCJourneyEngine;
 const Commercial=typeof module==='object'?require('./commercial.js'):root.AOCCommercial;
-const numericIds=new Set([...Commercial.numericIds,'steps_band','variation_band','decision_band','people_count','department_count','incremental_software_cost','provider_removed_amount','software_removed_amount','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost']);
-const integerIds=new Set(['steps_band','variation_band','decision_band','people_count','department_count','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles']);
+const numericIds=new Set([...Commercial.numericIds,'rule_count','steps_band','variation_band','decision_band','people_count','department_count','incremental_software_cost','provider_removed_amount','software_removed_amount','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost']);
+const integerIds=new Set(['rule_count','steps_band','variation_band','decision_band','people_count','department_count','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles']);
 const strictChoices={
+ ...Object.fromEntries((Price.simplified.pricingInputs||[]).filter(field=>Array.isArray(field.options)).map(field=>[field.id,field.options.map(option=>option[0])])),
  solution:['workflow','agent'],action_mode:['draft','approved','automatic'],consequential:['yes','no'],handover:['one','group','multiple'], cadence:['monthly','weekly','daily','hourly','realtime'],
  workspace_context:['google_workspace','microsoft_365','other','none','unknown'],
  ai_account_context:['chatgpt_personal','chatgpt_business','claude_personal','claude_team','gemini','other','none','unknown'],

@@ -1,5 +1,4 @@
-// Approved presentation groups. Monetary calibration is intentionally not inferred
-// from legacy app counts or from AI-generated descriptions.
+// Approved presentation groups. Monetary results come from the shared versioned engine, never from these descriptions.
 export function buildScopeGroups(answers = {}) {
   const value = (key) => answers[key] === undefined || answers[key] === null || answers[key] === ''
     ? 'Not yet provided' : String(answers[key]);
@@ -23,7 +22,7 @@ export function buildScopeGroups(answers = {}) {
     {
       id: 'core', title: 'Initial Setup & Core Build',
       summary: 'Routine onboarding, access coordination, environment setup and the main process build.',
-      included: 'Includes standard app configuration, basic testing, documentation, a simple review step and standard handover. Exact base allowances are confirmed during discovery.',
+      included: 'Includes standard app configuration, basic testing, documentation, a simple review step and standard handover. The agreed scope and any additional work are confirmed during discovery.',
       factors: [factor('Main process stages', 'steps_band'), factor('Run frequency', 'cadence')],
     },
     {
@@ -44,7 +43,7 @@ export function buildScopeGroups(answers = {}) {
       included: 'Basic testing, a simple review step and standard handover are already included in the core build. Additional safeguards are scoped by the actual work, not a charge for every user or department.',
       factors: [factor('Action and review approach', 'action_mode'), ...(answers.action_mode === 'automatic' ? [factor('Consequential actions', 'consequential')] : []), factor('People involved', 'people_count'), factor('Teams involved', 'department_count')],
     },
-  ].map(group => ({ ...group, amount: null, pricingStatus: 'pending-calibration' }));
+  ];
 }
 
 export function scopeInclusions(answers = {}) {

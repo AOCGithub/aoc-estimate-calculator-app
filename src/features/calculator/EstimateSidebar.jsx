@@ -67,18 +67,18 @@ function Result({ state, area }) {
     {state.dirty && <p className="result-stale">Answers changed. Recalculate to update this estimate.</p>}
     <div className="result-hero">
       <h3>{state.analysis?.title || `${area.label} process`}</h3>
-      <div className="metric-title">Preliminary one-time build range</div>
+      <div className="metric-title">Preliminary one-time project range</div>
       <div className="money">{buildRange}</div>
       <p>{state.analysis?.summary || 'A fixed-price planning estimate based on the scope and assumptions below.'} The final scope and price are confirmed by AOC.</p>
     </div>
     <dl className="result-cost-summary">
       <div>
-        <dt>Discovery & Implementation Plan fee <small>15% of estimate</small></dt>
+        <dt>Discovery & Implementation Plan <small>15% included in the total; paid first</small></dt>
         <dd>{result.audit === null ? 'Needs build estimate' : money(result.audit)}</dd>
       </div>
       <div>
-        <dt>Potential fee credit <small>conditional; applied once</small></dt>
-        <dd>{result.credit.potentialAmount === null ? 'Not calculated' : money(result.credit.potentialAmount)}</dd>
+        <dt>Remaining build after eligible credit <small>if proceeding within 30 days</small></dt>
+        <dd>{result.remainingBuild === null ? 'Not calculated' : money(result.remainingBuild)}</dd>
       </div>
     </dl>
     {roiAvailable && <div className="result-highlights">
@@ -90,7 +90,7 @@ function Result({ state, area }) {
       <div className="result-highlight">
         <span>Illustrative payback</span>
         <strong>{result.payback === null ? 'Not estimated' : `${result.payback.toFixed(1)} months`}</strong>
-        <small>Uses the build midpoint and baseline monthly value; excludes the separate paid-plan fee and any conditional credit.</small>
+        <small>Uses the build midpoint and baseline monthly value; includes the discovery allocation once; future operating costs are excluded.</small>
       </div>
     </div>}
     {attention.length > 0 && <section className="result-incomplete" aria-labelledby="result-next-steps">
@@ -99,16 +99,10 @@ function Result({ state, area }) {
       {result.pending.length > 0 && <ul>{result.pending.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>}
 
-    <ScopeBreakdown answers={state.answers} />
+    <ScopeBreakdown answers={state.answers} result={result} />
 
-    <ResultGroup title="Current price calculation" icon="finance">
-      <p>The figures below use the current pricing rules. The five scope groups above explain the work; their replacement pricing is still being finalized. Some answers describe requirements without adding a fee. The range is for planning and is not a quote.</p>
-      {result.lines.map(line => (
-        <div className="line" key={line.label}>
-          <span>{line.label}{line.status && <small> — {line.status}</small>}</span>
-          <strong>{money(line.amount)}</strong>
-        </div>
-      ))}
+    <ResultGroup title="Estimate assumptions and total" icon="finance">
+      <p>Effort allowances are provisional and being calibrated. Apps are priced by the work required, not by a fee for each app. Basic setup, simple review and standard handover are included. Discovery is allocated within the total, not added on top.</p>
       <Metric
         title={result.build === null ? 'Known subtotal so far' : 'Estimated build midpoint'}
         value={money(result.known)}
@@ -132,8 +126,8 @@ function Result({ state, area }) {
           ? 'Unknown or unconfirmed provider and software savings are not counted.'
           : 'Only explicitly confirmed costs that will be eliminated are counted.'}
       />
-      {result.yearNet !== null && <Metric title="Illustrative first-year net value" value={money(result.yearNet)} note="Uses the build estimate only; excludes the separate paid-plan fee and any conditional credit." />}
-      {result.yearRoi !== null && <Metric title="Illustrative first-year return" value={`${result.yearRoi.toFixed(1)}%`} note="Uses the build estimate only; excludes the separate paid-plan fee and any conditional credit." />}
+      {result.yearNet !== null && <Metric title="Illustrative first-year net value" value={money(result.yearNet)} note="Uses the project total, including discovery once; future operating costs are excluded." />}
+      {result.yearRoi !== null && <Metric title="Illustrative first-year return" value={`${result.yearRoi.toFixed(1)}%`} note="Uses the project total, including discovery once; future operating costs are excluded." />}
       <p>The baseline excludes future operating costs and any unconfirmed savings. Actual outcomes depend on validated workflow and workload.</p>
     </ResultGroup>
 
@@ -147,7 +141,7 @@ function Result({ state, area }) {
       <p><strong>{simplifiedRules.freeServiceName}</strong> is a planning estimate, not a feasibility check or final quote.</p>
       <p>If you proceed, the <strong>{simplifiedRules.paidServiceName}</strong> checks the workflow, apps, data, and requirements and prepares an implementation plan and fixed-price proposal. AOC confirms whether any fee credit applies.</p>
       <p>{simplifiedRules.notices.estimate}</p>
-      <p>{simplifiedRules.notices.launchSupport}</p>
+
     </ResultGroup>
   </>;
 }

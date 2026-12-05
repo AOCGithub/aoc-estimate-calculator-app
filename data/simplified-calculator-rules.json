@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-04-v8",
+  "version": "agents-automations-2026-12-05-v9",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -13,7 +13,7 @@
   "comingSoonAreas": [
     {
       "id": "ai_commerce",
-      "label": "AI Commerce™"
+      "label": "AI Commerce\u2122"
     }
   ],
   "core": {
@@ -27,21 +27,6 @@
     "partial": 1000,
     "limited": 2000,
     "unknown": 2000
-  },
-  "includedApps": 0,
-  "extraApp": 500,
-  "rolloutBase": 250,
-  "rolloutMedium": 500,
-  "rolloutLarge": 1500,
-  "departmentBase": 500,
-  "reviewWorkflow": 500,
-  "control": 1500,
-  "launchSupport": {
-    "amount": 500,
-    "status": "proposed",
-    "days": 30,
-    "requests": 5,
-    "followupsPerRequest": 2
   },
   "auditFraction": 0.15,
   "auditCreditDays": 30,
@@ -87,8 +72,104 @@
     "rounding": 5
   },
   "notices": {
-    "estimate": "Planning estimate only. Amounts and scope are provisional until confirmed during paid discovery and implementation planning.",
-    "usage": "Make credits and budget are planning estimates, not a Make tariff. Region, plan, billing and actual workload affect costs. External AI-provider charges are not included.",
-    "launchSupport": "Launch Support is a proposed mockup item, not an approved fee or finalized service."
-  }
+    "estimate": "Planning estimate using provisional effort allowances, calibrated for owner testing. Scope, feasibility and final fixed price are confirmed during paid discovery.",
+    "usage": "Make credits and budget are planning estimates, not a Make tariff. Region, plan, billing and actual workload affect costs. External AI-provider charges are not included."
+  },
+  "effort": {
+    "appWork": {
+      "basic": 0,
+      "standard": 1000,
+      "advanced": 3000,
+      "custom": 5000
+    },
+    "ruleThresholds": [
+      {
+        "max": 10,
+        "amount": 0
+      },
+      {
+        "max": 30,
+        "amount": 500
+      },
+      {
+        "max": 100,
+        "amount": 1500
+      },
+      {
+        "max": null,
+        "amount": 2500
+      }
+    ],
+    "ruleVariation": {
+      "1": 0,
+      "2": 500,
+      "3": 1500,
+      "4": 2500
+    },
+    "sensitiveControls": 2000,
+    "unknownControls": 1000,
+    "extraApprovals": {
+      "simple": 0,
+      "multiple": 500,
+      "complex": 1500
+    },
+    "rolloutMedium": 500,
+    "rolloutLarge": 1500,
+    "extraDepartment": 500
+  },
+  "pricingInputs": [
+    {
+      "id": "app_work_level",
+      "question": "What does the process need to do across your apps?",
+      "options": [
+        [
+          "basic",
+          "A simple lookup or straightforward update"
+        ],
+        [
+          "standard",
+          "Several standard reads, drafts or updates"
+        ],
+        [
+          "advanced",
+          "Coordinate related records, calculations and exceptions across apps"
+        ],
+        [
+          "custom",
+          "Custom app behavior, development or several business entities"
+        ],
+        [
+          "unknown",
+          "Not sure"
+        ]
+      ]
+    },
+    {
+      "id": "rule_count",
+      "question": "About how many business rules or exceptions must it follow?",
+      "options": "Optional whole number. Count business requirements, not technical steps."
+    },
+    {
+      "id": "approval_depth",
+      "question": "How many approval paths are needed?",
+      "options": [
+        [
+          "simple",
+          "One straightforward review or approval"
+        ],
+        [
+          "multiple",
+          "Different reviewers for different situations"
+        ],
+        [
+          "complex",
+          "Several approval stages, escalation or role-based limits"
+        ],
+        [
+          "unknown",
+          "Not sure"
+        ]
+      ]
+    }
+  ]
 }
