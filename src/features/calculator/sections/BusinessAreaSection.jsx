@@ -7,15 +7,20 @@ const areaIcons = { area0: 'finance', area1: 'operations', area2: 'support', are
 export function BusinessAreaSection({ selectedArea, onChoose }) {
   const activeAreas = simplifiedRules.activeAreaIds.map(id => estimatorBank.areas.find(area => area.id === id)).filter(Boolean);
   return <>
-    <h2>Understand the cost before committing to a build.</h2>
-    <p>Start with a free estimate for one business process. Describe the work and review the suggested answers. No recording or commitment to implementation is required to get an estimate.</p>
+    <h2>Find Out the ROI</h2>
+    <p>Get a realistic idea of what it could cost to automate your business process and whether the potential return justifies exploring it further. No payment or video recording is required to get started.</p>
     <ol className="journey-explainer">
-      <li><strong>1. Free audit and estimate</strong><p>Describe your process to get a preliminary implementation price. Discovery confirms the actual scope and feasibility.</p></li>
-      <li><strong>2. Discovery &amp; Implementation Plan</strong><p>If you choose to purchase discovery, send a complete video walkthrough and the information we request. Receive a feasibility assessment, proposed workflow and written implementation plan, plus a fixed-price implementation quotation when the project is feasible and the scope is defined.</p></li>
-      <li><strong>3. Decide whether to build</strong><p>You decide whether to proceed with the proposed build. There is no obligation to continue. If you proceed and meet the 30-day conditions, your discovery fee is credited toward implementation.</p></li>
+      <li><strong>1. Free audit and estimate</strong><p>Describe your business process and review the suggested answers to receive a preliminary implementation estimate.</p></li>
+      <li><strong>2. Discovery &amp; Implementation Plan</strong><p>If the estimate makes sense, paid discovery allows us to evaluate your process in detail. You’ll receive a proposed workflow, written implementation plan and fully scoped fixed-price implementation quote.</p></li>
+      <li><strong>3. Decide whether to build</strong><p>With a clear understanding of the proposed solution, scope and cost, you decide whether to move forward. There is no obligation to proceed. If you move forward within 30 days, your discovery fee is credited toward implementation.</p></li>
     </ol>
     <DiscoveryRequirements compact />
-    <h3>What would you like to improve? {!selectedArea && <span className="required-indicator">Required</span>}</h3>
+    <div className="audit-progress" aria-label="Step 1 of 8">
+      <div><span>Step 1 of 8</span><span>One process at a time</span></div>
+      <progress value="1" max="8">Step 1 of 8</progress>
+    </div>
+    <div className="section-kicker">SECTION 1 OF 8 · AGENTS AND AUTOMATIONS</div>
+    <h3>What would you like to automate? {!selectedArea && <span className="required-indicator">Required</span>}</h3>
     <div className="areas">{activeAreas.map(area => <button key={area.id} type="button" className={`area ${area.id === selectedArea ? 'selected' : ''}`} aria-pressed={area.id === selectedArea} onClick={() => onChoose(area.id)}>
       <span className="icon" aria-hidden="true"><Icon name={areaIcons[area.id]} /></span><span>{area.label}</span><Icon name="chevron" className="area-arrow" />
     </button>)}{simplifiedRules.comingSoonAreas.map(area => <button key={area.id} type="button" className="area area--coming-soon" disabled><span className="icon" aria-hidden="true"><Icon name="clock" /></span><span>{area.label}<small>Not available for first builds</small></span></button>)}</div>

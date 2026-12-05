@@ -2,7 +2,7 @@ import { money } from '../../lib/format.js';
 import { EstimateAccordion } from './EstimateAccordion.jsx';
 import { DiscoveryRequirements } from './DiscoveryRequirements.jsx';
 import { discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice,
-  discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
+  discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryDelivery } from './discovery-copy.mjs';
 
 export function DiscoveryPlan({ state, service, onPayment }) {
   const result = state.result;
@@ -15,7 +15,7 @@ export function DiscoveryPlan({ state, service, onPayment }) {
     </EstimateAccordion>
     <EstimateAccordion id="discovery-requirements" title="What we’ll need from you" preview="After payment">
       <DiscoveryRequirements service={service} showHeading={false} />
-      <p>{service?.delivery || 'We aim to deliver your plan within five business days after we confirm we have everything required, unless we agree on a different timeline.'}</p>
+      <p>{service?.delivery || discoveryDelivery}</p>
     </EstimateAccordion>
     <EstimateAccordion id="discovery-deliverables" title="What you receive" preview="Written plan + quotation">
       <p>We first review your walkthrough to check feasibility. We then prepare a written <strong>Discovery &amp; Implementation Plan</strong> covering:</p>

@@ -99,8 +99,9 @@ another recording tool is acceptable. Show every step, app, file, decision, appr
 and exception. Provide relevant instructions, business rules, sample/redacted files
 and data, requested limited access and follow-up answers. Do not record secrets or
 confidential records. These requirements appear at entry, in Step 7, before order
-acceptance, and in new order/estimate PDFs. Delivery target remains five business
-days after AOC confirms all required information, unless another timeline is agreed.
+acceptance, and in new order/estimate PDFs. New discovery delivery is within 10 business days of receiving all required
+information, recordings and access. AOC provides detailed instructions and its own
+video walkthroughs at discovery start. Prior purchases retain original delivery terms.
 
 For an eligible credit, the client must accept the separate implementation quotation
 **and make its first required payment within 30 calendar days after AOC sends the
@@ -279,3 +280,20 @@ and remains disabled. No new category eligibility, returning-client or price log
 Execution: reuse existing React/CSS and canonical service name; under 30 minutes,
 no service cost or data migration. Verify build, active-category contract and
 unchanged numeric calibration; deploy existing main/Vercel and verify public assets.
+
+## Steve's edited Step 1, 5 December 2026
+
+Approved: apply Steve's edited writing block 58214, correcting the duplicate "and".
+Step 1 uses the high-value-workflow introduction, Find Out the ROI, revised three
+steps and client requirements, ROI factors navigation, no sidebar explanation or
+Step-1 About disclosure, and progress before category selection. Calculator ROI
+behavior and all price amounts remain unchanged. Client credit conditions remain
+30 calendar days after completed plan, acceptance plus first required payment.
+
+New delivery promise is within 10 business days after all required information,
+recordings and access; provide detailed instructions and AOC video walkthroughs at
+discovery start. Update current offer/agreement versions and snapshots, retaining
+prior terms for existing purchases. No videos are fabricated or claimed as ready.
+Execution: existing components/shared offer/PDF flow; under one hour, no new cost
+or architecture. Verify entry rendering, unchanged prices, current delivery across
+purchase/PDF and historical order preservation; deploy and verify public source.

@@ -5,7 +5,7 @@ import { loadPdfAssets } from '../payments/purchase-pdf.js';
 import { technicalReviewDetails, technicalReviewFeeNotice } from './technical-review.mjs';
 import { scopeInclusions } from './build-scope.mjs';
 import { summarizeAnswers } from './answer-summary.mjs';
-import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
+import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryGuidance } from './discovery-copy.mjs';
 
 export function createEstimatePdf(state, area, service, assets) {
   const result=state.result;
@@ -45,7 +45,7 @@ export function createEstimatePdf(state, area, service, assets) {
   paragraph(service?.description || discoveryPurchaseIntro);
   paragraph(discoveryQuotationNotice);paragraph(discoveryDecisionNotice);
   for(const [title,copy] of discoveryDeliverables)paragraph(`${title}: ${copy}`);
-  paragraph('What we need from you',true);
+  paragraph('What we need from you',true);paragraph(discoveryGuidance);
   for(const item of service?.requiredFromClient || discoveryRequirements.map(([title,copy])=>`${title}: ${copy}`))paragraph(item);
   paragraph('The video and supporting information are required for paid discovery, not for the free estimate. The delivery timeline starts after we confirm all required information has been received.');
   paragraph('Conditional implementation credit',true);

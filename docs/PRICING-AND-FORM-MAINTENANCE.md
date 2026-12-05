@@ -160,3 +160,13 @@ All six v15-to-v16 sample changes are at most 0.5%. GitHub remains the active ru
 and engine source; Vercel runs the app/API; Supabase persists client/answer/estimate/
 purchase records. This release does not migrate pricing to Supabase or recalculate
 historical snapshots. Usage budgets and legacy/inactive pricing models are excluded.
+
+## Step 1 edited copy and delivery terms
+
+Steve approved edited block 58214 on 5 December. New offers use discovery v6,
+agreement v6 and C10 v5 for the 10-business-day delivery promise and AOC guidance
+videos/instructions. Previous v5 offers continue to create C10 v4 and retain
+original agreement/delivery from the saved snapshot. Credit/refund rules, numeric
+pricing and ROI calculation behavior are unchanged. Step 1 reflects edited copy;
+ROI factors replaces the navigation label. No Step-1 About disclosure/sidebar
+explanation. Existing privacy/session notices and other-step notices remain.

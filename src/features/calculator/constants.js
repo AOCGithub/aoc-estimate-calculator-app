@@ -4,7 +4,7 @@ export const sectionTitles = [
   'Process and scope',
   'Apps and software',
   'Documents and data',
-  'Time, costs and value',
+  'ROI factors',
   'Your estimate',
   'Discovery payment',
 ];

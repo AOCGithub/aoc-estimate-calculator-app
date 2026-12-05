@@ -154,7 +154,6 @@ export default function Calculator({ access, profiles }) {
             <h2><span>Agents &amp; Automations</span>{' '}<span>Audit &amp; Estimate</span></h2>
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={actions.goTo} />
-          <p className="audit-navigation__note">Your free audit is based on your answers. Paid discovery provides a feasibility assessment, proposed workflow, written implementation plan and a quotation when the project is feasible. You then decide whether to build.</p>
         </aside>
       <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
         {state.exampleId && <div className="example-notice" role="note">
@@ -168,12 +167,12 @@ export default function Calculator({ access, profiles }) {
             : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
         <div className="workspace-heading">
           <div>
-            <div className="eyebrow">{simplifiedRules.freeServiceName}</div>
-            <h1>{state.step === 1 ? 'Start your free audit & estimate' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
-            {state.step !== 1 && <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
+            <div className="eyebrow">{state.step === 1 ? 'AI Agents & Automations' : simplifiedRules.freeServiceName}</div>
+            <h1>{state.step === 1 ? 'Start With One High-Value Workflow' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            {state.step === 1 ? <p>Choose a process that matters to your business and would deliver measurable value if your team no longer had to perform it manually. We recommend starting with an opportunity that offers a clear return on investment before moving on to more complex AI solutions.</p> : <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
           </div>
         </div>
-        {state.step < 7 && <details className="journey-context">
+        {state.step > 1 && state.step < 7 && <details className="journey-context">
           <summary>About this estimate</summary>
           <p>
             Describe one process and review a preliminary implementation estimate. Paid discovery is optional and separate. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.
@@ -183,18 +182,18 @@ export default function Calculator({ access, profiles }) {
             Do not enter passwords or private customer records.
           </p>
         </details>}
-        <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
+        {state.step !== 1 && <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
           <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
           <progress value={state.step} max="8">Step {state.step} of 8</progress>
-        </div>
+        </div>}
         <div className="workspace">
           {state.step < 7 && <>
           <div id="mainPanel">
             <section className="panel">
               <div key={state.step} className="section-transition">
-                <div className="section-kicker">
+                {state.step !== 1 && <div className="section-kicker">
                   SECTION {state.step} OF 8 · {selectedArea?.label || 'AGENTS AND AUTOMATIONS'}
-                </div>
+                </div>}
                 <CurrentSection
                   state={state}
                   area={selectedArea}
