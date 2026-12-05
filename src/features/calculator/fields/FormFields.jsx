@@ -87,7 +87,7 @@ function FieldLabel({ id, label, filled, required, missing }) {
   return (
     <label htmlFor={`f_${id}`}>
       {label}
-      {filled && <span className="filled">{filled === 'profile' ? 'From confirmed profile' : 'From your description'}</span>}
+      {filled && <span className="filled">{filled === 'example' ? 'Example answer' : filled === 'profile' ? 'From confirmed profile' : 'From your description'}</span>}
       {required && missing && (
         <span id={`f_${id}_requirement`} className="required-indicator">Required</span>
       )}
@@ -108,7 +108,7 @@ export function SelectField({ id, label, options, help = '', value, filled, requ
         aria-describedby={missing ? `f_${id}_requirement` : undefined}
         onChange={(event) => onChange(id, event.target.value)}
       >
-        <option value="">Not sure / not provided</option>
+        {!options.some(option => Array.isArray(option) && option[0] === '') && <option value="">Select an answer</option>}
         {options.map((option) => {
           const [optionValue, optionLabel] = Array.isArray(option) ? option : [option, option];
           return (
@@ -136,6 +136,7 @@ export function InputField({
   min,
   step,
   suggestions,
+  placeholder,
 }) {
   if (suggestions) return <AppSelectionField {...{ id, label, help, value, filled, required, onChange, suggestions }} />;
   const displayValue = Array.isArray(value) ? value.join(', ') : (value ?? '');
@@ -153,7 +154,7 @@ export function InputField({
         required={required}
         aria-invalid={missing ? 'true' : undefined}
         aria-describedby={missing ? `f_${id}_requirement` : undefined}
-        placeholder="Not sure / leave blank"
+        placeholder={placeholder || (required ? 'Enter an approximate answer' : 'Optional')}
         onChange={(event) => onChange(id, event.target.value)}
       />
       {help && <p className="helper">{help}</p>}
@@ -194,7 +195,7 @@ export function BankField({ field, value, filled, required, onChange, onRemove }
       <datalist id={`list_${field.id}`}>
         {options.map((option) => <option key={option} value={option} />)}
       </datalist>
-      {field.options && <p className="helper">{field.options}</p>}
+      <p className="helper">Choose a suggestion or describe what we should know.</p>
     </div>
   );
 }
@@ -217,7 +218,7 @@ export function createFieldProps(state, mark) {
         help={help}
         type={type}
         value={id === 'rule_count_band' ? ruleBand : state.answers[id]}
-        filled={state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
+        filled={state.exampleId ? 'example' : state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
         required={required.has(id)}
         min={['team_time', 'blended_hourly_cost'].includes(id) ? '0.01' : undefined}
         onChange={mark}
@@ -232,7 +233,7 @@ export function createFieldProps(state, mark) {
         options={options}
         help={help}
         value={id === 'rule_count_band' ? ruleBand : state.answers[id]}
-        filled={state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
+        filled={state.exampleId ? 'example' : state.profileSources?.[id] ? 'profile' : Boolean(state.facts[id])}
         required={required.has(id)}
         onChange={mark}
       />
@@ -242,7 +243,7 @@ export function createFieldProps(state, mark) {
         key={field?.id}
         field={field}
         value={state.answers[field?.id]}
-        filled={state.profileSources?.[field?.id] ? 'profile' : Boolean(state.facts[field?.id])}
+        filled={state.exampleId ? 'example' : state.profileSources?.[field?.id] ? 'profile' : Boolean(state.facts[field?.id])}
         required={required.has(field?.id)}
         onChange={mark}
         onRemove={typeof onRemove === 'function' ? onRemove : undefined}

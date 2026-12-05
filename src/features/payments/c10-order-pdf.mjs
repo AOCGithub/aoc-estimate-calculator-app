@@ -188,6 +188,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
   const issuedAt = formatDate(order.issuedAt);
   const paidAt = formatDate(purchase.paidAt);
   const currency = order.price.currency;
+  const separateDiscovery = Boolean(service.requiredFromClient?.length);
   const delivery = value(service.delivery).replace(/[.\s]+$/, '');
   const processContent = `${summarizeSingleLine(process, regular, 7.2, 300)}\nDepartments: ${departments}`;
 
@@ -252,10 +253,10 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     x: 60, y: 299, size: 11, color: colors.blue,
   });
   drawTextBox(scope,
-    templateText.inputs,
+    separateDiscovery ? 'A complete screen recording of the entire process is required. Show every step, app, file, decision, approval and exception. Loom is preferred; another recording tool is fine. Supporting instructions, sample data and limited access may also be required. See the requirements attached to this order.' : templateText.inputs,
     regular, {x: 60, y: 278.9, width: 493, height: 48, fontSize: 9.6, minFontSize: 8.8, maxLines: 4, field: 'after-purchase instructions'});
   drawTextBox(scope,
-    templateText.safeSharing,
+    separateDiscovery ? 'Use sample or redacted information. Keep passwords and confidential details out of recordings. Answer follow-up questions and provide the limited access requested for assessment. The delivery timeline starts once AOC confirms it has everything required.' : templateText.safeSharing,
     regular, {x: 60, y: 207.3, width: 493, height: 48, fontSize: 9.6, minFontSize: 8.8, maxLines: 4, field: 'safe information sharing'});
 
   drawTextBox(purchasePage, templateText.confirmationDocuments, regular, {
@@ -383,6 +384,21 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     x: 60, y: 424.5, width: 490, height: 12, fontSize: 8.2, minFontSize: 7.2, maxLines: 1,
     color: colors.green, field: 'recorded acceptance time',
   });
+  if (separateDiscovery) {
+    const requirementsPage = document.addPage(pageSize);
+    drawInline(requirementsPage, 'Discovery & Implementation Plan', bold, {x:60,y:730,size:17,color:colors.blue});
+    drawInline(requirementsPage, 'Client requirements and separate purchase', bold, {x:60,y:703,size:12,color:colors.ink});
+    let nextY=673;
+    for(const item of [
+      'This is a separate paid discovery purchase. It does not authorize implementation. You receive a feasibility assessment, proposed workflow and written implementation plan; a separate implementation quotation is provided when the scope is feasible and sufficiently defined.',
+      ...service.requiredFromClient,
+      'The video walkthrough is required for paid discovery, not the free estimate. The delivery timeline starts after AOC confirms it has all required information.',
+      service.credit,
+    ]) {
+      const layout=drawTextBox(requirementsPage,item,regular,{x:60,y:nextY,width:493,height:140,fontSize:10,minFontSize:10,maxLines:10,color:colors.body,field:'discovery requirements'});
+      nextY-=layout.lines.length*layout.lineHeight+18;
+    }
+  }
   drawFooter(document, regular);
   return document.save();
 }

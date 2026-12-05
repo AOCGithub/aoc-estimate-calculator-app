@@ -4,7 +4,6 @@ export function ScopeSection({ state, fields }) {
     state.answers[id] !== null && state.answers[id] !== undefined && state.answers[id] !== '';
   const complexityIds = [
     'steps_band',
-    'variation_band',
   ];
   const rolloutIds = [
     'people_count',
@@ -15,14 +14,14 @@ export function ScopeSection({ state, fields }) {
 
   return (
     <>
-      <h2>Review the connected process.</h2>
-      <p>Review the main pricing factors: process complexity, team size, and approval requirements. Detailed requirements are confirmed during paid discovery.</p>
+      <h2>Review your process.</h2>
+      <p>Review the suggested answers and correct anything that does not match your process. Approximate answers are enough; we confirm the details during discovery.</p>
       {state.analysis ? (
         <div className="subtle">
           <strong>{state.analysis.title}</strong>
           <p>{state.analysis.summary}</p>
           <span className="proposed">
-            Initial technical direction: {state.analysis.solution}. AOC confirms the approach during paid discovery.
+            Suggested approach: {state.analysis.solution === 'agent' ? 'AI-assisted process' : 'Automated workflow'}. We confirm the design during discovery.
           </span>
         </div>
       ) : (
@@ -38,41 +37,46 @@ export function ScopeSection({ state, fields }) {
           <span>Process complexity</span>
           <span className="disclosure-meta">{progress(complexityIds)} answered</span>
         </h3>
-        <p className="helper">Approximate answers are enough. Unknown process stages use the Moderate core band. Rule variation is priced separately.</p>
+        <p className="helper">Approximate answers are enough. If you are unsure, we include a reasonable allowance and confirm it during discovery.</p>
         {state.analysis?.classification?.reason && (
-          <p className="proposed">Proposed classification: {state.analysis.classification.reason}</p>
+          <p className="proposed">Why these answers were suggested: {state.analysis.classification.reason}</p>
         )}
         {fields.select('steps_band', 'How many stages and handoffs are involved?', [
           [1, 'One straightforward sequence'],
           [2, 'Several stages or handoffs'],
           [3, 'Connected stages across systems'],
-          [4, 'Extensive custom process'],
+          [4, 'A large process with many stages and handoffs'],
+          ['', 'Not sure yet'],
         ])}
+        {state.answers.solution === 'agent' && fields.select('decision_band', 'What decisions should AI help with?', [
+          [1, 'Classify information or prepare drafts'],
+          [2, 'Several defined decisions'],
+          [3, 'Decisions that use information from several sources'],
+          [4, 'Choose and coordinate several steps across apps'],
+          ['', 'Not sure yet'],
+        ])}
+      </section>
+      <h3>Business rules and exceptions</h3>
+      <p className="helper">The number of rules and how much they vary help estimate the work. We use the higher allowance once, rather than adding both together.</p>
         {fields.select('variation_band', 'How much do the rules vary?', [
           [1, 'The same rules throughout'],
           [2, 'A few standard groups'],
           [3, 'Many customer-specific rules'],
-          [4, 'Interacting custom rules across operations'],
+          [4, 'Rules depend on several related conditions'],
+          ['', 'Not sure yet'],
         ])}
-        {state.answers.solution === 'agent' && fields.select('decision_band', 'What decisions should AI help with?', [
-          [1, 'Classify information or prepare drafts'],
-          [2, 'Several bounded decisions'],
-          [3, 'Multiple decisions using tools and knowledge'],
-          [4, 'Plan across systems'],
-        ])}
-      </section>
-      {simplifiedRules.pricingInputs.filter(field => field.id === 'rule_count_band').map(field => <div key={field.id}>{fields.select(field.id, field.question, field.options, 'Think of different rates, approval conditions, customer requirements or exceptions, not technical steps. An approximate range is enough. Not sure yet uses a $1,500 rule-work allowance, or a higher known rule-variation allowance. We confirm this during discovery.')}</div>)}
+      {simplifiedRules.pricingInputs.filter(field => field.id === 'rule_count_band').map(field => <div key={field.id}>{fields.select(field.id, field.question, field.options, 'Think of different rates, approval conditions, customer requirements or exceptions, not technical steps. An approximate range is enough. If you are unsure, we include a reasonable allowance and confirm it during discovery.')}</div>)}
       <section
         className="optional-section required-section estimate-details"
       >
         <h3>
-          <span>2. Team and rollout</span>
+          <span>Team and handover</span>
           <span className="disclosure-meta">{progress(rolloutIds)} required</span>
         </h3>
-        <p className="helper">People and departments affect the fixed-price estimate. Unknown workload uses a disclosed planning assumption.</p>
+        <p className="helper">People and departments affect the fixed-price estimate. Use approximate whole numbers. These counts are needed to complete the estimate.</p>
         <div className="grid">
-          {fields.input('people_count', 'How many people work on this process?', 'Approximate total people involved.', 'number', { min: '1' })}
-          {fields.input('department_count', 'How many teams or departments?', 'Count participating teams once.', 'number', { min: '1' })}
+          {fields.input('people_count', 'How many people work on this process?', 'Approximate total people involved.', 'number', { min: '1', step: '1', placeholder: 'For example, 3' })}
+          {fields.input('department_count', 'How many teams or departments?', 'Count participating teams once.', 'number', { min: '1', step: '1', placeholder: 'For example, 3' })}
         </div>
         {fields.select('cadence', 'How often should it run?', [
           ['monthly', 'Monthly'],
@@ -80,20 +84,22 @@ export function ScopeSection({ state, fields }) {
           ['daily', 'Daily'],
           ['hourly', 'Hourly'],
           ['realtime', 'As events happen'],
+          ['unknown', 'Not sure yet'],
         ], 'Used for a planning estimate only; the actual schedule is confirmed during paid discovery.')}
       </section>
       <section className="optional-section estimate-details">
         <h3>Action and review approach</h3>
-        <p className="helper">If not yet decided, the estimate assumes review-first handling.</p>
+        <p className="helper">If you are unsure, we plan for human review and include an allowance for the checks needed.</p>
         {fields.select('action_mode', 'What should happen before a message is sent or a record changes?', [
           ['draft', 'Prepare a draft for a person to review'],
           ['approved', 'Make the change after a person approves it'],
           ['automatic', 'Allow routine actions within agreed limits'],
+          ['unknown', 'Not sure yet'],
         ])}
         {fields.select(
           'consequential',
           'Could an incorrect result affect money, stock, orders, or sensitive records?',
-          [['yes', 'Yes'], ['no', 'No']],
+          [['yes', 'Yes'], ['no', 'No'], ['unknown', 'Not sure yet']],
           'Sensitive drafts and recommendations also need additional checks and acceptance testing.',
         )}
       </section>

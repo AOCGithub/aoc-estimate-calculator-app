@@ -5,28 +5,13 @@ export function DataSection({ answers, fields }) {
   const preparationField = estimatorBank.dataFields.find((field) => field.id === 'data_preparation_level');
   const locationField = estimatorBank.dataFields.find((field) => field.id === 'data_information_location');
   const ownerField = estimatorBank.dataFields.find((field) => field.id === 'data_preparation_owner');
-  const hasAnswer = (id) => answers[id] !== null && answers[id] !== undefined && answers[id] !== '';
-  const conditionalFields = estimatorBank.dataFields.filter((field) => {
-    if (!field.conditional) return false;
-    if (hasAnswer(field.id)) return true;
-    if (field.id === 'data_material_volume') {
-      return ['existing', 'partial', 'limited'].includes(answers.data_preparation_level);
-    }
-    if (field.id === 'data_material_format') {
-      return ['partial', 'limited'].includes(answers.data_preparation_level);
-    }
-    if (field.id === 'data_material_restriction') {
-      return ['Mostly staff knowledge', 'Not sure'].includes(answers.documentation_readiness)
-        || answers.data_preparation_level === 'unknown';
-    }
-    return false;
-  });
+  const optionalFields = estimatorBank.dataFields.filter(field => ['data_material_volume','data_material_format'].includes(field.id));
+  const riskFields = estimatorBank.dataFields.filter(field => ['data_material_conflict','data_material_restriction'].includes(field.id));
   return (
     <>
       <h2>Your documents and data.</h2>
       <p>
-        These four answers help estimate preparation. Choose the $0 option only when both the
-        instructions and data are complete, organized, current, consistent, and ready to use.
+        Tell us what information is available and how much preparation it may need. Approximate answers are fine.
       </p>
       {fields.select(coreField.id, coreField.question, coreField.options.split(' / '))}
       {fields.select(locationField.id, locationField.question, locationField.options.split(' / '))}
@@ -40,16 +25,20 @@ export function DataSection({ answers, fields }) {
           ['limited', 'Most of the process knowledge is held by staff.'],
           ['unknown', 'Not sure.'],
         ],
-        'Not sure uses the middle preparation allowance, unless known source limitations require more. Preparation is validated during paid discovery.',
+        'If you are unsure, we include a reasonable preparation allowance and confirm it during discovery.',
       )}
       {fields.select(ownerField.id, ownerField.question, ownerField.options.split(' / '))}
+      <p className="helper">Who prepares missing information helps us plan responsibilities. This answer does not add a separate fee.</p>
+      <h3>Anything that could prevent the process from working?</h3>
+      <p className="helper">Optional. Flag conflicting instructions or information we may not be able to access. We review these before confirming feasibility.</p>
+      {riskFields.map(fields.bankField)}
       <details className="field-bank compact-details">
         <summary>
-          <span>Material details that may change scope</span>
+          <span>Extra file preparation</span>
           <span className="disclosure-meta">Optional</span>
         </summary>
-        <p>Answer only when volume, format, conflict, or restricted access changes scope or feasibility.</p>
-        {conditionalFields.map(fields.bankField)}
+        <p>Optional context for discovery: tell us about historical files, scans or handwriting that may need preparation. These details do not add a separate charge in this estimate.</p>
+        {optionalFields.map(fields.bankField)}
         <p className="helper">Detailed inspection and account setup are confirmed during paid discovery.</p>
       </details>
     </>

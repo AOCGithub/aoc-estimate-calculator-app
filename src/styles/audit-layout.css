@@ -224,3 +224,19 @@
   .estimate-page .estimate-invoice th:first-child { width: 62%; }
   .discovery-payments dl > div { font-size: 14px; }
 }
+
+/* Explain the three decisions without adding another wizard step. */
+.journey-explainer { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; padding: 0; margin: 22px 0; }
+.journey-explainer > li { padding: 18px; border: 1px solid #c6d4f2; border-radius: 10px; background: #f5f8ff; color: #17243e; }
+.journey-explainer strong { display: block; font-size: 16px; line-height: 1.5; color: #122b6b; }
+.calculator-layout .journey-explainer p { font-size: 15px; line-height: 1.65; margin: 8px 0 0; color: #273244; }
+.discovery-requirements { margin-block: 22px; }
+.discovery-requirements li { margin-block: 12px; }
+.discovery-requirements summary { cursor: pointer; color: #122b6b; font-weight: 600; padding-block: 12px; }
+.estimate-answer-summary { margin-block: 18px; }
+.estimate-answer-summary > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 18px; padding: 10px 0; border-bottom: 1px solid #d4ddec; }
+.estimate-answer-summary dt { font-weight: 600; }
+.estimate-answer-summary dd { margin: 0; overflow-wrap: anywhere; }
+.example-notice button + button { margin-left: 10px; }
+@media (max-width: 850px) { .journey-explainer { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 500px) { .estimate-answer-summary > div { grid-template-columns: minmax(0,1fr); gap: 4px; } .discovery-payments dl > div { flex-wrap: wrap; } }

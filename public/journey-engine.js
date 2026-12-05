@@ -40,7 +40,7 @@
     const level = input.data_preparation_level;
     if (level === 'clean' && input.documentation_readiness === 'Clear and current') return 'clean';
     if (level === 'clean') {
-      warnings.push('The readiness answers do not both confirm complete, current, usable instructions and data; the $0 preparation amount was not used.');
+      warnings.push('The readiness answers do not both confirm complete, current, usable instructions and data; an allowance for preparation was included.');
       return 'existing';
     }
     if (['existing', 'partial', 'limited'].includes(level)) return level;
@@ -62,11 +62,9 @@
     const monthlyItems = explicitVolume
       ? Math.max(...candidates)
       : Rules.usage.defaultMonthlyItems;
-    const scheduledChecks = input.cadence === 'hourly'
-      ? Rules.usage.hourlyChecks
-      : Rules.usage.defaultMonthlyChecks;
+    const scheduledChecks = Rules.usage.scheduledChecks[input.cadence] ?? Rules.usage.defaultMonthlyChecks;
     if (!explicitVolume) assumptions.push(`Monthly workload was unknown; ${Rules.usage.defaultMonthlyItems} items were assumed.`);
-    assumptions.push(`${scheduledChecks} scheduled checks per month were assumed for the Make budget.`);
+    assumptions.push(input.cadence === 'realtime' ? 'The Make budget assumes event-triggered runs without scheduled polling; actual usage depends on the design.' : `${scheduledChecks} scheduled checks per month were assumed for the Make budget.`);
 
     const usageLevel = complexity === 1 ? 'simple' : complexity === 2 ? 'moderate' : 'complex';
     const usage = Rules.usage[usageLevel];
@@ -158,7 +156,7 @@
     if (band === null) errors.push('Complexity answers must be whole numbers from 1 to 4.');
     const level = band === null ? 'moderate' : band === 1 ? 'simple' : band === 2 ? 'moderate' : 'complex';
     const connections = getConnections(input.systems);
-    if (connections === null) pending.push('List the apps involved, or explicitly choose None.');
+    if (connections === null) pending.push('List the apps involved to complete the estimate. Enter None only if no apps are needed; unknown apps need review.');
     const connectionCount = connections?.length ?? 0;
 
     const people = number(input.people_count);
@@ -176,7 +174,7 @@
       ['documentation_readiness', 'Confirm what instructions or examples are available.'],
       ['data_information_location', 'Confirm where the process information is located or choose Not sure.'],
       ['data_preparation_level', 'Confirm the preparation/readiness level or choose Not sure.'],
-      ['data_preparation_owner', 'Confirm who will prepare missing information or choose Not sure.'],
+      ['data_preparation_owner', 'Choose who will prepare missing information, or select Help us decide.'],
     ]) {
       if (!input[key]) pending.push(label);
     }
@@ -263,19 +261,15 @@
     const low = build; // Compatibility alias; current estimates expose one price.
     const high = build;
     const audit = build === null ? null : roundMoney(build * rules.auditFraction);
-    const grossLines = lines.map(line => ({...line}));
-    if (build !== null) {
-      let allocated = audit;
-      const labels = ['Initial Setup & Core Build', 'Additional Implementation Complexity', 'Documents & Data Preparation', 'Approvals, Testing & Team Handover'];
-      lines.length = 0;
-      lines.push({id:'discovery', label:'Discovery & Implementation Plan', amount:audit});
-      labels.forEach((label, index) => {
-        const gross = grossLines.find(line => line.label === label)?.amount || 0;
-        const amount = index === labels.length - 1 ? roundMoney(build - allocated) : roundMoney(gross * (1 - rules.auditFraction));
-        allocated = roundMoney(allocated + amount);
-        lines.push({id:['core','complexity','preparation','handover'][index], label, amount});
-      });
-    }
+    // Discovery is purchased separately. The four implementation items add to
+    // the unchanged build anchor. An eligible credit reduces the later balance.
+    const ids = ['core', 'complexity', 'preparation', 'handover'];
+    let allocated = 0;
+    lines.forEach((line, index) => {
+      line.id = ids[index];
+      line.amount = index === lines.length - 1 ? roundMoney(build - allocated) : roundMoney(line.amount);
+      allocated = roundMoney(allocated + line.amount);
+    });
     const workload = band === null ? null : monthlyWorkload(input, band, connectionCount, assumptions);
     const roiReady = freed !== null && capacity !== null;
     const buildBlockers = pending.some(item =>
@@ -288,11 +282,14 @@
 
     return {
       version: rules.version,
-      pricingModel: "five-group-effort-v2-single-price",
+      pricingModel: "four-group-effort-v3-separate-discovery",
       estimateDisplay: "single-price",
       roiStatus: rules.roi.mode === "discovery-only" ? "To be assessed during discovery" : "Illustrative",
       pricingFactors,
-      discoveryIncluded: true,
+      discoveryIncluded: false,
+      discoverySeparate: true,
+      combinedBeforeCredit: build === null ? null : roundMoney(build + audit),
+      eligibleCombinedTotal: build,
       remainingBuild: build === null ? null : roundMoney(build - audit),
       lines,
       known: roundMoney(subtotal),

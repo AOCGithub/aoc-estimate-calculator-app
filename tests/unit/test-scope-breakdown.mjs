@@ -4,7 +4,7 @@ import { categoryExamples } from '../../src/features/calculator/examples.mjs';
 for (const example of Object.values(categoryExamples)) {
   const groups = buildScopeGroups(example.answers);
   const bullets = scopeInclusions(example.answers);
-  assert.deepEqual(groups.map(group => group.id), ['discovery', 'core', 'complexity', 'preparation', 'handover']);
+  assert.deepEqual(groups.map(group => group.id), ['core', 'complexity', 'preparation', 'handover']);
   for (const group of groups) {
     assert.equal(group.amount, undefined, 'Scope groups must not invent prices');
     assert.ok(bullets[group.id].length >= 3 && bullets[group.id].length <= 5);
@@ -18,5 +18,5 @@ assert.ok(automatic.handover.some(line => line.includes('across')));
 const draft = scopeInclusions({ action_mode: 'draft', department_count: 1 });
 assert.ok(draft.handover.some(line => line.includes('reviews drafts')));
 assert.ok(!draft.handover.some(line => line.includes('safeguards')));
-assert.ok(buildScopeGroups({})[2].factors.some(factor => factor.value === 'Not yet provided'));
-console.log('PASS: five scope groups across six examples, tailored inclusions and no invented prices.');
+assert.ok(buildScopeGroups({})[1].factors.some(factor => factor.value === 'Not yet provided'));
+console.log('PASS: four build groups and separate discovery across six examples, tailored inclusions and no invented prices.');

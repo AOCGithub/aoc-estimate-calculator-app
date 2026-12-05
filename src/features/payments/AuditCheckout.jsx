@@ -21,7 +21,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
 
   useEffect(() => {
     const controller = new AbortController();
-    readPaymentStatus({ signal: controller.signal }).then(setConfiguration).catch(() => {});
+    readPaymentStatus({ signal: controller.signal }).then(setConfiguration).catch(reason => { if(reason.name !== 'AbortError') setConfiguration({enabled:false,configured:false}); });
     const savedReference = new URLSearchParams(window.location.search).get('audit_request');
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(savedReference || '')) {
       readAuditQuote(savedReference, { signal: controller.signal }).then(setQuoteRequest).catch(() => {});
@@ -35,7 +35,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
 
   if (!configuration) return <p role="status">Loading discovery payment details…</p>;
   if (!configuration.enabled) return <p role="status">Online payment is unavailable right now. You can return to your estimate.</p>;
-  const service = configuration.service;
+  const service = quoteRequest?.scope?.service || configuration.service;
   const auditAmount = quoteRequest?.status === 'quoted' && Number.isSafeInteger(quoteRequest.amount)
     ? quoteRequest.amount : null;
   const quotedAudit = auditAmount > 0 && auditAmount <= 99999999 && quoteRequest?.currency === 'usd';
@@ -92,6 +92,14 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
     }
   }
 
+  function startNewReview() {
+    if (busy || !estimateReady) return;
+    requestReference.current = null;
+    setQuoteRequest(null); setConsent(false); setPurchaseAgreement(false); setError(''); setReviewing(true);
+    const url = new URL(window.location.href); url.searchParams.delete('audit_request');
+    window.history.replaceState(null, '', url);
+  }
+
   async function refreshQuote() {
     if (!quoteRequest?.submissionReference || busy) return;
     setBusy(true);
@@ -114,6 +122,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
         submissionReference: quoteRequest.submissionReference,
         orderReference: order.reference, orderVersion: order.version, orderFingerprint: order.fingerprint });
       const destination = stripeLink(data.checkoutUrl, ['checkout.stripe.com']);
+      window.dispatchEvent(new Event('aoc:checkout-navigation'));
       window.location.assign(destination || paymentStatusUrl(data.purchase.purchaseReference, quoteRequest.submissionReference));
     } catch (reason) {
       setError(reason.message);
@@ -147,11 +156,13 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
       <div><p className="eyebrow">YOUR PAID SERVICE</p><h2 ref={reviewHeading} tabIndex={-1}>{service?.name || simplifiedRules.paidServiceName}</h2></div>
       {quotedAudit && <strong>{money(auditAmount / 100)} USD <small>One-time discovery fee</small></strong>}
     </div>
-    <p className="helper">{service?.description || 'This payment covers the AI Commerce Discovery & Implementation Plan. The fee is 15% of the complete one-time project estimate; monthly services are separate.'}</p>
+    <p className="helper">{service?.description || 'This payment covers the AI Commerce Discovery & Implementation Plan. The fee is 15% of the preliminary implementation estimate. Discovery is a separate purchase and does not authorize implementation.'}</p>
     {!configuration.configured ? <p role="status">Checkout is unavailable right now. You can still edit your estimate.</p> : <>
+      {quoteRequest && <p className="helper">You are reviewing a saved discovery order. Its scope and price are preserved even if you have since edited the calculator. Return to your estimate to review changes before creating a different order.</p>}
+      {quoteRequest && <button type="button" className="quiet" disabled={busy || !estimateReady} onClick={startNewReview}>Use my current estimate for a new discovery order</button>}
       {!ready && <div className="g2-purchase__requirements" role="status" aria-live="polite">
         <strong>{quoteRequest?.status === 'pending' ? 'This saved discovery plan needs recalculation' : estimateReady ? 'Your estimate is ready for discovery payment' : 'Discovery payment is not ready yet'}</strong>
-        {!quoteRequest && estimateReady && <p className="g2-purchase__quote-pending"><strong>{money(state.result.audit)} USD discovery fee.</strong> This is 15% of the {money(state.result.build)} one-time project estimate.</p>}
+        {!quoteRequest && estimateReady && <p className="g2-purchase__quote-pending"><strong>{money(state.result.audit)} USD discovery fee.</strong> This is 15% of the {money(state.result.build)} preliminary implementation estimate. Discovery is purchased separately.</p>}
         {quoteRequest?.status === 'pending' && <p>Start a new discovery review so the saved amount follows the current 15% rule.</p>}
         {displayedBlockers.length > 0 && <>
           <span>Complete the following before continuing:</span>
@@ -167,15 +178,15 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
         <p className="g2-purchase__scope">Business area: <strong>{estimatorBank.areas.find(area => area.id === (savedScope?.area || state.area))?.label || 'Your agreed project'}</strong></p>
         <AuditDetails service={service} />
         <details><summary>Your work description</summary><p>{savedScope?.description || state.description}</p></details>
-        <p>{(savedScope?.result || state.result)?.buildQuoted ? 'Project quote entered' : 'Build estimate'}: {money((savedScope?.result || state.result)?.buildQuoted ? (savedScope?.result || state.result).build : (savedScope?.result || state.result)?.provisionalBuild)}. Paid discovery is priced and purchased separately.</p>
+        <p>{(savedScope?.result || state.result)?.buildQuoted ? 'Project quote entered' : 'Preliminary implementation estimate'}: {money((savedScope?.result || state.result)?.buildQuoted ? (savedScope?.result || state.result).build : (savedScope?.result || state.result)?.provisionalBuild)}. This payment purchases discovery only. Implementation requires a separate quotation and approval.</p>
         <div className="g2-purchase__checkout">
           {order && <div className="g2-purchase__requirements">
             <strong>Order summary</strong>
             <p>Order reference: <strong>{order.reference}</strong><br />Version: <strong>{order.version}</strong></p>
-            <p>This order records the saved work description, client details, systems, included discovery deliverables, exclusions, fee, delivery, credit, refund and change-control terms shown here.</p>
+            <p>This order records the discovery scope, client requirements, fee and terms shown here. It does not authorize implementation.</p>
           </div>}
           <div className="g2-purchase__total"><span>Due today - Discovery &amp; Implementation Plan</span><strong>{displayedAudit === null ? 'Complete the project estimate' : money(displayedAudit) + ' USD'}</strong></div>
-          {displayedAudit !== null && <p className="g2-purchase__quote-pending"><strong>Calculated at 15%.</strong> Based on the complete one-time project estimate shown above.</p>}
+          {displayedAudit !== null && <p className="g2-purchase__quote-pending"><strong>Calculated at 15%.</strong> Based on the preliminary implementation estimate. Any eligible credit reduces the later implementation payment.</p>}
           <label className="g2-purchase__consent">
             <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} />
             <span><strong>Save my answers and work description for paid discovery.</strong>
@@ -194,7 +205,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
           {error && <p role="alert" className="g2-purchase__error">{error}</p>}
           <p id={checkoutHintId} className="g2-purchase__checkout-hint">{checkoutHint}</p>
           <div className="g2-purchase__actions g2-purchase__actions--audit">
-            <button className="primary" type="button" disabled={(quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe...' : 'Saving...') : (quotedAudit ? 'Continue to Stripe' : 'Save discovery and continue')}</button>
+            <button className="primary" type="button" disabled={(quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe...' : 'Saving...') : (quotedAudit ? 'Continue to Stripe' : 'Save and review discovery order')}</button>
             <button className="g2-purchase__back" type="button" disabled={busy} onClick={closeReview}>Back to your estimate</button>
           </div>
         </div>

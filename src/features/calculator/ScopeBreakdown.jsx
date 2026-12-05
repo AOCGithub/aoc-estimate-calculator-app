@@ -6,7 +6,7 @@ export function ScopeBreakdown({ answers, result }) {
   const groups = buildScopeGroups(answers);
   const inclusions = scopeInclusions(answers);
   return <section className="scope-breakdown" aria-labelledby="scope-breakdown-title">
-    <h3 id="scope-breakdown-title">Project breakdown</h3>
+    <h3 id="scope-breakdown-title">Estimated implementation breakdown</h3>
     <table className="estimate-invoice">
       <thead><tr><th scope="col">Item</th><th scope="col">Estimated price (USD)</th></tr></thead>
       <tbody>{groups.map((group, index) => <Fragment key={group.id}>
@@ -23,8 +23,8 @@ export function ScopeBreakdown({ answers, result }) {
           </details>
         </td></tr>
       </Fragment>)}</tbody>
-      <tfoot><tr><th scope="row">Estimated project total</th><td>{money(result?.build, 2)}</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Estimated implementation price</th><td>{money(result?.build, 2)}</td></tr></tfoot>
     </table>
-    <p className="estimate-invoice__note">Discovery is included in the total, paid first and credited once toward an eligible build.</p>
+    <p className="estimate-invoice__note">This estimate covers the build. Discovery is a separate paid service, explained below. You are not committing to implementation.</p>
   </section>;
 }

@@ -8,7 +8,7 @@ const numericIds=new Set([...Commercial.numericIds,'rule_count','steps_band','va
 const integerIds=new Set(['rule_count','steps_band','variation_band','decision_band','people_count','department_count','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles']);
 const strictChoices={
  ...Object.fromEntries((Price.simplified.pricingInputs||[]).filter(field=>Array.isArray(field.options)).map(field=>[field.id,field.options.map(option=>option[0])])),
- solution:['workflow','agent'],action_mode:['draft','approved','automatic'],consequential:['yes','no'],handover:['one','group','multiple'], cadence:['monthly','weekly','daily','hourly','realtime'],
+ solution:['workflow','agent'],action_mode:['draft','approved','automatic','unknown'],consequential:['yes','no','unknown'],handover:['one','group','multiple'], cadence:['monthly','weekly','daily','hourly','realtime','unknown'],
  workspace_context:['google_workspace','microsoft_365','other','none','unknown'],
  ai_account_context:['chatgpt_personal','chatgpt_business','claude_personal','claude_team','gemini','other','none','unknown'],
  legacy_system_check:['Standard','Customized','Older','Restricted','Not sure'],documentation_readiness:['Clear and current','Partial documentation','Notes or examples','Mostly staff knowledge','Not sure'],

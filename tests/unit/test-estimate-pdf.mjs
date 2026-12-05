@@ -25,6 +25,13 @@ for(const [area,example] of Object.entries(categoryExamples)){
  }
  assert.ok(text.includes('ILLUSTRATIVE EXAMPLE'));
  assert.ok(text.includes('Discovery & Implementation Plan'));
+ assert.ok(text.includes('A complete video walkthrough'));
+ assert.ok(text.includes('30 calendar days'));
+ assert.ok(text.includes('first required payment'));
+ assert.ok(text.includes('Separate Discovery & Implementation Plan'));
+ assert.equal(result.discoveryIncluded,false);
+ assert.equal(result.lines.length,4);
+ assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
  assert.ok(text.includes('How the process works'));
  assert.ok(text.includes(auditService.refund));
  assert.ok(!/80%|payback|\.json/.test(text));

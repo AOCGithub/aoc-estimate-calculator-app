@@ -105,7 +105,7 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
       status:currentQuote?'quoted':'pending',...(currentQuote?{amount:currentQuote.amount,currency:currentQuote.currency,
         calculated:true,order:createC10OrderDraft(saved,currentQuote)}:{}),
       requestedAt:saved.created_at,scope:{area:snapshot.area,answers:snapshot.answers,confirmed:snapshot.confirmed,
-        result:snapshot.result,calculatorVersion:snapshot.calculatorVersion,description:saved.description}};
+        result:snapshot.result,service:snapshot.service,calculatorVersion:snapshot.calculatorVersion,description:saved.description}};
   }
   async function owner(request) {
     if(env.AOC_ACCESS_GATE_ENABLED!=='true')return {response:json({error:'Enter the calculator before starting a test purchase.'},401)};
@@ -162,8 +162,8 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
       const quote=await store.quote(saved.id);
       if(quote?.scope_fingerprint!==saved.fingerprint)throw new Error('snapshot_conflict');
       const offer=auditOffer(saved,quote);
-      const agreement={version:auditService.purchaseAgreement.version,acceptedAt:new Date().toISOString()};
       const orderDraft=createC10OrderDraft(saved,quote);
+      const agreement={version:orderDraft.acceptance.agreementVersion,acceptedAt:new Date().toISOString()};
       if(body.orderReference!==orderDraft.reference||body.orderVersion!==orderDraft.version
         ||body.orderFingerprint!==orderDraft.fingerprint)
         return json({error:'The C10 order changed. Review the current order reference and version before checkout.'},409);

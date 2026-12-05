@@ -32,8 +32,8 @@ export function createC10OrderDraft(saved, quote) {
   const departmentCount = Number(snapshot.answers?.department_count);
   const draft = {
     documentType: 'C10',
-    documentTitle: 'Process Optimization & Solution Design Order',
-    version: c10OrderVersion,
+    documentTitle: service.requiredFromClient ? `${service.name} Order` : 'Process Optimization & Solution Design Order',
+    version: service.requiredFromClient ? 'C10-2026-12-05-v3' : c10OrderVersion,
     reference: `C10-${quote.id}`,
     issuedAt: saved.created_at,
     submissionReference: saved.id,
@@ -59,6 +59,7 @@ export function createC10OrderDraft(saved, quote) {
       name: service.name,
       description: service.description,
       included: [...service.included],
+      ...(service.requiredFromClient ? {requiredFromClient: [...service.requiredFromClient]} : {}),
       excluded: service.excluded,
       delivery: service.delivery,
       credit: service.credit,

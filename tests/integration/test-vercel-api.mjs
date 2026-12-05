@@ -33,7 +33,7 @@ try {
   assert.equal(result.result.audit, 2175);
   assert.equal(result.result.auditRate, 0.15);
   assert.equal(result.result.monthly, 0, 'the retired monthly service price is not calculated');
-  assert.equal(result.version, 'agents-automations-2026-12-05-v12');
+  assert.equal(result.version, 'agents-automations-2026-12-05-v13');
   const monthlyRequest = { ...calculation, answers: { ...calculation.answers, implementation_route:'monthly', monthly_plan:'level2' } };
   response = await calculationRoute.fetch(new Request(`${origin}/api/journey/calculate`, {method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(monthlyRequest)}));
   assert.equal(response.status,400, 'deferred monthly programs cannot be priced by the launch API');

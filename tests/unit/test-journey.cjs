@@ -46,7 +46,7 @@ assert.equal(result.commercialReady, true);
 assert.equal(result.pricingFactors.extraTeamHandoffs, 500, 'first team is included');
 assert.equal(result.pricingFactors.safeguards, 2000, 'sensitive approved outputs need testing too');
 assert.equal(result.launchSupport, null);
-assert.equal(result.lines.length, 5);
+assert.equal(result.lines.length, 4);
 assert.equal(result.lines.reduce((sum, item) => sum + item.amount, 0), result.build);
 assert.equal(result.freed, null);
 assert.equal(result.retained, null);
@@ -55,7 +55,7 @@ assert.equal(result.cash, null, 'unconfirmed savings are not displayed as confir
 assert.equal(result.baselineMonthlyBenefit, null);
 assert.equal(result.payback, null);
 assert.equal(result.usage.monthlyItems, 100, 'unknown workload uses the disclosed planning assumption');
-assert.equal(result.usage.scheduledChecks, 30);
+assert.equal(result.usage.scheduledChecks, 1);
 assert.ok(result.makeBudget.low >= 20);
 assert.ok(result.makeBudget.high > result.makeBudget.low);
 
@@ -83,7 +83,7 @@ const conflictingClean = Engine.calculate({
   documentation_readiness: 'Notes or examples',
 });
 assert.equal(conflictingClean.build, result.build + 1000, '$0 preparation requires both readiness answers');
-assert.ok(conflictingClean.warnings.some(item => item.includes('$0 preparation amount was not used')));
+assert.ok(conflictingClean.warnings.some(item => item.includes('an allowance for preparation was included')));
 
 const missingPeople = Engine.calculate({ ...base, people_count: null });
 assert.equal(missingPeople.build, null);
@@ -147,9 +147,9 @@ const simplifiedRegressions = [
   ['area2', 'reply_volume', 500, 3, 5, 2, false, 10500, 1575, 21100, 57100, 35, 175],
   ['area0', 'invoice_volume', 80, 3, 2, 2, false, 10500, 1575, 2500, 6600, 20, 30],
   ['area1', 'order_volume', 600, 3, 5, 2, false, 10500, 1575, 25300, 68500, 40, 210],
-  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 10500, 1575, 5100, 13800, 20, 45],
+  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 10500, 1575, 5100, 13700, 20, 45],
   ['area4', 'hr_013', 8, 2, 2, 2, false, 10500, 1575, 300, 700, 20, 30],
-  ['area5', 'admin_013', 120, 5, 4, 1, true, 8500, 1275, 6000, 13100, 20, 40],
+  ['area5', 'admin_013', 120, 5, 4, 1, true, 8500, 1275, 5900, 13100, 20, 40],
 ];
 for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
   build, audit, lowCredits, highCredits, lowBudget, highBudget] of simplifiedRegressions) {

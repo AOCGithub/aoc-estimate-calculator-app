@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v12`
+- Implemented version: `agents-automations-2026-12-05-v13`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -51,7 +51,7 @@ Check these behaviors manually:
 - Selected process steps are valid for the chosen active area.
 - Required inputs, cleared answers and manual corrections behave correctly.
 - The server and browser report the same rules version.
-- Discovery is exactly 15% of the complete total, included once; five lines sum to that total and the eligible remaining build is 85%.
+- Discovery is a separate service at 15% of the build estimate; four build lines sum to the implementation total. Eligible credit reduces the later build payment, without raising the combined price.
 - Unknown or proposed amounts are not presented as approved.
 - All supported categories expose the same discovery/payment path when configured.
 
@@ -78,7 +78,7 @@ Push the tested commit to `main` for the existing Git-triggered Vercel Productio
 and form. AI can propose a supported effort category with evidence; manual answers
 stay editable. Missing effort gets the documented middle-tier allowance in unknownPolicy, never a hidden zero. For an even number of tiers choose the higher middle. Higher known requirements still apply. Every new priced input must define and test its unknown mapping.
 `pricingFactors` preserves gross effort weights in saved results; `lines` contains
-five discovery-inclusive allocated amounts for the final page and estimate PDF.
+four implementation-only amounts for the final page and estimate PDF.
 Historical saved records must never be recalculated under a newer rule version.
 
 ## Final-step release checks
@@ -89,6 +89,8 @@ Historical saved records must never be recalculated under a newer rule version.
 - No separate estimate confirmation checkbox. Calculate is not purchase acceptance.
 - Keep required saving consent, immutable server quotation and order acceptance
   before Stripe. Preserve sandbox status; no real-charge activation in a UX release.
+- Explain the complete video walkthrough requirement before purchase; delivery begins only after complete inputs.
+- Credit requires both quotation acceptance and first implementation payment within 30 calendar days after the approved plan is sent.
 - No hard-coded automated-work percentage, ROI or payback in new results/PDFs.
 - Workload fields are optional and independent of price/payment readiness.
 - Estimate PDF uses current result/offer; purchase PDFs keep immutable old records.

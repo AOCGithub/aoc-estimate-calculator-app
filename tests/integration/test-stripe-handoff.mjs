@@ -177,6 +177,7 @@ try{
   assert.deepEqual(initial.purchase.snapshot.service,auditService);
   assert.equal(initial.purchase.outcome,'pending');assert.equal(initial.purchase.auditIntakeReference,null);assert.equal(initial.purchase.receiptUrl,null);
   const quote=(await (await send('/api/payments/status?submission_reference='+initial.purchase.submissionReference)).json()).quoteRequest;
+  assert.deepEqual(quote.scope.service,initial.purchase.snapshot.service,'saved-order review uses its immutable offer');
   assert.equal(quote.amount,initial.purchase.amount);assert.equal(quote.calculated,true);assert.equal(quote.scope.description,initial.body.description);
   assert.throws(()=>store.approveQuote({submissionReference:initial.purchase.submissionReference,amount:1,quotedBy:'tamper@example.com'}),/quote_locked/);
  });

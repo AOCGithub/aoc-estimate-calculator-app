@@ -3,7 +3,7 @@ export function VoiceInput({ voice, disabled }) {
     preparing: 'Cancel voice connection', listening: 'Stop voice input', finishing: 'Keep captured text' };
   const messages = { connecting: 'Connecting your microphone. Wait for Listening before speaking.',
     preparing: 'Preparing your microphone. Please wait for Listening before speaking.',
-    listening: 'Listening — you can speak now. Live text is a draft.', finishing: 'Finishing the last words. Your microphone is off.' };
+    listening: 'Listening. you can speak now. Live text is a draft.', finishing: 'Finishing the last words. Your microphone is off.' };
   return (
     <>
       <div className={'voice live-voice' + (voice.phase === 'listening' ? ' live-voice--listening' : '')}>
@@ -14,7 +14,7 @@ export function VoiceInput({ voice, disabled }) {
           <strong>Prefer to speak?</strong>
           <small id="voice-help">Live text is a draft. Stop to finish transcription, then review or edit the wording.</small>
           <small className="live-voice__status" role="status">{messages[voice.phase] || voice.notice
-            || (!voice.secure ? 'Microphone access needs HTTPS. Use localhost on this computer, or an HTTPS link on your phone. You can still type.'
+            || (!voice.secure ? 'Microphone access is unavailable on this page. You can still type your description.'
               : !voice.supported ? 'Live voice is not supported here. You can still type.'
               : !voice.ready ? 'Voice is unavailable. You can still type.' : 'Up to 2 minutes per recording.')}</small>
         </div>
@@ -24,7 +24,7 @@ export function VoiceInput({ voice, disabled }) {
           onClick={() => voice.active ? voice.stop() : voice.start()}>{labels[voice.phase]}</button>
       </div>
       {voice.error && <p className="helper error" role="alert">{voice.error}</p>}
-      <p className="helper voice-privacy">Audio goes to OpenAI for live transcription. This app does not save recordings. Review names and numbers before organizing; missing business details are not guessed.</p>
+      <p className="helper voice-privacy">Audio goes to OpenAI for live transcription. This app does not save recordings. Review names and numbers before continuing; missing business details are not guessed.</p>
     </>
   );
 }

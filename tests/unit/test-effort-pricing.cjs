@@ -37,7 +37,7 @@ assert.equal(benchmark.build,14500,'owner billing benchmark calibrates near $15k
 assert.equal(benchmark.audit,2175);
 assert.equal(benchmark.remainingBuild,12325);
 assert.equal(benchmark.audit+benchmark.remainingBuild,benchmark.build);
-assert.deepEqual(benchmark.lines.map(line=>line.amount),[2175,3570,4930,1105,2720]);
+assert.deepEqual(benchmark.lines.map(line=>line.amount),[4200,5800,1300,3200]);
 assert.equal(benchmark.lines.reduce((sum,line)=>sum+line.amount,0),14500);
 assert.equal(benchmark.launchSupport,null);
 assert.ok(!benchmark.lines.some(line=>/connections|Launch Support/.test(line.label)));
@@ -46,7 +46,7 @@ for (const area of ['area0','area1','area2','area3','area4','area5']) {
   const direct=Engine.calculate({...answers,area,process_confirmed:true});
   const server=Calculation.calculate({area,confirmed:true,answers}).result;
   assert.deepEqual(server,direct,area+' browser/server parity');
-  assert.equal(server.lines.length,5);
+  assert.equal(server.lines.length,4);
 }
 assert.throws(()=>Calculation.calculate({area:'area0',confirmed:true,answers:{rule_count:1.5}}),/whole number/);
 assert.throws(()=>Calculation.calculate({area:'area0',confirmed:true,answers:{app_work_level:'enterprise'}}),/Invalid choice/);
@@ -84,4 +84,4 @@ for (const input of [base, {...base,rule_count_band:'unknown'}, {...base,steps_b
   assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
 }
 assert.equal(Object.values(require('../../public/approved-pricing.js').simplified.baseAllocation).reduce((sum,value)=>sum+value,0),1);
-console.log('PASS: one project price, five positive allocated amounts and no duplicate charge.');
+console.log('PASS: one project price, four positive allocated amounts and no duplicate charge.');

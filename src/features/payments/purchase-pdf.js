@@ -69,13 +69,14 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
     paragraph(service.description);
     for(const item of service.included)paragraph('• '+item,{color:ink});
     paragraph(service.excluded);
+    if(service.requiredFromClient?.length){section('What we need from you');for(const item of service.requiredFromClient)paragraph(item);}
     paragraph(service.delivery);
   }
 
   section('Work you submitted',42);
   const scope=[
     ['Business area',area?.label||snapshot.area],['Proposed solution',solutions[answers.solution]],
-    ['Apps identified for connection',answers.systems],
+    ['Apps involved',answers.systems],
     ['How changes are approved',actionModes[answers.action_mode]],['What needs approval',answers.client_approval_checkpoints],
   ].filter(([,value])=>hasAnswer(value)).map(([label,value])=>[label,answer(value)]);
   table(scope);
@@ -100,6 +101,7 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
   if(result.lines?.length){
     section('Planning estimate breakdown');
     paragraph(result.discoveryIncluded ? 'The five groups add to the project total. Discovery is included, paid first and credited once for an eligible build within 30 days. Remaining implementation: '+money(result.remainingBuild)+'.' : 'Here’s how the calculator estimated the cost of the build. Any quote you entered is listed above.');
+    if(result.discoverySeparate){paragraph('Discovery is purchased separately. Estimated implementation balance after eligible credit: '+money(result.remainingBuild)+'. Estimated combined cost when eligible: '+money(result.eligibleCombinedTotal)+'. The final implementation quotation may change these estimates.');}
     table(result.lines.filter(row=>row.amount!=null).map(row=>[row.label,money(row.amount)]),{head:['Item','Amount (USD)'],labelWidth:133});
   }
 

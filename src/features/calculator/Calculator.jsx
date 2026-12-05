@@ -71,6 +71,15 @@ export default function Calculator({ access, profiles }) {
   const autoCalculated = useRef('');
   const scopeKey = JSON.stringify([state.area,state.description,state.answers,state.routes]);
   useEffect(() => {
+    if (!state.description.trim() && !Object.keys(state.answers).length) return undefined;
+    let checkoutNavigation = false;
+    const allowCheckout = () => { checkoutNavigation = true; };
+    const protectDraft = event => { if (checkoutNavigation) return; event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('aoc:checkout-navigation', allowCheckout);
+    window.addEventListener('beforeunload', protectDraft);
+    return () => { window.removeEventListener('beforeunload', protectDraft); window.removeEventListener('aoc:checkout-navigation', allowCheckout); };
+  }, [Boolean(state.description.trim() || Object.keys(state.answers).length)]);
+  useEffect(() => {
     const controller = new AbortController();
     readPaymentStatus({signal:controller.signal}).then(setPaymentConfiguration).catch(()=>{});
     return () => controller.abort();
@@ -145,14 +154,14 @@ export default function Calculator({ access, profiles }) {
             <h2>{simplifiedRules.freeServiceName}</h2>
             <p>A practical first step.<br />A clearer picture of the work.</p>
           </div>
-          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result && !state.dirty && state.result.build !== null && !state.result.errors.length)} onNavigate={actions.goTo} />
-          <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
+          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={actions.goTo} />
+          <p className="audit-navigation__note">Your free audit is based on your answers. Optional paid discovery assesses feasibility and potential value, then provides a written plan. Implementation is a separate decision.</p>
         </aside>
       <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
         {state.exampleId && <div className="example-notice" role="note">
           <strong>You’re exploring an example.</strong>
-          <p>The description, answers and ROI inputs are sample data. Edit them to explore the calculation. Example estimates are not saved and cannot proceed to checkout.</p>
-          <button type="button" onClick={() => setRestartOpen(true)}>Start your own estimate</button>
+          <p>The description and answers are sample data. Edit them to explore the estimate, or use this example as the starting point for your own process. Nothing is submitted while you remain in example mode.</p>
+          <button type="button" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button><button type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start a blank estimate</button>
         </div>}
         {access.intakeOnly && !state.exampleId && <p className="session-saving-note" role="note">{access.saveData
           ? `Data saving is on. Your details${access.recordsEnabled ? ' and calculated estimates' : ''} are saved privately with AOC.`
@@ -162,18 +171,16 @@ export default function Calculator({ access, profiles }) {
           <div>
             <div className="eyebrow">{simplifiedRules.freeServiceName}</div>
             <h1>{state.step === 1 ? 'A clearer picture of the work.' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
-            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Your scope, your answers. Refine the details as you go.'}</p>
+            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>
           </div>
         </div>
         {state.step < 7 && <details className="journey-context">
           <summary>About this estimate</summary>
           <p>
-            Tell us what you want to improve. Review the provisional fixed-price estimate, baseline
-            value, and possible third-party costs without needing to know the technology.
+            Describe one process and review a preliminary implementation estimate. Paid discovery is optional and separate. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.
           </p>
           <p>
-            <strong>Estimate notice.</strong> Prices are indicative calculations and are not an
-            approved quote. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}
+            <strong>Estimate notice.</strong> Prices are estimates, not final implementation quotations. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}
             Do not enter passwords or private customer records.
           </p>
         </details>}
@@ -216,7 +223,7 @@ export default function Calculator({ access, profiles }) {
           {state.step === 7 && <EstimateSidebar state={state} area={selectedArea || {label:'Agents and Automations'}} service={paymentConfiguration?.service} onNavigate={actions.goTo} onRecalculate={calculate} />}
           {state.step === 8 && <section id="discovery-payment" className="payment-step">
             <button type="button" className="quiet" onClick={()=>actions.goTo(7)}>← Back to your estimate</button>
-            {state.exampleId ? <><h2>Discovery payment preview</h2><p>This is an illustrative example. Its discovery fee is <strong>{state.result ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(state.result.audit) : 'not calculated'}</strong>. Sample estimates cannot save a discovery purchase or submit payment.</p><p>Start your own estimate to review your discovery purchase.</p><button type="button" onClick={()=>setRestartOpen(true)}>Start your own estimate</button></>
+            {state.exampleId ? <><h2>Discovery payment preview</h2><p>This is an illustrative example. Its discovery fee is <strong>{state.result ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(state.result.audit) : 'not calculated'}</strong>. Sample estimates cannot submit a purchase. Use this as your starting point, review the answers for your own process and recalculate to continue.</p><p>A real discovery purchase requires a complete video walkthrough and supporting information after payment. No recording is needed for the free estimate.</p><button type="button" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button></>
               : import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true' && state.result && !state.dirty
                 ? <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} initialReview />
                 : <p>Online payment is unavailable right now. Your estimate remains available on Step 7.</p>}

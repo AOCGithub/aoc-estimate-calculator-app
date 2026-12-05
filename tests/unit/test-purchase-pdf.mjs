@@ -49,7 +49,9 @@ for(const section of sections){
 }
 assert.match(text,/Scope classification Complex/);
 assert.doesNotMatch(text,/Proposed Launch Support/);
-assert.match(text,/The five groups add to the project total/);
+assert.match(text,/Discovery is purchased separately/);
+assert.ok(text.includes('A complete video walkthrough'));
+assert.ok(text.includes(auditService.credit));
 assert.ok(text.includes(money(result.remainingBuild)));
 const historicalSupport=structuredClone(original);historicalSupport.snapshot.result.launchSupport={status:'proposed'};
 assert.match((await inspect(historicalSupport)).text,/Proposed Launch Support Proposed one-time item; terms not finalized/);

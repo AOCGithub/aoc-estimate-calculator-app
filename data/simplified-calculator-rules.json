@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-05-v12",
+  "version": "agents-automations-2026-12-05-v13",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -60,7 +60,14 @@
     "minimumCredits": 100,
     "defaultMonthlyItems": 100,
     "hourlyChecks": 720,
-    "defaultMonthlyChecks": 30
+    "defaultMonthlyChecks": 30,
+    "scheduledChecks": {
+      "monthly": 1,
+      "weekly": 4,
+      "daily": 30,
+      "hourly": 720,
+      "realtime": 0
+    }
   },
   "makeBudget": {
     "per1000CreditsLow": 1.5,
@@ -70,7 +77,7 @@
     "rounding": 5
   },
   "notices": {
-    "estimate": "Planning estimate using provisional effort allowances, calibrated for owner testing. Scope, feasibility and final fixed price are confirmed during paid discovery.",
+    "estimate": "Preliminary implementation estimate based on your answers. Discovery is a separate paid service. Feasibility, scope and the final implementation quotation are confirmed during discovery.",
     "usage": "Make credits and budget are planning estimates, not a Make tariff. Region, plan, billing and actual workload affect costs. External AI-provider charges are not included."
   },
   "effort": {
@@ -213,5 +220,6 @@
     "complexity": 0.05,
     "preparation": 0.05,
     "handover": 0.2
-  }
+  },
+  "discoveryPricing": "separate-service-conditional-credit"
 }

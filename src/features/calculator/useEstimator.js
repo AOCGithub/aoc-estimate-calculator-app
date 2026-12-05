@@ -354,7 +354,7 @@ export function useEstimator() {
     setState((current) => {
       if (!Number.isInteger(step) || step < 1 || step > 8) return current;
       if (!current.area && step > 1) return current;
-      if (step === 8 && (!current.result || current.dirty || current.result.build === null || current.result.errors.length)) return {...current,step:7};
+      if (step === 8 && (!current.result || current.dirty || !current.result.auditPurchasable || !['server','example'].includes(current.calculationSource))) return {...current,step:7};
       if (step > 2 && current.description.trim().length < 30) {
         return { ...current, step: 2, analysisError: 'Please describe your process in at least 30 characters before continuing.' };
       }
@@ -402,6 +402,15 @@ export function useEstimator() {
       routes: analysis.routes,
     });
   }, [state.area]);
+
+  const useExampleAsStartingPoint = useCallback(() => {
+    requestRef.current += 1;
+    setState(current => ({ ...markDirty(current), step: 2, exampleId: '', result: null,
+      calculationSource: '', facts: {}, profileSources: {}, analysis: null,
+      answers: Object.fromEntries(Object.entries(current.answers).map(([key,value]) => [key,
+        typeof value === 'number' && !numericFields.has(key) ? String(value) : value])),
+      request: requestRef.current, working: false, analysisError: '' }));
+  }, []);
 
   const mark = useCallback((key, rawValue) => {
     let value = rawValue;
@@ -737,6 +746,7 @@ export function useEstimator() {
     chooseArea,
     goTo,
     loadExample,
+    useExampleAsStartingPoint,
     mark,
     organize,
     applyProfileFacts,
@@ -745,7 +755,7 @@ export function useEstimator() {
     setConfirmed,
     setDescription,
     toggleRoute,
-  }), [addVisibleField, calculate, chooseArea, goTo, loadExample, mark, organize, applyProfileFacts,
+  }), [addVisibleField, calculate, chooseArea, goTo, loadExample, useExampleAsStartingPoint, mark, organize, applyProfileFacts,
     removeVisibleField, restart, setConfirmed, setDescription, toggleRoute]);
 
   return { state, selectedArea, actions };

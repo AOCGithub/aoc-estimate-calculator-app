@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {categoryExamples} from '../../src/features/calculator/examples.mjs';
+import {auditService} from '../../server/payments/audit-service.mjs';
+import {createC10OrderDraft} from '../../server/payments/c10-order.mjs';
+const require=createRequire(import.meta.url);
+const Calculation=require('../../public/journey-calculation.js');
+const Engine=require('../../public/journey-engine.js');
+const Commercial=require('../../public/commercial.js');
+const numeric=new Set([...Commercial.numericIds,'rule_count','people_count','department_count','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost','steps_band','variation_band','decision_band']);
+const prices=new Set();
+for(const[area,example]of Object.entries(categoryExamples)){
+ const answers=Object.fromEntries(Object.entries(example.answers).map(([key,value])=>[key,typeof value==='number'&&!numeric.has(key)?String(value):value]));
+ const {result}=Calculation.calculate({area,confirmed:true,answers});prices.add(result.build);
+ assert.equal(result.auditPurchasable,true);
+ assert.equal(result.discoveryIncluded,false);assert.equal(result.discoverySeparate,true);
+ assert.equal(result.lines.length,4);assert.ok(!result.lines.some(line=>line.id==='discovery'));
+ assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
+ assert.equal(result.combinedBeforeCredit,result.build+result.audit);
+ assert.equal(result.remainingBuild+result.audit,result.eligibleCombinedTotal);
+ assert.equal(result.eligibleCombinedTotal,result.build);
+ if(area==='area0')assert.deepEqual([result.build,result.audit,result.remainingBuild],[14500,2175,12325]);
+ const blocked=Engine.calculate({...answers,area,process_confirmed:true,data_material_restriction:'Restricted'});
+ assert.equal(blocked.auditPurchasable,false);assert.ok(blocked.pending.some(x=>x.includes('information restriction')));
+ const clientPrep=Engine.calculate({...answers,area,process_confirmed:true,data_preparation_owner:'Our team'});
+ const aocPrep=Engine.calculate({...answers,area,process_confirmed:true,data_preparation_owner:'AOC with our input'});
+ assert.equal(clientPrep.build,aocPrep.build,'preparation owner is context, not an invented discount');
+ for(const[cadence,checks]of Object.entries({monthly:1,weekly:4,daily:30,hourly:720,realtime:0})){
+  const scheduled=Engine.calculate({...answers,area,process_confirmed:true,cadence});
+  assert.equal(scheduled.usage.scheduledChecks,checks);assert.equal(scheduled.build,result.build);
+ }
+}
+assert.ok(prices.size>=4,'samples demonstrate scope differences');
+assert.match(auditService.requiredFromClient[0],/complete video walkthrough/i);
+assert.match(auditService.requiredFromClient[0],/every step/i);
+assert.match(auditService.credit,/30 calendar days after/);
+assert.match(auditService.credit,/first required payment/);
+assert.match(auditService.purchaseAgreement.text,/video walkthrough/);
+const saved={id:'submission',created_at:'2026-12-05T03:00:00Z',recording_reference:'recording',description:'A reviewed process.',snapshot:{area:'area0',answers:{},service:auditService}};
+const quote={id:'quote',amount:217500,currency:'usd'};
+const current=createC10OrderDraft(saved,quote);
+assert.equal(current.version,'C10-2026-12-05-v3');
+assert.deepEqual(current.service.requiredFromClient,auditService.requiredFromClient);
+assert.equal(current.acceptance.agreementVersion,auditService.purchaseAgreement.version);
+const prior=structuredClone(saved);delete prior.snapshot.service.requiredFromClient;
+prior.snapshot.service.version='2026-11-27-template-v6-v3';prior.snapshot.service.purchaseAgreement.version='2026-11-27-template-v6-purchase-v3';
+const oldOrder=createC10OrderDraft(prior,quote);
+assert.equal(oldOrder.version,'C10-2026-11-27-v2');assert.equal(oldOrder.service.requiredFromClient,undefined);
+assert.equal(oldOrder.acceptance.agreementVersion,'2026-11-27-template-v6-purchase-v3');
+assert.equal(oldOrder.documentTitle,'Process Optimization & Solution Design Order');
+assert.equal(createC10OrderDraft(prior,quote).fingerprint,oldOrder.fingerprint);
+console.log('PASS: all six converted samples validate on server; separate fee and eligible-credit arithmetic; cadence; honest preparation ownership; source blockers; current requirements/agreement; historical orders retain prior version and terms.');

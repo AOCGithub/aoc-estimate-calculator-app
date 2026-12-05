@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScopeBreakdown } from './ScopeBreakdown.jsx';
 import { DiscoveryPlan } from './DiscoveryPlan.jsx';
+import { summarizeAnswers } from './answer-summary.mjs';
 import { hours, money } from '../../lib/format.js';
 
 export function EstimateSidebar({ state, area, service, onNavigate, onRecalculate }) {
@@ -18,20 +19,20 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
   }
   return <section id="estimate" className="estimate-page" aria-label="Your estimate">
     <div className="estimate-page__header">
-      <div><p className="eyebrow">{state.exampleId ? 'ILLUSTRATIVE EXAMPLE' : 'YOUR PRELIMINARY ESTIMATE'}</p><h2>{state.analysis?.title || `${area.label} process`}</h2></div>
-      <div className="estimate-page__price"><span>Estimated project price · USD</span><strong>{money(result.build)}</strong></div>
+      <div><p className="eyebrow">{state.exampleId ? 'ILLUSTRATIVE EXAMPLE' : 'YOUR PRELIMINARY IMPLEMENTATION ESTIMATE'}</p><h2>{state.analysis?.title || `${area.label} process`}</h2></div>
+      <div className="estimate-page__price"><span>Estimated implementation price · USD</span><strong>{money(result.build)}</strong></div>
     </div>
-    <p className="estimate-page__notice">Based on your answers and the assumptions below. Discovery confirms feasibility, scope and the final fixed-price implementation quotation.</p>
+    <p className="estimate-page__notice">This is an estimate of the build, not a purchase or final quotation. Paid discovery is separate and confirms feasibility, scope and the final implementation price.</p>
     {state.dirty && <div className="estimate-alert" role="status">Your answers changed. <button type="button" onClick={onRecalculate} disabled={state.calculating}>Update estimate</button></div>}
     {state.calculationSource === 'local-preview' && <p className="estimate-alert" role="status">The calculation service is unavailable. This preview must be verified before payment.</p>}
     <ScopeBreakdown answers={state.answers} result={result} />
     {issues.length>0 && <section className="estimate-alert" aria-labelledby="estimate-missing-title"><h3 id="estimate-missing-title">Details to review</h3><ul>{issues.map(item=><li key={item}>{item} <button type="button" className="quiet" onClick={()=>onNavigate(issueStep(item))}>Review details</button></li>)}</ul></section>}
     <DiscoveryPlan state={state} service={service} onPayment={()=>onNavigate(8)} />
     <div className="estimate-supporting">
-      <details className="estimate-disclosure"><summary>Your process and answers</summary><p className="estimate-process-description">{state.description}</p><button type="button" onClick={()=>onNavigate(2)}>Edit my description</button><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></details>
-      <details className="estimate-disclosure"><summary>Assumptions used in this estimate</summary><p>Unknown scope uses a disclosed middle-tier allowance. A higher known requirement can increase it. App names alone do not create a fee.</p><ul>{[...result.warnings,...result.assumptions].map(item=><li key={item}>{item}</li>)}</ul></details>
+      <details className="estimate-disclosure"><summary>Your description and answers</summary><p className="estimate-process-description">{state.description}</p><dl className="estimate-answer-summary">{summarizeAnswers(state.answers).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><button type="button" onClick={()=>onNavigate(2)}>Edit my description</button><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></details>
+      <details className="estimate-disclosure"><summary>Assumptions used in this estimate</summary><p>Uncertain requirements use reasonable allowances. More demanding known requirements can increase them. App names alone do not create a fee.</p><ul>{[...result.warnings,...result.assumptions].map(item=><li key={item}>{item}</li>)}</ul></details>
       <details className="estimate-disclosure"><summary>Separate software and running costs</summary><p>Make subscriptions, AI usage, other software and optional ongoing management are separate from the one-time project estimate. You own and pay for your platform accounts.</p>{result.makeBudget && <p>Illustrative Make usage budget: {money(result.makeBudget.low)}–{money(result.makeBudget.high)} per month. This is a planning allowance, not a provider quotation; AI-provider costs are additional.</p>}</details>
-      <details className="estimate-disclosure"><summary>Current workload and potential value</summary><p>Current monthly team time: <strong>{state.answers.team_time ? hours(Number(state.answers.team_time)) : 'Not provided'}</strong>.</p><p>Potential time savings, remaining human work and realistic return on investment are assessed during discovery. This estimate does not assume a fixed percentage of work will be automated.</p></details>
+      <details className="estimate-disclosure"><summary>Current workload and potential value</summary><p>Current monthly team time: <strong>{state.answers.team_time ? hours(Number(state.answers.team_time)) : 'Not provided'}</strong>.</p><p>Current provider cost: {state.answers.replacement_provider_cost != null ? money(Number(state.answers.replacement_provider_cost)) + ' per month' : 'Not provided'}. Current replaceable software cost: {state.answers.software_replaced_cost != null ? money(Number(state.answers.software_replaced_cost)) + ' per month' : 'Not provided'}.</p>{result.cash != null && <p>Costs you indicated could be eliminated: {money(result.cash)} per month. This is your input, not a verified savings forecast.</p>}<p>Potential time savings, remaining human work and realistic return on investment are assessed during discovery. This estimate does not assume a fixed percentage of work will be automated.</p></details>
     </div>
     <div className="estimate-page__actions"><button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download estimate PDF'}</button><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></div>
     {downloadError && <p role="alert">{downloadError}</p>}

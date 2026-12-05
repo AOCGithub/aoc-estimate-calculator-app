@@ -42,8 +42,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE' : 'AOC APPROVED ACCESS'}</div>
                 <h1>A clearer picture<br />of <span>what’s next.</span></h1>
                 <p>
-                  Turn a business process into a clear, editable scope and explore the right delivery
-                  route with Always Open Commerce.
+                  Get a free preliminary estimate for one business process. Optional paid discovery provides a written plan before you decide whether to build.
                 </p>
               </div>
             </div>
@@ -61,7 +60,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 </span>
                 <h2>Your business details</h2>
                 <p>
-                  {access.intakeOnly ? 'Enter your business details to continue. Verification and approval are on hold for this temporary preview.' : access.requestsEnabled ? 'Enter your business details to request access. Already approved? Use your approved email.' : 'Enter your company details and the business email approved by AOC.'}
+                  {access.intakeOnly ? 'Enter your business details to use the free calculator. No payment or video recording is required to get an estimate.' : access.requestsEnabled ? 'Enter your business details to request access. Already approved? Use your approved email.' : 'Enter your company details and the business email approved by AOC.'}
                 </p>
               </div>
               {access.pending ? (
@@ -84,7 +83,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                     aria-describedby="remember-profile-help" onChange={event => setRememberProfile(event.target.checked)} />
                     Remember my business details for next time (optional)
                   </label>
-                  <p id="remember-profile-help">Remember these details in this browser for {profiles.retentionDays} days after you save, and review them before reuse. Choose company facts separately inside the calculator. Leave unchecked for this session only. You can delete the profile at any time.</p>
+                  <p id="remember-profile-help">Access your saved business details from this browser for {profiles.retentionDays} days after you save, and review them before reuse. Choose company facts separately inside the calculator. Leave unchecked for this session only. You can delete the profile at any time.</p>
                 </div> : null}
                 {access.intakeOnly && <div className="access-saving-choice">
                   <label htmlFor="access-save-data"><input id="access-save-data" name="saveData" type="checkbox"
@@ -112,7 +111,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 </span>
                 <div>
                   <p>
-                    {profiles.enabled ? 'Profile saving and estimate recording are separate optional choices. Profiles are stored privately with AOC and accessed using a private browser cookie. Clearing that cookie removes access from this browser. AI features still process descriptions you submit. Identity verification and approval remain on hold. ' : access.intakeOnly ? 'You choose whether AOC saves your business details and estimates. Without saving, the calculator still works for your session. AI features still process descriptions you submit. Verification and approval remain on hold. ' : access.requestsEnabled ? 'Your name, company, website, role and business email are saved privately for access review. ' : 'These details are used to confirm access to the calculator. '}We do not request
+                    {profiles.enabled ? 'Profile saving and estimate recording are separate optional choices. Profiles are stored privately with AOC and accessed using a private browser cookie. Clearing that cookie removes access from this browser. AI features still process descriptions you submit. Access is currently open for preview. ' : access.intakeOnly ? 'You choose whether AOC saves your business details and estimates. Without saving, the calculator still works for your session. AI features still process descriptions you submit. Access is currently open for preview. ' : access.requestsEnabled ? 'Your name, company, website, role and business email are saved privately for access review. ' : 'These details are used to confirm access to the calculator. '}We do not request
                     LinkedIn access or email-inbox access, {profiles.enabled ? '' : 'save a reusable profile, '}enroll you in
                     marketing or send unsolicited follow-up.
                   </p>

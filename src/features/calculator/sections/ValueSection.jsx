@@ -16,8 +16,8 @@ export function ValueSection({ answers, fields }) {
         {fields.input('blended_hourly_cost', 'Approximate internal hourly cost (USD)', 'Use a reasonable blended estimate, not individual salaries.', 'number')}
       </div>
 <p className="helper">We assess realistic time savings, human review needs and running costs during discovery.</p>
-      <h3>Confirmed costs this process would eliminate</h3>
-      <p className="helper">Leave unknown costs blank. Only the portion confirmed to go away is counted.</p>
+      <h3>Other costs this could replace</h3>
+      <p className="helper">Optional. Tell us about costs you expect to remove. We confirm which costs can actually be eliminated during discovery.</p>
       {fields.input('replacement_provider_cost', 'Current monthly provider cost for comparable work (USD)', 'Optional; do not include media or advertising spend.', 'number')}
       {answers.replacement_provider_cost && fields.select('provider_replaced_portion', 'How much of that provider cost would be eliminated?', [
         ['none', 'None'],
@@ -34,7 +34,7 @@ export function ValueSection({ answers, fields }) {
         ['unknown', 'Not sure'],
       ])}
       {answers.software_replaced_portion === 'part' && fields.input('software_removed_amount', 'Confirmed monthly software savings (USD)', '', 'number')}
-      {hasValueInputs && <p className="helper">Potential savings are shown only when the amount and eliminated portion are confirmed.</p>}
+      {hasValueInputs && <p className="helper">These are your planning inputs, not a verified savings forecast. They do not change the implementation estimate.</p>}
     </>
   );
 }

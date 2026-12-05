@@ -6,19 +6,13 @@ export function buildScopeGroups(answers = {}) {
   const labels = {
     steps_band: { 1: 'One straightforward sequence', 2: 'Several stages or handoffs', 3: 'Connected stages across systems', 4: 'Extensive custom process' },
     variation_band: { 1: 'Same rules throughout', 2: 'A few standard groups', 3: 'Many customer-specific rules', 4: 'Interacting custom rules' },
-    decision_band: { 1: 'Classification or drafts', 2: 'Several bounded decisions', 3: 'Multiple decisions using tools and knowledge', 4: 'Planning across systems' },
+    decision_band: { 1: 'Classification or drafts', 2: 'Several defined decisions', 3: 'Multiple decisions using tools and knowledge', 4: 'Planning across systems' },
     action_mode: { draft: 'Draft for review', approved: 'Act after approval', automatic: 'Routine actions within agreed limits' },
     data_preparation_level: { clean: 'Ready to use', existing: 'Needs review and organizing', partial: 'Some gaps remain', limited: 'Mostly held by staff', unknown: 'Not sure' },
     cadence: { monthly: 'Monthly', weekly: 'Weekly', daily: 'Daily', hourly: 'Hourly', realtime: 'As events happen' },
   };
   const factor = (label, key) => ({ label, value: labels[key]?.[answers[key]] || value(key) });
   return [
-    {
-      id: 'discovery', title: 'Discovery & Implementation Plan',
-      summary: 'Confirm the process, review the apps and sources, and prepare the implementation plan and fixed-price proposal.',
-      included: 'Paid first. Fully credited toward the build when proceeding within 30 days; counted once in the eligible project total.',
-      factors: [{ label: 'Apps to review', value: apps }, factor('Workspace', 'workspace_context'), factor('AI account', 'ai_account_context')],
-    },
     {
       id: 'core', title: 'Initial Setup & Core Build',
       summary: 'Routine onboarding, access coordination, environment setup and the main process build.',
@@ -28,13 +22,13 @@ export function buildScopeGroups(answers = {}) {
     {
       id: 'complexity', title: 'Additional Implementation Complexity',
       summary: 'Additional work beyond the core build: substantial extra actions, related-record mapping, varying business rules, custom development or multiple entities.',
-      included: 'App names and app count do not set the fee. A simple ERP lookup does not imply an enterprise-sized build. Unknown work requires review, not a zero allowance.',
+      included: 'App names and app count do not set the fee. The estimate reflects the actions and rules involved. We confirm uncertain requirements during discovery.',
       factors: [{ label: 'Apps involved', value: apps }, factor('Rule variations', 'variation_band'), factor('Business-rule range', 'rule_count_band'), ...(answers.solution === 'agent' ? [factor('AI decision scope', 'decision_band')] : [])],
     },
     {
       id: 'preparation', title: 'Documents & Data Preparation',
       summary: 'Review and organize source material, identify gaps with the client, and prepare instructions and data for the process.',
-      included: 'Includes source validation, plus any preparation allowance based on readiness and who does the work. Overlapping document and data answers are not separate charges.',
+      included: 'Includes source validation, plus any preparation allowance based on readiness. Who prepares missing information is planning context, not a separate charge. Overlapping document and data answers are not separate charges.',
       factors: [factor('Available instructions', 'documentation_readiness'), factor('Readiness', 'data_preparation_level'), factor('Preparation owner', 'data_preparation_owner'), factor('Source location', 'data_information_location')],
     },
     {

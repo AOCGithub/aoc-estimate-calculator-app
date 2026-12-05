@@ -47,7 +47,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         <button id="load-example" type="button" disabled={busy} onClick={onLoadExample}>
           Use our {categoryExamples[state.area].label} example
         </button>
-        <p className="helper">Loads an editable sample description and matching answers, including time and cost inputs for ROI. Or describe your own process below.</p>
+        <p className="helper">Loads an editable sample description and matching answers, including sample time and cost details. Or describe your own process below.</p>
       </div>}
       <label htmlFor="description">What happens today, and what should happen instead?</label>
       <textarea
@@ -112,7 +112,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
       </div>
       <p id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
         {state.analysisError || (state.analysis
-          ? 'Your previous analysis is loaded. Reorganize after changing your explanation.'
+          ? 'Your previous answers are loaded. After editing, select Continue to update the suggested answers.'
           : 'Describe your process in at least 30 characters. We’ll organize it into editable answers for you to review.')}
       </p>
     </>

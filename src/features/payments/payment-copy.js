@@ -1,4 +1,4 @@
-export const auditNextStep = 'Before we start, we’ll let you know what we need from you and when you can expect your discovery and implementation plan.';
+export const auditNextStep = 'We’ll request a complete video walkthrough of your process, preferably Loom, along with supporting information and any limited access needed for assessment. The delivery timeline begins after we confirm we have everything required. Implementation requires a separate quotation and approval.';
 
 export const paymentOutcomes = {
   pending: ['Payment not confirmed', 'Check the payment status before trying again. We’ve saved your answers.'],
