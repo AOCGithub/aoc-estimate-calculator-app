@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v11`
+Rules version: `agents-automations-2026-12-05-v12`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -20,13 +20,13 @@ Email ownership verification and mandatory AOC approval remain paused. The curre
 
 Owner approved 4 December 2026: use the simplified Sites demo's left navigation and full-page audit structure with Always Open Commerce branding. The desktop sidebar uses navy `#020B22` and primary blue `#0C41F8`; the main form occupies the remaining page width. On mobile, the sidebar becomes a compact section picker. The estimate is available below the final review after calculation, with navigation links shown only there. The official full-lockup SVG, Lexend Exa headings and Montserrat body text are hosted with the app.
 
-Execution checkpoint: preserve the existing intake, seven-step form, pricing, persistence and payment controls. Implement through existing React components and one layout stylesheet, with no new services or database changes. Acceptance: branded logo renders, desktop navigation appears left of a wide form, mobile has no horizontal overflow, existing category/app navigation works, and Production serves the release. Implementation owner: Codex for Steve; expected effort under one hour, no new service cost. Build, domain checks and a DOM component smoke check passed before deployment; production visual verification follows deployment.
+Execution checkpoint: preserve the existing intake, existing form, pricing, persistence and payment controls. Implement through existing React components and one layout stylesheet, with no new services or database changes. Acceptance: branded logo renders, desktop navigation appears left of a wide form, mobile has no horizontal overflow, existing category/app navigation works, and Production serves the release. Implementation owner: Codex for Steve; expected effort under one hour, no new service cost. Build, domain checks and a DOM component smoke check passed before deployment; production visual verification follows deployment.
 
 ## Calculator name and step focus
 
 Owner approved 4 December 2026: the calculator is **Agents and Automations Audit & Estimate**. The title appears at entry, in the browser tab, navigation and audit content through the canonical free-service name. The separate paid Discovery & Implementation Plan keeps its existing product name and terms.
 
-Steps 1–6 show only the current form section. The estimate card appears on Step 7 after calculation, and the paid-service handoff appears only there after a current calculation. Returning to an earlier step hides both sections; it preserves answers and results. Successful calculation scrolls to the estimate. The six active categories and their examples are unchanged.
+Steps 1–6 show the input form. Step 7 is Your estimate and calculates once on entry for the current answers. It explains the five prices, discovery deliverables, process, payment allocation and applicable terms. Step 8 is Discovery payment, using the existing consent, saved order and sandbox handoff. There is no extra eighth estimate link. Returning to edit preserves answers; a dirty estimate must be recalculated before payment. All six categories share this flow.
 
 ## Lean scope review
 
@@ -34,7 +34,7 @@ Owner approved 4 December 2026: remove the searchable optional scope-question ba
 
 ## Description continuation
 
-Owner approved 4 December 2026: all six categories use one **Continue** button on the description step. The former manual-skip button is removed. A trimmed description of at least 30 characters is required, including when using the section navigation. Continue organizes the description and opens editable scope answers; unchanged sample descriptions use their prepared answers. If organization is unavailable, the description is preserved and the visitor continues to manual review. Calculation still requires the existing scope confirmation.
+Owner approved 4 December 2026: all six categories use one **Continue** button on the description step. The former manual-skip button is removed. A trimmed description of at least 30 characters is required, including when using the section navigation. Continue organizes the description and opens editable scope answers; unchanged sample descriptions use their prepared answers. If organization is unavailable, the description is preserved and the visitor continues to manual review. Step 7 calculates the estimate without a separate scope-confirmation checkbox. Purchase consent and order acceptance remain separate requirements on Step 8.
 
 ## Readability and illustrative examples
 
@@ -78,7 +78,7 @@ $15,000 reference. This is an owner-test model, not a validated market tariff.
 - Flat $500/app and proposed Launch Support charges are removed.
 - Display one preliminary estimated project price. No low/high build range. Compatibility low/high fields equal the single total.
 - The five client-facing amounts sum to the one-time project total. The base effort weight is allocated 70% core, 5% app/rule validation, 5% source validation and 20% approvals/testing/handover; actual additional work is then added to its owning group. This makes every group priced without increasing the existing total. Discovery is a 15% allocation of this total; the four build-stage allocations are 85% of their gross effort weights. This is presentation allocation, not a second discovery fee. If proceeding within 30 days, discovery is credited once; the remaining payment is 85% of the total. Final quote and credit eligibility remain subject to the agreed terms.
-- Hours and internal wages affect the existing illustrative ROI only, never build pricing. The broader ROI redesign is outside this release. Future operating costs are excluded from baseline ROI and Make usage remains a separate planning estimate.
+- Hours and internal wages are optional context for discovery and never change build pricing. Automatic 80% freed-time assumptions and derived ROI/payback are retired for current results; those values remain null and do not block discovery purchase. Unknown savings are never invented. Make usage remains a separate planning estimate.
 
 Calibration fixture: complex stages $6,000 + advanced app work $3,000 + 150 rules
 $2,500 + partial source preparation $1,000 + financial safeguards $2,000 = $14,500.
@@ -182,3 +182,37 @@ stylesheet. No new infrastructure or payment flow. Acceptance: all six examples
 show one price, five positive numeric amounts, hidden detail until expanded and
 consistent server/snapshot/PDF totals. Preserve the $14,500 billing calibration.
 Owner Steve; implementation Codex. Under one hour, no added service cost.
+
+## Final estimate and payment UX (owner approved 5 December 2026)
+
+Step 7 is a padded white page with a 1100px maximum content width, larger dark body
+text, five compact invoice rows and matching cents formatting. Include descriptions
+only within each item's disclosure. One discovery section explains what the first
+payment buys, its deliverables, three implementation stages, and the conditional
+credit. It fetches the current offer through the existing payment-status endpoint;
+no new meetings, support commitments or commercial terms are invented. The current
+credit starts after the approved report is sent and requires accepted quotation and
+first implementation payment within 30 days. The remaining amount is illustrative,
+not a fixed debt before final quotation. Timing/refund terms come from the offer.
+
+The page includes a branded PDF download, edit controls and collapsed description,
+assumptions, running-cost and workload details. JSON download is removed. The PDF is
+built from the currently displayed result and offer, does not save records or send
+emails, and is disabled for stale/incomplete/invalid estimates. Optional workload
+inputs do not block a priced estimate or discovery purchase. Estimated project price,
+15% discovery allocation and the $14,500 billing calibration are unchanged.
+
+Step 8 contains discovery purchase review and the existing payment flow. General
+estimate review is recorded by calculation; it does not accept a build quotation or
+purchase agreement. Save consent and explicit order acceptance remain required
+before Stripe. The production payment feature remains sandbox/test mode; this work
+does not enable real charges. Examples can preview Step 8 but cannot submit a quote
+request or payment. Payment unavailable/loading states are visible, not blank.
+
+Execution checkpoint: revise existing React components, shared rules/runtime and
+PDF helper; retain server ownership, consent, immutable orders, access and sandbox
+controls. No new service, database, tracker or billing automation. Owner Steve;
+implementation Codex. Expected under two hours with no new service cost. Acceptance:
+six example flows through Step 7/8; no extra confirmation; exact totals; sample write
+exclusion; real-estimate server calculation; purchase consent/order guards; PDF
+amounts/terms/page bounds; deployment Ready and exact source/custom domain.

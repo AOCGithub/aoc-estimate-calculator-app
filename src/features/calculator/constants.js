@@ -5,7 +5,8 @@ export const sectionTitles = [
   'Apps and software',
   'Documents and data',
   'Time, costs and value',
-  'Your next step',
+  'Your estimate',
+  'Discovery payment',
 ];
 
 export const numericFields = new Set([

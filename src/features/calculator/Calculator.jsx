@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { useEstimator } from './useEstimator.js';
 import { createFieldProps } from './fields/FormFields.jsx';
@@ -11,7 +11,7 @@ import { ScopeSection } from './sections/ScopeSection.jsx';
 import { AppsSection } from './sections/AppsSection.jsx';
 import { DataSection } from './sections/DataSection.jsx';
 import { ValueSection } from './sections/ValueSection.jsx';
-import { ServiceSection } from './sections/ServiceSection.jsx';
+import { readPaymentStatus } from '../payments/payment-client.js';
 import { LiveContext } from '../../components/LiveContext.jsx';
 import { RestartDialog } from '../../components/RestartDialog.jsx';
 import { CompanyProfilePanel } from '../profiles/CompanyProfilePanel.jsx';
@@ -59,15 +59,7 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
   if (state.step === 4) return <AppsSection answers={state.answers} fields={fields} />;
   if (state.step === 5) return <DataSection answers={state.answers} fields={fields} />;
   if (state.step === 6) return <ValueSection areaId={state.area} answers={state.answers} fields={fields} />;
-  return (
-    <ServiceSection
-      answers={state.answers}
-      confirmed={state.confirmed}
-      fields={fields}
-      onConfirm={actions.setConfirmed}
-      onMark={actions.mark}
-    />
-  );
+  return null;
 }
 
 export default function Calculator({ access, profiles }) {
@@ -75,6 +67,20 @@ export default function Calculator({ access, profiles }) {
   const [toast, setToast] = useState('');
   const [restartOpen, setRestartOpen] = useState(false);
   const [paymentSession, setPaymentSession] = useState(0);
+  const [paymentConfiguration, setPaymentConfiguration] = useState(null);
+  const autoCalculated = useRef('');
+  const scopeKey = JSON.stringify([state.area,state.description,state.answers,state.routes]);
+  useEffect(() => {
+    const controller = new AbortController();
+    readPaymentStatus({signal:controller.signal}).then(setPaymentConfiguration).catch(()=>{});
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    if (state.step !== 7) { autoCalculated.current = ''; return; }
+    if (!state.dirty || state.calculating || autoCalculated.current === scopeKey) return;
+    autoCalculated.current = scopeKey;
+    actions.calculate().then(outcome => { if(outcome?.message && !outcome.ok) setToast(outcome.message); });
+  }, [state.step,state.dirty,state.calculating,scopeKey,actions.calculate]);
   const fields = useMemo(
     () => createFieldProps(state, (key, value) => {
       const valid = actions.mark(key, value);
@@ -92,6 +98,7 @@ export default function Calculator({ access, profiles }) {
   function restart() {
     setRestartOpen(false);
     setToast('');
+    autoCalculated.current = '';
     actions.restart();
     clearPaymentLocation();
     setPaymentSession(session => session + 1);
@@ -108,10 +115,6 @@ export default function Calculator({ access, profiles }) {
   }
 
   async function calculate() {
-    if (!state.confirmed) {
-      notify('Please confirm the reviewed scope first.');
-      return;
-    }
     const outcome = await actions.calculate();
     if (outcome?.message) notify(outcome.message);
     if (outcome?.ok) requestAnimationFrame(() => document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -142,11 +145,10 @@ export default function Calculator({ access, profiles }) {
             <h2>{simplifiedRules.freeServiceName}</h2>
             <p>A practical first step.<br />A clearer picture of the work.</p>
           </div>
-          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} onNavigate={actions.goTo} />
-          {state.step === 7 && state.result && <a className="audit-estimate-link" href="#estimate"><span>8</span>Your estimate</a>}
+          <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result && !state.dirty && state.result.build !== null && !state.result.errors.length)} onNavigate={actions.goTo} />
           <p className="audit-navigation__note">Your free audit is based on your answers. The paid AI Commerce Discovery &amp; Implementation Plan confirms requirements, expected ROI and final implementation price.</p>
         </aside>
-      <main className="calculator-main calculator-main--ready">
+      <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
         {state.exampleId && <div className="example-notice" role="note">
           <strong>You’re exploring an example.</strong>
           <p>The description, answers and ROI inputs are sample data. Edit them to explore the calculation. Example estimates are not saved and cannot proceed to checkout.</p>
@@ -159,12 +161,11 @@ export default function Calculator({ access, profiles }) {
         <div className="workspace-heading">
           <div>
             <div className="eyebrow">{simplifiedRules.freeServiceName}</div>
-            <h1>{state.step === 1 ? 'A clearer picture of the work.' : selectedArea?.label || 'Scope your next improvement.'}</h1>
-            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : 'Your scope, your answers. Refine the details as you go.'}</p>
+            <h1>{state.step === 1 ? 'A clearer picture of the work.' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            <p>{state.step === 1 ? 'A practical first step toward a better way to work.' : state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Your scope, your answers. Refine the details as you go.'}</p>
           </div>
-          {state.step === 7 && state.result && <a className="estimate-jump" href="#estimate">View your estimate <span aria-hidden="true">↗</span></a>}
         </div>
-        <details className="journey-context">
+        {state.step < 7 && <details className="journey-context">
           <summary>About this estimate</summary>
           <p>
             Tell us what you want to improve. Review the provisional fixed-price estimate, baseline
@@ -175,17 +176,18 @@ export default function Calculator({ access, profiles }) {
             approved quote. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}
             Do not enter passwords or private customer records.
           </p>
-        </details>
-        <div className="audit-progress" aria-label={`Step ${state.step} of 7`}>
-          <div><span>Step {state.step} of 7</span><span>One process at a time</span></div>
-          <progress value={state.step} max="7">Step {state.step} of 7</progress>
+        </details>}
+        <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
+          <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
+          <progress value={state.step} max="8">Step {state.step} of 8</progress>
         </div>
         <div className="workspace">
+          {state.step < 7 && <>
           <div id="mainPanel">
             <section className="panel">
               <div key={state.step} className="section-transition">
                 <div className="section-kicker">
-                  SECTION {state.step} OF 7 · {selectedArea?.label || 'AGENTS AND AUTOMATIONS'}
+                  SECTION {state.step} OF 8 · {selectedArea?.label || 'AGENTS AND AUTOMATIONS'}
                 </div>
                 <CurrentSection
                   state={state}
@@ -210,12 +212,16 @@ export default function Calculator({ access, profiles }) {
               </div>
             </section>
           </div>
-          {state.step === 7 && state.result && <EstimateSidebar state={state} area={selectedArea || { label: 'Agents and Automations' }} onNavigate={actions.goTo} />}
+          </>}
+          {state.step === 7 && <EstimateSidebar state={state} area={selectedArea || {label:'Agents and Automations'}} service={paymentConfiguration?.service} onNavigate={actions.goTo} onRecalculate={calculate} />}
+          {state.step === 8 && <section id="discovery-payment" className="payment-step">
+            <button type="button" className="quiet" onClick={()=>actions.goTo(7)}>← Back to your estimate</button>
+            {state.exampleId ? <><h2>Discovery payment preview</h2><p>This is an illustrative example. Its discovery fee is <strong>{state.result ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(state.result.audit) : 'not calculated'}</strong>. Sample estimates cannot save a discovery purchase or submit payment.</p><p>Start your own estimate to review your discovery purchase.</p><button type="button" onClick={()=>setRestartOpen(true)}>Start your own estimate</button></>
+              : import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true' && state.result && !state.dirty
+                ? <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} initialReview />
+                : <p>Online payment is unavailable right now. Your estimate remains available on Step 7.</p>}
+          </section>}
         </div>
-        {import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true'
-          && state.step === 7 && state.result && !state.dirty
-          && !state.exampleId
-          && <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} />}
         <footer>
           <span>Always Open Commerce · USD · Estimates only</span>
           <span>{estimatorBank.version}</span>

@@ -1,7 +1,7 @@
 import { sectionTitles } from './constants.js';
 
-export function StepNavigation({ currentStep, hasArea, hasDescription, onNavigate }) {
-  const unavailable = index => (index > 0 && !hasArea) || (index > 1 && !hasDescription);
+export function StepNavigation({ currentStep, hasArea, hasDescription, hasEstimate, onNavigate }) {
+  const unavailable = index => (index > 0 && !hasArea) || (index > 1 && !hasDescription) || (index === 7 && !hasEstimate);
   return (
     <nav id="sections" aria-label="Calculator sections">
       <div className="section-picker">

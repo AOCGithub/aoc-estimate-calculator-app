@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v11`
+- Implemented version: `agents-automations-2026-12-05-v12`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -72,7 +72,7 @@ Push the tested commit to `main` for the existing Git-triggered Vercel Productio
 | people_count / department_count | Additional rollout/handoffs beyond base inclusions |
 | apps / workspace / AI account / source location / preparation owner | Scope, access, readiness and feasibility context; no individual charge |
 | monthly workload / cadence | Usage planning |
-| team hours / wage / confirmed eliminated costs | ROI only |
+| team hours / wage / confirmed eliminated costs | Discovery context only; no automated savings or payback |
 
 `pricingInputs` in canonical rules defines the new choices used by the contract
 and form. AI can propose a supported effort category with evidence; manual answers
@@ -80,3 +80,16 @@ stay editable. Missing effort gets the documented middle-tier allowance in unkno
 `pricingFactors` preserves gross effort weights in saved results; `lines` contains
 five discovery-inclusive allocated amounts for the final page and estimate PDF.
 Historical saved records must never be recalculated under a newer rule version.
+
+## Final-step release checks
+
+- Sidebar: 7 Your estimate, 8 Discovery payment, with one matching mobile list.
+- Step 7 computes once per entry/current answer set; failed calculations preserve
+  inputs and offer a manual retry. Editing invalidates payment readiness.
+- No separate estimate confirmation checkbox. Calculate is not purchase acceptance.
+- Keep required saving consent, immutable server quotation and order acceptance
+  before Stripe. Preserve sandbox status; no real-charge activation in a UX release.
+- No hard-coded automated-work percentage, ROI or payback in new results/PDFs.
+- Workload fields are optional and independent of price/payment readiness.
+- Estimate PDF uses current result/offer; purchase PDFs keep immutable old records.
+- Browser/mobile visual tests remain necessary separately from local DOM checks.

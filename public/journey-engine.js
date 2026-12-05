@@ -243,13 +243,11 @@
 
     const hoursValue = number(input.team_time);
     const rate = number(input.blended_hourly_cost);
-    if (hoursValue === null) pending.push('Monthly team hours are required for the baseline ROI.');
-    else if (hoursValue <= 0) errors.push('Monthly team hours must be greater than zero.');
-    if (rate === null) pending.push('Average internal hourly cost is required for the baseline ROI.');
-    else if (rate <= 0) errors.push('Average internal hourly cost must be greater than zero.');
+    if (hoursValue !== null && hoursValue <= 0) errors.push('Monthly team hours must be greater than zero.');
+    if (rate !== null && rate <= 0) errors.push('Average internal hourly cost must be greater than zero.');
 
-    const freed = hoursValue !== null && hoursValue > 0 ? hoursValue * rules.freedFraction : null;
-    const retained = hoursValue !== null && hoursValue > 0 ? hoursValue * rules.retainedFraction : null;
+    const freed = rules.roi.mode !== 'discovery-only' && hoursValue !== null && hoursValue > 0 ? hoursValue * rules.freedFraction : null;
+    const retained = rules.roi.mode !== 'discovery-only' && hoursValue !== null && hoursValue > 0 ? hoursValue * rules.retainedFraction : null;
     const capacity = freed !== null && rate !== null && rate > 0 ? roundMoney(freed * rate) : null;
     const provider = savings(input, 'provider', errors);
     const software = savings(input, 'software', errors);
@@ -284,7 +282,7 @@
       /apps involved|people in scope|departments in scope|information conflict|information restriction|confirm the process scope/i.test(item),
     );
     const pendingUnique = [...new Set(pending)];
-    const eligible = build !== null && !errors.length && !buildBlockers && roiReady
+    const eligible = build !== null && !errors.length && !buildBlockers
       && pendingUnique.length === 0;
     const creditReason = `The ${rules.paidServiceName} fee may be credited once toward an accepted fixed-price implementation when eligible. AOC confirms eligibility and timing.`;
 
@@ -292,6 +290,7 @@
       version: rules.version,
       pricingModel: "five-group-effort-v2-single-price",
       estimateDisplay: "single-price",
+      roiStatus: rules.roi.mode === "discovery-only" ? "To be assessed during discovery" : "Illustrative",
       pricingFactors,
       discoveryIncluded: true,
       remainingBuild: build === null ? null : roundMoney(build - audit),

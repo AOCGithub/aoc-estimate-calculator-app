@@ -6,10 +6,10 @@ import { paymentStatusUrl, readAuditQuote, readPaymentStatus, requestAuditQuote,
 import { sandboxNotice } from './payment-copy.js';
 import './test-purchase.css';
 
-export function AuditCheckout({ state, profile, onNavigate }) {
+export function AuditCheckout({ state, profile, onNavigate, initialReview = false }) {
   const [configuration, setConfiguration] = useState(null);
   const [quoteRequest, setQuoteRequest] = useState(null);
-  const [reviewing, setReviewing] = useState(false);
+  const [reviewing, setReviewing] = useState(initialReview);
   const [consent, setConsent] = useState(false);
   const [purchaseAgreement, setPurchaseAgreement] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -33,7 +33,8 @@ export function AuditCheckout({ state, profile, onNavigate }) {
     if (reviewing) reviewHeading.current?.focus();
   }, [reviewing]);
 
-  if (!configuration?.enabled) return null;
+  if (!configuration) return <p role="status">Loading discovery payment details…</p>;
+  if (!configuration.enabled) return <p role="status">Online payment is unavailable right now. You can return to your estimate.</p>;
   const service = configuration.service;
   const auditAmount = quoteRequest?.status === 'quoted' && Number.isSafeInteger(quoteRequest.amount)
     ? quoteRequest.amount : null;
@@ -44,7 +45,7 @@ export function AuditCheckout({ state, profile, onNavigate }) {
   const savedScope = quoteRequest?.scope || null;
   const blockers = [];
   if (!state.description?.trim()) blockers.push('Add your work description.');
-  if (!state.confirmed) blockers.push('Complete the required questions and confirm your answers.');
+  if (!state.confirmed) blockers.push('Return to your estimate and update the required details.');
   if (state.result?.build === null) blockers.push('Complete the scope details needed for the project estimate.');
   else if (!calculatedAudit) blockers.push('Recalculate the 15% discovery fee from the completed project estimate.');
   if (!state.result) blockers.push('Calculate your estimate.');
@@ -129,6 +130,7 @@ export function AuditCheckout({ state, profile, onNavigate }) {
   }
 
   function closeReview() {
+    if (initialReview) { onNavigate(7); return; }
     setReviewing(false);
     setError('');
     requestAnimationFrame(() => reviewButton.current?.focus());
@@ -193,7 +195,7 @@ export function AuditCheckout({ state, profile, onNavigate }) {
           <p id={checkoutHintId} className="g2-purchase__checkout-hint">{checkoutHint}</p>
           <div className="g2-purchase__actions g2-purchase__actions--audit">
             <button className="primary" type="button" disabled={(quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe...' : 'Saving...') : (quotedAudit ? 'Continue to Stripe' : 'Save discovery and continue')}</button>
-            <button className="g2-purchase__back" type="button" disabled={busy} onClick={closeReview}>Back to discovery overview</button>
+            <button className="g2-purchase__back" type="button" disabled={busy} onClick={closeReview}>Back to your estimate</button>
           </div>
         </div>
       </>}

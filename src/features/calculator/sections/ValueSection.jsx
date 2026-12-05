@@ -9,17 +9,13 @@ export function ValueSection({ answers, fields }) {
     <>
       <h2>Time, costs and potential value.</h2>
       <p>
-        Monthly team hours and approximate internal hourly cost are required for the baseline ROI.
-        The result excludes future operating costs; unknown savings are not counted.
+        These optional details help us assess potential value during discovery. Leave anything you do not know blank. They do not change the build price.
       </p>
       <div className="grid">
         {fields.input('team_time', 'Combined team hours each month', 'Across everyone doing this work.', 'number')}
         {fields.input('blended_hourly_cost', 'Approximate internal hourly cost (USD)', 'Use a reasonable blended estimate, not individual salaries.', 'number')}
       </div>
-      <div className="subtle">
-        <strong>The 80/20 planning illustration</strong>
-        <p>80% of current time is shown as freed capacity; 20% remains for review, approvals, and exceptions. This is not a guaranteed payroll reduction.</p>
-      </div>
+<p className="helper">We assess realistic time savings, human review needs and running costs during discovery.</p>
       <h3>Confirmed costs this process would eliminate</h3>
       <p className="helper">Leave unknown costs blank. Only the portion confirmed to go away is counted.</p>
       {fields.input('replacement_provider_cost', 'Current monthly provider cost for comparable work (USD)', 'Optional; do not include media or advertising spend.', 'number')}

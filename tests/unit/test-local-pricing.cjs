@@ -40,7 +40,7 @@ function payload() {
   assert.equal(local.pricing.simplified.core.moderate, fixture.moderateCore);
   assert.equal(localResult.build, expectedBuild);
   assert.equal(localResult.audit, Math.round(expectedBuild * 0.15 * 100) / 100);
-  assert.equal(localResult.net, 1600);
+  assert.equal(localResult.net, null);
   assert.equal(localResult.monthly, 0);
   assert.ok(localResult.commercialReady);
   assert.match(localResult.commercialNotice, /SYNTHETIC LOCAL TEST DATA/);

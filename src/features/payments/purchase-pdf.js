@@ -158,7 +158,7 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
 }
 
 let assets;
-async function pdfAssets(){
+export async function loadPdfAssets(){
   assets ||= Promise.all(['/fonts/noto-sans/NotoSans-Regular.ttf','/fonts/noto-sans/NotoSans-Bold.ttf','/favicon.png'].map(async path=>{
     const response=await fetch(path,{credentials:'same-origin'});
     if(!response.ok)throw new Error('PDF asset unavailable.');
@@ -170,6 +170,6 @@ async function pdfAssets(){
 }
 
 export async function downloadPurchasePdf(purchase){
-  const doc=createPurchasePdf(purchase,await pdfAssets());
+  const doc=createPurchasePdf(purchase,await loadPdfAssets());
   doc.save('aoc-discovery-payment-'+purchase.purchaseReference+'.pdf');
 }

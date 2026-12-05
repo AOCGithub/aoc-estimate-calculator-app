@@ -352,14 +352,16 @@ export function useEstimator() {
 
   const goTo = useCallback((step) => {
     setState((current) => {
+      if (!Number.isInteger(step) || step < 1 || step > 8) return current;
       if (!current.area && step > 1) return current;
+      if (step === 8 && (!current.result || current.dirty || current.result.build === null || current.result.errors.length)) return {...current,step:7};
       if (step > 2 && current.description.trim().length < 30) {
         return { ...current, step: 2, analysisError: 'Please describe your process in at least 30 characters before continuing.' };
       }
       return { ...current, step };
     });
     requestAnimationFrame(() => {
-      document.getElementById('mainPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (document.getElementById('mainPanel') || document.getElementById('estimate') || document.getElementById('discovery-payment'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }, []);
 
@@ -521,18 +523,18 @@ export function useEstimator() {
   }, []);
 
   const calculate = useCallback(async () => {
-    if (!state.confirmed) return { ok: false, message: 'Please confirm the reviewed scope first.' };
+
     if (state.exampleId) {
       // Sample calculations use the same pricing engine without saving fake customer estimates.
       const result = calculateEstimate({ ...normalizeAnswers(state.answers), area: state.area,
         process_confirmed: true, selected_task_count: Math.max(1, state.routes.length) });
-      setState(current => ({ ...current, result, dirty: false, calculating: false, calculationSource: 'example' }));
+      setState(current => ({ ...current, result, confirmed: true, dirty: false, calculating: false, calculationSource: 'example' }));
       return { ok: true, message: 'Example calculated using sample inputs. Nothing was saved or submitted.' };
     }
     const request = ++requestRef.current;
     const areaId = state.area;
     const answers = normalizeAnswers(state.answers);
-    setState((current) => ({ ...current, calculating: true }));
+    setState((current) => ({ ...current, confirmed: true, calculating: true }));
     let result;
     let source = 'server';
     let response;
@@ -578,6 +580,7 @@ export function useEstimator() {
     setState((current) => ({
       ...current,
       result,
+      confirmed: true,
       dirty: false,
       calculating: false,
       calculationSource: source,

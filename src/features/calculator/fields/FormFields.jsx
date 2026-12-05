@@ -77,8 +77,6 @@ function requiredFields(state) {
     'data_information_location',
     'data_preparation_level',
     'data_preparation_owner',
-    'team_time',
-    'blended_hourly_cost',
   ]);
 
   if (state.answers.action_mode === 'automatic') required.add('consequential');

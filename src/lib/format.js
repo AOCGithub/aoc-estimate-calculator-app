@@ -1,9 +1,9 @@
-export function money(value) {
+export function money(value, minimumFractionDigits = 0) {
   if (value === null || value === undefined) return 'Needs details';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
-    minimumFractionDigits: 0,
+    minimumFractionDigits,
     maximumFractionDigits: 2,
   }).format(value);
 }

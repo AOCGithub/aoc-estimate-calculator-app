@@ -15,9 +15,9 @@ for (const [area, example] of Object.entries(categoryExamples)) {
   const result = Engine.calculate({ ...example.answers, area, process_confirmed: true });
   assert.equal(result.commercialReady, true, `${area}: ${JSON.stringify(result.pending)}`);
   assert.deepEqual(result.errors, [], area);
-  assert.equal(result.freed, example.answers.team_time * Pricing.simplified.freedFraction);
-  assert.equal(result.capacity, result.freed * example.answers.blended_hourly_cost);
-  assert.ok(Number.isFinite(result.payback) && result.payback > 0, `${area} has an illustrative ROI`);
+  assert.equal(result.freed, null);
+  assert.equal(result.capacity, null);
+  assert.equal(result.payback,null,`${area} does not invent automated savings or payback`);
   assert.equal(result.cash, null, 'examples do not invent confirmed cash savings');
   assert.equal(example.answers.action_mode, 'draft', 'examples retain human approval');
 }

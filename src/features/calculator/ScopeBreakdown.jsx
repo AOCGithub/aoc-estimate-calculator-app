@@ -12,7 +12,7 @@ export function ScopeBreakdown({ answers, result }) {
       <tbody>{groups.map((group, index) => <Fragment key={group.id}>
         <tr className="estimate-invoice__item">
           <th scope="row"><span className="estimate-invoice__number">{index + 1}.</span> {group.title}</th>
-          <td>{money(result?.lines?.find(line => line.id === group.id)?.amount)}</td>
+          <td>{money(result?.lines?.find(line => line.id === group.id)?.amount, 2)}</td>
         </tr>
         <tr className="estimate-invoice__detail"><td colSpan="2">
           <details>
@@ -23,7 +23,7 @@ export function ScopeBreakdown({ answers, result }) {
           </details>
         </td></tr>
       </Fragment>)}</tbody>
-      <tfoot><tr><th scope="row">Estimated project total</th><td>{money(result?.build)}</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Estimated project total</th><td>{money(result?.build, 2)}</td></tr></tfoot>
     </table>
     <p className="estimate-invoice__note">Discovery is included in the total, paid first and credited once toward an eligible build.</p>
   </section>;

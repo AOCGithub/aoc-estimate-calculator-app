@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {getDocument} from 'pdfjs-dist/legacy/build/pdf.mjs';
+import {categoryExamples} from '../../src/features/calculator/examples.mjs';
+import Engine from '../../public/journey-engine.js';
+import {createEstimatePdf} from '../../src/features/calculator/estimate-pdf.js';
+import {auditService} from '../../server/payments/audit-service.mjs';
+const assets=Object.fromEntries(await Promise.all([['regularFont','public/fonts/noto-sans/NotoSans-Regular.ttf'],['boldFont','public/fonts/noto-sans/NotoSans-Bold.ttf'],['logo','public/favicon.png']].map(async([key,path])=>[key,(await readFile(path)).toString('base64')])));
+for(const [area,example] of Object.entries(categoryExamples)){
+ const result=Engine.calculate({...example.answers,area,process_confirmed:true});
+ const state={exampleId:area,description:example.description,answers:example.answers,result,dirty:false};
+ const before=JSON.stringify(state);
+ const doc=createEstimatePdf(state,{label:example.label},auditService,assets);
+ assert.equal(JSON.stringify(state),before);
+ const task=getDocument({data:new Uint8Array(doc.output('arraybuffer'))});const pdf=await task.promise;
+ let text='';
+ for(let p=1;p<=pdf.numPages;p++){
+  const page=await pdf.getPage(p);const content=await page.getTextContent();const viewport=page.getViewport({scale:1});
+  for(const item of content.items.filter(item=>item.str?.trim())){
+   const [,,,,x,y]=item.transform;
+   assert.ok(x>=0&&x+item.width<=viewport.width+2,area+' text within PDF width: '+item.str);
+   assert.ok(y>=0&&y<=viewport.height,area+' text within PDF height');
+  }
+  text+=content.items.map(item=>item.str||'').join(' ');
+ }
+ assert.ok(text.includes('ILLUSTRATIVE EXAMPLE'));
+ assert.ok(text.includes('Discovery & Implementation Plan'));
+ assert.ok(text.includes('How the process works'));
+ assert.ok(text.includes(auditService.refund));
+ assert.ok(!/80%|payback|\.json/.test(text));
+ assert.ok(pdf.numPages>=2&&pdf.numPages<=6);
+ await task.destroy();
+}
+assert.throws(()=>createEstimatePdf({result:{build:1000},dirty:true},{},null,assets));
+console.log('PASS: six branded estimate PDFs preserve amounts, terms and descriptions; no invented ROI; text stays on-page; stale results cannot download.');

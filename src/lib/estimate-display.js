@@ -11,7 +11,8 @@ export function describeEstimate(result, answers) {
 
   let roiNote = '';
   if (result.net == null) {
-    if (result.errors?.length) roiNote = 'Review the entered values before using the ROI figures.';
+    if (result.roiStatus === 'To be assessed during discovery') roiNote = 'Time savings, remaining human work and ROI will be assessed during discovery.';
+    else if (result.errors?.length) roiNote = 'Review the entered values before using the ROI figures.';
     else if (optionalValueInputsMissing) roiNote = 'ROI not estimated because positive monthly hours and hourly cost are required.';
     else roiNote = 'AOC needs to review the inputs before ROI can be estimated.';
   }

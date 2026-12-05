@@ -9,7 +9,7 @@ export function StepActions({ step, hasArea, onBack, onNext, onCalculate, calcul
           disabled={step === 1 && !hasArea}
           onClick={onNext}
         >
-          {step === 1 ? 'Describe the work' : 'Continue'} →
+          {step === 1 ? 'Describe the work' : step === 6 ? 'View your estimate' : 'Continue'} →
         </button>
       ) : (
         <button type="button" className="primary" onClick={onCalculate} disabled={calculating}>

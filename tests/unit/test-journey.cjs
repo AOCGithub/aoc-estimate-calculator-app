@@ -48,12 +48,12 @@ assert.equal(result.pricingFactors.safeguards, 2000, 'sensitive approved outputs
 assert.equal(result.launchSupport, null);
 assert.equal(result.lines.length, 5);
 assert.equal(result.lines.reduce((sum, item) => sum + item.amount, 0), result.build);
-assert.equal(result.freed, 32);
-assert.equal(result.retained, 8);
-assert.equal(result.capacity, 1600);
+assert.equal(result.freed, null);
+assert.equal(result.retained, null);
+assert.equal(result.capacity, null);
 assert.equal(result.cash, null, 'unconfirmed savings are not displayed as confirmed $0 savings');
-assert.equal(result.baselineMonthlyBenefit, 1600);
-assert.equal(result.payback, 11000 / 1600);
+assert.equal(result.baselineMonthlyBenefit, null);
+assert.equal(result.payback, null);
 assert.equal(result.usage.monthlyItems, 100, 'unknown workload uses the disclosed planning assumption');
 assert.equal(result.usage.scheduledChecks, 30);
 assert.ok(result.makeBudget.low >= 20);
@@ -90,8 +90,8 @@ assert.equal(missingPeople.build, null);
 assert.ok(missingPeople.pending.some(item => /positive whole number of people/i.test(item)));
 const missingRoi = Engine.calculate({ ...base, team_time: null });
 assert.notEqual(missingRoi.build, null);
-assert.equal(missingRoi.auditPurchasable, false);
-assert.ok(missingRoi.pending.some(item => /monthly team hours are required/i.test(item)));
+assert.equal(missingRoi.auditPurchasable, true);
+assert.ok(!missingRoi.pending.some(item => /monthly team hours are required/i.test(item)));
 assert.ok(Engine.calculate({ ...base, team_time: 0 }).errors.some(item => /greater than zero/i.test(item)));
 assert.ok(Engine.calculate({ ...base, blended_hourly_cost: 0 }).errors.some(item => /greater than zero/i.test(item)));
 
@@ -102,7 +102,7 @@ const countedSavings = Engine.calculate({
   provider_removed_amount: 120,
 });
 assert.equal(countedSavings.cash, 120);
-assert.equal(countedSavings.baselineMonthlyBenefit, 1720);
+assert.equal(countedSavings.baselineMonthlyBenefit, null);
 assert.ok(Engine.calculate({
   ...base,
   replacement_provider_cost: 100,

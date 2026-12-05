@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-05-v11",
+  "version": "agents-automations-2026-12-05-v12",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -30,12 +30,13 @@
   },
   "auditFraction": 0.15,
   "auditCreditDays": 30,
-  "freedFraction": 0.8,
-  "retainedFraction": 0.2,
+  "freedFraction": null,
+  "retainedFraction": null,
   "roi": {
-    "hoursRequired": true,
-    "staffCostRequired": true,
-    "futureOperatingCostsExcluded": true
+    "hoursRequired": false,
+    "staffCostRequired": false,
+    "futureOperatingCostsExcluded": true,
+    "mode": "discovery-only"
   },
   "usage": {
     "simple": {
