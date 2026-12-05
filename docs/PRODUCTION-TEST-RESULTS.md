@@ -1,7 +1,7 @@
 # Production test results
 
 Status: operational release evidence
-Release candidate: agents-automations-2026-12-05-v9
+Released rules: agents-automations-2026-12-05-v9
 
 Owner authorized provisional effort pricing for testing with existing core anchors
 and an approximately $15,000 invoice/work-summary benchmark. The fixture calculates
@@ -20,3 +20,12 @@ The DOM walkthrough does not replace full browser/mobile visual testing. Product
 verification is limited to Vercel Ready, exact source/version and the public entry
 page; the existing reCAPTCHA gate remains intact. Steve's review will exercise the
 final result through the normal entry flow.
+
+Production receipt: commit `b4b851830b7f70f1b930c424fe61459bba9493e5`,
+Vercel deployment `Ck1n2Stw3VpyG86ub65kMDYEBypC`, Ready / Production / Current
+with the custom domain attached, verified 5 December 2026. Public business-details
+entry rendered. Direct raw-JavaScript inspection was blocked by browser policy;
+no bypass was attempted. Exact deployed source was verified in Vercel. The final
+result was exercised locally across six examples, not through the production CAPTCHA.
+The Stripe suite passed 27 local mocked checks and estimate snapshot/ownership tests
+passed; no real payment, database write or email was initiated.
