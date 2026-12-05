@@ -224,7 +224,7 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
       let calculated;
       try { calculated=Calculation.calculate(body.calculation); }
       catch { return json({error:'Review the calculator answers and recalculate before preparing the discovery payment.'},400); }
-      if(!body.calculation.confirmed||calculated.result.errors.length||calculated.result.build===null)
+      if(!body.calculation.confirmed||calculated.result.errors.length||calculated.result.build===null||!calculated.result.auditPurchasable)
         return json({error:'Confirm a complete, unblocked scope and recalculate before preparing the discovery payment.'},400);
       let profile=null;
       if(body.profile){const checked=validateAccessProfile(body.profile);if(checked.error)return json({error:checked.error},400);profile=checked.profile;}

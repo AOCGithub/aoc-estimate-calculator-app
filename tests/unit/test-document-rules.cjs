@@ -10,7 +10,7 @@ const base = {
   steps_band: 2,
   variation_band: 2,
   systems: 'None',
-  workspace_context: 'none',
+  workspace_context: 'none', system_access_review:'unknown',
   ai_account_context: 'none',
   documentation_readiness: 'Clear and current',
   data_information_location: 'Shared files',

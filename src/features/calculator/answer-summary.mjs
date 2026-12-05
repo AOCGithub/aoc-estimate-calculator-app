@@ -1,5 +1,7 @@
 // Human-readable scope summary. This is separate from priced invoice items.
 const fields = [
+  ['system_access_review','Older, desktop-only or restricted system?',{yes:'Yes',no:'No'}],
+  ['system_review_name','System requiring verification'],['system_review_actions','Actions requiring verification'],
   ['people_count','People involved'],['department_count','Teams involved'],
   ['steps_band','Process stages',{1:'One straightforward sequence',2:'Several stages or handoffs',3:'Connected stages across apps',4:'Many stages and handoffs'}],
   ['variation_band','Rule variation',{1:'Same rules throughout',2:'A few standard groups',3:'Many customer-specific rules',4:'Several related conditions'}],

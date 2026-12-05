@@ -7,6 +7,7 @@ const Commercial=typeof module==='object'?require('./commercial.js'):root.AOCCom
 const numericIds=new Set([...Commercial.numericIds,'rule_count','steps_band','variation_band','decision_band','people_count','department_count','incremental_software_cost','provider_removed_amount','software_removed_amount','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost']);
 const integerIds=new Set(['rule_count','steps_band','variation_band','decision_band','people_count','department_count','capability_count','channel_count','format_count','brand_count','language_count','initial_pages','keyword_count','market_count','monthly_outputs','monthly_pages','monthly_articles']);
 const strictChoices={
+ system_access_review:['yes','no','unknown'],
  ...Object.fromEntries((Price.simplified.pricingInputs||[]).filter(field=>Array.isArray(field.options)).map(field=>[field.id,field.options.map(option=>option[0])])),
  solution:['workflow','agent'],action_mode:['draft','approved','automatic','unknown'],consequential:['yes','no','unknown'],handover:['one','group','multiple'], cadence:['monthly','weekly','daily','hourly','realtime','unknown'],
  workspace_context:['google_workspace','microsoft_365','other','none','unknown'],
@@ -22,6 +23,7 @@ function cleanValue(id,value){
  if(Array.isArray(value)){if(id!=='systems'||value.some(item=>typeof item!=='string'))throw Error('Invalid value for '+id+'.');return value.slice(0,100).map(item=>item.trim().slice(0,300)).filter(Boolean);}
  if(typeof value==='boolean')throw Error('Invalid value for '+id+'.');
  if(typeof value!=='string')throw Error('One or more answers could not be read.');
+ if((id==='system_review_name'&&value.trim().length>200)||(id==='system_review_actions'&&value.trim().length>1000))throw Error('System review details are too long.');
  const cleaned=value.trim().slice(0,5000);if(strictChoices[id]&&!strictChoices[id].includes(cleaned))throw Error('Invalid choice for '+id+'.');if(Commercial.dateIds.includes(id)&&!Commercial.date(cleaned))throw Error('Use a valid YYYY-MM-DD date for '+id+'.');return cleaned;
 }
 function calculate(body){

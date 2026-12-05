@@ -73,12 +73,14 @@ function requiredFields(state) {
     'systems',
     'workspace_context',
     'ai_account_context',
+    'system_access_review',
     'documentation_readiness',
     'data_information_location',
     'data_preparation_level',
     'data_preparation_owner',
   ]);
 
+  if (state.answers.system_access_review === 'yes') { required.add('system_review_name'); required.add('system_review_actions'); }
   if (state.answers.action_mode === 'automatic') required.add('consequential');
   return required;
 }
@@ -137,6 +139,7 @@ export function InputField({
   step,
   suggestions,
   placeholder,
+  maxLength,
 }) {
   if (suggestions) return <AppSelectionField {...{ id, label, help, value, filled, required, onChange, suggestions }} />;
   const displayValue = Array.isArray(value) ? value.join(', ') : (value ?? '');
@@ -150,6 +153,7 @@ export function InputField({
         min={type === 'number' ? (min ?? '0') : undefined}
         step={type === 'number' ? (step ?? 'any') : undefined}
         value={displayValue}
+        maxLength={maxLength}
         list={list}
         required={required}
         aria-invalid={missing ? 'true' : undefined}

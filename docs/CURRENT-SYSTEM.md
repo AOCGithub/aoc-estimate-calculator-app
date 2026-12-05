@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v13`
+Rules version: `agents-automations-2026-12-05-v14`
 
 This is the current owning summary. Git history preserves earlier layouts and pricing
 presentations. Resolve source conflicts through [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -190,3 +190,44 @@ consistent new refund/no-proceed/human-review terms; legacy order preservation; 
 page bounds; successful build and exact Vercel source/custom domain. Local browser
 installation is unavailable, so static rendered-component tests are distinct from
 visual/browser testing.
+
+## Required system screening and optional technical check
+
+Owner approved 5 December 2026: add a required manual question on Step 4 for all six
+categories: older software, desktop-only programs or systems with restricted access;
+No / Yes / Not sure. Yes requires the system/product/version if known and the actual
+actions needed. The app stops forward navigation until these answers are complete;
+server validation also prevents purchasing discovery with incomplete screening. AI
+does not infer this answer or fill these manual fields from app names. Examples use
+an explicitly illustrative Not sure answer, not a claim of app compatibility.
+
+Only Yes displays the uncollapsed advisory between the Step-7 estimate preview and
+project breakdown, repeated during purchase review and included in estimate/snapshot
+PDFs. No and Not sure show no technical-check upsell. Full build amounts and the 15%
+discovery fee are unchanged; Yes itself is not a blocker or surcharge. Existing
+known source/feasibility blockers remain intact.
+
+Clients can check the specified actions with their software provider/IT team, or
+request a separate $300 USD investigation. It covers one identified system and
+specified actions, with written findings including unsupported/inconclusive outcomes.
+The amount is held in canonical rules as technicalReviewFee and is never added to
+build lines, discovery fee or credit. No automatic credit is offered for this fee.
+
+The request button opens a prefilled mailto request to the existing public AOC support
+address, support@alwaysopencommerce.com. The visitor reviews/sends it in their email
+app; nothing is transmitted automatically. AOC confirms scope before arranging
+payment. No new technical-check checkout, charge, booking or automatic task is
+created. This preserves the approved request-first approach.
+
+Changing Yes to No/Not sure clears the hidden details. Rules v14 and the new allowed
+fields flow through the existing browser/server contract and consent-based JSON
+snapshots; no database migration is needed. Older immutable orders are not
+recalculated or rewritten.
+
+Execution checkpoint: existing form, shared contract/engine, one advisory component,
+existing support email and PDFs. No new service/queue/payment processor or Make
+automation. Owner Steve; implementation Codex. Expected under one hour, no service
+cost. Acceptance: manual required question in six categories; Yes-only advisory with
+named system/actions and encoded request; exact unchanged full estimates; missing
+answers cannot purchase; PDF/record consistency; successful build and Vercel status
+for exact commit. Visual review remains separate from rendered-markup checks.

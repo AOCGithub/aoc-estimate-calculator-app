@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
 import { money } from '../../lib/format.js';
 import { loadPdfAssets } from '../payments/purchase-pdf.js';
+import { technicalReviewDetails, technicalReviewFeeNotice } from './technical-review.mjs';
 import { summarizeAnswers } from './answer-summary.mjs';
 import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview } from './discovery-copy.mjs';
 
@@ -29,6 +30,8 @@ export function createEstimatePdf(state, area, service, assets) {
   header();paragraph(state.analysis?.title || `${area.label} process`,true);
   paragraph(`Estimated implementation price: ${money(result.build)} USD`,true);
   paragraph(discoveryEstimateNotice);
+  const review=technicalReviewDetails(state.answers,result.technicalReview?.fee);
+  if(review){paragraph('This system needs checking before discovery',true);paragraph(`System: ${review.system || 'Not yet named'}. Required actions: ${review.actions || 'Not provided'}.`);paragraph('Your estimate assumes this work is technically possible. We have not verified it. Check these actions with your software provider or IT team before purchasing discovery, or request a separate AOC technical feasibility check for '+money(review.fee)+' USD.');paragraph(technicalReviewFeeNotice);}
   autoTable(doc,{startY:y,margin:{left:15,right:15,top:38,bottom:20},styles:{font:'AOC',fontSize:10,cellPadding:3,textColor:[17,24,39]},headStyles:{fillColor:[12,65,248]},head:[['Implementation breakdown','Estimated price (USD)']],body:result.lines.map((line,i)=>[`${i+1}. ${line.label}`,money(line.amount,2)]),columnStyles:{1:{halign:'right'}},didDrawPage:header});
   y=doc.lastAutoTable.finalY+12;
   paragraph(`Estimated implementation total: ${money(result.build)} USD`,true);

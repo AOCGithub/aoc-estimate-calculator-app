@@ -179,6 +179,21 @@
       if (!input[key]) pending.push(label);
     }
 
+    if (!['yes','no','unknown'].includes(input.system_access_review)) {
+      pending.push('Answer the system access question in Apps and software.');
+    }
+    if (input.system_access_review === 'yes') {
+      if (!String(input.system_review_name || '').trim()) pending.push('Name the system that needs checking in Apps and software.');
+      if (!String(input.system_review_actions || '').trim()) pending.push('Describe the actions needed in that system in Apps and software.');
+    }
+    // A flagged system is advisory, not a pricing surcharge or a paid-check gate.
+    const technicalReview = input.system_access_review === 'yes' ? {
+      system: String(input.system_review_name || '').trim(),
+      actions: String(input.system_review_actions || '').trim(),
+      fee: rules.technicalReviewFee,
+      status: 'Verification recommended',
+    } : null;
+
     const prep = preparationLevel(input, warnings, assumptions);
     const prepCost = rules.prep[prep];
     const componentsComplete = band !== null && connections !== null
@@ -282,6 +297,7 @@
 
     return {
       version: rules.version,
+      technicalReview,
       pricingModel: "four-group-effort-v3-separate-discovery",
       estimateDisplay: "single-price",
       roiStatus: rules.roi.mode === "discovery-only" ? "To be assessed during discovery" : "Illustrative",

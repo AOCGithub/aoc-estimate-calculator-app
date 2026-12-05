@@ -116,7 +116,7 @@ try{
  await check('Access, origin, consent, missing description, blocked scope and client price overrides are rejected',async()=>{
   assert.equal((await api.handle(request('/api/payments/quote-request',{method:'POST',body:payload()}))).status,401);
   assert.equal((await send('/api/payments/quote-request',{method:'POST',body:payload(),headers:{origin:'https://elsewhere.example'}})).status,403);
-  for(const change of [p=>p.consent=false,p=>p.description='',p=>p.amount=1,p=>p.service={refund:'Unconditional refund'},p=>p.calculation.confirmed=false,p=>p.calculation.answers.legacy_system_check='Restricted',p=>p.calculation.answers.implementation_fee=11500,p=>p.calculation.answers.steps_band=5,p=>p.calculation=null]){
+  for(const change of [p=>p.consent=false,p=>p.description='',p=>p.amount=1,p=>p.service={refund:'Unconditional refund'},p=>p.calculation.confirmed=false,p=>p.calculation.answers.legacy_system_check='Restricted',p=>p.calculation.answers.implementation_fee=11500,p=>p.calculation.answers.steps_band=5,p=>p.calculation=null,p=>delete p.calculation.answers.system_access_review,p=>p.calculation.answers.system_access_review='yes']){
    const p=payload();change(p);assert.equal((await send('/api/payments/quote-request',{method:'POST',body:p})).status,400);
   }
   assert.equal(store.counts().submissions,0);

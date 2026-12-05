@@ -63,7 +63,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    assert.equal(await page.locator('#f_data_material_restriction').isVisible(),true);
    await nav(6);await page.getByRole('button',{name:'View your estimate →',exact:true}).click();
    await page.locator('#estimate').waitFor();
-   const state=await page.evaluate(()=>globalThis.AOCJourney.getState());
+   let state=await page.evaluate(()=>globalThis.AOCJourney.getState());
    assert.equal(state.result.lines.length,4);
    assert.equal(state.result.lines.reduce((a,b)=>a+b.amount,0),state.result.build);
    assert.equal(state.result.discoveryIncluded,false);
@@ -90,6 +90,24 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
     const download=await downloaded;assert.equal(download.suggestedFilename(),'aoc-project-estimate.pdf');
     await download.saveAs('artifacts/discovery-v13/browser-estimate.pdf');
    }
+   await nav(4);
+   await page.locator('#f_system_access_review').selectOption('');
+   await page.getByRole('button',{name:'Continue →',exact:true}).click();
+   assert.equal(await page.evaluate(()=>globalThis.AOCJourney.getState().step),4);
+   await page.locator('#f_system_access_review').selectOption('yes');
+   await page.getByRole('button',{name:'Continue →',exact:true}).click();
+   assert.equal(await page.evaluate(()=>globalThis.AOCJourney.getState().step),4);
+   await page.locator('#f_system_review_name').fill('Legacy ERP v8');
+   await page.locator('#f_system_review_actions').fill('Retrieve orders and create invoice drafts');
+   await nav(7);await page.locator('.technical-review-notice').waitFor();
+   assert.equal(await page.evaluate(()=>globalThis.AOCJourney.getState().result.build),state.result.build);
+   assert.match(await page.locator('.technical-review-request').getAttribute('href'),/^mailto:support@alwaysopencommerce.com/);
+   await nav(4);await page.locator('#f_system_access_review').selectOption('no');
+   assert.equal(await page.locator('#f_system_review_name').count(),0);
+   assert.equal(await page.evaluate(()=>globalThis.AOCJourney.getState().answers.system_review_name),undefined);
+   await nav(7);await page.locator('#estimate').waitFor();
+   assert.equal(await page.locator('.technical-review-notice').count(),0);
+   state=await page.evaluate(()=>globalThis.AOCJourney.getState());
    await page.setViewportSize({width:390,height:844});
    await checkNoOverflow(area+' mobile');
    if(area==='area0')await page.screenshot({path:'artifacts/discovery-v13/mobile-estimate.png',fullPage:true});

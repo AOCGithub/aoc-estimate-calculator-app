@@ -152,6 +152,7 @@ const server = http.createServer((request, response) => {
     await page.locator('#f_systems').fill('Wave');
     await page.locator('#f_workspace_context').selectOption('google_workspace');
     await page.locator('#f_ai_account_context').selectOption('chatgpt_business');
+    await page.locator('#f_system_access_review').selectOption('unknown');
     await page.getByRole('button', { name: 'Continue →', exact: true }).click();
 
     await page.locator('#f_documentation_readiness').selectOption('Notes or examples');

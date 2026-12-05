@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { TechnicalReviewNotice } from './TechnicalReviewNotice.jsx';
+import { simplifiedRules } from '../../lib/domain.js';
 import { ScopeBreakdown } from './ScopeBreakdown.jsx';
 import { EstimateAccordion } from './EstimateAccordion.jsx';
 import { discoveryEstimateNotice } from './discovery-copy.mjs';
@@ -12,7 +14,7 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
   const result=state.result;
   if (!result) return <section className="estimate-page"><h2>Your estimate</h2><p role="status">{state.calculating ? 'Preparing your estimate…' : 'Your estimate could not be prepared. Your answers are preserved.'}</p>{!state.calculating && <button type="button" className="primary" onClick={onRecalculate}>Try again</button>}</section>;
   const issues=[...result.errors,...result.pending];
-  const issueStep = item => /monthly team hours|hourly cost|team_time|blended_hourly/i.test(item) ? 6 : /apps involved|workspace|AI account/i.test(item) ? 4 : /instructions|information|preparation|readiness/i.test(item) ? 5 : 3;
+  const issueStep = item => /monthly team hours|hourly cost|team_time|blended_hourly/i.test(item) ? 6 : /apps involved|workspace|AI account|system access|system that needs|actions needed in that system/i.test(item) ? 4 : /instructions|information|preparation|readiness/i.test(item) ? 5 : 3;
   async function download() {
     setDownloading(true); setDownloadError('');
     try { const {downloadEstimatePdf}=await import('./estimate-pdf.js'); await downloadEstimatePdf(state,area,service); }
@@ -31,6 +33,7 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
       <p>Discovery checks feasibility and provides a written plan. We then send a separate implementation quotation for your review when the project is feasible and the scope is sufficiently defined.</p>
       <p className="estimate-preview-note">Expand the sections below to review the process, client requirements, credit conditions and refund commitment.</p>
     </EstimateAccordion>
+    <TechnicalReviewNotice answers={state.answers} fee={simplifiedRules.technicalReviewFee} onNavigate={onNavigate} />
     {state.dirty && <div className="estimate-alert" role="status">Your answers changed. <button type="button" onClick={onRecalculate} disabled={state.calculating}>Update estimate</button></div>}
     {state.calculationSource === 'local-preview' && <p className="estimate-alert" role="status">The calculation service is unavailable. This preview must be verified before payment.</p>}
     <EstimateAccordion id="estimate-breakdown" title="Project breakdown" preview={`${result.lines.length} estimated build items`} initiallyOpen>

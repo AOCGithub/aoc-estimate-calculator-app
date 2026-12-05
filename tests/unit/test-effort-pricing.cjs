@@ -6,7 +6,7 @@ const base = { area:'area0', solution:'workflow', steps_band:1, variation_band:1
   people_count:2, department_count:1, action_mode:'draft', consequential:'no',
   documentation_readiness:'Clear and current', data_preparation_level:'clean',
   data_information_location:'Shared files', data_preparation_owner:'Our team',
-  workspace_context:'google_workspace', ai_account_context:'chatgpt_business',
+  workspace_context:'google_workspace', system_access_review:'unknown', ai_account_context:'chatgpt_business',
   team_time:40, blended_hourly_cost:30, process_confirmed:true };
 const calc = changes => Engine.calculate({...base,...changes});
 assert.equal(calc({}).build,1500,'simple ERP lookup stays in the base allowance');

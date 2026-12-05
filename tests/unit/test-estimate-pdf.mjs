@@ -37,6 +37,21 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.ok(!/80%|payback|\.json/.test(text));
  assert.ok(pdf.numPages>=2&&pdf.numPages<=6);
  await task.destroy();
+ const flaggedAnswers={...example.answers,system_access_review:'yes',system_review_name:'Legacy ERP v8',system_review_actions:'Retrieve orders and create draft invoices'};
+ const flaggedResult=Engine.calculate({...flaggedAnswers,area,process_confirmed:true});
+ assert.equal(flaggedResult.build,result.build);assert.equal(flaggedResult.audit,result.audit);
+ const flaggedDoc=createEstimatePdf({...state,answers:flaggedAnswers,result:flaggedResult},{label:example.label},auditService,assets);
+ const flaggedTask=getDocument({data:new Uint8Array(flaggedDoc.output('arraybuffer'))});const flaggedPdf=await flaggedTask.promise;
+ let flaggedText='';
+ for(let pageNumber=1;pageNumber<=flaggedPdf.numPages;pageNumber++){
+  const page=await flaggedPdf.getPage(pageNumber);const content=await page.getTextContent();const bounds=page.getViewport({scale:1});
+  for(const item of content.items.filter(item=>item.str?.trim())){const [,,,,x,y]=item.transform;assert.ok(x>=0&&x+item.width<=bounds.width+2);assert.ok(y>=0&&y<=bounds.height);}
+  flaggedText+=content.items.map(item=>item.str||'').join(' ');
+ }
+ assert.ok(flaggedText.includes('This system needs checking before discovery'));
+ assert.ok(flaggedText.includes('Legacy ERP v8'));assert.ok(flaggedText.includes('$300'));
+ assert.ok(flaggedText.includes('including a finding that the required actions are not supported'));
+ await flaggedTask.destroy();
 }
 assert.throws(()=>createEstimatePdf({result:{build:1000},dirty:true},{},null,assets));
 console.log('PASS: six branded estimate PDFs preserve amounts, terms and descriptions; no invented ROI; text stays on-page; stale results cannot download.');

@@ -56,7 +56,7 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
   if (state.step === 3) {
     return <ScopeSection state={state} fields={fields} />;
   }
-  if (state.step === 4) return <AppsSection answers={state.answers} fields={fields} />;
+  if (state.step === 4) return <AppsSection answers={state.answers} fields={fields} screeningError={state.systemScreeningError} />;
   if (state.step === 5) return <DataSection answers={state.answers} fields={fields} />;
   if (state.step === 6) return <ValueSection areaId={state.area} answers={state.answers} fields={fields} />;
   return null;

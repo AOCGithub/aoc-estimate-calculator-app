@@ -1,42 +1,37 @@
 # Production test results
 
-Status: release evidence
-Release: Step 7 accordions and approved final discovery copy, 5 December 2026
-Pricing rules remain: agents-automations-2026-12-05-v13
-Offer: 2026-12-05-discovery-v5
-New agreement/order: discovery-purchase-v5 / C10-2026-12-05-v4
+Release: required system screening and conditional technical-check advisory
+Rules: agents-automations-2026-12-05-v14
+Owner approval: Steve Berke, 5 December 2026
 
-Steve approved the full client copy, feasibility-first full-refund commitment,
-human-review explanation and an accordion page with estimate preview and project
-breakdown initially expanded. No pricing or payment-mode changes were requested.
+## Local evidence
 
-## Local verification
+- Client/Worker production build passes.
+- Domain, six-category rendered form, pricing, unknown-tier, API and snapshot tests pass.
+- Required Step-4 manual screening question; Yes adds required system/actions inputs.
+- Missing screening/details remain a complete-price estimate where other price inputs
+  are sufficient, but cannot purchase discovery. UI forward navigation returns to the
+  question with a clear message. No AI-inferred screening response is accepted.
+- All six categories: Yes produces the visible advisory before the project breakdown;
+  No/Not sure do not. Answering Yes does not alter any build line or discovery fee.
+- $14,500 billing calibration and $2,175 discovery retained. Optional $300 technical
+  check is not added to either amount and is not automatically credited or charged.
+- Encoded mailto request has the fixed verified support destination, system and actions;
+  visitor must review/send, and AOC confirms scope before arranging separate payment.
+  No request email, task, charge or booking was actually submitted.
+- All six normal and flagged estimate PDFs preserve amounts, render the advisory and
+  optional-fee explanation, and keep text within page boundaries.
+- Twenty-seven mocked Stripe/database/HTTP checks pass, including missing/partial
+  screening rejection before saving a discovery request and existing exact-order,
+  ownership, snapshot, idempotency, replay and sandbox protections.
+- Saved-estimate and synthetic local-price tests pass. No customer database write,
+  migration, client email, real Stripe payment, Make scenario or billing automation.
 
-- Production client/Worker build passed.
-- Six rendered-category checks: twelve independent native accordions, exactly two
-  open initially (estimate preview and project breakdown), preliminary-estimate
-  explanation before invoice, separate build/discovery amounts, four build items,
-  complete video, credit/no-proceed/refund/human-review text and guarded payment CTA.
-- Domain tests passed, including unchanged $14,500 implementation / $2,175 discovery /
-  $12,325 estimated remaining build after eligible credit. No pricing-engine edits.
-- All six estimate PDFs retain exact amounts, requirements and updated refund terms,
-  paginate within page bounds, and contain no assumed automation percentage or ROI.
-- Purchase PDF parsing and old C10 tests passed. New C10 includes full no-proceed,
-  infeasibility-refund and human-review terms with pagination. Earlier snapshots keep
-  their prior offer/agreement/order versions and do not acquire the new clauses.
-- 27 mocked Stripe/database/HTTP checks passed, preserving server recomputation,
-  ownership, immutable exact-order acceptance, replay/idempotency and sandbox controls.
-  Worker and Vercel API checks passed.
+## Limits and release verification
 
-## Limits and production acceptance
-
-The environment cannot download the Chromium binary (download denied). The authored
-browser/mobile walkthrough was not executed. Rendered-markup tests are not visual
-or keyboard-interaction evidence, although disclosure behavior uses native HTML.
-The existing live access/reCAPTCHA gate stays intact. Verify Vercel Ready and the
-exact source/custom domain after publishing; record that observation in the release
-conversation. The user will review the live UX.
-
-No real payment, client email, customer database write, migration, Make scenario or
-billing automation was initiated. Stripe remains sandbox/test mode. The refund is
-an agreed policy, not an automatic refund workflow.
+The browser walkthrough has updated cases for required choices, Yes-only warning,
+No clearing and stable prices, but local Chromium remains unavailable. Rendered
+markup is not a browser/mobile visual walkthrough. Live access/reCAPTCHA is intact.
+Publish through existing main-to-Vercel deployment and verify exact source success;
+record observed outcome in the release conversation. Steve will review the live UX.
+Stripe remains test mode; no live $300 checkout is introduced.

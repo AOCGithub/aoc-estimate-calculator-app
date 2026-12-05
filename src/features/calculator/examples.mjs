@@ -1,6 +1,7 @@
 // Illustrative examples carried from the owner-approved Sites demo, 4 December 2026.
 // These are sample inputs, not customer facts, approved quotes or guaranteed savings.
 const sharedAnswers = {
+  system_access_review: 'unknown', // Illustrative answer, not an assessment of these app names.
   people_count: 2, department_count: 1, steps_band: 2, variation_band: 2,
   app_work_level: 'standard', approval_depth: 'simple', consequential: 'no', rule_count_band: '11_30',
   solution: 'workflow', action_mode: 'draft', workspace_context: 'google_workspace',

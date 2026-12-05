@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v13`
+- Implemented version: `agents-automations-2026-12-05-v14`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -103,4 +103,13 @@ preview and project breakdown) and ten collapsed sections. Native details must b
 independently toggleable, keyboard accessible and readable on mobile. Preserve the
 full copy in PDF/purchase review. New feasibility-refund/no-proceed terms are offer
 v5, agreement v5 and C10 v4; old offer v4/C10 v3 snapshots remain unchanged. Numeric
-pricing remains rules v13.
+pricing remains unchanged; rules v14 adds required manual technical screening.
+
+## Technical screening release checks
+
+Verify No / Yes / Not sure manually, including navigation through both Continue and
+the sidebar. Only Yes reveals required system/actions inputs and the Step-7 advisory;
+changing away from Yes clears details and removes the notice. The optional $300 fee
+must not appear in build lines or discovery totals. It is a request-first separate
+investigation, routed through the public support email draft, not a checkout.
+The question is excluded from AI-extracted facts; Not sure is not silently No.

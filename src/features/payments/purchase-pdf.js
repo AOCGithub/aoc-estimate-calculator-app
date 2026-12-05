@@ -81,6 +81,7 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
   ].filter(([,value])=>hasAnswer(value)).map(([label,value])=>[label,answer(value)]);
   table(scope);
   paragraph(snapshot.description,{color:ink});
+  if(result.technicalReview){section('System verification recommended');paragraph('System: '+result.technicalReview.system+'. Required actions: '+result.technicalReview.actions+'. These actions have not been verified. The optional '+money(result.technicalReview.fee)+' USD technical check is a separate investigation and is not included in this purchase.');}
 
   section('Your saved project estimate');
   paragraph('All amounts are in USD. You’ll agree the build and any ongoing costs separately with AOC.');

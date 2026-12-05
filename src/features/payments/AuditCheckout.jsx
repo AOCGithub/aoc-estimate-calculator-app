@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { money, normalizeAnswers } from '../../lib/format.js';
+import { TechnicalReviewNotice } from '../calculator/TechnicalReviewNotice.jsx';
 import { AuditDetails } from './AuditDetails.jsx';
 import { paymentStatusUrl, readAuditQuote, readPaymentStatus, requestAuditQuote, startAuditCheckout, stripeLink } from './payment-client.js';
 import { sandboxNotice } from './payment-copy.js';
@@ -176,6 +177,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
         <button ref={reviewButton} className="primary" type="button" disabled={quotedAudit ? false : !estimateReady || quoteRequest?.status === 'pending'} onClick={beginReview}>Review discovery payment</button>
       </div> : <>
         <p className="g2-purchase__scope">Business area: <strong>{estimatorBank.areas.find(area => area.id === (savedScope?.area || state.area))?.label || 'Your agreed project'}</strong></p>
+        <TechnicalReviewNotice answers={savedScope?.answers || state.answers} fee={(savedScope?.result || state.result)?.technicalReview?.fee || simplifiedRules.technicalReviewFee} onNavigate={onNavigate} />
         <AuditDetails service={service} />
         <details><summary>Your work description</summary><p>{savedScope?.description || state.description}</p></details>
         <p>{(savedScope?.result || state.result)?.buildQuoted ? 'Project quote entered' : 'Preliminary implementation estimate'}: {money((savedScope?.result || state.result)?.buildQuoted ? (savedScope?.result || state.result).build : (savedScope?.result || state.result)?.provisionalBuild)}. This payment purchases discovery only. Implementation requires a separate quotation and approval.</p>

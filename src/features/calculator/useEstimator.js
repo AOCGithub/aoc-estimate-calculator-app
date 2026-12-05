@@ -27,6 +27,7 @@ const createInitialState = (request = 0) => ({
   calculating: false,
   calculationSource: '',
   analysisError: '',
+  systemScreeningError: '',
   exampleId: '',
 });
 
@@ -354,6 +355,15 @@ export function useEstimator() {
     setState((current) => {
       if (!Number.isInteger(step) || step < 1 || step > 8) return current;
       if (!current.area && step > 1) return current;
+      if (step > 4 && current.description.trim().length >= 30) {
+        let error = !['yes','no','unknown'].includes(current.answers.system_access_review)
+          ? 'Choose Yes, No or Not sure for the system access question.' : '';
+        if (current.answers.system_access_review === 'yes') {
+          if (!String(current.answers.system_review_name || '').trim()) error = 'Enter the name of the system that needs checking.';
+          else if (!String(current.answers.system_review_actions || '').trim()) error = 'Describe what the automation must do inside that system.';
+        }
+        if (error) return {...current,step:4,systemScreeningError:error};
+      }
       if (step === 8 && (!current.result || current.dirty || !current.result.auditPurchasable || !['server','example'].includes(current.calculationSource))) return {...current,step:7};
       if (step > 2 && current.description.trim().length < 30) {
         return { ...current, step: 2, analysisError: 'Please describe your process in at least 30 characters before continuing.' };
@@ -425,13 +435,14 @@ export function useEstimator() {
     setState((current) => {
       const answers = { ...current.answers, [key]: value };
       if (key === 'rule_count_band') delete answers.rule_count;
+      if (key === 'system_access_review' && value !== 'yes') { delete answers.system_review_name; delete answers.system_review_actions; }
       const facts = { ...current.facts };
       const profileSources = { ...current.profileSources };
       delete facts[key];
       if (key === 'rule_count_band') delete facts.rule_count;
       delete profileSources[key];
       if (key === 'rule_count_band') delete profileSources.rule_count;
-      return markDirty({ ...current, answers, facts, profileSources });
+      return markDirty({ ...current, answers, facts, profileSources, systemScreeningError: '' });
     });
     return true;
   }, []);

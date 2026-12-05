@@ -280,3 +280,15 @@
   .estimate-page .estimate-invoice th:first-child { width: 60%; }
   .estimate-page .estimate-invoice tfoot th, .estimate-page .estimate-invoice tfoot td { font-size: 15px; }
 }
+
+/* Advisory stays visible between the estimate preview and breakdown. */
+.system-access-screening { margin-block: 24px; padding: 18px; border: 1px solid #c9d5e9; border-radius: 10px; background: #f5f8ff; }
+.system-access-screening h3 { margin-top: 0; color: #122b6b; }
+.technical-review-notice { margin: 0 0 18px; padding: clamp(18px,2vw,26px); border: 1px solid #d4a545; border-left: 5px solid #bb7a00; border-radius: 10px; background: #fff8e8; color: #332710; }
+.estimate-page .technical-review-notice h3 { margin-top: 0; color: #684200; }
+.calculator-layout .technical-review-notice p, .calculator-layout .technical-review-notice li { color: #44351c; }
+.technical-review-notice p, .technical-review-notice li { overflow-wrap: anywhere; }
+.technical-review-request { display: inline-flex; align-items: center; min-height: 46px; margin: 8px 0; padding: 12px 18px; border: 1px solid #0c41f8; border-radius: 7px; background: #0c41f8; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.5; text-decoration: none; }
+.technical-review-request:hover { background: #082fbd; color: #fff; }
+.technical-review-request:focus-visible { outline: 3px solid #020b22; outline-offset: 3px; }
+@media (max-width: 500px) { .system-access-screening { padding: 14px; } .technical-review-request { width: 100%; justify-content: center; text-align: center; } }
