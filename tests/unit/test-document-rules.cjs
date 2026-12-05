@@ -25,11 +25,11 @@ const base = {
 };
 const baseline = Engine.calculate(base);
 assert.equal(Pricing.simplified.prep.clean, 0);
-assert.equal(Pricing.simplified.prep.existing, 1000);
-assert.equal(Pricing.simplified.prep.partial, 1000);
-assert.equal(Pricing.simplified.prep.limited, 2000);
-assert.equal(Pricing.simplified.prep.unknown, 1000);
-assert.equal(baseline.build, 8000);
+assert.equal(Pricing.simplified.prep.existing, 975);
+assert.equal(Pricing.simplified.prep.partial, 975);
+assert.equal(Pricing.simplified.prep.limited, 2025);
+assert.equal(Pricing.simplified.prep.unknown, 975);
+assert.equal(baseline.build, 8025);
 assert.ok(baseline.lines.find(line => line.id === 'preparation').amount > 0, 'ready sources still have a priced source-validation allocation');
 assert.equal(baseline.pricingFactors.preparation,0,'clean readiness adds no extra preparation allowance');
 

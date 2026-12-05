@@ -19,7 +19,7 @@ for(const[area,example]of Object.entries(categoryExamples)){
  assert.equal(result.combinedBeforeCredit,result.build+result.audit);
  assert.equal(result.remainingBuild+result.audit,result.eligibleCombinedTotal);
  assert.equal(result.eligibleCombinedTotal,result.build);
- if(area==='area0')assert.deepEqual([result.build,result.audit,result.remainingBuild],[16000,2400,13600]);
+ if(area==='area0')assert.deepEqual([result.build,result.audit,result.remainingBuild],[16075,2411.25,13663.75]);
  const blocked=Engine.calculate({...answers,area,process_confirmed:true,data_material_restriction:'Restricted'});
  assert.equal(blocked.auditPurchasable,false);assert.ok(blocked.pending.some(x=>x.includes('information restriction')));
  const clientPrep=Engine.calculate({...answers,area,process_confirmed:true,data_preparation_owner:'Our team'});

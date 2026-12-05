@@ -48,7 +48,7 @@
       assumptions.push('Preparation was unknown, but mostly staff-held knowledge requires the higher limited-source allowance.');
       return 'limited';
     }
-    assumptions.push('Preparation readiness was unknown; the $1,000 middle-tier preparation allowance was used.');
+    assumptions.push(`Preparation readiness was unknown; the $${Rules.prep[Rules.unknownPolicy.preparationLevel].toLocaleString('en-US')} middle-tier preparation allowance was used.`);
     return Rules.unknownPolicy.preparationLevel;
   }
 
@@ -206,7 +206,7 @@
       if (appLevel && appLevel !== 'unknown' && !Object.hasOwn(effort.appWork, appLevel)) errors.push('Choose a valid app-work scope.');
       const effectiveAppLevel = connections.length === 0 ? 'basic'
         : Object.hasOwn(effort.appWork, appLevel) ? appLevel : rules.unknownPolicy.appWorkLevel;
-      if (connections.length && (!appLevel || appLevel === 'unknown')) assumptions.push('App-specific work was not confirmed; a $3,000 middle-tier app-work allowance was used, independent of app count.');
+      if (connections.length && (!appLevel || appLevel === 'unknown')) assumptions.push(`App-specific work was not confirmed; a $${effort.appWork[rules.unknownPolicy.appWorkLevel].toLocaleString('en-US')} middle-tier app-work allowance was used, independent of app count.`);
       const ruleCount = number(input.rule_count);
       if (input.rule_count != null && input.rule_count !== '' && (ruleCount === null || !Number.isSafeInteger(ruleCount) || ruleCount < 0)) errors.push('Business-rule count must be a nonnegative safe whole number.');
       const variation = number(input.variation_band);
@@ -224,10 +224,10 @@
       const approval = input.approval_depth;
       if (approval && approval !== 'unknown' && !Object.hasOwn(effort.extraApprovals, approval)) errors.push('Choose a valid approval approach.');
       const approvalAllowance = effort.extraApprovals[approval] ?? effort.extraApprovals[rules.unknownPolicy.approvalDepth];
-      if (!approval || approval === 'unknown') assumptions.push('Approval paths were not confirmed; a $500 additional-review allowance was used.');
+      if (!approval || approval === 'unknown') assumptions.push(`Approval paths were not confirmed; a $${approvalAllowance.toLocaleString('en-US')} additional-review allowance was used.`);
       const controlAllowance = input.consequential === 'yes' ? effort.sensitiveControls
         : input.consequential === 'no' ? 0 : rules.unknownPolicy.safeguards;
-      if (!['yes','no'].includes(input.consequential)) assumptions.push('Business impact was not confirmed; a $1,000 safeguards/testing allowance was used.');
+      if (!['yes','no'].includes(input.consequential)) assumptions.push(`Business impact was not confirmed; a $${controlAllowance.toLocaleString('en-US')} safeguards/testing allowance was used.`);
       const rollout = people <= 4 ? 0 : people <= 15 ? effort.rolloutMedium : effort.rolloutLarge;
       pricingFactors = {
         foundation: rules.initialFoundationFee, core: rules.core[level], appWork: effort.appWork[effectiveAppLevel],

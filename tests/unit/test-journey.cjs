@@ -31,10 +31,10 @@ const result = Engine.calculate(base);
 
 assert.deepEqual(Pricing.simplified.activeAreaIds, ['area2', 'area0', 'area1', 'area3', 'area4', 'area5']);
 assert.equal(Bank.areas.length, 12, 'historical banks remain available for references and tests');
-assert.equal(result.build, 12500);
-assert.equal(result.low, 12500);
-assert.equal(result.high, 12500);
-assert.equal(result.audit, 1875);
+assert.equal(result.build, 12525);
+assert.equal(result.low, 12525);
+assert.equal(result.high, 12525);
+assert.equal(result.audit, 1878.75);
 assert.equal(result.auditRate, 0.15);
 assert.equal(result.buildQuoted, false);
 assert.equal(result.credit.status, 'conditional');
@@ -43,8 +43,8 @@ assert.equal(result.credit.potentialAmount, result.audit);
 assert.equal(result.monthly, 0, 'the retired monthly service price is not calculated');
 assert.equal(result.monthlyParts.length, 0);
 assert.equal(result.commercialReady, true);
-assert.equal(result.pricingFactors.extraTeamHandoffs, 500, 'first team is included');
-assert.equal(result.pricingFactors.safeguards, 2000, 'sensitive approved outputs need testing too');
+assert.equal(result.pricingFactors.extraTeamHandoffs, 475, 'first team is included');
+assert.equal(result.pricingFactors.safeguards, 2025, 'sensitive approved outputs need testing too');
 assert.equal(result.launchSupport, null);
 assert.equal(result.lines.length, 5);
 assert.equal(result.lines.reduce((sum, item) => sum + item.amount, 0), result.build);
@@ -67,7 +67,7 @@ for (const areaId of Pricing.simplified.activeAreaIds) {
 }
 
 const noApps = Engine.calculate({ ...base, systems: 'None' });
-assert.equal(noApps.build, result.build - 3000);
+assert.equal(noApps.build, result.build - 3025);
 const unknownApps = Engine.calculate({ ...base, systems: 'Not sure' });
 assert.equal(unknownApps.build, null);
 assert.ok(unknownApps.pending.some(item => /apps involved/i.test(item)));
@@ -76,13 +76,13 @@ assert.equal(multipleApps.build, result.build);
 
 const existingPrep = Engine.calculate({ ...base, data_preparation_level: 'existing' });
 const limitedPrep = Engine.calculate({ ...base, data_preparation_level: 'limited' });
-assert.equal(existingPrep.build, result.build + 1000);
-assert.equal(limitedPrep.build, result.build + 2000);
+assert.equal(existingPrep.build, result.build + 975);
+assert.equal(limitedPrep.build, result.build + 2025);
 const conflictingClean = Engine.calculate({
   ...base,
   documentation_readiness: 'Notes or examples',
 });
-assert.equal(conflictingClean.build, result.build + 1000, '$0 preparation requires both readiness answers');
+assert.equal(conflictingClean.build, result.build + 975, '$0 preparation requires both readiness answers');
 assert.ok(conflictingClean.warnings.some(item => item.includes('an allowance for preparation was included')));
 
 const missingPeople = Engine.calculate({ ...base, people_count: null });
@@ -111,11 +111,11 @@ assert.ok(Engine.calculate({
 }).errors.some(item => /cannot exceed current cost/i.test(item)));
 
 const autoConsequential = Engine.calculate({ ...base, action_mode: 'automatic', consequential: 'yes' });
-assert.equal(autoConsequential.pricingFactors.safeguards, 2000);
+assert.equal(autoConsequential.pricingFactors.safeguards, 2025);
 const autoNonConsequential = Engine.calculate({ ...base, action_mode: 'automatic', consequential: 'no' });
 assert.equal(autoNonConsequential.pricingFactors.safeguards, 0);
 const autoUnknown = Engine.calculate({ ...base, action_mode: 'automatic', consequential: null });
-assert.equal(autoUnknown.pricingFactors.safeguards, 1000);
+assert.equal(autoUnknown.pricingFactors.safeguards, 1025);
 assert.ok(autoUnknown.assumptions.some(item => /Business impact was not confirmed/i.test(item)));
 
 const assumedComplexity = Engine.calculate({ ...base, steps_band: null, variation_band: 4 });
@@ -144,12 +144,12 @@ const usageBase = {
   blended_hourly_cost: 30,
 };
 const simplifiedRegressions = [
-  ['area2', 'reply_volume', 500, 3, 5, 2, false, 12000, 1800, 21100, 57100, 35, 175],
-  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 12000, 1800, 2500, 6600, 20, 30],
-  ['area1', 'order_volume', 600, 3, 5, 2, false, 12000, 1800, 25300, 68500, 40, 210],
-  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 12000, 1800, 5100, 13700, 20, 45],
-  ['area4', 'hr_013', 8, 2, 2, 2, false, 12000, 1800, 300, 700, 20, 30],
-  ['area5', 'admin_013', 120, 5, 4, 1, true, 10000, 1500, 5900, 13100, 20, 40],
+  ['area2', 'reply_volume', 500, 3, 5, 2, false, 12025, 1803.75, 21100, 57100, 35, 175],
+  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 12025, 1803.75, 2500, 6600, 20, 30],
+  ['area1', 'order_volume', 600, 3, 5, 2, false, 12025, 1803.75, 25300, 68500, 40, 210],
+  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 12025, 1803.75, 5100, 13700, 20, 45],
+  ['area4', 'hr_013', 8, 2, 2, 2, false, 12025, 1803.75, 300, 700, 20, 30],
+  ['area5', 'admin_013', 120, 5, 4, 1, true, 10125, 1518.75, 5900, 13100, 20, 40],
 ];
 for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
   build, audit, lowCredits, highCredits, lowBudget, highBudget] of simplifiedRegressions) {

@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v15`
+Rules version: `agents-automations-2026-12-05-v16`
 
 This is the current owning summary. Git history preserves earlier layouts and pricing
 presentations. Resolve source conflicts through [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
@@ -58,12 +58,12 @@ calculation does not accept a build or purchase agreement.
 
 ## Pricing and disclosure
 
-Core anchors remain $1,500/$3,500/$6,000. Actual app-work allowances are $0/$1,000/
-$3,000/$5,000, independent of app names/count. Rule quantity and variation use the
-higher allowance once: $0/$500/$1,500/$2,500. Preparation is $0/$1,000/$2,000 with
+Core anchors are $1,575/$3,475/$6,025. Actual app-work allowances are $0/$1,025/
+$3,025/$4,975, independent of app names/count. Rule quantity and variation use the
+higher allowance once: $0/$525/$1,500/$2,525. Preparation is $0/$975/$2,025 with
 readiness consistency checks. The preparation-owner answer is planning context,
-not a price adjustment. Sensitive outputs add $2,000 safeguards even for drafts;
-unknown impact uses $1,000. Additional approval paths, larger teams and extra teams
+not a price adjustment. Sensitive outputs add $2,025 safeguards even for drafts;
+unknown impact uses $1,025. Additional approval paths, larger teams and extra teams
 retain existing allowances. Missing priced tiers use disclosed middle assumptions,
 retaining higher known requirements. Required counts are not invented.
 
@@ -80,10 +80,10 @@ an illustrative balance after eligible credit, not an unconditional debt.
 `combinedBeforeCredit=build+audit`; `eligibleCombinedTotal=build`. If eligibility is
 not met, discovery remains separate. Final implementation price may change.
 
-Calibration: $1,500 foundation + $6,000 core + $3,000 app work + $2,500 rules + $1,000 preparation +
-$2,000 safeguards = **$16,000 implementation estimate**. Five rows: $1,500/$4,200/$5,800/
-$1,300/$3,200. Separate discovery **$2,400**; estimated build balance after eligible
-credit **$13,600**; combined eligible cost **$16,000**. The finance sample is an
+Calibration: $1,500 foundation + $6,025 core + $3,025 app work + $2,525 rules + $975 preparation +
+$2,025 safeguards = **$16,075 implementation estimate**. Five rows: $1,500/$4,217.50/$5,851.25/
+$1,276.25/$3,230. Separate discovery **$2,411.25**; estimated build balance after eligible
+credit **$13,663.75**; combined eligible cost **$16,075**. The finance sample is an
 illustrative pricing fixture, not an audit of live billing automation. Billing
 scenarios are never read, changed or run by this work.
 
@@ -250,3 +250,21 @@ six categories, implementation increases $1,500 and discovery increases $225,
 five rows sum exactly, includes agreed setup/Q&A/coordination wording, PDFs match,
 server/client parity and payment guards pass. Historical saved orders retain their
 original amounts and terms. Verify deployment before requesting Steve's live review.
+
+## Pricing increment review, 5 December 2026
+
+Steve approved revising the active variable pricing allowances to produce naturally
+more specific totals while retaining the current overall price levels. Fixed $1,500
+foundation, fixed $300 optional technical investigation, zero-work allowances,
+15% discovery and conditional credit are preserved. The explicitly agreed $1,500
+middle rule allowance remains. These are owner-authorized provisional commercial
+allowances for testing, not time-study-derived cost measurements. No artificial
+post-calculation offsets or suppression of round totals.
+
+Execution checkpoint: revise the existing canonical rules and regenerate bundles;
+update disclosed unknown assumptions, calibration fixtures, docs and PDF/API checks.
+No new pricing architecture, database migration or changes to stored estimates or
+purchases. Owner Steve; implementation Codex; expected effort under one hour, no
+service cost. Acceptance: all six shared-engine totals add exactly, remain close to
+v15 sample totals, 15% cents match checkout/PDF, fixed fees remain fixed, unknown
+answers select matching revised middle allowances, production version verified.

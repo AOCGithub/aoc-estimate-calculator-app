@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-05-v15",
+  "version": "agents-automations-2026-12-05-v16",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -17,16 +17,16 @@
     }
   ],
   "core": {
-    "simple": 1500,
-    "moderate": 3500,
-    "complex": 6000
+    "simple": 1575,
+    "moderate": 3475,
+    "complex": 6025
   },
   "prep": {
     "clean": 0,
-    "existing": 1000,
-    "partial": 1000,
-    "limited": 2000,
-    "unknown": 1000
+    "existing": 975,
+    "partial": 975,
+    "limited": 2025,
+    "unknown": 975
   },
   "auditFraction": 0.15,
   "auditCreditDays": 30,
@@ -83,9 +83,9 @@
   "effort": {
     "appWork": {
       "basic": 0,
-      "standard": 1000,
-      "advanced": 3000,
-      "custom": 5000
+      "standard": 1025,
+      "advanced": 3025,
+      "custom": 4975
     },
     "ruleThresholds": [
       {
@@ -94,7 +94,7 @@
       },
       {
         "max": 30,
-        "amount": 500
+        "amount": 525
       },
       {
         "max": 100,
@@ -102,30 +102,30 @@
       },
       {
         "max": null,
-        "amount": 2500
+        "amount": 2525
       }
     ],
     "ruleVariation": {
       "1": 0,
-      "2": 500,
+      "2": 525,
       "3": 1500,
-      "4": 2500
+      "4": 2525
     },
-    "sensitiveControls": 2000,
-    "unknownControls": 1000,
+    "sensitiveControls": 2025,
+    "unknownControls": 1025,
     "extraApprovals": {
       "simple": 0,
-      "multiple": 500,
-      "complex": 1500
+      "multiple": 525,
+      "complex": 1475
     },
-    "rolloutMedium": 500,
-    "rolloutLarge": 1500,
-    "extraDepartment": 500,
+    "rolloutMedium": 525,
+    "rolloutLarge": 1475,
+    "extraDepartment": 475,
     "ruleBands": {
       "up_to_10": 0,
-      "11_30": 500,
+      "11_30": 525,
       "31_100": 1500,
-      "101_plus": 2500
+      "101_plus": 2525
     }
   },
   "pricingInputs": [
@@ -212,7 +212,7 @@
     "ruleVariationBand": 3,
     "approvalDepth": "multiple",
     "preparationLevel": "existing",
-    "safeguards": 1000
+    "safeguards": 1025
   },
   "estimateDisplay": "single-price",
   "baseAllocation": {

@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v15`
+- Implemented version: `agents-automations-2026-12-05-v16`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 
@@ -129,3 +129,34 @@ Returning-client discounts and recognition are deferred; no automatic repeat-bui
 reduction or login-dependent fee is implemented. Check all six invoice/PDF outputs,
 line sums, fixed foundation, variable remaining lines, client/server parity, and
 immutable purchase safeguards before deployment.
+
+## Revised variable allowances, rules v16
+
+Owner instruction: Steve requested more specific, naturally summed prices across
+all six categories while keeping current ballparks. These provisional commercial
+adjustments are not claimed as measured effort. No random/appearance-based final
+offset is allowed. Foundation $1,500, optional technical investigation $300, zero
+allowances, rule middle $1,500, discovery 15% and credit conditions are unchanged.
+
+| Allowance | Previous | Current |
+| --- | --- | --- |
+| Core simple / moderate / complex | 1,500 / 3,500 / 6,000 | 1,575 / 3,475 / 6,025 |
+| App basic / standard / advanced / custom | 0 / 1,000 / 3,000 / 5,000 | 0 / 1,025 / 3,025 / 4,975 |
+| Rules or variation tiers | 0 / 500 / 1,500 / 2,500 | 0 / 525 / 1,500 / 2,525 |
+| Preparation ready / review / limited | 0 / 1,000 / 2,000 | 0 / 975 / 2,025 |
+| Sensitive controls / unknown | 2,000 / 1,000 | 2,025 / 1,025 |
+| Additional approvals simple / multiple / complex | 0 / 500 / 1,500 | 0 / 525 / 1,475 |
+| Medium / large rollout | 500 / 1,500 | 525 / 1,475 |
+| Extra department | 500 | 475 |
+
+Unknown answers use the matching revised middle allowance, retaining higher known
+requirements. Assumption text derives the applicable amounts from rules. Review
+and partial preparation share one allowance. Rule variation/count use the greater
+once. Existing base-row weights remain; fractional row allocations and exact 15%
+discovery cents are displayed and charged consistently. Do not round discovery to
+an arbitrary five or ten. Finance fixture is now 16,075 / 2,411.25 / 13,663.75.
+
+All six v15-to-v16 sample changes are at most 0.5%. GitHub remains the active rules
+and engine source; Vercel runs the app/API; Supabase persists client/answer/estimate/
+purchase records. This release does not migrate pricing to Supabase or recalculate
+historical snapshots. Usage budgets and legacy/inactive pricing models are excluded.

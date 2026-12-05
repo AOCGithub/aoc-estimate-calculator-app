@@ -7,12 +7,14 @@ const Engine=require('../../public/journey-engine.js');
 const Calculation=require('../../public/journey-calculation.js');
 const Commercial=require('../../public/commercial.js');
 const numeric=new Set([...Commercial.numericIds,'rule_count','people_count','department_count','team_time','blended_hourly_cost','replacement_provider_cost','software_replaced_cost','steps_band','variation_band','decision_band']);
-const oldBuilds={area0:14500,area1:10000,area2:8500,area3:8000,area4:8500,area5:5500};
+const previousBuilds={area0:16000,area1:11500,area2:10000,area3:9500,area4:10000,area5:7000};
+const builds={area0:16075,area1:11525,area2:10050,area3:9525,area4:10050,area5:6975};
 for(const [area,example] of Object.entries(categoryExamples)){
  const result=Engine.calculate({...example.answers,area,process_confirmed:true});
- assert.equal(result.build,oldBuilds[area]+1500,area+' adds the first-project foundation exactly once');
+ assert.equal(result.build,builds[area],area+' uses the calibrated v16 allowances');
+ assert.ok(Math.abs(result.build-previousBuilds[area])/previousBuilds[area]<=.005,'sample stays within 0.5% of v15');
+ assert.deepEqual(Engine.calculate({...example.answers,area,process_confirmed:true}),result,'prices are deterministic');
  assert.equal(result.audit,Math.round(result.build*15)/100);
- assert.equal(result.audit-oldBuilds[area]*.15,225);
  assert.equal(result.remainingBuild+result.audit,result.build);
  assert.equal(result.combinedBeforeCredit,result.build+result.audit);
  assert.deepEqual(result.lines.map(line=>line.id),['foundation','core','complexity','preparation','handover']);
@@ -29,4 +31,4 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.deepEqual(server,result,'server and browser share the fixed fee');
  assert.throws(()=>Calculation.calculate({area,confirmed:true,answers:{...answers,initialFoundationFee:0}}),/Unknown calculation field/,'visitor cannot remove the fee');
 }
-console.log('PASS: six baseline deltas, fixed $1,500 once, $225 discovery delta, correct five-line totals, separate scope and no client-controlled fee.');
+console.log('PASS: six calibrated totals, fixed $1,500 once, exact 15% discovery, correct five-line totals, separate scope and no client-controlled fee.');

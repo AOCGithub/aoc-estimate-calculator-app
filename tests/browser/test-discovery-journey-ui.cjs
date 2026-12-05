@@ -84,7 +84,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png'
    await page.locator('#estimate-preview > summary').press('Enter');
    await checkNoOverflow(area+' desktop');
    if(area==='area0'){
-    assert.equal(state.result.build,16000);assert.equal(state.result.audit,2400);assert.equal(state.result.remainingBuild,13600);
+    assert.equal(state.result.build,16075);assert.equal(state.result.audit,2411.25);assert.equal(state.result.remainingBuild,13663.75);
     await page.screenshot({path:'artifacts/discovery-v13/desktop-estimate.png',fullPage:true});
     const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Download estimate PDF',exact:true}).click();
     const download=await downloaded;assert.equal(download.suggestedFilename(),'aoc-project-estimate.pdf');

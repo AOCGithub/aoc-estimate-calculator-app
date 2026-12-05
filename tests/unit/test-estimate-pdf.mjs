@@ -4,6 +4,7 @@ import {getDocument} from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {categoryExamples} from '../../src/features/calculator/examples.mjs';
 import Engine from '../../public/journey-engine.js';
 import {createEstimatePdf} from '../../src/features/calculator/estimate-pdf.js';
+import {money} from '../../src/lib/format.js';
 import {auditService} from '../../server/payments/audit-service.mjs';
 const assets=Object.fromEntries(await Promise.all([['regularFont','public/fonts/noto-sans/NotoSans-Regular.ttf'],['boldFont','public/fonts/noto-sans/NotoSans-Bold.ttf'],['logo','public/favicon.png']].map(async([key,path])=>[key,(await readFile(path)).toString('base64')])));
 for(const [area,example] of Object.entries(categoryExamples)){
@@ -30,6 +31,9 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.ok(text.includes('first required payment'));
  assert.ok(text.includes('Separate Discovery & Implementation Plan'));
  assert.equal(result.discoveryIncluded,false);
+ assert.ok(text.includes(money(result.build)));
+ assert.ok(text.includes(money(result.audit)));
+ assert.ok(text.includes(money(result.remainingBuild)));
  assert.equal(result.lines.length,5);
  assert.ok(text.includes('Initial Setup & Automation Foundation'));
  assert.ok(text.includes('Kickoff and initial Q&A'));
