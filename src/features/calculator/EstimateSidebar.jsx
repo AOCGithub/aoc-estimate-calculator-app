@@ -48,16 +48,16 @@ function Result({ state, area }) {
     <div className="result-empty__icon"><Icon name="chart" /></div>
     <h2>Your estimate<br />starts here.</h2>
     <p>Complete the details you know, confirm the process, and calculate your preliminary estimate.</p>
-    <div className="empty-stat"><span>One-time build range</span><strong>—</strong></div>
+    <div className="empty-stat"><span>Preliminary project price</span><strong>—</strong></div>
     <div className="empty-stat"><span>Paid planning fee</span><strong>—</strong></div>
     <div className="empty-stat"><span>Monthly capacity value</span><strong>—</strong></div>
     <p className="result-empty__foot">Planning figures only. AOC confirms scope, feasibility, and final prices.</p>
   </div>;
 
   const attention = [...result.errors, ...result.pending];
-  const buildRange = result.build === null
+  const buildPrice = result.build === null
     ? 'Needs details'
-    : `${money(result.low)}–${money(result.high)}`;
+    : money(result.build);
   const makeBudget = result.makeBudget
     ? `${money(result.makeBudget.low)}–${money(result.makeBudget.high)} / month`
     : 'Needs workload details';
@@ -67,10 +67,12 @@ function Result({ state, area }) {
     {state.dirty && <p className="result-stale">Answers changed. Recalculate to update this estimate.</p>}
     <div className="result-hero">
       <h3>{state.analysis?.title || `${area.label} process`}</h3>
-      <div className="metric-title">Preliminary one-time project range</div>
-      <div className="money">{buildRange}</div>
-      <p>{state.analysis?.summary || 'A fixed-price planning estimate based on the scope and assumptions below.'} The final scope and price are confirmed by AOC.</p>
+      <div className="metric-title">Preliminary estimated project price</div>
+      <div className="money">{buildPrice}</div>
+      <p>Final scope and fixed-price quote confirmed during Discovery &amp; Implementation Planning.</p>
     </div>
+    <ScopeBreakdown answers={state.answers} result={result} />
+
     <dl className="result-cost-summary">
       <div>
         <dt>Discovery & Implementation Plan <small>15% included in the total; paid first</small></dt>
@@ -90,7 +92,7 @@ function Result({ state, area }) {
       <div className="result-highlight">
         <span>Illustrative payback</span>
         <strong>{result.payback === null ? 'Not estimated' : `${result.payback.toFixed(1)} months`}</strong>
-        <small>Uses the build midpoint and baseline monthly value; includes the discovery allocation once; future operating costs are excluded.</small>
+        <small>Uses the estimated project price and baseline monthly value; includes the discovery allocation once; future operating costs are excluded.</small>
       </div>
     </div>}
     {attention.length > 0 && <section className="result-incomplete" aria-labelledby="result-next-steps">
@@ -99,16 +101,14 @@ function Result({ state, area }) {
       {result.pending.length > 0 && <ul>{result.pending.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>}
 
-    <ScopeBreakdown answers={state.answers} result={result} />
-
     <ResultGroup title="Estimate assumptions and total" icon="finance">
-      <p>Effort allowances are provisional and being calibrated. Apps are priced by the work required, not by a fee for each app. Basic setup, simple review and standard handover are included. Discovery is allocated within the total, not added on top.</p>
+      <p>Effort allowances are provisional and being calibrated. Apps are priced by the work required, not by a fee for each app. Setup, source checks, testing and handover each have a priced allocation within the total. Discovery is allocated within the total, not added on top.</p>
       <Metric
-        title={result.build === null ? 'Known subtotal so far' : 'Estimated build midpoint'}
+        title={result.build === null ? 'Known subtotal so far' : 'Preliminary estimated project price'}
         value={money(result.known)}
         note={result.build === null
           ? 'This is not a complete estimate until the required pricing details are confirmed.'
-          : `Planning range: ${money(result.low)}–${money(result.high)}.`}
+          : 'Final scope and price are confirmed during discovery.'}
       />
       {result.warnings.map(warning => <p key={warning}>{warning}</p>)}
       {result.assumptions.map(assumption => <p key={assumption}>{assumption}</p>)}

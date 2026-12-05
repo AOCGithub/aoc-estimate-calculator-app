@@ -37,7 +37,7 @@ assert.equal(benchmark.build,14500,'owner billing benchmark calibrates near $15k
 assert.equal(benchmark.audit,2175);
 assert.equal(benchmark.remainingBuild,12325);
 assert.equal(benchmark.audit+benchmark.remainingBuild,benchmark.build);
-assert.deepEqual(benchmark.lines.map(line=>line.amount),[2175,5100,4675,850,1700]);
+assert.deepEqual(benchmark.lines.map(line=>line.amount),[2175,3570,4930,1105,2720]);
 assert.equal(benchmark.lines.reduce((sum,line)=>sum+line.amount,0),14500);
 assert.equal(benchmark.launchSupport,null);
 assert.ok(!benchmark.lines.some(line=>/connections|Launch Support/.test(line.label)));
@@ -74,3 +74,14 @@ for(const area of ['area0','area1','area2','area3','area4','area5']){
 }
 assert.throws(()=>Calculation.calculate({area:'area0',confirmed:true,answers:{rule_count_band:'100_plus'}}),/Invalid choice/);
 console.log('PASS: v10 ranges, middle-tier defaults, higher-known requirements and no invented savings.');
+
+for (const input of [base, {...base,rule_count_band:'unknown'}, {...base,steps_band:3,consequential:'yes'}]) {
+  const result=Engine.calculate(input);
+  assert.equal(result.estimateDisplay,'single-price');
+  assert.equal(result.low,result.build);
+  assert.equal(result.high,result.build);
+  assert.ok(result.lines.every(line=>line.amount>0),'every work group has a monetary allocation');
+  assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
+}
+assert.equal(Object.values(require('../../public/approved-pricing.js').simplified.baseAllocation).reduce((sum,value)=>sum+value,0),1);
+console.log('PASS: one project price, five positive allocated amounts and no duplicate charge.');

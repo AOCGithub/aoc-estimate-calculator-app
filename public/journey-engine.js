@@ -10,7 +10,6 @@
     return Number.isFinite(parsed) ? parsed : null;
   };
   const roundMoney = value => Math.round((value + Number.EPSILON) * 100) / 100;
-  const rangeMoney = value => Math.round(value / Rules.rangeRounding) * Rules.rangeRounding;
   const normalized = value => String(value ?? '').trim().toLowerCase();
 
   function getConnections(value) {
@@ -226,10 +225,11 @@
       };
       // These gross weights preserve the build anchors. Discovery is allocated
       // from the project total below, never added as a second fee.
-      add('Initial Setup & Core Build', pricingFactors.core);
-      add('Additional Implementation Complexity', pricingFactors.appWork + pricingFactors.ruleWork);
-      add('Documents & Data Preparation', pricingFactors.preparation);
-      add('Approvals, Testing & Team Handover', controlAllowance + approvalAllowance + rollout + pricingFactors.extraTeamHandoffs);
+      const allocation = rules.baseAllocation;
+      add('Initial Setup & Core Build', pricingFactors.core * allocation.core);
+      add('Additional Implementation Complexity', pricingFactors.core * allocation.complexity + pricingFactors.appWork + pricingFactors.ruleWork);
+      add('Documents & Data Preparation', pricingFactors.core * allocation.preparation + pricingFactors.preparation);
+      add('Approvals, Testing & Team Handover', pricingFactors.core * allocation.handover + controlAllowance + approvalAllowance + rollout + pricingFactors.extraTeamHandoffs);
     }
 
     if (input.data_material_conflict
@@ -262,8 +262,8 @@
     const subtotal = lines.reduce((total, line) => total + line.amount, 0);
     const build = componentsComplete && !errors.some(error => /people in scope|departments in scope|Complexity answers/.test(error))
       ? roundMoney(subtotal) : null;
-    const low = build === null ? null : rangeMoney(build * rules.rangeLow);
-    const high = build === null ? null : rangeMoney(build * rules.rangeHigh);
+    const low = build; // Compatibility alias; current estimates expose one price.
+    const high = build;
     const audit = build === null ? null : roundMoney(build * rules.auditFraction);
     const grossLines = lines.map(line => ({...line}));
     if (build !== null) {
@@ -290,7 +290,8 @@
 
     return {
       version: rules.version,
-      pricingModel: "five-group-effort-v1",
+      pricingModel: "five-group-effort-v2-single-price",
+      estimateDisplay: "single-price",
       pricingFactors,
       discoveryIncluded: true,
       remainingBuild: build === null ? null : roundMoney(build - audit),

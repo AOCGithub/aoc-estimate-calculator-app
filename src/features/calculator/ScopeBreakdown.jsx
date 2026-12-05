@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { money } from '../../lib/format.js';
 import { buildScopeGroups, scopeInclusions } from './build-scope.mjs';
 
@@ -5,17 +6,25 @@ export function ScopeBreakdown({ answers, result }) {
   const groups = buildScopeGroups(answers);
   const inclusions = scopeInclusions(answers);
   return <section className="scope-breakdown" aria-labelledby="scope-breakdown-title">
-    <h3 id="scope-breakdown-title">What your build covers</h3>
-    <p>Your one-time project estimate in five areas, informed by your answers. Expand each area to see what is reviewed and included in the agreed scope.</p>
-    {groups.map((group, index) => <div className="result-group" key={group.id}>
-      <h4>{index + 1}. {group.title} <strong>{result?.lines?.find(line => line.id === group.id)?.amount === 0 ? 'Included' : money(result?.lines?.find(line => line.id === group.id)?.amount)}</strong></h4>
-      <p>{group.summary}</p>
-      <details>
-        <summary>View what’s included</summary>
-        <ul>{inclusions[group.id].map(item => <li key={item}>{item}</li>)}</ul>
-        <p>{group.included}</p>
-      </details>
-    </div>)}
-    <p>The five amounts add up to the project total. Discovery is 15% of that total, paid first and credited against the build if you proceed within 30 days. The other four amounts allocate the remaining 85% to implementation. Final scope and fixed price are confirmed during discovery.</p>
+    <h3 id="scope-breakdown-title">Project breakdown</h3>
+    <table className="estimate-invoice">
+      <thead><tr><th scope="col">Item</th><th scope="col">Estimated price (USD)</th></tr></thead>
+      <tbody>{groups.map((group, index) => <Fragment key={group.id}>
+        <tr className="estimate-invoice__item">
+          <th scope="row"><span className="estimate-invoice__number">{index + 1}.</span> {group.title}</th>
+          <td>{money(result?.lines?.find(line => line.id === group.id)?.amount)}</td>
+        </tr>
+        <tr className="estimate-invoice__detail"><td colSpan="2">
+          <details>
+            <summary aria-label={`What’s included in ${group.title}`}>What’s included</summary>
+            <p>{group.summary}</p>
+            <ul>{inclusions[group.id].map(item => <li key={item}>{item}</li>)}</ul>
+            <p>{group.included}</p>
+          </details>
+        </td></tr>
+      </Fragment>)}</tbody>
+      <tfoot><tr><th scope="row">Estimated project total</th><td>{money(result?.build)}</td></tr></tfoot>
+    </table>
+    <p className="estimate-invoice__note">Discovery is included in the total, paid first and credited once toward an eligible build.</p>
   </section>;
 }

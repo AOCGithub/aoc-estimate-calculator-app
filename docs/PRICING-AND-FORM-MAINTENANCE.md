@@ -9,7 +9,7 @@ Use [documentation governance](DOCUMENTATION-GOVERNANCE.md) for every change. Th
 
 - Authoritative summary: [Current system](CURRENT-SYSTEM.md)
 - Editable rules: `data/simplified-calculator-rules.json`
-- Implemented version: `agents-automations-2026-12-05-v10`
+- Implemented version: `agents-automations-2026-12-05-v11`
 - Latest workbook: <https://docs.google.com/spreadsheets/d/1vUDbKYWQPTaVIvJEYGzY5pVDCt0n369Ywel0tPk9M7s/edit>
 - Latest change document: <https://docs.google.com/document/d/1ZR-7dAayjtmejgo6GQrtJeI3FSj3kGjNeq_7zIuEPMA/edit>
 

@@ -130,3 +130,25 @@
 .scope-breakdown h4 { margin: 0 0 .5rem; color: #020b22; font-size: 1rem; }
 .scope-breakdown summary { cursor: pointer; color: #0c41f8; font-weight: 600; padding-block: .5rem; }
 .scope-breakdown li { margin-block: .45rem; }
+
+/* Compact estimate rows, with scope detail hidden until requested. */
+.estimate-invoice { width: 100%; border-collapse: collapse; table-layout: fixed; color: #111827; }
+.estimate-invoice th, .estimate-invoice td { padding: .7rem 0; text-align: left; vertical-align: top; }
+.estimate-invoice th { font-weight: 600; }
+.estimate-invoice thead th { font-size: .8rem; color: #374151; border-bottom: 2px solid #cbd5e1; }
+.estimate-invoice th:first-child { width: 72%; padding-right: .75rem; }
+.estimate-invoice th:last-child:not(:first-child), .estimate-invoice__item td, .estimate-invoice tfoot td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estimate-invoice__item th, .estimate-invoice__item td { padding-bottom: .15rem; }
+.estimate-invoice__item td { font-weight: 600; }
+.estimate-invoice__detail > td { padding-top: 0; padding-bottom: .65rem; border-bottom: 1px solid #e2e8f0; }
+.estimate-invoice__detail summary { font-size: .85rem; }
+.estimate-invoice__detail details > p, .estimate-invoice__detail details > ul { font-size: .9rem; }
+.estimate-invoice__number { color: #374151; }
+.estimate-invoice tfoot { border-top: 2px solid #020b22; font-size: 1.05rem; color: #020b22; }
+.estimate-invoice tfoot td { font-weight: 700; }
+.estimate-invoice__note { font-size: .85rem; color: #374151; }
+@media (max-width: 480px) {
+  .estimate-invoice { font-size: .85rem; }
+  .estimate-invoice th:first-child { width: 65%; }
+  .estimate-invoice thead th:last-child { white-space: normal !important; }
+}

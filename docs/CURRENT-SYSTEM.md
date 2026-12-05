@@ -2,7 +2,7 @@
 
 Status: authoritative
 Reviewed: 5 December 2026
-Rules version: `agents-automations-2026-12-05-v10`
+Rules version: `agents-automations-2026-12-05-v11`
 
 This is the concise source of truth for the estimator’s current product behavior. Resolve conflicts using [Documentation governance](DOCUMENTATION-GOVERNANCE.md).
 
@@ -73,11 +73,11 @@ $15,000 reference. This is an owner-test model, not a validated market tariff.
 - Business-rule count: 0–10 $0; 11–30 $500; 31–100 $1,500; 101+ $2,500. Rule variation has parallel $0/$500/$1,500/$2,500 allowances. Use the greater allowance once, not both. Technical steps are not individual business rules.
 - Preparation retains clean $0, existing/partial $1,000, limited $2,000; unknown $1,000, with the existing readiness consistency checks. Preparation-owner answers identify scope; they do not invent a discount.
 - Sensitive outputs require $2,000 of safeguards/testing even for draft/review-first work. Unknown impact uses a disclosed $1,000 allowance.
-- One simple approval, up to four people, one team, basic testing and standard handover are in core. Additional approval paths $500, complex approval paths $1,500; 5–15 people add $500 and larger groups $1,500; each additional team adds $500.
+- The base price covers one simple approval, up to four people, one team, basic testing and standard handover; these receive a visible allocation in their own group. Additional approval paths $500, complex approval paths $1,500; 5–15 people add $500 and larger groups $1,500; each additional team adds $500.
 - Unknown app effort uses the $3,000 higher-middle allowance; unknown rule count or variation uses $1,500; unknown approval paths use $500. Unknown preparation uses $1,000 unless a known source limitation requires $2,000. Missing is not silently treated as free.
 - Flat $500/app and proposed Launch Support charges are removed.
-- Estimate range remains 80%–125%, rounded to $100.
-- The five client-facing amounts sum to the one-time project total. Discovery is a 15% allocation of this total; the four build-stage allocations are 85% of their gross effort weights. This is presentation allocation, not a second discovery fee. If proceeding within 30 days, discovery is credited once; the remaining payment is 85% of the total. Final quote and credit eligibility remain subject to the agreed terms.
+- Display one preliminary estimated project price. No low/high build range. Compatibility low/high fields equal the single total.
+- The five client-facing amounts sum to the one-time project total. The base effort weight is allocated 70% core, 5% app/rule validation, 5% source validation and 20% approvals/testing/handover; actual additional work is then added to its owning group. This makes every group priced without increasing the existing total. Discovery is a 15% allocation of this total; the four build-stage allocations are 85% of their gross effort weights. This is presentation allocation, not a second discovery fee. If proceeding within 30 days, discovery is credited once; the remaining payment is 85% of the total. Final quote and credit eligibility remain subject to the agreed terms.
 - Hours and internal wages affect the existing illustrative ROI only, never build pricing. The broader ROI redesign is outside this release. Future operating costs are excluded from baseline ROI and Make usage remains a separate planning estimate.
 
 Calibration fixture: complex stages $6,000 + advanced app work $3,000 + 150 rules
@@ -165,3 +165,20 @@ Execution checkpoint: use existing form, configuration and engine only; no new
 service/storage. Verify all five ranges, unknown defaults, higher-known scope,
 legacy counts, manual edits, all six examples, server parity and Vercel deployment.
 Owner: Steve; implementation Codex. Expected effort under one hour; no service cost.
+
+## Single-price invoice layout (owner approved 5 December 2026)
+
+Show five numbered line items with right-aligned numeric amounts and an estimated
+project total. All summaries, inclusion bullets and process-review descriptions
+belong inside each row's collapsed What's included disclosure. No visible Included
+price placeholders, large scope cards or low/high project range. Financial price
+calculations, discovery credit and unknown-tier policy otherwise remain unchanged.
+The source-validation row retains a baseline price even when no additional source
+cleanup is required. Testing and handover likewise have a baseline allocation,
+rather than being hidden in core. These allocations are not additional charges.
+
+Execution checkpoint: reuse the existing scope component, native disclosures and
+stylesheet. No new infrastructure or payment flow. Acceptance: all six examples
+show one price, five positive numeric amounts, hidden detail until expanded and
+consistent server/snapshot/PDF totals. Preserve the $14,500 billing calibration.
+Owner Steve; implementation Codex. Under one hour, no added service cost.

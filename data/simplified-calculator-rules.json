@@ -1,5 +1,5 @@
 {
-  "version": "agents-automations-2026-12-05-v10",
+  "version": "agents-automations-2026-12-05-v11",
   "freeServiceName": "Agents and Automations Audit & Estimate",
   "paidServiceName": "AI Commerce Discovery & Implementation Plan",
   "activeAreaIds": [
@@ -32,9 +32,6 @@
   "auditCreditDays": 30,
   "freedFraction": 0.8,
   "retainedFraction": 0.2,
-  "rangeLow": 0.8,
-  "rangeHigh": 1.25,
-  "rangeRounding": 100,
   "roi": {
     "hoursRequired": true,
     "staffCostRequired": true,
@@ -208,5 +205,12 @@
     "approvalDepth": "multiple",
     "preparationLevel": "existing",
     "safeguards": 1000
+  },
+  "estimateDisplay": "single-price",
+  "baseAllocation": {
+    "core": 0.7,
+    "complexity": 0.05,
+    "preparation": 0.05,
+    "handover": 0.2
   }
 }

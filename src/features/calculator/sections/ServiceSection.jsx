@@ -11,7 +11,7 @@ export function ServiceSection({ confirmed, onConfirm }) {
       <div className="subtle">
         <strong>{simplifiedRules.freeServiceName}</strong>
         <p>
-          Review your answers, estimated build range, planning ROI, and possible external usage
+          Review your answers, preliminary estimated project price, planning ROI, and possible external usage
           costs. Detailed technical checks happen later.
         </p>
       </div>
