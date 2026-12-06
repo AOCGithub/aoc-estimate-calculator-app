@@ -39,7 +39,7 @@
 .estimator-shell .audit-navigation :is(#sections, #mobile-sections) { display: flex; flex-direction: column; gap: 4px; border: 0; margin: 0; padding: 0; }
 .estimator-shell .audit-navigation .section-picker { display: none; }
 .estimator-shell .audit-navigation :is(#sections, #mobile-sections) > button {
-  display: flex; gap: 12px; min-height: 48px; width: 100%; padding: 8px 12px; margin: 0;
+  display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; padding: 8px 12px; margin: 0;
   border: 0; border-radius: 12px; background: transparent; text-align: left; text-decoration: none;
   color: #b6c8ee; font: 400 15px/1.5 'Montserrat', sans-serif; transition: background 160ms, color 160ms;
 }
@@ -78,6 +78,7 @@
 .estimator-shell .session-saving-note { margin: 0 0 16px; font-size: 13px; }
 .estimator-shell .section-kicker { display: none; }
 .estimator-shell .workspace { display: block; }
+.estimator-shell .section-transition { animation: none; }
 .estimator-shell .panel { padding: 28px; min-height: 0; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: var(--ui-panel-shadow); }
 .estimator-shell .panel > .section-transition > h2 { font-size: 24px; }
 .estimator-shell .panel > .section-transition > p { font-size: 16px; line-height: 1.6; }
@@ -201,6 +202,10 @@
   .estimator-shell .actions { flex-wrap: wrap; }
   .estimator-shell .actions > .primary { margin-left: auto; }
   .estimator-shell footer { flex-direction: column; gap: 4px; }
+}
+@media (max-width: 360px) {
+  .estimator-shell .brand-lockup { width: 120px; }
+  .estimator-shell .mobile-steps-toggle { padding-inline: 10px; font-size: 12px; }
 }
 @media print {
   .estimator-shell { display: block; }

@@ -327,3 +327,8 @@ tablet/mobile; real browser examples across six categories, editing/multi-app en
 restriction warning, Content Only return, PDF and checkout consent guards; numeric
 parity, existing tests and exact deployed source. Prior commit is rollback point.
 No Make/billing automation access, real payment, client message or customer write.
+
+Implementation review: six desktop preview examples match approved prices; build,
+domain/API/payment/PDF/record tests pass. Phone/tablet visual testing is limited
+by available browser controls; temporary iframe harness removed, framing controls
+unchanged. See PRODUCTION-TEST-RESULTS.md for exact checks and limitations.
