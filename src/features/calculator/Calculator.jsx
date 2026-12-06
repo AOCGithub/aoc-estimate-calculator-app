@@ -22,6 +22,7 @@ import { RestartDialog } from '../../components/RestartDialog.jsx';
 import { CompanyProfilePanel } from '../profiles/CompanyProfilePanel.jsx';
 import { Brand } from '../../components/Brand.jsx';
 import { AuditCheckout } from '../payments/AuditCheckout.jsx';
+import { ExampleDiscoveryCheckout } from '../payments/DiscoveryCheckoutView.jsx';
 
 const paymentParameters = ['audit_request', 'purchase_reference', 'checkout_result'];
 
@@ -204,7 +205,7 @@ export default function Calculator({ access, profiles }) {
         <div className="workspace-heading">
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
-            <h1>{sectionTitles[state.step - 1]}</h1>
+            <h1>{state.step === 8 ? 'Purchase Your Discovery & Implementation Plan' : sectionTitles[state.step - 1]}</h1>
             {state.step !== 1 && state.step !== 3 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>
@@ -253,8 +254,7 @@ export default function Calculator({ access, profiles }) {
           </>}
           {state.step === 7 && <EstimateSidebar state={state} area={selectedArea || {label:'Agents and Automations'}} service={paymentConfiguration?.service} onNavigate={actions.goTo} onRecalculate={calculate} />}
           {state.step === 8 && <section id="discovery-payment" className="payment-step">
-            <button type="button" className="quiet" onClick={()=>actions.goTo(7)}>← Back to your estimate</button>
-            {state.exampleId ? <><h2>Discovery payment preview</h2><p>This is an illustrative example. Its discovery fee is <strong>{state.result ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(state.result.audit) : 'not calculated'}</strong>. Sample estimates cannot submit a purchase. Use this as your starting point, review the answers for your own process and recalculate to continue.</p><p>A real discovery purchase requires a complete video walkthrough and supporting information after payment. No recording is needed for the free estimate.</p><button type="button" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button></>
+            {state.exampleId ? <ExampleDiscoveryCheckout state={state} onNavigate={actions.goTo} onUseExample={actions.useExampleAsStartingPoint} />
               : import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED === 'true' && state.result && !state.dirty
                 ? <AuditCheckout key={paymentSession} state={state} profile={access.currentProfile} onNavigate={actions.goTo} initialReview />
                 : <p>Online payment is unavailable right now. Your estimate remains available on Step 7.</p>}

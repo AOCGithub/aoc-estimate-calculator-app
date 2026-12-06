@@ -347,3 +347,47 @@
  .estimator-shell #estimate-roi .roi-metrics--four>div:nth-child(n+3) { border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
 }
 @media(max-width:639px) { .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:minmax(0,1fr); } }
+
+/* Step 8 uses the same AOC navy summary and readable content rhythm as Step 7. */
+.estimator-shell .g2-purchase--checkout { padding:0; margin:0; border:0; background:transparent; box-shadow:none; }
+.estimator-shell .discovery-checkout-view { width:100%; }
+.estimator-shell .discovery-order-summary { background:var(--navy); color:var(--navy-foreground); border-radius:24px; padding:28px; box-shadow:var(--panel-shadow); }
+.estimator-shell .discovery-order-summary :is(h2,p,strong,small,span) { color:var(--navy-foreground); }
+.estimator-shell .discovery-order-summary h2 { margin:0 0 20px; font-size:20px; }
+.estimator-shell .discovery-order-line,.estimator-shell .discovery-order-total { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-block:20px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+.estimator-shell .discovery-order-line>strong { flex-shrink:0; font-size:20px; }
+.estimator-shell .discovery-order-line p { margin:4px 0 0; }
+.estimator-shell .discovery-order-total>strong:last-child { font:600 32px/1.4 'Lexend Exa','Montserrat',sans-serif; }
+.estimator-shell .discovery-order-total small { font:600 16px/1.5 'Montserrat',sans-serif; }
+.estimator-shell .discovery-order-summary .discovery-credit-note { display:flex; align-items:flex-start; gap:10px; margin:0; }
+.estimator-shell .discovery-credit-note svg { flex-shrink:0; margin-top:2px; color:#8bdbb0; }
+.estimator-shell .discovery-order-reference { margin:16px 0 0; font-size:13px; overflow-wrap:anywhere; }
+.estimator-shell .discovery-checkout-next { padding:28px 0; }
+.estimator-shell .discovery-checkout-next h2 { margin:0 0 16px; font:600 20px/1.5 'Montserrat',sans-serif; }
+.estimator-shell .discovery-checkout-next ol { margin:0 0 24px; padding-left:26px; }
+.estimator-shell .discovery-checkout-next li { padding-left:8px; margin-bottom:12px; }
+.estimator-shell .discovery-delivery-note { display:flex; align-items:flex-start; gap:12px; }
+.estimator-shell .discovery-delivery-note svg { flex-shrink:0; margin-top:2px; }
+.estimator-shell .discovery-delivery-note p { margin:4px 0 0; }
+.estimator-shell .discovery-checkout-terms { padding:0; margin-bottom:20px; border:1px solid var(--border); border-radius:20px; background:white; }
+.estimator-shell .discovery-checkout-terms>summary { padding:18px 24px; cursor:pointer; font-weight:600; }
+.estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { margin:0; padding:0 24px 24px; }
+.estimator-shell .discovery-checkout-controls { border-top:1px solid var(--border); padding-top:20px; }
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent { margin:0 0 16px; padding:0; border:0; background:transparent; align-items:flex-start; }
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent input { flex-shrink:0; margin-top:3px; }
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent small { display:block; margin-top:6px; color:var(--muted-foreground); font-size:14px; }
+.estimator-shell .discovery-checkout-view a { color:var(--primary); text-decoration:underline; text-underline-offset:3px; }
+.estimator-shell .discovery-checkout-view .discovery-proceed { width:100%; min-height:56px; padding:16px 24px; border-radius:20px; font-size:17px; }
+.estimator-shell .discovery-checkout-view .discovery-proceed:disabled { background:#747985; color:white; opacity:1; border-color:transparent; cursor:not-allowed; box-shadow:none; }
+.estimator-shell .discovery-only-note { text-align:center; margin:20px 0; }
+.estimator-shell .discovery-checkout-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 0; }
+.estimator-shell .discovery-saved-order { margin-bottom:20px; }
+.estimator-shell .discovery-order-context { margin-top:16px; }
+@media(max-width:639px) {
+ .estimator-shell .discovery-order-summary { padding:20px; }
+ .estimator-shell .discovery-order-line { align-items:flex-start; flex-direction:column; gap:12px; }
+ .estimator-shell .discovery-order-total { flex-wrap:wrap; gap:12px; }
+ .estimator-shell .discovery-order-total>strong:last-child { font-size:26px; overflow-wrap:anywhere; }
+ .estimator-shell .discovery-checkout-terms>summary { padding:16px 20px; }
+ .estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { padding-inline:20px; }
+}

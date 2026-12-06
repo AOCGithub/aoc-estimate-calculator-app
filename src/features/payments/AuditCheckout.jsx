@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { money, normalizeAnswers } from '../../lib/format.js';
 import { TechnicalReviewNotice } from '../calculator/TechnicalReviewNotice.jsx';
-import { AuditDetails } from './AuditDetails.jsx';
+import { DiscoveryCheckoutView } from './DiscoveryCheckoutView.jsx';
 import { paymentStatusUrl, readAuditQuote, readPaymentStatus, requestAuditQuote, startAuditCheckout, stripeLink } from './payment-client.js';
 import { sandboxNotice } from './payment-copy.js';
 import './test-purchase.css';
@@ -153,66 +153,32 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
         : 'Save the reviewed scope and its 20% discovery fee to continue.';
 
   return <section className="g2-purchase g2-purchase--checkout" aria-label="Discovery payment">
-    <div className="g2-purchase__heading">
-      <div><p className="eyebrow">YOUR PAID SERVICE</p><h2 ref={reviewHeading} tabIndex={-1}>{service?.name || simplifiedRules.paidServiceName}</h2></div>
-      {quotedAudit && <strong>{money(auditAmount / 100)} USD <small>One-time discovery fee</small></strong>}
-    </div>
-    <p className="helper">{service?.description || 'This payment covers the AI Commerce Discovery & Implementation Plan. The fee is 20% of the preliminary implementation estimate. Discovery is a separate purchase and does not authorize implementation.'}</p>
-    {!configuration.configured ? <p role="status">Checkout is unavailable right now. You can still edit your estimate.</p> : <>
-      {quoteRequest && <p className="helper">You are reviewing a saved discovery order. Its scope and price are preserved even if you have since edited the calculator. Return to your estimate to review changes before creating a different order.</p>}
-      {quoteRequest && <button type="button" className="quiet" disabled={busy || !estimateReady} onClick={startNewReview}>Use my current estimate for a new discovery order</button>}
-      {!ready && <div className="g2-purchase__requirements" role="status" aria-live="polite">
-        <strong>{quoteRequest?.status === 'pending' ? 'This saved discovery plan needs recalculation' : estimateReady ? 'Your estimate is ready for discovery payment' : 'Discovery payment is not ready yet'}</strong>
-        {!quoteRequest && estimateReady && <p className="g2-purchase__quote-pending"><strong>{money(state.result.audit)} USD discovery fee.</strong> This is 20% of the {money(state.result.build)} preliminary implementation estimate. Discovery is purchased separately.</p>}
-        {quoteRequest?.status === 'pending' && <p>Start a new discovery review so the saved amount follows the current 20% rule.</p>}
-        {displayedBlockers.length > 0 && <>
-          <span>Complete the following before continuing:</span>
-          <ul>{displayedBlockers.map(item => <li key={item}>{item}</li>)}</ul>
-        </>}
-        {displayedBlockers.length > 0 && <button type="button" className="quiet" onClick={goToMissingDetails}>Go to missing details</button>}
-        {quoteRequest?.status === 'pending' && <button type="button" className="quiet" disabled={busy} onClick={refreshQuote}>{busy ? 'Checking...' : 'Check quote status'}</button>}
-        {error && <p role="alert" className="g2-purchase__error">{error}</p>}
-      </div>}
-      {!reviewing ? <div className="g2-purchase__actions g2-purchase__actions--audit">
-        <button ref={reviewButton} className="primary" type="button" disabled={quotedAudit ? false : !estimateReady || quoteRequest?.status === 'pending'} onClick={beginReview}>Review discovery payment</button>
-      </div> : <>
-        <p className="g2-purchase__scope">Business area: <strong>{estimatorBank.areas.find(area => area.id === (savedScope?.area || state.area))?.label || 'Your agreed project'}</strong></p>
+    <DiscoveryCheckoutView amount={displayedAudit} service={service} headingRef={reviewHeading} order={order} onBack={closeReview}>
+      {({termsId,openTerms})=><>
+        {!configuration.configured && <p role="status">Checkout is unavailable right now. You can still edit your estimate.</p>}
+        {quoteRequest && <div className="discovery-saved-order"><p>You are reviewing a saved discovery order. Its scope and price are preserved.</p><button type="button" className="quiet" disabled={busy || !estimateReady} onClick={startNewReview}>Use my current estimate for a new discovery order</button></div>}
+        {displayedBlockers.length > 0 && <div className="g2-purchase__requirements" role="status"><strong>Complete the following before continuing:</strong><ul>{displayedBlockers.map(item=><li key={item}>{item}</li>)}</ul><button type="button" className="quiet" onClick={goToMissingDetails}>Go to missing details</button></div>}
+        {quoteRequest?.status === 'pending' && <p role="status">This saved discovery plan needs recalculation. Start a new discovery review so the fee follows the current 20% rule. <button type="button" disabled={busy} onClick={refreshQuote}>Check quote status</button></p>}
         <TechnicalReviewNotice answers={savedScope?.answers || state.answers} fee={(savedScope?.result || state.result)?.technicalReview?.fee || simplifiedRules.technicalReviewFee} onNavigate={onNavigate} />
-        <AuditDetails service={service} />
-        <details><summary>Your work description</summary><p>{savedScope?.description || state.description}</p></details>
-        <p>{(savedScope?.result || state.result)?.buildQuoted ? 'Project quote entered' : 'Preliminary implementation estimate'}: {money((savedScope?.result || state.result)?.buildQuoted ? (savedScope?.result || state.result).build : (savedScope?.result || state.result)?.provisionalBuild)}. This payment purchases discovery only. Implementation requires a separate quotation and approval.</p>
-        <div className="g2-purchase__checkout">
-          {order && <div className="g2-purchase__requirements">
-            <strong>Order summary</strong>
-            <p>Order reference: <strong>{order.reference}</strong><br />Version: <strong>{order.version}</strong></p>
-            <p>This order records the discovery scope, client requirements, fee and terms shown here. It does not authorize implementation.</p>
-          </div>}
-          <div className="g2-purchase__total"><span>Due today - Discovery &amp; Implementation Plan</span><strong>{displayedAudit === null ? 'Complete the project estimate' : money(displayedAudit) + ' USD'}</strong></div>
-          {displayedAudit !== null && <p className="g2-purchase__quote-pending"><strong>Calculated at 20%.</strong> Based on the preliminary implementation estimate. Any eligible credit reduces the later implementation payment.</p>}
+        {!reviewing ? <button ref={reviewButton} className="primary" type="button" disabled={!configuration.configured || (!quotedAudit && (!estimateReady || quoteRequest?.status === 'pending'))} onClick={beginReview}>Review discovery payment</button> : <div className="g2-purchase__checkout discovery-checkout-controls">
           <label className="g2-purchase__consent">
-            <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} />
-            <span><strong>Save my answers and work description for paid discovery.</strong>
-              <small>{profile
-                ? 'We will save your estimate and the contact details you entered. Stripe receives your email only when you continue to checkout.'
-                : 'We will save your estimate and calculated discovery fee for this payment.'} Remembering your company profile is a separate choice.</small>
-            </span>
+            <input type="checkbox" checked={consent} onChange={event=>setConsent(event.target.checked)} />
+            <span><strong>Save my answers and work description for paid discovery.</strong><small>{profile ? 'We will save your estimate and the contact details you entered. Stripe receives your email only when you continue to checkout.' : 'We will save your estimate and calculated discovery fee for this payment.'} Remembering your company profile is a separate choice.</small></span>
           </label>
           {quotedAudit && <label className="g2-purchase__consent g2-purchase__agreement">
-            <input type="checkbox" checked={purchaseAgreement}
-              onChange={event => setPurchaseAgreement(event.target.checked)} />
-            <span><strong>Confirm order and continue</strong>
-              <small>Order {order?.reference}, version {order?.version}. {service?.purchaseAgreement?.text || 'I have reviewed the discovery details and agree to purchase the AI Commerce Discovery & Implementation Plan. Implementation and ongoing services are separate.'} After Stripe confirms payment, we will email you a PDF copy of this order.</small>
-            </span>
+            <input type="checkbox" checked={purchaseAgreement} onChange={event=>setPurchaseAgreement(event.target.checked)} />
+            <span>I have reviewed and agree to the <a href={`#${termsId}`} onClick={openTerms}>Discovery Terms</a>, including the requirements, refund policy and implementation credit conditions.<small>Order {order?.reference}, version {order?.version}. After Stripe confirms payment, we will email you a PDF copy of this order.</small></span>
           </label>}
+          {!quotedAudit && <p className="helper">First save and review your discovery order. You’ll confirm its exact fee and terms before proceeding to payment. The discovery fee is 20% of your preliminary implementation estimate.</p>}
           {error && <p role="alert" className="g2-purchase__error">{error}</p>}
           <p id={checkoutHintId} className="g2-purchase__checkout-hint">{checkoutHint}</p>
           <div className="g2-purchase__actions g2-purchase__actions--audit">
-            <button className="primary" type="button" disabled={(quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe...' : 'Saving...') : (quotedAudit ? 'Continue to Stripe' : 'Save and review discovery order')}</button>
-            <button className="g2-purchase__back" type="button" disabled={busy} onClick={closeReview}>Back to your estimate</button>
+            <button className="primary discovery-proceed" type="button" disabled={!configuration.configured || (quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe…' : 'Saving…') : quotedAudit ? `Proceed to Payment · ${money(displayedAudit)} USD →` : 'Save & Review Discovery Order'}</button>
           </div>
-        </div>
+          <details className="discovery-order-context"><summary>Your saved process and estimate</summary><p>{savedScope?.description || state.description}</p><p>Preliminary implementation estimate: {money((savedScope?.result || state.result)?.build)} USD. Implementation requires a separate quotation and approval.</p></details>
+        </div>}
       </>}
-    </>}
+    </DiscoveryCheckoutView>
     <p className="g2-purchase__mode">{sandboxNotice}</p>
   </section>;
 }
