@@ -288,3 +288,8 @@
 .estimator-shell #estimate-roi .roi-explanation { color:var(--navy-foreground); }
 .estimator-shell #estimate-roi .roi-metrics :is(dt,dd):not(.roi-metric-value) { color:var(--navy-foreground); }
 .estimator-shell #estimate-roi .roi-missing p { color:var(--navy-foreground); }
+
+.estimator-shell .roi-predictor-preview { margin-block:20px; padding:20px; border-radius:20px; background:var(--secondary); color:var(--secondary-foreground); }
+.estimator-shell .roi-predictor-preview>span { display:block; font-weight:600; }
+.estimator-shell .roi-predictor-preview>strong { display:block; margin-block:8px; font:600 24px/32px 'Lexend Exa',sans-serif; }
+.estimator-shell .roi-predictor-preview p { margin:8px 0 0; color:var(--secondary-foreground); }

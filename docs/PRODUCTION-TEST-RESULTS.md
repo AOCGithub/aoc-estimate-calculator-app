@@ -164,3 +164,13 @@ Six sample PDFs are seven pages, with a compact first page and full scope/answer
 following. Rendered finance pages visually checked; bounds, missing/flagged inputs,
 amounts, terms and near-empty-page regressions checked across sample variants.
 No pricing, required-question, account-ownership or Make/billing change.
+
+## ROI Predictor moved to step 3, 2026-12-06
+
+Approved early ROI explanation and two question helpers added. Early monthly time
+value shares the existing illustration calculation; payback remains on the estimate.
+All eight steps retained with scope/apps/data now steps 4/5/6. Missing-field guards,
+profile panels, checkout detail routing and final-page return links remapped.
+ROI questions stay optional and do not affect build pricing. Domain/build checks
+pass, including all six category prices, PDFs and required-field regressions.
+Rollback: bd8aa6f58705eeddec92f90b8b9829479951ceca.

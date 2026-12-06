@@ -40,7 +40,7 @@ try{
   assert.ok(html.includes('first required payment within 30 calendar days'));
   assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,5);
   const missing=renderToStaticMarkup(React.createElement(EstimateSidebar,{state:{...state,answers:{...state.answers,team_time:null}},area:{label:example.label},service:auditService,onNavigate:()=>{},onRecalculate:()=>{}}));
-  assert.ok(missing.includes('Add time and costs'));
+  assert.ok(missing.includes('Open ROI Predictor'));
   assert.ok(!missing.includes('class="roi-metric-value"'));
   assert.ok(html.includes('Review and purchase discovery'));
   assert.ok(html.includes('Kickoff and initial Q&amp;A'));

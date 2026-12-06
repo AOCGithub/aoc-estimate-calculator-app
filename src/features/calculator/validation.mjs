@@ -10,9 +10,9 @@ export function requiredFields(state) {
   return ids;
 }
 const steps = {
-  3: ['people_count', 'department_count', 'consequential'],
-  4: ['systems', 'system_access_review', 'system_review_name', 'system_review_actions', 'workspace_context', 'ai_account_context'],
-  5: ['documentation_readiness', 'data_information_location', 'data_preparation_level', 'data_preparation_owner'],
+  4: ['people_count', 'department_count', 'consequential'],
+  5: ['systems', 'system_access_review', 'system_review_name', 'system_review_actions', 'workspace_context', 'ai_account_context'],
+  6: ['documentation_readiness', 'data_information_location', 'data_preparation_level', 'data_preparation_owner'],
 };
 const labels = {
   people_count: 'Enter the number of people involved.', department_count: 'Enter the number of teams or departments.',

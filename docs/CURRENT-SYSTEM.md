@@ -360,3 +360,14 @@ no backend/schema/new service. One icon dependency, same Google Fonts weights as
 Lovable. Expected 60–90 minutes; rollback 3ef4076. Verify all six sample prices,
 required screening, tooltip keyboard/Escape/outside close and viewport bounds,
 PDF/discovery terms, desktop visual style and exact production assets.
+
+## Current step order: ROI Predictor first, 6 December 2026
+
+1 Business area; 2 Describe the work; 3 ROI Predictor; 4 Process and scope;
+5 Apps and software; 6 Documents and data; 7 Your estimate; 8 Discovery payment.
+ROI Predictor replaces Time and costs and explains why selecting a worthwhile
+process matters. Positive hours/rate show illustrative monthly time value using
+the same 80% scenario as the estimate; payback waits until the build is estimated.
+Inputs remain optional. No rejection threshold, new fee or pricing change.
+Navigation, required-field ownership, profile context and return links use the
+new positions. Description organization now leads to ROI Predictor at step 3.

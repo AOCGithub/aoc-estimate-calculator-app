@@ -32,8 +32,8 @@ export const fieldCopy = {
   data_preparation_owner: {label:'Who will help prepare missing information?', tooltip:''},
   data_material_conflict: {label:'Do any instructions or sources contradict each other?', tooltip:'Flag conflicting information that could prevent this process from working.'},
   data_material_restriction: {label:'Is any essential information missing or inaccessible?', tooltip:'Flag information we may be unable to obtain or use for this process.'},
-  team_time: {label:'Total team hours per month', tooltip:'Add everyone’s time together. Three people spending five hours each equals 15 hours.'},
-  blended_hourly_cost: {label:'Average hourly staff cost (USD)', tooltip:'Use an approximate average cost. Do not enter individual salaries.'},
+  team_time: {label:'How many hours does your team spend on this process each month?', help:'Include everyone involved. For example, two people spending five hours each equals ten hours.', tooltip:''},
+  blended_hourly_cost: {label:'What is the approximate hourly cost of that time? (USD)', help:'Use an average staff cost. If you do this work yourself, include a reasonable value for your time.', tooltip:''},
   replacement_provider_cost: {label:'Monthly cost of an outside provider (USD)', tooltip:'Include the provider doing comparable work. Exclude advertising spend.'},
   provider_replaced_portion: {label:'How much of this cost could stop?', tooltip:'Only include costs you reasonably expect to remove.'},
   provider_removed_amount: {label:'Monthly amount that could be removed (USD)', tooltip:''},
@@ -43,10 +43,10 @@ export const fieldCopy = {
 };
 export const stepIntros = {
   2:'Describe one process you want to improve. Rough notes are fine.',
-  3:'Review the answers below and change anything that doesn’t match your process.',
-  4:'Choose the apps involved and what needs to happen in them.',
-  5:'Tell us what information is available and how ready it is to use.',
-  6:'Optional: tell us what this process costs today. These answers do not change the build price.',
+  4:'Review the answers below and change anything that doesn’t match your process.',
+  5:'Choose the apps involved and what needs to happen in them.',
+  6:'Tell us what information is available and how ready it is to use.',
+  3:'Understand the value of improving this process before we estimate the build.',
   7:'Review your estimate and decide whether to start discovery.',
   8:'Review the discovery purchase and its terms before payment.',
 };

@@ -1,10 +1,10 @@
 export const sectionTitles = [
   'Business area',
   'Describe the work',
+  'ROI Predictor',
   'Process and scope',
   'Apps and software',
   'Documents and data',
-  'Time and costs',
   'Your estimate',
   'Discovery payment',
 ];

@@ -16,7 +16,7 @@ export function TechnicalReviewNotice({ answers, fee = 300, onNavigate }) {
       <li><strong>Have AOC investigate for a fixed {money(review.fee)} USD.</strong> We’ll review the system and provide a written finding explaining the available approach, limitations, or anything we cannot verify.</li>
     </ul>
     {complete ? <a className="technical-review-request" href={technicalReviewRequestUrl(review)}>Request a {money(review.fee)} technical feasibility check</a>
-      : <button type="button" onClick={()=>onNavigate(4)}>Add system details</button>}
+      : <button type="button" onClick={()=>onNavigate(5)}>Add system details</button>}
     <p className="helper">{technicalReviewFeeNotice}</p>
     {complete && <p className="helper">Opens an email request to AOC with these details. Review and send it from your email app. We confirm the scope before arranging payment; no payment is taken here.</p>}
   </section>;

@@ -1,9 +1,9 @@
 // Existing calculator fields that can be relevant company facts. They are never
 // reused automatically: the client selects them and confirms their relevance.
 export const companyFactFields = [
-  { id: 'systems', label: 'Apps and software', step: 4 },
-  { id: 'data_information_location', label: 'Where information is kept', step: 5 },
-  { id: 'data_preparation_owner', label: 'Who prepares missing information', step: 5 },
+  { id: 'systems', label: 'Apps and software', step: 5 },
+  { id: 'data_information_location', label: 'Where information is kept', step: 6 },
+  { id: 'data_preparation_owner', label: 'Who prepares missing information', step: 6 },
 ];
 const allowed = new Set(companyFactFields.map(field => field.id));
 export const identityKeys = ['name', 'company', 'website', 'businessEmail'];

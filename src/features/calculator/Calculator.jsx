@@ -58,12 +58,12 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
       />
     );
   }
-  if (state.step === 3) {
+  if (state.step === 4) {
     return <ScopeSection state={state} fields={fields} />;
   }
-  if (state.step === 4) return <AppsSection answers={state.answers} fields={fields} screeningError={state.systemScreeningError} />;
-  if (state.step === 5) return <DataSection answers={state.answers} fields={fields} />;
-  if (state.step === 6) return <ValueSection areaId={state.area} answers={state.answers} fields={fields} />;
+  if (state.step === 5) return <AppsSection answers={state.answers} fields={fields} screeningError={state.systemScreeningError} />;
+  if (state.step === 6) return <DataSection answers={state.answers} fields={fields} />;
+  if (state.step === 3) return <ValueSection areaId={state.area} answers={state.answers} fields={fields} />;
   return null;
 }
 
@@ -235,7 +235,7 @@ export default function Calculator({ access, profiles }) {
                   notify={notify}
                   onChooseArea={chooseArea}
                 />
-                {[4, 5].includes(state.step) && !state.exampleId && <CompanyProfilePanel key={`${state.area}-${state.step}`}
+                {[5, 6].includes(state.step) && !state.exampleId && <CompanyProfilePanel key={`${state.area}-${state.step}`}
                   profiles={profiles} identity={access.currentProfile} state={state} onApply={actions.applyProfileFacts} />}
               </div>
             </section>

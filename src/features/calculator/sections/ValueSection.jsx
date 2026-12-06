@@ -1,11 +1,25 @@
+import { timeValueIllustration } from '../roi-illustration.mjs';
+import { money } from '../../../lib/format.js';
+
 export function ValueSection({ answers, fields }) {
+  const illustration = timeValueIllustration(answers.team_time, answers.blended_hourly_cost);
   return (
     <>
+      <h2>Start with a process worth improving</h2>
+      <p>Before we estimate the build, let’s understand what this work costs your business today.</p>
+      <p>Your answers help us illustrate the value of reducing manual work and assess whether this is a sensible first automation project. Sometimes a different process offers a stronger return.</p>
       <div className="grid">
         {fields.input('team_time', 'Combined team hours each month', 'Across everyone doing this work.', 'number')}
         {fields.input('blended_hourly_cost', 'Approximate internal hourly cost (USD)', 'Use a reasonable blended estimate, not individual salaries.', 'number')}
       </div>
-<p className="helper">Potential savings will be assessed during discovery.</p>
+<p className="helper">We’ll illustrate an 80% reduction in manual time, with 20% remaining for review, approvals and exceptions. Discovery assesses what is achievable. This is a planning illustration, not guaranteed savings.</p>
+      {illustration && <div className="roi-predictor-preview" aria-live="polite">
+        <span>Potential monthly time value</span>
+        <strong>{money(illustration.monthlyValue)} USD</strong>
+        <p>{Number(illustration.reclaimed.toFixed(1))} hours reclaimed each month, with {Number(illustration.remaining.toFixed(1))} hours remaining for your team.</p>
+        <p>We’ll show illustrative payback on Your estimate, once we’ve estimated the build price.</p>
+      </div>}
+      <p className="helper">These answers are optional for now and do not change the build price.</p>
       <h3>Other costs this could replace</h3>
 
       {fields.input('replacement_provider_cost', 'Current monthly provider cost for comparable work (USD)', 'Optional; do not include media or advertising spend.', 'number')}

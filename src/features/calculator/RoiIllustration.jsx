@@ -25,6 +25,6 @@ export function RoiIllustration({answers, result, onNavigate}) {
         <li>Investment counts discovery once: it is fully credited when you accept the quotation and make the first required payment within 30 calendar days of the completed, approved plan being sent. Otherwise discovery adds {money(result.audit)} to the investment.</li>
         <li>{roiCopy.exclusions}</li>
       </ul>
-    </> : <div className="roi-missing"><p>{roiCopy.missing}</p><button type="button" onClick={()=>onNavigate(6)}>Add time and costs</button></div>}
+    </> : <div className="roi-missing"><p>{roiCopy.missing}</p><button type="button" onClick={()=>onNavigate(3)}>Open ROI Predictor</button></div>}
   </EstimateAccordion>;
 }

@@ -58,7 +58,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
   const ready = quotedAudit && Boolean(savedScope) && Boolean(order?.reference && order?.version && order?.fingerprint);
   const displayedBlockers = quoteRequest ? [] : blockers;
   const reviewStep = !state.description?.trim() ? 2
-    : state.result?.build === null || !calculatedAudit ? 3 : 7;
+    : state.result?.build === null || !calculatedAudit ? 4 : 7;
 
   function goToMissingDetails() {
     onNavigate(reviewStep);
