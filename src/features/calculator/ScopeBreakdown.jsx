@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { Icon } from '../../components/Icon.jsx';
 import { money } from '../../lib/format.js';
 import { buildScopeGroups, scopeInclusions } from './build-scope.mjs';
 
@@ -16,7 +17,7 @@ export function ScopeBreakdown({ answers, result }) {
         </tr>
         <tr className="estimate-invoice__detail"><td colSpan="2">
           <details>
-            <summary aria-label={`What’s included in ${group.title}`}>What’s included</summary>
+            <summary aria-label={`What’s included in ${group.title}`}><span>What’s included</span><Icon name="chevron-down" size={16} strokeWidth={2} /></summary>
             <p>{group.summary}</p>
             <ul>{inclusions[group.id].map(item => <li key={item}>{item}</li>)}</ul>
             <p>{group.included}</p>

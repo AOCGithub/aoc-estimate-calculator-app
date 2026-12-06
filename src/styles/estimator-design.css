@@ -240,3 +240,10 @@
 .estimator-shell .calculator-layout { --muted:oklch(.977 .003 286); --ink:var(--foreground); --line:var(--border); }
 .estimator-shell .area, .estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button { justify-content:flex-start; }
 .estimator-shell .app-header .quiet { background:transparent; border-color:transparent; }
+
+.estimator-shell .app-header { z-index:20; }
+.estimator-shell .estimate-accordion__chevron { display:block; width:16px; height:16px; flex-basis:16px; border:0; transform:none; margin:0; opacity:.5; }
+.estimator-shell .estimate-accordion[open]>summary .estimate-accordion__chevron { transform:rotate(180deg); margin:0; }
+.estimator-shell .estimate-invoice__detail summary { gap:4px; margin-top:4px; list-style:none; }
+.estimator-shell .estimate-invoice__detail summary::-webkit-details-marker { display:none; }
+.estimator-shell .estimate-invoice__detail details[open]>summary>.ui-icon { transform:rotate(180deg); }
