@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../../../components/Icon.jsx';
 import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
 import { fieldCopy } from '../copy.mjs';
+import { requiredFields } from '../validation.mjs';
 
 function AppSelectionField({ id, label, help, value, filled, required, onChange, suggestions }) {
   const [query, setQuery] = useState('');
@@ -67,25 +68,6 @@ function AppSelectionField({ id, label, help, value, filled, required, onChange,
 function hasAnswer(value) {
   if (Array.isArray(value)) return value.length > 0;
   return value !== null && value !== undefined && value !== '';
-}
-
-function requiredFields(state) {
-  const required = new Set([
-    'people_count',
-    'department_count',
-    'systems',
-    'workspace_context',
-    'ai_account_context',
-    'system_access_review',
-    'documentation_readiness',
-    'data_information_location',
-    'data_preparation_level',
-    'data_preparation_owner',
-  ]);
-
-  if (state.answers.system_access_review === 'yes') { required.add('system_review_name'); required.add('system_review_actions'); }
-  if (state.answers.action_mode === 'automatic') required.add('consequential');
-  return required;
 }
 
 function RequiredMark({ id, required }) {

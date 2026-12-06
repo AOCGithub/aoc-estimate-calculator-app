@@ -80,6 +80,16 @@ export default function Calculator({ access, profiles }) {
     });
     return ()=>cancelAnimationFrame(frame);
   }, [state.step, contentOnly]);
+  useEffect(() => {
+    if (!state.navigationIssue) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const field = document.getElementById(`f_${state.navigationIssue.id}`);
+      const target = field?.querySelector('input,textarea,select') || field || document.getElementById('step-validation-error');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'center'});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [state.navigationIssue]);
   const [restartOpen, setRestartOpen] = useState(false);
   const [paymentSession, setPaymentSession] = useState(0);
   const [paymentConfiguration, setPaymentConfiguration] = useState(null);
@@ -208,6 +218,7 @@ export default function Calculator({ access, profiles }) {
             Do not enter passwords or private customer records.
           </p>
         </details>}
+        {state.navigationIssue && <p id="step-validation-error" className="step-validation-error" role="alert" tabIndex={-1}>{state.navigationIssue.message}</p>}
         <div className="workspace">
           {state.step < 7 && <>
           <div id="mainPanel">

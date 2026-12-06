@@ -123,3 +123,16 @@ Example payment remained a non-purchasable preview. Step changes now focus the
 main region and reset scroll consistently, including description-to-scope.
 Help bubbles reposition during scrolling so automatic keyboard focus scrolling
 does not dismiss a newly opened explanation.
+
+## Required fields at each step, 2026-12-06
+
+Required-field rendering and forward navigation now share one required-field list.
+Continue, sidebar jumps and calculation check preceding steps and return to the first
+missing answer with an alert and field focus. Back remains available. Explicit Not
+sure choices remain valid; optional ROI inputs remain optional. Positive whole-number
+people/team counts and conditional system details are checked before advancing.
+Regression tests cover every required field in all six categories and sidebar skips.
+Domain suite and production build passed; six sample prices remain unchanged.
+Removed Optional from the paid-discovery preview and entry wording. The navy estimate
+explanation now uses weight 600 and the brighter foreground color.
+Rollback: 80cefe7072554fd428ee37f3161b66f4cc793f63.

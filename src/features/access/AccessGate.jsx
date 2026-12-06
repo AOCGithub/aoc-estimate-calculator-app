@@ -42,7 +42,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE' : 'AOC APPROVED ACCESS'}</div>
                 <h1>A clearer picture<br />of <span>what’s next.</span></h1>
                 <p>
-                  Get a free preliminary estimate for one business process. Optional paid discovery provides a written plan before you decide whether to build.
+                  Get a free preliminary estimate for one business process. Paid discovery provides a written plan before you decide whether to build.
                 </p>
               </div>
             </div>

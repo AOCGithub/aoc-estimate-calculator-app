@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { calculateEstimate, estimatorBank } from '../../lib/domain.js';
 import { normalizeAnswers } from '../../lib/format.js';
 import { numericFields } from './constants.js';
+import { firstStepIssue } from './validation.mjs';
 import { scopeQuestions } from './scopeQuestions.js';
 import { categoryExamples } from './examples.mjs';
 import { mergeCompanyFacts } from '../../../shared/client-profile.mjs';
@@ -28,6 +29,7 @@ const createInitialState = (request = 0) => ({
   calculationSource: '',
   analysisError: '',
   systemScreeningError: '',
+  navigationIssue: null,
   exampleId: '',
 });
 
@@ -354,25 +356,12 @@ export function useEstimator() {
   const goTo = useCallback((step) => {
     setState((current) => {
       if (!Number.isInteger(step) || step < 1 || step > 8) return current;
-      if (!current.area && step > 1) return current;
-      if (step > 4 && current.description.trim().length >= 30) {
-        let error = !['yes','no','unknown'].includes(current.answers.system_access_review)
-          ? 'Choose Yes, No or Not sure for the system access question.' : '';
-        if (current.answers.system_access_review === 'yes') {
-          if (!String(current.answers.system_review_name || '').trim()) error = 'Enter the name of the system that needs checking.';
-          else if (!String(current.answers.system_review_actions || '').trim()) error = 'Describe what the automation must do inside that system.';
-        }
-        if (error) return {...current,step:4,systemScreeningError:error};
+      if (step > current.step) {
+        const issue = firstStepIssue(current, step);
+        if (issue) return {...current, step: issue.step, navigationIssue: {...issue}};
       }
       if (step === 8 && (!current.result || current.dirty || !current.result.auditPurchasable || !['server','example'].includes(current.calculationSource))) return {...current,step:7};
-      if (step > 2 && current.description.trim().length < 30) {
-        return { ...current, step: 2, analysisError: 'Please describe your process in at least 30 characters before continuing.' };
-      }
-      return { ...current, step };
-    });
-    requestAnimationFrame(() => {
-      document.querySelector('.calculator-main')?.focus({preventScroll:true});
-      window.scrollTo({top:0});
+      return { ...current, step, navigationIssue: null };
     });
   }, []);
 
@@ -443,7 +432,7 @@ export function useEstimator() {
       if (key === 'rule_count_band') delete facts.rule_count;
       delete profileSources[key];
       if (key === 'rule_count_band') delete profileSources.rule_count;
-      return markDirty({ ...current, answers, facts, profileSources, systemScreeningError: '' });
+      return markDirty({ ...current, answers, facts, profileSources, systemScreeningError: '', navigationIssue: null });
     });
     return true;
   }, []);
@@ -544,6 +533,11 @@ export function useEstimator() {
   }, []);
 
   const calculate = useCallback(async () => {
+    const issue = firstStepIssue(state);
+    if (issue) {
+      setState(current => ({...current, step: issue.step, navigationIssue: {...issue}}));
+      return {ok: false, message: issue.message};
+    }
 
     if (state.exampleId) {
       // Sample calculations use the same pricing engine without saving fake customer estimates.

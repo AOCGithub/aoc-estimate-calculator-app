@@ -249,3 +249,7 @@
 .estimator-shell .estimate-invoice__detail details[open]>summary>.ui-icon { transform:rotate(180deg); }
 
 .estimator-shell #estimate-preview .estimate-preview-prices strong small { color:var(--navy-foreground); }
+
+/* Keep the estimate disclaimer readable against the navy preview. */
+.estimator-shell #estimate-preview .estimate-preview-prices+p { font-weight:600; color:var(--navy-foreground); }
+.estimator-shell .step-validation-error { padding:16px 20px; border:1px solid #b42318; border-radius:12px; background:#fff4f2; color:#8a1c13; font-weight:600; }
