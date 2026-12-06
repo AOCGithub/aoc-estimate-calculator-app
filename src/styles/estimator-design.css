@@ -121,7 +121,7 @@
 .estimator-shell .field .filled { display: inline-block; color: #1d44ab; font-size: 12px; margin-block: 3px; }
 .estimator-shell .required-indicator { font-size: 11px; color: #1d44ab; background: #eaf0ff; border: 0; }
 .estimator-shell .optional-section { padding: 22px; border-color: #c8ccd0; border-radius: 16px; background: #fbfbfc; }
-.estimator-shell .optional-section h3 { margin-top: 0; }
+.estimator-shell .optional-section h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 0; }
 .estimator-shell .subtle { padding: 18px; border-radius: 12px; border-color: #c8ccd0; background: #f7f7f9; }
 .estimator-shell .journey-context { font-size: 14px; margin-bottom: 24px; }
 .estimator-shell .journey-context > summary { font-size: 14px; }
@@ -131,6 +131,7 @@
 .estimator-shell .app-selection-tag button { min-height: 28px; width: 28px; height: 28px; padding: 0; font-size: 20px; }
 .estimator-shell .app-selection-suggestions { z-index: 5; border-radius: 12px; box-shadow: var(--ui-panel-shadow); }
 .estimator-shell :is(.system-access-screening, .voice, .example-notice) { border-radius: 16px; padding: 20px; }
+.estimator-shell #estimate { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .estimator-shell .estimate-accordion { border: 1px solid #c8ccd0; border-radius: 16px; box-shadow: var(--ui-panel-shadow); margin-bottom: 14px; }
 .estimator-shell .estimate-accordion > summary { padding: 18px 24px; min-height: 64px; color: #18191b; background: white; }
 .estimator-shell .estimate-accordion[open] > summary { background: white; border-bottom: 1px solid #e5e7eb; }
