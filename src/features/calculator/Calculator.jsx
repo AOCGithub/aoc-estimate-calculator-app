@@ -73,6 +73,13 @@ export default function Calculator({ access, profiles }) {
   const [contentOnly, setContentOnly] = useState(false);
   const [mobileStepsOpen, setMobileStepsOpen] = useState(false);
   const closeMobileSteps = useCallback(()=>setMobileStepsOpen(false), []);
+  useEffect(() => {
+    const frame=requestAnimationFrame(()=>{
+      document.querySelector('.calculator-main')?.focus({preventScroll:true});
+      window.scrollTo({top:0});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  }, [state.step, contentOnly]);
   const [restartOpen, setRestartOpen] = useState(false);
   const [paymentSession, setPaymentSession] = useState(0);
   const [paymentConfiguration, setPaymentConfiguration] = useState(null);

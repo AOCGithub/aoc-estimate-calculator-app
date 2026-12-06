@@ -80,3 +80,37 @@ selected after clicking; restoring the prior stage restores the finance baseline
 All six browser examples retain the prior implementation/discovery totals and five
 invoice rows. All eight numbered steps measured 916px wide with a scrollbar or
 931px without one at this viewport, with no horizontal overflow.
+
+## Lovable fidelity and wording items 1–8, 6 December 2026
+
+Reference: Lovable c21cb8faa5233e58d3d63e9043177b775157ad92. The 1120px
+workspace is retained as the approved exception. Exact OKLCH tokens, Google Fonts
+weights (Montserrat 400/500/600/700 and Lexend Exa 500/600/700), and Lucide 0.575.0
+replace approximate colors, incomplete weight files and manually drawn icons.
+Reference radius variables resolve to 24px for rounded-2xl and 20px for rounded-xl;
+these actual values supersede the earlier comparison's incorrect 16px card claim.
+
+- Native form controls and real engine/API/record/payment/PDF behavior remain.
+- Six distinct short prompts; step-specific introductions; one example notice;
+  no repeated Example answer labels or answered counters; short app instruction
+  with no None guidance; simplified scope/readiness/value labels; unchanged values.
+- Accessible help buttons support click, Enter/Space, Escape and outside dismissal.
+  Fixed bubbles are clamped to the viewport. A readiness explanation was checked
+  without selecting its radio. Required fields stay visible and required.
+- Visible uncertainty notice explains allowances and potential final scope/price
+  differences. Extra-file questions move to the paid-discovery requirements;
+  essential information conflict/restriction fields remain in the free form.
+- Invoice retains five items, live amounts and expandable inclusions. Hero uses
+  48px desktop amount and a separate discovery card. Accordion summaries stack
+  beneath 18px display titles. Original disclosure/selection icons are used.
+- Browser style checks: sidebar Montserrat 16px/500; amount Lexend Exa 48px/600;
+  category alignment left; unavailable card uses the reference light background.
+  Rule-help popup opened by mouse/keyboard, closed with Escape/outside click,
+  and measured entirely within the desktop viewport. No horizontal overflow.
+- Build/Worker, domain and new six-category client-copy tests pass. Worker/Vercel
+  APIs, 27 mocked Stripe checks, purchase PDFs and immutable estimate records pass.
+- Shared offer/agreement text, pricing engine and numeric rules remain unchanged.
+  Audit item 9 payment/profile wording is outside this approved wording batch.
+  No real payment, email, database write or Make/billing automation change.
+- Phone/tablet device visuals remain subject to the previously documented browser
+  limitation. Rollback source: 3ef40766de5f5ea9ee7f5f4ceca6817ea9ba328a.

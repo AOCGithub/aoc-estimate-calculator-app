@@ -247,3 +247,5 @@
 .estimator-shell .estimate-invoice__detail summary { gap:4px; margin-top:4px; list-style:none; }
 .estimator-shell .estimate-invoice__detail summary::-webkit-details-marker { display:none; }
 .estimator-shell .estimate-invoice__detail details[open]>summary>.ui-icon { transform:rotate(180deg); }
+
+.estimator-shell #estimate-preview .estimate-preview-prices strong small { color:var(--navy-foreground); }
