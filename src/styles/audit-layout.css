@@ -1,7 +1,3 @@
-@font-face { font-family: 'Lexend Exa'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/aoc/lexend-exa-500.ttf') format('truetype'); }
-@font-face { font-family: 'Lexend Exa'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/aoc/lexend-exa-600.ttf') format('truetype'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/aoc/montserrat-400.ttf') format('truetype'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/aoc/montserrat-600.ttf') format('truetype'); }
 
 /* Owner-approved 4 December 2026: full-page audit with AOC's brand system. */
 .brand-lockup { display: block; width: min(254px, 100%); height: 40px; object-fit: contain; object-position: left center; }

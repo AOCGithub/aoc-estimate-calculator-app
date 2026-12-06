@@ -6,7 +6,7 @@ export function ScopeBreakdown({ answers, result }) {
   const groups = buildScopeGroups(answers).filter(group => result?.lines?.some(line => line.id === group.id));
   const inclusions = scopeInclusions(answers);
   return <section className="scope-breakdown" aria-labelledby="scope-breakdown-title">
-    <h3 id="scope-breakdown-title">Estimated implementation breakdown</h3>
+    <h3 id="scope-breakdown-title" className="sr-only">Estimated implementation breakdown</h3>
     <table className="estimate-invoice">
       <thead><tr><th scope="col">Item</th><th scope="col">Estimated price (USD)</th></tr></thead>
       <tbody>{groups.map((group, index) => <Fragment key={group.id}>
@@ -25,6 +25,6 @@ export function ScopeBreakdown({ answers, result }) {
       </Fragment>)}</tbody>
       <tfoot><tr><th scope="row">Estimated implementation price</th><td>{money(result?.build, 2)}</td></tr></tfoot>
     </table>
-    <p className="estimate-invoice__note">This estimate covers the build. Discovery is a separate paid service, explained below. You are not committing to implementation.</p>
+
   </section>;
 }

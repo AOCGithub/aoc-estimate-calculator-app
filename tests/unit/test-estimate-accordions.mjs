@@ -26,8 +26,9 @@ try{
   const accordions=[...html.matchAll(/<details\b[^>]*class="estimate-accordion"[^>]*>/g)].map(match=>match[0]);
   assert.equal(accordions.length,12,area+' has twelve independently expandable sections');
   assert.deepEqual(accordions.filter(tag=>/\bopen=/.test(tag)).map(tag=>tag.match(/id="([^"]+)"/)[1]),['estimate-preview','estimate-breakdown']);
-  assert.ok(html.indexOf('not a final quotation')<html.indexOf('Estimated implementation breakdown'));
-  assert.ok(html.includes('Separate one-time discovery fee'));
+  assert.ok(html.includes('not a final quote'));
+  assert.ok(html.indexOf('not a final quote')<html.indexOf('Estimated implementation breakdown'));
+  assert.ok(html.includes('Separate discovery fee'));
   assert.ok(html.includes('does not qualify for a refund'));
   assert.ok(html.includes('we will refund your discovery fee in full'));
   assert.ok(html.includes('human involvement remains necessary'));

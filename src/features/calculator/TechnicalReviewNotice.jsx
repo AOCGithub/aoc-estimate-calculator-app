@@ -6,11 +6,11 @@ export function TechnicalReviewNotice({ answers, fee = 300, onNavigate }) {
   if (!review) return null;
   const complete = Boolean(review.system && review.actions);
   return <section className="technical-review-notice" aria-labelledby="technical-review-title">
-    <h3 id="technical-review-title"><span aria-hidden="true">⚠</span> This system needs checking before discovery</h3>
+    <h3 id="technical-review-title"><span aria-hidden="true">⚠</span> Check this system before purchasing discovery.</h3>
     <p>You identified <strong>{review.system || 'a system that has not yet been named'}</strong> as potentially restricted.</p>
     <p><strong>What it needs to do:</strong> {review.actions || 'Describe the required actions in Apps and software.'}</p>
-    <p>Your estimate assumes this work is technically possible. We haven’t verified that yet.</p>
-    <p>Before purchasing the Discovery &amp; Implementation Plan, we recommend either:</p>
+    <p>Your estimate assumes this system can support the required actions. We haven’t verified that yet.</p>
+    <p>Confirm this with your provider or ask AOC to investigate:</p>
     <ul>
       <li><strong>Check with your software provider or IT team</strong> that the system supports these specific actions.</li>
       <li><strong>Have AOC investigate for a fixed {money(review.fee)} USD.</strong> We’ll review the system and provide a written finding explaining the available approach, limitations, or anything we cannot verify.</li>

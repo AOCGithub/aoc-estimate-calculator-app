@@ -27,7 +27,7 @@ export function buildScopeGroups(answers = {}) {
     },
     {
       id: 'complexity', title: 'Additional Implementation Complexity',
-      summary: 'Additional work beyond the core build: substantial extra actions, related-record mapping, varying business rules, custom development or multiple entities.',
+      summary: 'Additional work beyond the core build: substantial extra actions, matching information between apps, varying business rules, custom development or separate companies or business units.',
       included: 'App names and app count do not set the fee. The estimate reflects the actions and rules involved. We confirm uncertain requirements during discovery.',
       factors: [{ label: 'Apps involved', value: apps }, factor('Rule variations', 'variation_band'), factor('Business-rule range', 'rule_count_band'), ...(answers.solution === 'agent' ? [factor('AI decision scope', 'decision_band')] : [])],
     },
@@ -71,7 +71,7 @@ export function scopeInclusions(answers = {}) {
     complexity: [
       'Review the actual actions required in each app',
       Number(answers.variation_band) > 1 ? 'Scope the different business rules and exceptions described' : 'Confirm the standard business rules and any exceptions',
-      'Confirm whether related-record mapping, custom development or multiple entities are needed',
+      'Confirm whether matching information between apps, custom development or separate companies or business units are needed',
       'Identify work beyond the core allowance during discovery',
     ],
     preparation: ready ? [
@@ -88,7 +88,7 @@ export function scopeInclusions(answers = {}) {
       answers.action_mode === 'automatic' ? 'Define action limits and exception handling for automatic actions' : 'Confirm who reviews drafts and approves changes',
       ...(answers.action_mode === 'automatic' && answers.consequential === 'yes' ? ['Scope safeguards for actions affecting money, stock, orders or sensitive records'] : []),
       Number(answers.department_count) > 1 ? 'Confirm ownership and handoffs across the participating teams' : 'Confirm the process owner and team handover',
-      'Agree acceptance checks and any additional training needs',
+      'Agree checks to confirm the finished process works as agreed and any additional training needs',
       'Provide basic testing, simple review setup and standard team handover',
     ],
   };

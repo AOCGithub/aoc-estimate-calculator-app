@@ -3,6 +3,8 @@ import { useLiveDictation } from '../../description/useLiveDictation.js';
 import { useDescriptionCorrection } from '../../description/useDescriptionCorrection.js';
 import { VoiceInput } from '../../description/VoiceInput.jsx';
 import { categoryExamples } from '../examples.mjs';
+import { processPrompts } from '../copy.mjs';
+import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
 
 const organizingMessages = [
   'Reading the work and outcome you described.',
@@ -38,18 +40,16 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
 
   return (
     <>
-      <h2>Tell us what you want to improve.</h2>
-      <p>{area.prompt}</p>
-      <p className="field-help">
-        Include apps, people, teams, frequency, volume, rules, exceptions, and the desired outcome when known. Skip anything you do not know.
-      </p>
+      <p>{processPrompts[state.area]}</p>
+      {state.area==='area4' && <p className="helper">Payroll processing is outside this service.</p>}
       {categoryExamples[state.area] && <div className="description-example">
         <button id="load-example" type="button" disabled={busy} onClick={onLoadExample}>
           Use our {categoryExamples[state.area].label} example
         </button>
-        <p className="helper">Loads an editable sample description and matching answers, including sample time and cost details. Or describe your own process below.</p>
+        <InfoTooltip label="Use example">Sample answers are illustrative. Review and change them to match your business.</InfoTooltip>
+        <p className="helper">Loads an editable example with sample answers.</p>
       </div>}
-      <label htmlFor="description">What happens today, and what should happen instead?</label>
+      <div className="field-heading"><label htmlFor="description">Describe your process.</label><InfoTooltip label="Describe your process">Include what starts the work, the main steps, apps, people, rules and desired result. Approximate details are fine.</InfoTooltip></div>
       <textarea
         id="description"
         ref={textareaRef}
@@ -59,7 +59,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         spellCheck
         autoCorrect="on"
         autoCapitalize="sentences"
-        placeholder={area.prompt}
+        placeholder="For example: Each week our team downloads invoices, checks them against purchase orders and prepares them for approval…"
         value={state.description}
         readOnly={busy}
         aria-invalid={Boolean(state.analysisError) && state.description.trim().length < 30}
@@ -71,7 +71,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
       {correction.ready && <div className="description-correction">
         <label className="correction-toggle"><input type="checkbox" checked={correction.enabled} disabled={busy}
           onChange={event => correction.toggle(event.target.checked)} /> Auto-correct spelling and punctuation</label>
-        <small>OpenAI checks spelling and commas after you pause or stop speaking. Unclear wording needs your review.</small>
+        <InfoTooltip label="Auto-correct">OpenAI checks spelling and punctuation after you pause. Review any unclear wording.</InfoTooltip>
         <div className="helper" role="status">{correction.checking ? 'Checking spelling and punctuation…' : correction.message}
           {correction.canUndo && <button type="button" className="correction-undo" disabled={busy} onClick={correction.undo}>Undo correction</button>}
         </div>
@@ -112,8 +112,8 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
       </div>
       <p id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
         {state.analysisError || (state.analysis
-          ? 'Your previous answers are loaded. After editing, select Continue to update the suggested answers.'
-          : 'Describe your process in at least 30 characters. We’ll organize it into editable answers for you to review.')}
+          ? 'Select Continue to update the answers from your edited description.'
+          : 'We’ll turn your description into answers you can review.')}
       </p>
     </>
   );

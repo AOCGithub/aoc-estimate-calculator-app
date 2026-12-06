@@ -22,16 +22,14 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
     finally { setDownloading(false); }
   }
   return <section id="estimate" className="estimate-page" aria-label="Your estimate">
-    <EstimateAccordion id="estimate-preview" title="Your estimate" preview={`${money(result.build)} USD`} initiallyOpen>
-      <p className="eyebrow">{state.exampleId ? 'ILLUSTRATIVE EXAMPLE' : 'PRELIMINARY IMPLEMENTATION ESTIMATE'}</p>
-      <h2>{state.analysis?.title || `${area.label} process`}</h2>
-      <p>{discoveryEstimateNotice}</p>
+    <EstimateAccordion id="estimate-preview" title="Estimate preview" initiallyOpen>
       <div className="estimate-preview-prices">
-        <div><span>Estimated implementation cost</span><strong>{money(result.build)} <small>USD</small></strong><p>Preliminary estimate, not a final quotation.</p></div>
-        <div><span>Separate one-time discovery fee</span><strong>{money(result.audit)} <small>USD</small></strong><p>Pay this first if you choose to start discovery.</p></div>
+        <div><span>Estimated build price</span><strong>{money(result.build)} <small>USD</small></strong><div className="estimate-accent" /></div>
+        <div><span>Separate discovery fee</span><p className="estimate-discovery-title">Discovery &amp; Implementation Plan</p><strong>{money(result.audit)} <small>USD</small></strong></div>
       </div>
-      <p>Discovery checks feasibility and provides a written plan. We then send a separate implementation quotation for your review when the project is feasible and the scope is sufficiently defined.</p>
-      <p className="estimate-preview-note">Expand the sections below to review the process, client requirements, credit conditions and refund commitment.</p>
+      <p>This is an estimated build price, not a final quote. Optional paid discovery checks feasibility and provides a written implementation plan and a separate build quotation. You then decide whether to proceed.</p>
+      <div className="estimate-hero-actions"><button type="button" className="primary" disabled={!result.auditPurchasable || state.dirty} onClick={()=>onNavigate(8)}>Review discovery</button>
+        <button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download estimate PDF'}</button></div>
     </EstimateAccordion>
     <TechnicalReviewNotice answers={state.answers} fee={simplifiedRules.technicalReviewFee} onNavigate={onNavigate} />
     {state.dirty && <div className="estimate-alert" role="status">Your answers changed. <button type="button" onClick={onRecalculate} disabled={state.calculating}>Update estimate</button></div>}
@@ -43,11 +41,11 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
     <DiscoveryPlan state={state} service={service} onPayment={()=>onNavigate(8)} />
     <div className="estimate-supporting">
       <EstimateAccordion id="estimate-answers" title="Your process and answers"><p className="estimate-process-description">{state.description}</p><dl className="estimate-answer-summary">{summarizeAnswers(state.answers).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><button type="button" onClick={()=>onNavigate(2)}>Edit my description</button><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></EstimateAccordion>
-      <EstimateAccordion id="estimate-assumptions" title="Assumptions used in this estimate"><p>Uncertain requirements use reasonable allowances. More demanding known requirements can increase them. App names alone do not create a fee.</p><ul>{[...result.warnings,...result.assumptions].map(item=><li key={item}>{item}</li>)}</ul></EstimateAccordion>
+      <EstimateAccordion id="estimate-assumptions" title="Assumptions used in this estimate"><p>Unknown requirements include an allowance. The final scope and build price may differ once we confirm the details during discovery.</p><ul>{[...result.warnings,...result.assumptions].map(item=><li key={item}>{item}</li>)}</ul></EstimateAccordion>
       <EstimateAccordion id="estimate-running-costs" title="Separate software and running costs"><p>Make subscriptions, AI usage, other software and optional ongoing management are separate from the one-time project estimate. You own and pay for your platform accounts.</p>{result.makeBudget && <p>Illustrative Make usage budget: {money(result.makeBudget.low)}–{money(result.makeBudget.high)} per month. This is a planning allowance, not a provider quotation; AI-provider costs are additional.</p>}</EstimateAccordion>
       <EstimateAccordion id="estimate-value" title="Current workload and potential value"><p>Current monthly team time: <strong>{state.answers.team_time ? hours(Number(state.answers.team_time)) : 'Not provided'}</strong>.</p><p>Current provider cost: {state.answers.replacement_provider_cost != null ? money(Number(state.answers.replacement_provider_cost)) + ' per month' : 'Not provided'}. Current replaceable software cost: {state.answers.software_replaced_cost != null ? money(Number(state.answers.software_replaced_cost)) + ' per month' : 'Not provided'}.</p>{result.cash != null && <p>Costs you indicated could be eliminated: {money(result.cash)} per month. This is your input, not a verified savings forecast.</p>}<p>Potential time savings, remaining human work and realistic return on investment are assessed during discovery. This estimate does not assume a fixed percentage of work will be automated.</p></EstimateAccordion>
     </div>
-    <div className="estimate-page__actions"><button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download estimate PDF'}</button><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></div>
+    <div className="estimate-page__actions"><button type="button" onClick={()=>onNavigate(3)}>Edit my answers</button></div>
     {downloadError && <p role="alert">{downloadError}</p>}
   </section>;
 }

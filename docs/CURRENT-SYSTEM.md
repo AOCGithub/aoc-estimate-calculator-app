@@ -343,3 +343,20 @@ instead of 768px; fluid on smaller screens. No new architecture or price changes
 Expected 30–45 minutes. Verify all options/unknown values/prefills, keyboard
 selection, system restriction validation, six price baselines, estimate layout,
 build and production assets. Prior production a5757c0 is rollback source.
+
+## Lovable fidelity and wording items 1–8, 6 December 2026
+
+Steve approved exact Lovable styling with the existing 1120px workspace exception,
+and wording audit items 1–8, plus the explicit uncertainty notice. Match reference
+c21cb8f tokens and font weights directly, use the same Lucide library, stack
+accordion descriptions, and preserve real engine/API/payment components.
+Implement shared question labels/help popovers, six short process prompts, one
+example notice, shorter estimate introduction and remove unpriced extra-file
+questions from the free form. Historical fields/records remain supported.
+Items in audit section 9 (payment wording/profile terminology) are not part of this
+wording release; existing agreements, consents and financial conditions remain.
+Checkpoint: existing React app, native radio controls and one reusable help popup;
+no backend/schema/new service. One icon dependency, same Google Fonts weights as
+Lovable. Expected 60–90 minutes; rollback 3ef4076. Verify all six sample prices,
+required screening, tooltip keyboard/Escape/outside close and viewport bounds,
+PDF/discovery terms, desktop visual style and exact production assets.

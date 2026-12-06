@@ -1,3 +1,4 @@
+import { Icon } from '../../components/Icon.jsx';
 import { sectionTitles } from './constants.js';
 
 export function StepNavigation({ currentStep, hasArea, hasDescription, hasEstimate, onNavigate, contentOnly = false, onShowContent, navId = 'sections' }) {
@@ -30,13 +31,13 @@ export function StepNavigation({ currentStep, hasArea, hasDescription, hasEstima
             aria-current={!contentOnly && currentStep === step ? 'step' : undefined}
             onClick={() => onNavigate(step)}
           >
-            <span>{step}</span>
+            <span>{step < currentStep ? <Icon name="check" size={16} strokeWidth={3} /> : step}</span>
             <span>{title}</span>
           </button>
         );
       })}
       <button type="button" className={`content-only-tab ${contentOnly ? 'active' : ''}`} aria-current={contentOnly ? 'page' : undefined} onClick={onShowContent}>
-        <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 3h9l5 5v13H5V3Zm9 0v5h5M8 12h8m-8 4h6" /></svg></span><span>Content Only<small>Saved website copy</small></span>
+        <span aria-hidden="true"><Icon name="content" size={16} /></span><span>Content Only<small>Saved website copy</small></span>
       </button>
     </nav>
   );

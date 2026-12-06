@@ -5,6 +5,7 @@ import { createFieldProps } from './fields/FormFields.jsx';
 import { Icon } from '../../components/Icon.jsx';
 import { MobileStepNavigation } from './MobileStepNavigation.jsx';
 import { sectionTitles } from './constants.js';
+import { stepIntros } from './copy.mjs';
 import { StepNavigation } from './StepNavigation.jsx';
 import { StepActions } from './StepActions.jsx';
 import { EstimateSidebar } from './EstimateSidebar.jsx';
@@ -159,6 +160,7 @@ export default function Calculator({ access, profiles }) {
           <button id="restart" type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>
           {access.enabled && <button type="button" className="quiet" onClick={endSession}>End session</button>}
         </div>
+        <progress className="mobile-progress" value={Math.min(state.step,8)} max="8" aria-hidden="true" />
       </header>
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
@@ -175,7 +177,7 @@ export default function Calculator({ access, profiles }) {
         </div>
         {state.exampleId && <div className="example-notice" role="note">
           <strong>You’re exploring an example.</strong>
-          <p>The description and answers are sample data. Edit them to explore the estimate, or use this example as the starting point for your own process. Nothing is submitted while you remain in example mode.</p>
+          <p>Example only. Edit the sample or use it for your own process. Purchases are disabled.</p>
           <button type="button" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button><button type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start a blank estimate</button>
         </div>}
         {access.intakeOnly && !state.exampleId && <p className="session-saving-note" role="note">{access.saveData
@@ -186,7 +188,7 @@ export default function Calculator({ access, profiles }) {
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
             <h1>{sectionTitles[state.step - 1]}</h1>
-            {state.step !== 1 && <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
+            {state.step !== 1 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>
         {state.step > 1 && state.step < 7 && <details className="journey-context">

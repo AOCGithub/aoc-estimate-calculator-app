@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../../../components/Icon.jsx';
+import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
+import { fieldCopy } from '../copy.mjs';
 
 function AppSelectionField({ id, label, help, value, filled, required, onChange, suggestions }) {
   const [query, setQuery] = useState('');
@@ -21,7 +23,7 @@ function AppSelectionField({ id, label, help, value, filled, required, onChange,
   const missing = required && !selected.length && !query.trim();
   return (
     <div className={`field ${missing ? 'field--missing-required' : ''}`}>
-      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} />
+      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} help={help} />
       <div className="app-selection">
         <div className="app-selection-tags" aria-label="Selected apps">
           {selected.map((name, index) => (
@@ -57,7 +59,7 @@ function AppSelectionField({ id, label, help, value, filled, required, onChange,
           </ul>
         )}
       </div>
-      <p id={`${id}_help`} className="helper">{help}</p>
+      <p id={`${id}_help`} className="helper">{fieldCopy[id]?.help || help}</p>
     </div>
   );
 }
@@ -86,41 +88,42 @@ function requiredFields(state) {
   return required;
 }
 
-function FieldLabel({ id, label, filled, required, missing }) {
-  return (
-    <label htmlFor={`f_${id}`}>
-      {label}
-      {filled && <span className="filled">{filled === 'example' ? 'Example answer' : filled === 'profile' ? 'From confirmed profile' : 'From your description'}</span>}
-      {required && missing && (
-        <span id={`f_${id}_requirement`} className="required-indicator">Required</span>
-      )}
-    </label>
-  );
+function RequiredMark({ id, required }) {
+  return required ? <span id={`f_${id}_requirement`} className="required-indicator" aria-label="Required">*</span> : null;
+}
+function FieldLabel({ id, label, filled, required, help }) {
+  const copy=fieldCopy[id];
+  const text=copy?.label || label;
+  const tooltip=copy ? copy.tooltip : help;
+  return <div className="field-heading"><label htmlFor={`f_${id}`}>{text}<RequiredMark id={id} required={required} />
+    {filled && filled !== 'example' && <span className="filled">{filled==='profile' ? 'From confirmed profile' : 'From your description'}</span>}
+  </label>{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</div>;
 }
 
 export function SelectField({ id, label, options, help = '', value, filled, required, onChange }) {
   const missing = required && !hasAnswer(value);
+  const copy=fieldCopy[id];
+  const text=copy?.label || label;
+  const tooltip=copy ? copy.tooltip : help;
   const choices = options.map(option => Array.isArray(option) ? option : [option, option]);
   const threeColumns = ['steps_band', 'variation_band', 'rule_count_band', 'cadence', 'consequential', 'system_access_review', 'workspace_context', 'ai_account_context'].includes(id);
-  const descriptions = [help && `f_${id}_help`, missing && `f_${id}_requirement`].filter(Boolean).join(' ') || undefined;
+  const descriptions = missing ? `f_${id}_requirement` : undefined;
   return (
     <fieldset id={`f_${id}`} tabIndex={-1} className={`field choice-field ${missing ? 'field--missing-required' : ''}`}
       aria-invalid={missing ? 'true' : undefined} aria-describedby={descriptions}>
-      <legend>
-        {label}
-        {filled && <span className="filled">{filled === 'example' ? 'Example answer' : filled === 'profile' ? 'From confirmed profile' : 'From your description'}</span>}
-        {required && missing && <span id={`f_${id}_requirement`} className="required-indicator">Required</span>}
-      </legend>
-      {help && <p id={`f_${id}_help`} className="helper">{help}</p>}
+      <legend><span>{text}<RequiredMark id={id} required={required} />
+        {filled && filled !== 'example' && <span className="filled">{filled==='profile' ? 'From confirmed profile' : 'From your description'}</span>}
+      </span>{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</legend>
       <div className={`choice-grid${threeColumns ? ' choice-grid--three' : ''}`}>
         {choices.map(([optionValue, optionLabel], index) => {
           const checked = String(value ?? '') === String(optionValue);
-          return <label key={String(optionValue)} className={`choice-card${checked ? ' choice-card--selected' : ''}`}>
+          return <div key={String(optionValue)} className="choice-option"><label className={`choice-card${checked ? ' choice-card--selected' : ''}`}>
             <input id={`f_${id}_${index}`} type="radio" name={id} value={String(optionValue)} checked={checked}
               required={required} onChange={event => onChange(id, event.target.value)} />
             <span className="choice-card__indicator" aria-hidden="true">{checked && <Icon name="check" />}</span>
-            <span>{optionLabel}</span>
-          </label>;
+            <span><span className="choice-card__label">{copy?.optionLabels?.[optionValue] || (/^not sure[. ]*(yet)?$/i.test(String(optionLabel)) ? 'Not sure yet' : optionLabel)}</span>
+              {copy?.optionDescriptions?.[optionValue] && <small className="choice-card__description">{copy.optionDescriptions[optionValue]}</small>}</span>
+          </label>{copy?.optionTooltips?.[optionValue] && <InfoTooltip label={copy.optionLabels[optionValue]}>{copy.optionTooltips[optionValue]}</InfoTooltip>}</div>;
         })}
       </div>
     </fieldset>
@@ -148,7 +151,7 @@ export function InputField({
   const missing = required && !hasAnswer(value);
   return (
     <div className={`field ${missing ? 'field--missing-required' : ''}`}>
-      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} />
+      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} help={help} />
       <input
         id={`f_${id}`}
         type={type}
@@ -163,7 +166,7 @@ export function InputField({
         placeholder={placeholder || (required ? 'Enter an approximate answer' : 'Optional')}
         onChange={(event) => onChange(id, event.target.value)}
       />
-      {help && <p className="helper">{help}</p>}
+      {fieldCopy[id]?.help && <p className="helper">{fieldCopy[id].help}</p>}
     </div>
   );
 }
@@ -177,7 +180,7 @@ export function BankField({ field, value, filled, required, onChange, onRemove }
       <div className="scope-question-heading">
         <FieldLabel
           id={field.id}
-          label={field.question}
+          label={fieldCopy[field.id]?.label || field.question}
           filled={filled}
           required={required}
           missing={missing}
@@ -195,13 +198,13 @@ export function BankField({ field, value, filled, required, onChange, onRemove }
         required={required}
         aria-invalid={missing ? 'true' : undefined}
         aria-describedby={missing ? `f_${field.id}_requirement` : undefined}
-        placeholder="Choose, describe, or leave unknown"
+        placeholder="Tell us, if relevant."
         onChange={(event) => onChange(field.id, event.target.value)}
       />
       <datalist id={`list_${field.id}`}>
         {options.map((option) => <option key={option} value={option} />)}
       </datalist>
-      <p className="helper">Choose a suggestion or describe what we should know.</p>
+
     </div>
   );
 }

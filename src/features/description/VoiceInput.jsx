@@ -1,6 +1,8 @@
+import { InfoTooltip } from '../../components/InfoTooltip.jsx';
+
 export function VoiceInput({ voice, disabled }) {
-  const labels = { idle: 'Start live voice input', connecting: 'Cancel voice connection',
-    preparing: 'Cancel voice connection', listening: 'Stop voice input', finishing: 'Keep captured text' };
+  const labels = { idle: 'Dictate', connecting: 'Cancel voice connection',
+    preparing: 'Cancel voice connection', listening: 'Stop dictation', finishing: 'Keep captured text' };
   const messages = { connecting: 'Connecting your microphone. Wait for Listening before speaking.',
     preparing: 'Preparing your microphone. Please wait for Listening before speaking.',
     listening: 'Listening. you can speak now. Live text is a draft.', finishing: 'Finishing the last words. Your microphone is off.' };
@@ -12,7 +14,7 @@ export function VoiceInput({ voice, disabled }) {
         </svg>
         <div className="live-voice__copy">
           <strong>Prefer to speak?</strong>
-          <small id="voice-help">Live text is a draft. Stop to finish transcription, then review or edit the wording.</small>
+          <small id="voice-help">Speak naturally, then review the text.</small>
           <small className="live-voice__status" role="status">{messages[voice.phase] || voice.notice
             || (!voice.secure ? 'Microphone access is unavailable on this page. You can still type your description.'
               : !voice.supported ? 'Live voice is not supported here. You can still type.'
@@ -24,7 +26,7 @@ export function VoiceInput({ voice, disabled }) {
           onClick={() => voice.active ? voice.stop() : voice.start()}>{labels[voice.phase]}</button>
       </div>
       {voice.error && <p className="helper error" role="alert">{voice.error}</p>}
-      <p className="helper voice-privacy">Audio goes to OpenAI for live transcription. This app does not save recordings. Review names and numbers before continuing; missing business details are not guessed.</p>
+      <InfoTooltip label="Dictation privacy">Audio is sent to OpenAI for transcription. This app does not save recordings. Review names and numbers before continuing.</InfoTooltip>
     </>
   );
 }
