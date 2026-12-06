@@ -16,10 +16,10 @@ export function ValueSection({ answers, fields }) {
       {illustration && <div className="roi-predictor-preview" aria-live="polite">
         <span>Potential monthly time value</span>
         <strong>{money(illustration.monthlyValue)} USD</strong>
-        <p>{Number(illustration.reclaimed.toFixed(1))} hours reclaimed each month, with {Number(illustration.remaining.toFixed(1))} hours remaining for your team.</p>
+        <p>{Number(illustration.reclaimed.toFixed(1))} {Number(illustration.reclaimed.toFixed(1)) === 1 ? 'hour' : 'hours'} reclaimed each month, with {Number(illustration.remaining.toFixed(1))} {Number(illustration.remaining.toFixed(1)) === 1 ? 'hour' : 'hours'} remaining for your team.</p>
         <p>We’ll show illustrative payback on Your estimate, once we’ve estimated the build price.</p>
       </div>}
-      <p className="helper">These answers are optional for now and do not change the build price.</p>
+      <p className="helper">These answers are optional and do not change the build price.</p>
       <h3>Other costs this could replace</h3>
 
       {fields.input('replacement_provider_cost', 'Current monthly provider cost for comparable work (USD)', 'Optional; do not include media or advertising spend.', 'number')}
