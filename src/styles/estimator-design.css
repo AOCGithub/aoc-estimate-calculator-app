@@ -235,3 +235,8 @@
 .estimator-shell .calculator-main[data-step='2'] #mainPanel .panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .estimator-shell .actions>button { min-height:48px; padding:12px 24px; font-size:16px; }
 @media(max-width:639px) { .estimator-shell .description-fields { padding:20px; } }
+
+/* Isolate reference tokens and alignment from inherited legacy rules. */
+.estimator-shell .calculator-layout { --muted:oklch(.977 .003 286); --ink:var(--foreground); --line:var(--border); }
+.estimator-shell .area, .estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button { justify-content:flex-start; }
+.estimator-shell .app-header .quiet { background:transparent; border-color:transparent; }

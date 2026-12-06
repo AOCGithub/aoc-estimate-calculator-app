@@ -110,8 +110,8 @@ export function SelectField({ id, label, options, help = '', value, filled, requ
   const descriptions = missing ? `f_${id}_requirement` : undefined;
   return (
     <fieldset id={`f_${id}`} tabIndex={-1} className={`field choice-field ${missing ? 'field--missing-required' : ''}`}
-      aria-invalid={missing ? 'true' : undefined} aria-describedby={descriptions}>
-      <legend><span>{text}<RequiredMark id={id} required={required} />
+      aria-labelledby={`f_${id}_label`} aria-invalid={missing ? 'true' : undefined} aria-describedby={descriptions}>
+      <legend><span id={`f_${id}_label`}>{text}<RequiredMark id={id} required={required} />
         {filled && filled !== 'example' && <span className="filled">{filled==='profile' ? 'From confirmed profile' : 'From your description'}</span>}
       </span>{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</legend>
       <div className={`choice-grid${threeColumns ? ' choice-grid--three' : ''}`}>

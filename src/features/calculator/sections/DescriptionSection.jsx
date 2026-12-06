@@ -5,6 +5,7 @@ import { VoiceInput } from '../../description/VoiceInput.jsx';
 import { categoryExamples } from '../examples.mjs';
 import { processPrompts } from '../copy.mjs';
 import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
+import { Icon } from '../../../components/Icon.jsx';
 
 const organizingMessages = [
   'Reading the work and outcome you described.',
@@ -109,7 +110,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
           aria-busy={state.working}
           onClick={onOrganize}
         >
-          {state.working ? 'Preparing your answers…' : 'Continue →'}
+          {state.working ? 'Preparing your answers…' : <>Continue <Icon name="arrow-right" size={16} /></>}
         </button>
       </div>
       <p id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
