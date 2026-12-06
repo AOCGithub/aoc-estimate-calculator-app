@@ -50,3 +50,33 @@ Rollback source: c3a734787afcb614958a413b0a63b8baee3c4440.
   source/layout review is not represented as a mobile browser test.
 - No real payment, email, Supabase write, pricing/schema change, or Make/billing
   automation change. Stripe test configuration retained.
+
+## Visible radio answers and wider content, 6 December 2026
+
+Steve approved replacing dropdown questions with visible radio cards and widening
+the shared workspace. Native fieldsets/legends and same-name radios retain the
+existing answer keys, values, prefills and change handler. Empty-valued optional
+Not sure choices retain their selection; required unanswered groups do not silently
+choose an answer. Updated regression checks cover both cases.
+
+- Shared workspace maximum changed from 768 to 1120px across every step and
+  Content Only. At the reviewed desktop viewport it expanded to 916px, with
+  zero horizontal overflow. Cards use two/three columns and one on phones.
+- Production/Worker build and domain suite pass, including six sample totals,
+  PDFs, discovery terms and technical-screening tests. The screening render test
+  now verifies three required radios instead of a select.
+- Preview browser: Step 3 displays all seven groups without dropdowns. Clicking
+  cards and ArrowRight changes only one selection in the group. Restoring finance
+  inputs produces 16075 implementation / 2411.25 discovery USD.
+- Step 4 has four visible groups; selecting Yes reveals required system details
+  and blocks Continue while missing. No clears the fields. Step 5 has four
+  groups and retains all four example selections. Both have no form dropdowns
+  or horizontal overflow. Wider estimate preview reviewed visually.
+- No pricing/backend/account/payment/data-schema changes. Device viewport
+  testing retains the previously documented browser-control limitation.
+
+Final radio-card preview verification: blank-valued Not sure remains visibly
+selected after clicking; restoring the prior stage restores the finance baseline.
+All six browser examples retain the prior implementation/discovery totals and five
+invoice rows. All eight numbered steps measured 916px wide with a scrollbar or
+931px without one at this viewport, with no horizontal overflow.
