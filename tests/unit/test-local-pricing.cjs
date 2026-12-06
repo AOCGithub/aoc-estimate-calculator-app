@@ -39,7 +39,7 @@ function payload() {
   const localResult = local.calculate(payload()).result;
   assert.equal(local.pricing.simplified.core.moderate, fixture.moderateCore);
   assert.equal(localResult.build, expectedBuild);
-  assert.equal(localResult.audit, Math.round(expectedBuild * 0.15 * 100) / 100);
+  assert.equal(localResult.audit, Math.round(expectedBuild * 0.20 * 100) / 100);
   assert.equal(localResult.net, null);
   assert.equal(localResult.monthly, 0);
   assert.ok(localResult.commercialReady);

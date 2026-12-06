@@ -41,14 +41,14 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
     ? quoteRequest.amount : null;
   const quotedAudit = auditAmount > 0 && auditAmount <= 99999999 && quoteRequest?.currency === 'usd';
   const calculatedAudit = Number.isFinite(state.result?.audit) && state.result.audit > 0
-    && state.result?.auditRate === 0.15 && state.result?.auditPurchasable === true;
+    && state.result?.auditRate === 0.20 && state.result?.auditPurchasable === true;
   const displayedAudit = quotedAudit ? auditAmount / 100 : calculatedAudit ? state.result.audit : null;
   const savedScope = quoteRequest?.scope || null;
   const blockers = [];
   if (!state.description?.trim()) blockers.push('Add your work description.');
   if (!state.confirmed) blockers.push('Return to your estimate and update the required details.');
   if (state.result?.build === null) blockers.push('Complete the scope details needed for the project estimate.');
-  else if (!calculatedAudit) blockers.push('Recalculate the 15% discovery fee from the completed project estimate.');
+  else if (!calculatedAudit) blockers.push('Recalculate the 20% discovery fee from the completed project estimate.');
   if (!state.result) blockers.push('Calculate your estimate.');
   else if (state.dirty) blockers.push('Recalculate after your latest changes.');
   else if (state.calculationSource !== 'server') blockers.push('Recalculate while connected to the estimator service.');
@@ -150,21 +150,21 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
     : !quotedAudit && !estimateReady ? 'Update your estimate before continuing.'
       : !consent ? 'Check the box above to continue.'
       : quotedAudit ? 'You’ll review the total and pay on Stripe.'
-        : 'Save the reviewed scope and its 15% discovery fee to continue.';
+        : 'Save the reviewed scope and its 20% discovery fee to continue.';
 
   return <section className="g2-purchase g2-purchase--checkout" aria-label="Discovery payment">
     <div className="g2-purchase__heading">
       <div><p className="eyebrow">YOUR PAID SERVICE</p><h2 ref={reviewHeading} tabIndex={-1}>{service?.name || simplifiedRules.paidServiceName}</h2></div>
       {quotedAudit && <strong>{money(auditAmount / 100)} USD <small>One-time discovery fee</small></strong>}
     </div>
-    <p className="helper">{service?.description || 'This payment covers the AI Commerce Discovery & Implementation Plan. The fee is 15% of the preliminary implementation estimate. Discovery is a separate purchase and does not authorize implementation.'}</p>
+    <p className="helper">{service?.description || 'This payment covers the AI Commerce Discovery & Implementation Plan. The fee is 20% of the preliminary implementation estimate. Discovery is a separate purchase and does not authorize implementation.'}</p>
     {!configuration.configured ? <p role="status">Checkout is unavailable right now. You can still edit your estimate.</p> : <>
       {quoteRequest && <p className="helper">You are reviewing a saved discovery order. Its scope and price are preserved even if you have since edited the calculator. Return to your estimate to review changes before creating a different order.</p>}
       {quoteRequest && <button type="button" className="quiet" disabled={busy || !estimateReady} onClick={startNewReview}>Use my current estimate for a new discovery order</button>}
       {!ready && <div className="g2-purchase__requirements" role="status" aria-live="polite">
         <strong>{quoteRequest?.status === 'pending' ? 'This saved discovery plan needs recalculation' : estimateReady ? 'Your estimate is ready for discovery payment' : 'Discovery payment is not ready yet'}</strong>
-        {!quoteRequest && estimateReady && <p className="g2-purchase__quote-pending"><strong>{money(state.result.audit)} USD discovery fee.</strong> This is 15% of the {money(state.result.build)} preliminary implementation estimate. Discovery is purchased separately.</p>}
-        {quoteRequest?.status === 'pending' && <p>Start a new discovery review so the saved amount follows the current 15% rule.</p>}
+        {!quoteRequest && estimateReady && <p className="g2-purchase__quote-pending"><strong>{money(state.result.audit)} USD discovery fee.</strong> This is 20% of the {money(state.result.build)} preliminary implementation estimate. Discovery is purchased separately.</p>}
+        {quoteRequest?.status === 'pending' && <p>Start a new discovery review so the saved amount follows the current 20% rule.</p>}
         {displayedBlockers.length > 0 && <>
           <span>Complete the following before continuing:</span>
           <ul>{displayedBlockers.map(item => <li key={item}>{item}</li>)}</ul>
@@ -188,7 +188,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
             <p>This order records the discovery scope, client requirements, fee and terms shown here. It does not authorize implementation.</p>
           </div>}
           <div className="g2-purchase__total"><span>Due today - Discovery &amp; Implementation Plan</span><strong>{displayedAudit === null ? 'Complete the project estimate' : money(displayedAudit) + ' USD'}</strong></div>
-          {displayedAudit !== null && <p className="g2-purchase__quote-pending"><strong>Calculated at 15%.</strong> Based on the preliminary implementation estimate. Any eligible credit reduces the later implementation payment.</p>}
+          {displayedAudit !== null && <p className="g2-purchase__quote-pending"><strong>Calculated at 20%.</strong> Based on the preliminary implementation estimate. Any eligible credit reduces the later implementation payment.</p>}
           <label className="g2-purchase__consent">
             <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} />
             <span><strong>Save my answers and work description for paid discovery.</strong>

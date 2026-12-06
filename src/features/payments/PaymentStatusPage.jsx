@@ -34,8 +34,8 @@ function SavedPurchaseDetails({ purchase }) {
     {snapshot.service && <details><summary>Discovery details</summary><AuditDetails service={snapshot.service} /></details>}
     <details><summary>Work description and estimate</summary>
       <p className="payment-status__description">{snapshot.description}</p>
-      <p>{result.buildQuoted ? 'Project quote entered' : 'Build estimate'}: <strong>{money(build)}</strong>. {result.auditRate === .15
-        ? 'The one-time discovery fee was calculated at 15% of this saved project estimate.'
+      <p>{result.buildQuoted ? 'Project quote entered' : 'Build estimate'}: <strong>{money(build)}</strong>. {Number.isFinite(result.auditRate)
+        ? `The one-time discovery fee was calculated at ${Math.round(result.auditRate * 100)}% of this saved project estimate.`
         : 'The discovery fee is separate from the cost of the build.'}</p>
       {result.lines.length > 0 && <>
         <p className="helper">Here’s how the calculator estimated the cost of the build.</p>

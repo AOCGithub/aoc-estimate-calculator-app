@@ -74,7 +74,7 @@ Complexity; Documents & Data Preparation; Approvals, Testing & Team Handover. Ba
 core weight is allocated 70%/5%/5%/20%, then owning extra effort is added. There is
 no 85% scaling of these rows and no discovery line inside the build invoice.
 
-Discovery is a separate paid service at 15% of the preliminary implementation
+Discovery is a separate paid service at 20% of the preliminary implementation
 estimate. `discoveryIncluded=false`, `discoverySeparate=true`. `remainingBuild` is
 an illustrative balance after eligible credit, not an unconditional debt.
 `combinedBeforeCredit=build+audit`; `eligibleCombinedTotal=build`. If eligibility is
@@ -371,3 +371,6 @@ the same 80% scenario as the estimate; payback waits until the build is estimate
 Inputs remain optional. No rejection threshold, new fee or pricing change.
 Navigation, required-field ownership, profile context and return links use the
 new positions. Description organization now leads to ROI Predictor at step 3.
+
+## Discovery terms update, 6 December 2026
+Steve approved a separate discovery fee of 20% of the estimated build price (v18). The 30-day conditional implementation credit remains unchanged. If AOC cannot deliver a workable solution and provide an implementation quotation, the refund is the discovery fee less $300 for the feasibility review. Clients are advised to check app feasibility with their preferred LLM before purchase; this is not a guarantee. New service/agreement versions preserve prior purchased terms and saved rates. No refunds or external billing automations are executed by this change. Earlier entries above describe historical releases.

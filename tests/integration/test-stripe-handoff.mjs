@@ -107,7 +107,7 @@ try{
   assert.equal(badKey.status,503);
  });
  await check('Test configuration status exposes no credentials',async()=>{
-  const body=await (await send('/api/payments/status')).json();assert.equal(body.configured,true);assert.equal(body.pricing,'project_total_15_percent');assert.equal(body.auditRate,.15);assert.equal(body.offer,undefined);
+  const body=await (await send('/api/payments/status')).json();assert.equal(body.configured,true);assert.equal(body.pricing,'project_total_20_percent');assert.equal(body.auditRate,.20);assert.equal(body.offer,undefined);
   assert.deepEqual(body.service,auditService);
   assert.equal(JSON.stringify(body).includes(env.STRIPE_SECRET_KEY),false);assert.equal(JSON.stringify(body).includes(env.STRIPE_WEBHOOK_SECRET),false);
   const live=await handleG2Payment(request('/api/payments/status'),{...env,STRIPE_SECRET_KEY:'sk_live_synthetic_rejected'});
@@ -121,7 +121,7 @@ try{
   }
   assert.equal(store.counts().submissions,0);
  });
- await check('The server calculates and locks the audit at 15% of the project estimate',async()=>{
+ await check('The server calculates and locks the audit at 20% of the project estimate',async()=>{
   const isolatedStore=createHandoffStore(':memory:');
   try{
    const isolatedApi=createG2Payments({environment:env,store:isolatedStore,stripe:provider.stripe});
@@ -308,7 +308,7 @@ try{
   assert.equal(store.counts().submissions,before.submissions+1);assert.equal(store.counts().purchases,before.purchases+1);
   assert.equal(provider.sessions.size,sessionsBefore+1);
  });
- await check('Different reviewed scopes create matching 15% audit amounts without client price control',async()=>{
+ await check('Different reviewed scopes create matching 20% audit amounts without client price control',async()=>{
   for(const steps of [2,3]){
    const body=payload();body.calculation.answers.steps_band=steps;
    const expected=Calculation.calculate(body.calculation).result;
@@ -316,7 +316,7 @@ try{
    const fee=Math.round(expected.audit*100);
    assert.equal(purchase.amount,fee);
    assert.equal(purchase.snapshot.result.build,expected.build);
-   assert.equal(purchase.snapshot.result.auditRate,.15);
+   assert.equal(purchase.snapshot.result.auditRate,.20);
    const session=provider.sessions.get(purchase.stripeCheckoutReference);
    assert.equal(session.amount_total,fee);
    assert.equal(session.line_items.data[0].price.unit_amount,fee);

@@ -79,7 +79,7 @@ if (!executablePath) throw Error('Set CHROME_PATH to run the local pricing brows
     const answers = await page.evaluate(() => globalThis.AOCJourney.getState().answers);
     const expectedBuild = fixture.moderateCore + 250 + 500 + 500 + 500;
     assert.equal(result.build, expectedBuild, JSON.stringify({ lines: result.lines, systems: answers.systems }));
-    assert.equal(result.audit, Math.round(expectedBuild * 0.15 * 100) / 100);
+    assert.equal(result.audit, Math.round(expectedBuild * 0.20 * 100) / 100);
     assert.equal(result.monthly, 0);
     assert.ok(result.commercialReady);
     assert.match(await page.locator('.result-hero').textContent(), /\$2,400–\$3,700/);

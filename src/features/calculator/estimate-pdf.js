@@ -6,7 +6,7 @@ import { technicalReviewDetails, technicalReviewFeeNotice } from './technical-re
 import { buildScopeGroups, scopeInclusions } from './build-scope.mjs';
 import { summarizeAnswers } from './answer-summary.mjs';
 import { roiIllustration, roiCopy, directExpenseIllustration } from './roi-illustration.mjs';
-import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryGuidance, discoveryDelivery } from './discovery-copy.mjs';
+import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryGuidance, discoveryDelivery, discoveryFeasibilityGuidance } from './discovery-copy.mjs';
 
 export function createEstimatePdf(state, area, service, assets) {
   const result=state.result;
@@ -75,15 +75,15 @@ export function createEstimatePdf(state, area, service, assets) {
   paragraph('The video is required for paid discovery, not the free estimate. The delivery timeline starts after all required information and access are received.',{size:9.5});
 
   newPage();heading('Credit, decisions and feasibility');
-  heading('Conditional implementation credit');paragraph(service?.credit || discoveryCreditSummary);
+  heading('Conditional implementation credit');paragraph(service?.credit || discoveryCreditSummary,{size:9,gap:2});
   table([['Using your current estimate','Amount (USD)']],[[ 'Discovery purchase now',money(result.audit)],['Estimated build balance after eligible credit',money(result.remainingBuild)],['Combined discovery and implementation cost if eligible',money(result.eligibleCombinedTotal ?? result.build)]],{widths:{0:{cellWidth:138},1:{cellWidth:42,halign:'right'}}});
-  paragraph('These figures assume the final implementation quotation matches this estimate. Your quotation will show the credit and expiry date. If you do not qualify, discovery remains a separate fee.',{size:9.5});
-  heading('If you do not proceed');paragraph(service?.nonProceeding || discoveryNonProceeding.join(' '));
-  heading('Feasibility and our refund commitment');paragraph(service?.refund || discoveryRefund);paragraph(service?.humanReview || discoveryHumanReview);
+  paragraph('These figures assume the final implementation quotation matches this estimate. Your quotation will show the credit and expiry date. If you do not qualify, discovery remains a separate fee.',{size:9,gap:2});
+  heading('If you do not proceed');paragraph(service?.nonProceeding || discoveryNonProceeding.join(' '),{size:9,gap:2});
+  heading('Feasibility and our refund commitment');paragraph(service?.refund || discoveryRefund,{size:9,gap:2});paragraph(service?.feasibilityGuidance || discoveryFeasibilityGuidance,{size:9,gap:2});paragraph(service?.humanReview || discoveryHumanReview,{size:9,gap:2});
   const review=technicalReviewDetails(state.answers,result.technicalReview?.fee);
   if(review){heading('This system needs checking before discovery');paragraph(`System: ${review.system || 'Not yet named'}. Required actions: ${review.actions || 'Not provided'}.`);paragraph(`Your estimate assumes this work is technically possible. We have not verified it. Check with your software provider or IT team before purchasing discovery, or request a separate AOC technical feasibility check for ${money(review.fee)} USD.`);paragraph(technicalReviewFeeNotice);}
   heading('How the process works');
-  discoveryStages.forEach(([title,copy],i)=>paragraph(`${i+1}. ${title}: ${copy}`,{size:9.5}));
+  discoveryStages.forEach(([title,copy],i)=>paragraph(`${i+1}. ${title}: ${copy}`,{size:9,gap:2}));
 
   newPage();heading('What is included in your build');
   const inclusions=scopeInclusions(state.answers);

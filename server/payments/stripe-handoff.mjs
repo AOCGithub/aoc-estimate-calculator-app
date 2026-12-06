@@ -28,7 +28,7 @@ const safeUrl = (value,hosts) => {
 };
 const checkoutUrl = value => safeUrl(value,['checkout.stripe.com']);
 const receiptUrl = value => safeUrl(value,['pay.stripe.com','receipts.stripe.com']);
-const CALCULATED_AUDIT_SOURCE = 'AOC calculator 15% project estimate';
+const CALCULATED_AUDIT_SOURCE = 'AOC calculator 20% project estimate';
 const readSnapshot = value => typeof value === 'string' ? JSON.parse(value) : value;
 const readOrder = value => value ? (typeof value === 'string' ? JSON.parse(value) : value) : null;
 function chargeDate(intent) {
@@ -82,10 +82,10 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
 
   function calculatedAudit(snapshot) {
     const result=readSnapshot(snapshot)?.result;
-    if(!result||result.auditPurchasable!==true||result.auditRate!==0.15
+    if(!result||result.auditPurchasable!==true||result.auditRate!==0.20
       ||!Number.isFinite(result.build)||result.build<=0||!Number.isFinite(result.audit)||result.audit<=0)return null;
     const amount=Math.round(result.audit*100),buildCents=Math.round(result.build*100);
-    const expected=Number((BigInt(buildCents)*1500n+5000n)/10000n);
+    const expected=Number((BigInt(buildCents)*2000n+5000n)/10000n);
     return Number.isSafeInteger(amount)&&amount===expected&&amount<=99999999?amount:null;
   }
   function validAuditRecord(saved,quote) {
@@ -197,7 +197,7 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
       const stored=await store.bundle(p.id,ownerHash);
       return json({purchase:view(stored),...(stored.purchase.outcome==='paid'?{}:{checkoutUrl:checkoutUrl(result.url)})});
     }catch(error){
-      if(error.message==='audit_quote_pending')return json({error:'The saved discovery fee does not match 15% of this project estimate. Start a new discovery review.'},409);
+      if(error.message==='audit_quote_pending')return json({error:'The saved discovery fee does not match 20% of this project estimate. Start a new discovery review.'},409);
       if(error.message==='snapshot_conflict')return json({error:'This submission has changed. Review it as a new test purchase.'},409);
       if(error.message==='agreement_conflict')return json({error:'The purchase agreement changed. Review the current terms before starting a new checkout.'},409);
       if(error.message==='order_conflict')return json({error:'The accepted C10 order changed. Review the current order before starting checkout.'},409);
@@ -234,13 +234,13 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
       const saved=await store.saveSubmission({ownerHash,requestReference:body.requestReference,
         fingerprint:hash(JSON.stringify(input)),description:input.description,snapshot});
       const amount=calculatedAudit(saved.submission.snapshot);
-      if(!amount)return json({error:'The complete one-time project estimate is required to calculate the 15% discovery fee.'},400);
+      if(!amount)return json({error:'The complete one-time project estimate is required to calculate the 20% discovery fee.'},400);
       let quote=saved.quote;
       if(!validAuditRecord(saved.submission,quote))quote=await store.approveQuote({submissionReference:saved.submission.id,
         amount,currency:'usd',quotedBy:CALCULATED_AUDIT_SOURCE});
       return json({quoteRequest:quoteView(saved.submission,quote)});
     }catch(error){
-      if(error.message==='snapshot_conflict'||error.message==='quote_locked')return json({error:'This saved request no longer matches the current 15% discovery calculation. Start a new estimate before payment.'},409);
+      if(error.message==='snapshot_conflict'||error.message==='quote_locked')return json({error:'This saved request no longer matches the current 20% discovery calculation. Start a new estimate before payment.'},409);
       return json({error:'The discovery review request could not be saved. Your estimate is unchanged.'},503);
     }
   }
@@ -344,8 +344,8 @@ export function createG2Payments({ environment:env,store,stripe,checkAccess=requ
         return json({enabled:true,configured:true,purchase:view(stored)});
       }
       await store.check?.();
-      return json({enabled:true,configured:true,testMode:true,pricing:'project_total_15_percent',
-        auditRate:0.15,service:auditService});
+      return json({enabled:true,configured:true,testMode:true,pricing:'project_total_20_percent',
+        auditRate:0.20,service:auditService});
     },
     close:()=>store.close(),
   };

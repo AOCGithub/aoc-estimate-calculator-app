@@ -19,7 +19,7 @@ export function ServiceSection({ confirmed, onConfirm }) {
         <strong>{simplifiedRules.paidServiceName}</strong>
         <p>
           If you choose to proceed, AOC reviews the workflow, apps, data, and requirements, then
-          prepares an implementation plan and fixed-price proposal. The estimated fee is 15% of
+          prepares an implementation plan and fixed-price proposal. The estimated fee is 20% of
           the one-time project estimate, included within that total and paid first. If you proceed within 30 days, the eligible payment is credited once against the build.
         </p>
       </div>

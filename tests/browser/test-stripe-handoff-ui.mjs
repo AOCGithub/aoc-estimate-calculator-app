@@ -63,7 +63,7 @@ try{
      const code=mode==='invalid-return'?400:mode==='temporary-error'?503:mode==='expired-session'?401:404;
      res.writeHead(code,{'content-type':'application/json'}).end(JSON.stringify({error:code===503?'Payment details are temporarily unavailable.':'Purchase not found for this session.'}));return;
     }
-    respond(!url.searchParams.has('purchase_reference')?{enabled:true,configured:true,pricing:'project_total_15_percent',auditRate:.15,service:auditService}:
+    respond(!url.searchParams.has('purchase_reference')?{enabled:true,configured:true,pricing:'project_total_20_percent',auditRate:.20,service:auditService}:
       {enabled:true,configured:true,purchase:{...purchase,snapshot:mode==='legacy-return'?{...purchase.snapshot,service:undefined}:purchase.snapshot,outcome,auditIntakeReference:outcome==='paid'?'synthetic-intake-reference':null,
         paidAt:outcome==='paid'?'2026-11-17T10:01:00Z':null,receiptUrl:outcome==='paid'?'https://pay.stripe.com/receipts/payment/fixture':null}});return;
    }
@@ -91,7 +91,7 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',error=>errors.push(error.message));
  await page.goto(origin);await page.getByRole('button',{name:'Review discovery payment',exact:true}).click();
  let review=await page.getByRole('region',{name:'Discovery payment'}).innerText();
- assert.ok(review.includes(money(result.build)));assert.ok(review.includes(money(result.audit)));assert.ok(review.includes('15%'));
+ assert.ok(review.includes(money(result.build)));assert.ok(review.includes(money(result.audit)));assert.ok(review.includes('20%'));
  let consent=page.getByRole('checkbox',{name:/Save my answers and work description/});
  assert.equal(await page.getByRole('checkbox',{name:/Confirm order and continue/}).count(),0,'Order confirmation appears only after the exact fee is saved');
  const submit=page.getByRole('button',{name:'Save discovery and continue',exact:true});

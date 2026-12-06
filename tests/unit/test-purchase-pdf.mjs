@@ -39,7 +39,7 @@ async function inspect(purchase){
 await mkdir('artifacts/g2',{recursive:true});
 const {text,pages,doc}=await inspect(structuredClone(original));
 for(const value of ['José Dela Peña',original.snapshot.description,original.submissionReference,original.recordingReference,original.purchaseReference,original.auditIntakeReference,money(original.amount/100)+' USD',money(result.build),'Payment received','This payment covers '+auditService.name,auditService.credit,auditService.refund,auditService.version])assert.ok(text.includes(value),'Saved PDF includes '+value);
-assert.ok(text.includes('The paid discovery fee is 15% of the saved one-time build estimate.'),'Current PDF explains the paid discovery calculation');
+assert.ok(text.includes('The paid discovery fee is 20% of the saved one-time build estimate.'),'Current PDF explains the paid discovery calculation');
 const sections=['Payment received','What the payment covers','Work you submitted','Your saved project estimate','Planning estimate breakdown','Ongoing costs and potential value','Next steps and discovery terms','Supporting details for AOC','Saved answers'];
 let lastSection=-1;
 for(const section of sections){

@@ -211,7 +211,7 @@ export default function Calculator({ access, profiles }) {
         {state.step > 1 && state.step < 7 && state.step !== 3 && <details className="journey-context">
           <summary>About this estimate</summary>
           <p>
-            Describe one process and review a preliminary implementation estimate. Paid discovery is optional and separate. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.
+            Describe one process and review a preliminary implementation estimate. Paid discovery is a separate purchase. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.
           </p>
           <p>
             <strong>Estimate notice.</strong> Prices are estimates, not final implementation quotations. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}

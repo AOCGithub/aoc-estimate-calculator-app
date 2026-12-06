@@ -10,6 +10,7 @@ export function AuditDetails({ service }) {
     <div className="discovery-payments"><h3>Implementation credit: the 30-day conditions</h3><p>{service.credit}</p></div>
     {service.nonProceeding && <section><h3>If you don’t proceed</h3><p>{service.nonProceeding}</p></section>}
     {service.humanReview && <p>{service.humanReview}</p>}
+    {service.feasibilityGuidance && <p>{service.feasibilityGuidance}</p>}
     <details>
       <summary>Delivery and refund terms</summary>
       <dl className="g2-purchase__terms">

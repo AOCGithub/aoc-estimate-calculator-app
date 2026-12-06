@@ -34,8 +34,8 @@ assert.equal(Bank.areas.length, 12, 'historical banks remain available for refer
 assert.equal(result.build, 12525);
 assert.equal(result.low, 12525);
 assert.equal(result.high, 12525);
-assert.equal(result.audit, 1878.75);
-assert.equal(result.auditRate, 0.15);
+assert.equal(result.audit, 2505);
+assert.equal(result.auditRate, 0.20);
 assert.equal(result.buildQuoted, false);
 assert.equal(result.credit.status, 'conditional');
 assert.equal(result.credit.amount, null);
@@ -61,7 +61,7 @@ assert.ok(result.makeBudget.high > result.makeBudget.low);
 
 for (const areaId of Pricing.simplified.activeAreaIds) {
   const categoryResult = Engine.calculate({ ...base, area: areaId });
-  assert.equal(categoryResult.audit, categoryResult.build * 0.15, `${areaId} receives the shared 15% discovery fee`);
+  assert.equal(categoryResult.audit, categoryResult.build * 0.20, `${areaId} receives the shared 20% discovery fee`);
   assert.equal(categoryResult.auditPurchasable, true, `${areaId} can continue to the shared Stripe checkout`);
   assert.equal(categoryResult.paidServiceName, Pricing.simplified.paidServiceName);
 }
@@ -144,12 +144,12 @@ const usageBase = {
   blended_hourly_cost: 30,
 };
 const simplifiedRegressions = [
-  ['area2', 'reply_volume', 500, 3, 5, 2, false, 12025, 1803.75, 21100, 57100, 35, 175],
-  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 12025, 1803.75, 2500, 6600, 20, 30],
-  ['area1', 'order_volume', 600, 3, 5, 2, false, 12025, 1803.75, 25300, 68500, 40, 210],
-  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 12025, 1803.75, 5100, 13700, 20, 45],
-  ['area4', 'hr_013', 8, 2, 2, 2, false, 12025, 1803.75, 300, 700, 20, 30],
-  ['area5', 'admin_013', 120, 5, 4, 1, true, 10125, 1518.75, 5900, 13100, 20, 40],
+  ['area2', 'reply_volume', 500, 3, 5, 2, false, 12025, 2405, 21100, 57100, 35, 175],
+  ['area0', 'invoice_volume', 80, 3, 2, 2, false, 12025, 2405, 2500, 6600, 20, 30],
+  ['area1', 'order_volume', 600, 3, 5, 2, false, 12025, 2405, 25300, 68500, 40, 210],
+  ['area3', 'inquiry_volume', 120, 3, 5, 2, false, 12025, 2405, 5100, 13700, 20, 45],
+  ['area4', 'hr_013', 8, 2, 2, 2, false, 12025, 2405, 300, 700, 20, 30],
+  ['area5', 'admin_013', 120, 5, 4, 1, true, 10125, 2025, 5900, 13100, 20, 40],
 ];
 for (const [areaId, volumeId, volume, appCount, taskCount, band, documentHeavy,
   build, audit, lowCredits, highCredits, lowBudget, highBudget] of simplifiedRegressions) {

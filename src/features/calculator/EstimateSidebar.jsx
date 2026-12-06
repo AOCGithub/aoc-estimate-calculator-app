@@ -28,7 +28,7 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
         <div><span>Estimated build price</span><strong>{money(result.build)} <small>USD</small></strong><div className="estimate-accent" /></div>
         <div><span>Separate discovery fee</span><p className="estimate-discovery-title">Discovery &amp; Implementation Plan</p><strong>{money(result.audit)} <small>USD</small></strong></div>
       </div>
-      <p>This is an estimated build price, not a final quote. Paid discovery checks feasibility and provides a written implementation plan and a separate build quotation. You then decide whether to proceed.</p>
+      <p>{discoveryEstimateNotice}</p>
       <div className="estimate-hero-actions"><button type="button" className="primary" disabled={!result.auditPurchasable || state.dirty} onClick={()=>onNavigate(8)}>Review discovery</button>
         <button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download estimate PDF'}</button></div>
     </EstimateAccordion>

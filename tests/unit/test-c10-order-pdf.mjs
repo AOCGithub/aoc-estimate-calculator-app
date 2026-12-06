@@ -33,7 +33,7 @@ const purchase = {
       credit: 'The eligible fee can be credited once toward an accepted build.',
       refund: 'A full refund applies if AOC cannot validate and deliver a viable approach.',
       changeControl: 'Work outside this order requires a separately accepted quote or change order.'},
-    price: {amount: 172500, currency: 'usd',
+    price: {auditRate:.15, amount: 172500, currency: 'usd',
       tax: 'No separate tax amount is added at sandbox checkout.', total: 172500},
     acceptance: {agreementVersion: 'agreement-v2', wording: 'I accept this paid discovery order.',
       acceptedAt: '2026-11-27T01:05:00Z'},

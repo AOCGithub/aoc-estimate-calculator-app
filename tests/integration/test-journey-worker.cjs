@@ -121,7 +121,7 @@ vm.runInContext(code, context);
   response = await context.worker.fetch(new Request('https://demo.test/api/journey/analyze', {
     method: 'POST',
     headers: { origin: 'https://demo.test', 'content-type': 'application/json' },
-    body: JSON.stringify({ area: 'area7', text: 'A sufficiently detailed description for the inactive marketing category.' }),
+    body: JSON.stringify({ area: 'area7', text: 'A sufficiently detaileddescription for the inactive marketing category.' }),
   }), {});
   assert.equal(response.status, 400, 'inactive business areas are rejected even when AI organization is disabled');
 
@@ -165,7 +165,7 @@ vm.runInContext(code, context);
   assert.equal(calculated.source, 'server');
   assert.equal(calculated.result.build, 12525, 'the current fixed-price estimate is calculated from active rules');
   assert.equal(calculated.result.audit, 1878.75);
-  assert.equal(calculated.result.auditRate, 0.15);
+  assert.equal(calculated.result.auditRate, 0.20);
   assert.equal(calculated.result.monthly, 0);
   assert.equal(calculated.result.credit.amount, null, 'the fee credit remains conditional and is never applied automatically');
   response = await context.worker.fetch(new Request('https://demo.test/api/journey/calculate', {

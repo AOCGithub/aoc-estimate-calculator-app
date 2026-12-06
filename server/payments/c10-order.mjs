@@ -33,7 +33,7 @@ export function createC10OrderDraft(saved, quote) {
   const draft = {
     documentType: 'C10',
     documentTitle: service.requiredFromClient ? `${service.name} Order` : 'Process Optimization & Solution Design Order',
-    version: service.version === '2026-12-05-discovery-v6' ? 'C10-2026-12-05-v5' : service.nonProceeding ? 'C10-2026-12-05-v4' : service.requiredFromClient ? 'C10-2026-12-05-v3' : c10OrderVersion,
+    version: service.version === '2026-12-06-discovery-v7' ? 'C10-2026-12-06-v6' : service.version === '2026-12-05-discovery-v6' ? 'C10-2026-12-05-v5' : service.nonProceeding ? 'C10-2026-12-05-v4' : service.requiredFromClient ? 'C10-2026-12-05-v3' : c10OrderVersion,
     reference: `C10-${quote.id}`,
     issuedAt: saved.created_at,
     submissionReference: saved.id,
@@ -64,11 +64,13 @@ export function createC10OrderDraft(saved, quote) {
       delivery: service.delivery,
       credit: service.credit,
       refund: service.refund,
+      ...(service.feasibilityGuidance ? {feasibilityGuidance:service.feasibilityGuidance} : {}),
       ...(service.nonProceeding ? {nonProceeding: service.nonProceeding, humanReview: service.humanReview} : {}),
       changeControl: 'Work outside this order requires a separately agreed scope and accepted quote or change order.',
     },
     price: {
       amount: quote.amount,
+      auditRate: snapshot.result?.auditRate,
       currency: quote.currency,
       tax: 'No separate tax amount is added at checkout.',
       total: quote.amount,

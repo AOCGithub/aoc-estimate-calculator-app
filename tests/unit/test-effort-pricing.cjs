@@ -34,8 +34,8 @@ assert.ok(calc({app_work_level:'unknown'}).assumptions.some(item=>item.includes(
 for (const invalid of [-1,1.2,'bad',Number.MAX_SAFE_INTEGER+1]) assert.ok(calc({rule_count:invalid}).errors.length);
 const benchmark=calc({steps_band:3,variation_band:4,rule_count:150,app_work_level:'advanced',consequential:'yes',data_preparation_level:'partial',documentation_readiness:'Partial documentation'});
 assert.equal(benchmark.build,16075,'owner billing benchmark calibrates near $15k');
-assert.equal(benchmark.audit,2411.25);
-assert.equal(benchmark.remainingBuild,13663.75);
+assert.equal(benchmark.audit,3215);
+assert.equal(benchmark.remainingBuild,12860);
 assert.equal(benchmark.audit+benchmark.remainingBuild,benchmark.build);
 assert.deepEqual(benchmark.lines.map(line=>line.amount),[1500,4217.5,5851.25,1276.25,3230]);
 assert.equal(benchmark.lines.reduce((sum,line)=>sum+line.amount,0),16075);

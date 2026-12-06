@@ -64,7 +64,7 @@ export function createPurchasePdf(purchase,{regularFont,boldFont,logo,questionBa
   if(purchase.outcome!=='paid')paragraph('Payment hasn’t been confirmed. Use your Stripe receipt once payment goes through.');
   section('What the payment covers');
   paragraph(`This payment covers ${purchase.item || 'the paid discovery service'}. The fixed-price build is confirmed separately.`);
-  if(result.auditRate===.15&&result.build!=null)paragraph('The paid discovery fee is 15% of the saved one-time build estimate. The build remains provisional until AOC confirms scope and price.');
+  if(Number.isFinite(result.auditRate)&&result.build!=null)paragraph(`The paid discovery fee is ${Math.round(result.auditRate*100)}% of the saved one-time build estimate. The build remains provisional until AOC confirms scope and price.`);
   if(service){
     paragraph(service.description);
     for(const item of service.included)paragraph('• '+item,{color:ink});

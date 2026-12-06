@@ -105,7 +105,7 @@
       ? projectTotal !== null && projectTotal > 0 && auditRate !== null && auditRate > 0
         ? percentage(projectTotal, auditRate) : null
       : route === 'monthly' ? number(input.audit_fee) : null;
-    if (route === 'project' && audit === null) review.push('Initial audit fee: complete the one-time project estimate so the 15% fee can be calculated.');
+    if (route === 'project' && audit === null) review.push('Initial audit fee: complete the one-time project estimate so the 20% fee can be calculated.');
     const planFee = route === 'monthly' ? rules.monthlyPlans[input.monthly_plan] ?? null : null;
     const hours = number(input.agreed_monthly_hours), blend = number(input.agreed_agency_blend);
     let monthly = route === 'monthly' ? planFee : route === 'project'

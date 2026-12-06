@@ -31,7 +31,7 @@ try {
   assert.equal(result.source, 'server');
   assert.equal(result.result.build, 16050);
   assert.equal(result.result.audit, 2407.5);
-  assert.equal(result.result.auditRate, 0.15);
+  assert.equal(result.result.auditRate, 0.20);
   assert.equal(result.result.monthly, 0, 'the retired monthly service price is not calculated');
   assert.equal(result.version, 'agents-automations-2026-12-05-v17');
   const monthlyRequest = { ...calculation, answers: { ...calculation.answers, implementation_route:'monthly', monthly_plan:'level2' } };

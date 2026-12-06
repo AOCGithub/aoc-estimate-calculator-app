@@ -35,7 +35,7 @@ try{
   assert.ok(html.indexOf('not a final quote')<html.indexOf('Estimated implementation breakdown'));
   assert.ok(html.includes('Separate discovery fee'));
   assert.ok(html.includes('does not qualify for a refund'));
-  assert.ok(html.includes('we will refund your discovery fee in full'));
+  assert.ok(html.includes('we will refund your discovery fee minus $300'));
   assert.ok(html.includes('human involvement remains necessary'));
   assert.ok(html.includes('first required payment within 30 calendar days'));
   assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,5);

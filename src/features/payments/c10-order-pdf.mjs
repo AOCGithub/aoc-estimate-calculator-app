@@ -172,6 +172,8 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
   ].map(image => addTemplatePage(document, image));
   const regular = await document.embedFont(Buffer.from(regularFont, 'base64'));
   const bold = await document.embedFont(Buffer.from(boldFont, 'base64'));
+  const savedRate = order.price.auditRate ?? purchase.snapshot?.result?.auditRate;
+  const rateLabel = Number.isFinite(savedRate) ? `${Math.round(savedRate * 100)}% of the preliminary build estimate` : 'as shown in this accepted order';
   const client = order.client || {};
   const project = order.project || {};
   const service = order.service || {};
@@ -287,7 +289,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     });
   }
   const feeSummary = [
-    `DESIGN SERVICE FEE 15% of the preliminary build estimate: ${formatMoney(order.price.amount, currency)}`,
+    `DESIGN SERVICE FEE ${rateLabel}: ${formatMoney(order.price.amount, currency)}`,
     `TAX ${value(order.price.tax)}`,
     `TOTAL DUE ${formatMoney(order.price.total, currency)}`,
     'PAYMENT Secure Stripe checkout',
@@ -318,7 +320,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     x: 60, y: 644.7, width: 493, height: 54, fontSize: 9.5, maxLines: 4,
     color: colors.body, field: 'credit terms',
   });
-  drawTextBox(terms, `Refund terms: ${value(service.refund)}`, regular, {
+  drawTextBox(terms, separateDiscovery ? 'Refund terms: See the complete refund conditions in the attached client requirements and purchase terms.' : `Refund terms: ${value(service.refund)}`, regular, {
     x: 60, y: 582.2, width: 493, height: 23, fontSize: 9.2, maxLines: 2,
     color: colors.body, field: 'refund terms',
   });
@@ -330,7 +332,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
     x: 60, y: 534.9, size: 11, color: colors.blue,
   });
   drawTextBox(terms,
-    "1. Before paying, review the scope, what you'll need to share, what we'll deliver and the terms. The fee is currently 15% of the calculator's preliminary build estimate; the exact client-specific fee, tax and total appear in this order and at checkout. The build estimate is not a final implementation quote.",
+    `1. Before paying, review the scope, what you'll need to share, what we'll deliver and the terms. The fee is ${rateLabel}; the exact client-specific fee, tax and total appear in this order and at checkout. The build estimate is not a final implementation quote.`,
     regular, {x: 96, y: 514.9, width: 455, height: 48, fontSize: 9.2, minFontSize: 8.2, maxLines: 4, field: 'purchase step 1'});
   drawTextBox(terms,
     '2. Accept this exact client-specific order, including its version and price, before Stripe payment. Checkout records your acceptance reference and date/time.',
@@ -399,6 +401,7 @@ export async function createC10OrderPdf(purchase, {regularFont, boldFont} = {}) 
       ...service.requiredFromClient,
       'The video walkthrough is required for paid discovery, not the free estimate. The delivery timeline starts after AOC confirms it has all required information.',
       service.credit,
+      ...(service.feasibilityGuidance ? [service.feasibilityGuidance] : []),
       ...(service.nonProceeding ? [service.nonProceeding, service.refund, service.humanReview] : []),
     ]) {
       for(const row of wrapText(item,regular,10,493)) {

@@ -14,7 +14,7 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.equal(result.build,builds[area],area+' uses the calibrated v16 allowances');
  assert.ok(Math.abs(result.build-previousBuilds[area])/previousBuilds[area]<=.005,'sample stays within 0.5% of v15');
  assert.deepEqual(Engine.calculate({...example.answers,area,process_confirmed:true}),result,'prices are deterministic');
- assert.equal(result.audit,Math.round(result.build*15)/100);
+ assert.equal(result.audit,Math.round(result.build*20)/100);
  assert.equal(result.remainingBuild+result.audit,result.build);
  assert.equal(result.combinedBeforeCredit,result.build+result.audit);
  assert.deepEqual(result.lines.map(line=>line.id),['foundation','core','complexity','preparation','handover']);
@@ -31,4 +31,4 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.deepEqual(server,result,'server and browser share the fixed fee');
  assert.throws(()=>Calculation.calculate({area,confirmed:true,answers:{...answers,initialFoundationFee:0}}),/Unknown calculation field/,'visitor cannot remove the fee');
 }
-console.log('PASS: six calibrated totals, fixed $1,500 once, exact 15% discovery, correct five-line totals, separate scope and no client-controlled fee.');
+console.log('PASS: six calibrated totals, fixed $1,500 once, exact 20% discovery, correct five-line totals, separate scope and no client-controlled fee.');

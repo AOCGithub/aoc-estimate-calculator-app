@@ -2,7 +2,7 @@ import { money } from '../../lib/format.js';
 import { EstimateAccordion } from './EstimateAccordion.jsx';
 import { DiscoveryRequirements } from './DiscoveryRequirements.jsx';
 import { discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice,
-  discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryDelivery } from './discovery-copy.mjs';
+  discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryDelivery, discoveryFeasibilityGuidance } from './discovery-copy.mjs';
 
 export function DiscoveryPlan({ state, service, onPayment }) {
   const result = state.result;
@@ -11,7 +11,7 @@ export function DiscoveryPlan({ state, service, onPayment }) {
     <EstimateAccordion id="discovery-purchase" title="Your next step: Discovery & Implementation Plan" preview={`${money(result.audit)} USD`}>
       <p className="discovery-fee"><strong>One-time discovery fee: {money(result.audit)} USD</strong></p>
       <p>{service?.description || discoveryPurchaseIntro}</p>
-      <p>The discovery fee is 15% of the preliminary implementation estimate and is purchased separately.</p>
+      <p>The discovery fee is 20% of the preliminary implementation estimate and is purchased separately.</p>
     </EstimateAccordion>
     <EstimateAccordion id="discovery-requirements" title="What we’ll need from you" preview="After payment">
       <DiscoveryRequirements service={service} showHeading={false} />
@@ -45,6 +45,7 @@ export function DiscoveryPlan({ state, service, onPayment }) {
     </EstimateAccordion>
     <EstimateAccordion id="discovery-feasibility" title="Feasibility and our refund commitment" preview="Full refund if not feasible">
       <p>{service?.refund || discoveryRefund}</p>
+      <p>{service?.feasibilityGuidance || discoveryFeasibilityGuidance}</p>
       <p>{service?.humanReview || discoveryHumanReview}</p>
     </EstimateAccordion>
     <div className="discovery-next-action">
