@@ -32,7 +32,8 @@ try{
    const state={answers:selected,facts:{},profileSources:{},description:example.description,result:priced,dirty:false,calculationSource:'example',exampleId:area};
    const fields=createFieldProps(state,()=>{});
    const appHtml=renderToStaticMarkup(React.createElement(AppsSection,{answers:selected,fields}));
-   assert.match(appHtml,/<select[^>]*id="f_system_access_review"[^>]*required=""/);
+   assert.match(appHtml,/<fieldset[^>]*id="f_system_access_review"/);
+   assert.equal((appHtml.match(/<input\b[^>]*>/g)||[]).filter(tag=>tag.includes('type="radio"') && tag.includes('name="system_access_review"') && tag.includes('required=""')).length,3);
    assert.equal(appHtml.includes('id="f_system_review_name"'),value==='yes');
    if(value==='yes')assert.match(appHtml,/<input[^>]*id="f_system_review_actions"[^>]*required=""/);
    const html=renderToStaticMarkup(React.createElement(EstimateSidebar,{state,area:{label:example.label},onNavigate:()=>{},onRecalculate:()=>{}}));

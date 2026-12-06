@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from '../../../components/Icon.jsx';
 
 function AppSelectionField({ id, label, help, value, filled, required, onChange, suggestions }) {
   const [query, setQuery] = useState('');
@@ -99,29 +100,30 @@ function FieldLabel({ id, label, filled, required, missing }) {
 
 export function SelectField({ id, label, options, help = '', value, filled, required, onChange }) {
   const missing = required && !hasAnswer(value);
+  const choices = options.map(option => Array.isArray(option) ? option : [option, option]);
+  const threeColumns = ['steps_band', 'variation_band', 'rule_count_band', 'cadence', 'consequential', 'system_access_review', 'workspace_context', 'ai_account_context'].includes(id);
+  const descriptions = [help && `f_${id}_help`, missing && `f_${id}_requirement`].filter(Boolean).join(' ') || undefined;
   return (
-    <div className={`field ${missing ? 'field--missing-required' : ''}`}>
-      <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} />
-      <select
-        id={`f_${id}`}
-        value={value ?? ''}
-        required={required}
-        aria-invalid={missing ? 'true' : undefined}
-        aria-describedby={missing ? `f_${id}_requirement` : undefined}
-        onChange={(event) => onChange(id, event.target.value)}
-      >
-        {!options.some(option => Array.isArray(option) && option[0] === '') && <option value="">Select an answer</option>}
-        {options.map((option) => {
-          const [optionValue, optionLabel] = Array.isArray(option) ? option : [option, option];
-          return (
-            <option key={String(optionValue)} value={optionValue}>
-              {optionLabel}
-            </option>
-          );
+    <fieldset id={`f_${id}`} tabIndex={-1} className={`field choice-field ${missing ? 'field--missing-required' : ''}`}
+      aria-invalid={missing ? 'true' : undefined} aria-describedby={descriptions}>
+      <legend>
+        {label}
+        {filled && <span className="filled">{filled === 'example' ? 'Example answer' : filled === 'profile' ? 'From confirmed profile' : 'From your description'}</span>}
+        {required && missing && <span id={`f_${id}_requirement`} className="required-indicator">Required</span>}
+      </legend>
+      {help && <p id={`f_${id}_help`} className="helper">{help}</p>}
+      <div className={`choice-grid${threeColumns ? ' choice-grid--three' : ''}`}>
+        {choices.map(([optionValue, optionLabel], index) => {
+          const checked = value !== null && value !== undefined && String(value) === String(optionValue);
+          return <label key={String(optionValue)} className={`choice-card${checked ? ' choice-card--selected' : ''}`}>
+            <input id={`f_${id}_${index}`} type="radio" name={id} value={String(optionValue)} checked={checked}
+              required={required} onChange={event => onChange(id, event.target.value)} />
+            <span className="choice-card__indicator" aria-hidden="true">{checked && <Icon name="check" />}</span>
+            <span>{optionLabel}</span>
+          </label>;
         })}
-      </select>
-      {help && <p className="helper">{help}</p>}
-    </div>
+      </div>
+    </fieldset>
   );
 }
 

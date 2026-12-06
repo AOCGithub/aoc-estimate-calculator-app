@@ -332,3 +332,14 @@ Implementation review: six desktop preview examples match approved prices; build
 domain/API/payment/PDF/record tests pass. Phone/tablet visual testing is limited
 by available browser controls; temporary iframe harness removed, framing controls
 unchanged. See PRODUCTION-TEST-RESULTS.md for exact checks and limitations.
+
+## Visible choice cards and wider workspace, 6 December 2026
+
+Steve approved replacing dropdown answers with visible radio cards, as in the
+Lovable concept, and widening the middle content across all eight steps.
+Checkpoint: reuse the shared field renderer and existing option values/state
+updates; native radios for grouping and arrow-key support. Max workspace 1120px
+instead of 768px; fluid on smaller screens. No new architecture or price changes.
+Expected 30–45 minutes. Verify all options/unknown values/prefills, keyboard
+selection, system restriction validation, six price baselines, estimate layout,
+build and production assets. Prior production a5757c0 is rollback source.
