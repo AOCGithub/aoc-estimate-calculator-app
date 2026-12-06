@@ -40,6 +40,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
 
   return (
     <>
+      <div className="description-fields">
       <p>{processPrompts[state.area]}</p>
       {state.area==='area4' && <p className="helper">Payroll processing is outside this service.</p>}
       {categoryExamples[state.area] && <div className="description-example">
@@ -99,6 +100,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
           </div>
         </div>
       )}
+      </div>
       <div className="actions description-actions">
         <button
           type="button"

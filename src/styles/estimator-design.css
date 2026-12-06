@@ -226,3 +226,12 @@
 }
 @media(max-width:360px) { .estimator-shell .mobile-steps-toggle { padding-inline:10px; font-size:14px; } .estimator-shell .brand-lockup { max-width:120px; } }
 @media print { .estimator-shell { display:block; } .estimator-shell .audit-navigation,.estimator-shell .app-header,.estimator-shell .mobile-step-dialog { display:none; } .estimator-shell .calculator-main { padding:0; background:white; } }
+
+/* Match the reference's card and footer separation on every form step. */
+.estimator-shell .calculator-main:focus { outline:none; }
+.estimator-shell .question-panel { display:flex; flex-direction:column; gap:28px; }
+.estimator-shell .question-panel .field { margin-bottom:0; }
+.estimator-shell .description-fields { padding:28px; border:1px solid var(--border); border-radius:24px; background:white; box-shadow:var(--panel-shadow); }
+.estimator-shell .calculator-main[data-step='2'] #mainPanel .panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.estimator-shell .actions>button { min-height:48px; padding:12px 24px; font-size:16px; }
+@media(max-width:639px) { .estimator-shell .description-fields { padding:20px; } }

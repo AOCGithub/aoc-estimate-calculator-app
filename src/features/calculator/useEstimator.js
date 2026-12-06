@@ -371,7 +371,8 @@ export function useEstimator() {
       return { ...current, step };
     });
     requestAnimationFrame(() => {
-      (document.getElementById('mainPanel') || document.getElementById('estimate') || document.getElementById('discovery-payment'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector('.calculator-main')?.focus({preventScroll:true});
+      window.scrollTo({top:0});
     });
   }, []);
 

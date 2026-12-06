@@ -134,7 +134,7 @@ export default function Calculator({ access, profiles }) {
   async function calculate() {
     const outcome = await actions.calculate();
     if (outcome?.message) notify(outcome.message);
-    if (outcome?.ok) requestAnimationFrame(() => document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (outcome?.ok) requestAnimationFrame(() => { document.querySelector('.calculator-main')?.focus({preventScroll:true}); window.scrollTo({top:0}); });
   }
 
   async function endSession() {
@@ -169,7 +169,7 @@ export default function Calculator({ access, profiles }) {
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>
-      <main data-step={state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
+      <main tabIndex={-1} data-step={state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
         {contentOnly ? <ContentOnlySection /> : <>
         <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
           <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
@@ -219,6 +219,8 @@ export default function Calculator({ access, profiles }) {
                 />
                 {[4, 5].includes(state.step) && !state.exampleId && <CompanyProfilePanel key={`${state.area}-${state.step}`}
                   profiles={profiles} identity={access.currentProfile} state={state} onApply={actions.applyProfileFacts} />}
+              </div>
+            </section>
                 {state.step !== 2 && (
                   <StepActions
                     step={state.step}
@@ -229,8 +231,6 @@ export default function Calculator({ access, profiles }) {
                     calculating={state.calculating}
                   />
                 )}
-              </div>
-            </section>
           </div>
           </>}
           {state.step === 7 && <EstimateSidebar state={state} area={selectedArea || {label:'Agents and Automations'}} service={paymentConfiguration?.service} onNavigate={actions.goTo} onRecalculate={calculate} />}
