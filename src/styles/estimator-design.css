@@ -391,3 +391,4 @@
  .estimator-shell .discovery-checkout-terms>summary { padding:16px 20px; }
  .estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { padding-inline:20px; }
 }
+.estimator-shell .discovery-order-summary .discovery-order-total small { color:var(--navy-foreground); font-weight:600; }
