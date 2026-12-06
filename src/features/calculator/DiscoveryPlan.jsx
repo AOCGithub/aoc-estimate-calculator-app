@@ -43,7 +43,7 @@ export function DiscoveryPlan({ state, service, onPayment }) {
     <EstimateAccordion id="discovery-no-proceed" title="If you don’t proceed" preview="Credit expiry and refunds">
       {service?.nonProceeding ? <p>{service.nonProceeding}</p> : discoveryNonProceeding.map(item=><p key={item}>{item}</p>)}
     </EstimateAccordion>
-    <EstimateAccordion id="discovery-feasibility" title="Feasibility and our refund commitment" preview="Full refund if not feasible">
+    <EstimateAccordion id="discovery-feasibility" title="Feasibility and our refund commitment" preview="Discovery fee less $300 if not feasible">
       <p>{service?.refund || discoveryRefund}</p>
       <p>{service?.feasibilityGuidance || discoveryFeasibilityGuidance}</p>
       <p>{service?.humanReview || discoveryHumanReview}</p>
