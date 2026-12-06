@@ -182,7 +182,7 @@ export default function Calculator({ access, profiles }) {
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
           <div className="audit-navigation__intro">
-            <h2><span>Agents &amp; Automations</span>{' '}<span>Audit &amp; Estimate</span></h2>
+            <h2>AI Automation Cost Estimator</h2>
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>

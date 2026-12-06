@@ -27,7 +27,7 @@ export function MobileStepNavigation({ open, onClose, onRestart, onEndSession, c
     onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="audit-navigation">
       <div className="mobile-step-dialog__header">
-        <h2 id="mobile-steps-title">Agents &amp; Automations<br />Audit &amp; Estimate</h2>
+        <h2 id="mobile-steps-title">AI Automation Cost Estimator</h2>
         <button ref={closeRef} type="button" aria-label="Close steps" onClick={onClose}><Icon name="close" /></button>
       </div>
       <StepNavigation {...navigation} navId="mobile-sections"
