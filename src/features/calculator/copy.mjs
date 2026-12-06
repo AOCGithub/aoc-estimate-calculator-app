@@ -32,6 +32,8 @@ export const fieldCopy = {
   data_preparation_owner: {label:'Who will help prepare missing information?', tooltip:''},
   data_material_conflict: {label:'Do any instructions or sources contradict each other?', tooltip:'Flag conflicting information that could prevent this process from working.'},
   data_material_restriction: {label:'Is any essential information missing or inaccessible?', tooltip:'Flag information we may be unable to obtain or use for this process.'},
+  provider_savings_estimate: {tooltip:'An agency or outside service provider, such as Always Open Commerce or another third-party agency, that currently does this work. Enter the approximate monthly cost this automation could replace.'},
+  software_savings_estimate: {tooltip:'Software means apps or subscriptions this automation could replace or reduce. Enter an approximate monthly amount.'},
   team_time: {label:'How many hours does your team spend on this process each month?', help:'Include the combined hours of everyone involved.', tooltip:''},
   blended_hourly_cost: {label:'What is the approximate hourly cost of that time? (USD)', help:'Use an average hourly staff cost or a reasonable value for your own time.', tooltip:''},
   replacement_provider_cost: {label:'Monthly cost of an outside provider (USD)', tooltip:'Include the provider doing comparable work. Exclude advertising spend.'},
@@ -46,7 +48,6 @@ export const stepIntros = {
   4:'Review the answers below and change anything that doesn’t match your process.',
   5:'Choose the apps involved and what needs to happen in them.',
   6:'Tell us what information is available and how ready it is to use.',
-  3:'Understand the value of improving this process before we estimate the build.',
   7:'Review your estimate and decide whether to start discovery.',
   8:'Review the discovery purchase and its terms before payment.',
 };

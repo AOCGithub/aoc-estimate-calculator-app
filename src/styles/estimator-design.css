@@ -333,3 +333,6 @@
 .estimator-shell .roi-predictor .roi-investment { margin-top:16px; border-top:1px solid var(--border); }
 .estimator-shell .roi-predictor .roi-investment>summary { font-size:18px; color:var(--foreground); }
 .estimator-shell .roi-predictor .roi-investment>p:last-child { margin-bottom:0; }
+
+/* Keep the ROI required marker attached to the label's final word. */
+.estimator-shell .field-label-tail { white-space:nowrap; }

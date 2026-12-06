@@ -33,7 +33,7 @@ try {
   assert.ok(!data.includes('Extra file preparation'));assert.ok(!data.includes('id="f_data_material_volume"'));
   for(const key of ['data_material_conflict','data_material_restriction'])assert.ok(data.includes(`id="f_${key}"`));
   const value=renderToStaticMarkup(React.createElement(ValueSection,{answers:state.answers,fields}));
-  assert.ok(value.includes('How many hours does your team spend on this process each month?'));
+  assert.ok(value.replace(/<[^>]+>/g,'').includes('How many hours does your team spend on this process each month?'));
   assert.ok(value.includes('Automate Work. Unlock Your Team'));
   assert.ok(value.includes('Your Potential Monthly Return'));
   assert.ok(value.includes('80% reduction in manual work'));

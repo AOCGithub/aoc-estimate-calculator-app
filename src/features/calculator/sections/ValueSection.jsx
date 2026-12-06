@@ -36,7 +36,6 @@ export function ValueSection({ answers, fields }) {
         <div className="roi-predictor-fields">
           {fields.expense('provider', 'Monthly outside provider costs this automation could replace (USD)')}
           {fields.expense('software', 'Monthly software costs this automation could replace (USD)')}
-          <p className="helper">Optional. Leave blank if these costs do not apply or are not known.</p>
         </div>
         <aside className="roi-predictor-result" aria-labelledby="expense-result">
           <h3 id="expense-result">Your Potential Direct Savings</h3>

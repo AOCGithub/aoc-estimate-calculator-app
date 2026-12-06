@@ -205,7 +205,7 @@ export default function Calculator({ access, profiles }) {
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
             <h1>{sectionTitles[state.step - 1]}</h1>
-            {state.step !== 1 && <p>{stepIntros[state.step]}</p>}
+            {state.step !== 1 && state.step !== 3 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>
         {state.step > 1 && state.step < 7 && state.step !== 3 && <details className="journey-context">

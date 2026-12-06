@@ -78,7 +78,11 @@ function FieldLabel({ id, label, filled, required, help }) {
   const copy=fieldCopy[id];
   const text=copy?.label || label;
   const tooltip=copy ? copy.tooltip : help;
-  return <div className="field-heading"><label htmlFor={`f_${id}`}>{text}<RequiredMark id={id} required={required} />
+  const keepMarkWithWord = required && ['team_time', 'blended_hourly_cost'].includes(id);
+  const lastSpace = text.lastIndexOf(' ');
+  return <div className="field-heading"><label htmlFor={`f_${id}`}>{keepMarkWithWord
+    ? <>{text.slice(0, lastSpace + 1)}<span className="field-label-tail">{text.slice(lastSpace + 1)}<RequiredMark id={id} required /></span></>
+    : <>{text}<RequiredMark id={id} required={required} /></>}
     {filled && filled !== 'example' && <span className="filled">{filled==='profile' ? 'From confirmed profile' : 'From your description'}</span>}
   </label>{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</div>;
 }
