@@ -310,3 +310,20 @@ Execution: one display component and a local view toggle, existing navigation/CS
 under 45 minutes, no service cost. Validate eight-step count, retained content,
 removed Step-1 marketing copy, unchanged pricing/terms, build and production assets.
 No backend, data migration, new payment action, CMS write or new category behavior.
+
+## Approved Lovable visual migration, 6 December 2026
+
+Steve approved applying the Lovable calculator concept to the live estimator.
+Reference project ae1e5bdf-3b9c-491b-b135-12eabc874f45, commit
+c21cb8faa5233e58d3d63e9043177b775157ad92. Transfer presentation, not the
+prototype's mock calculations, sample-only checkout or shortened question model.
+
+Checkpoint: retain existing React state/domain engine/API/recording/payment/PDF
+components; add scoped design styles, layout refinements and a native mobile
+navigation dialog. No new framework, backend, schema, paid API, service or price.
+Expected effort 60–90 minutes, owner Steve, implementation Codex. Acceptance:
+Lovable-style sidebar/header/centered form/cards and estimate accordions at desktop,
+tablet/mobile; real browser examples across six categories, editing/multi-app entry,
+restriction warning, Content Only return, PDF and checkout consent guards; numeric
+parity, existing tests and exact deployed source. Prior commit is rollback point.
+No Make/billing automation access, real payment, client message or customer write.

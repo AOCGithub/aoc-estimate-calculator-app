@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { estimatorBank, simplifiedRules } from '../../lib/domain.js';
 import { useEstimator } from './useEstimator.js';
 import { createFieldProps } from './fields/FormFields.jsx';
+import { Icon } from '../../components/Icon.jsx';
+import { MobileStepNavigation } from './MobileStepNavigation.jsx';
+import { sectionTitles } from './constants.js';
 import { StepNavigation } from './StepNavigation.jsx';
 import { StepActions } from './StepActions.jsx';
 import { EstimateSidebar } from './EstimateSidebar.jsx';
@@ -67,6 +70,8 @@ export default function Calculator({ access, profiles }) {
   const { state, selectedArea, actions } = useEstimator();
   const [toast, setToast] = useState('');
   const [contentOnly, setContentOnly] = useState(false);
+  const [mobileStepsOpen, setMobileStepsOpen] = useState(false);
+  const closeMobileSteps = useCallback(()=>setMobileStepsOpen(false), []);
   const [restartOpen, setRestartOpen] = useState(false);
   const [paymentSession, setPaymentSession] = useState(0);
   const [paymentConfiguration, setPaymentConfiguration] = useState(null);
@@ -131,24 +136,29 @@ export default function Calculator({ access, profiles }) {
     if (outcome?.ok) requestAnimationFrame(() => document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
+  async function endSession() {
+    const outcome = await access.logout();
+    if (outcome?.ok) {
+      actions.restart();
+      setToast('');
+      clearPaymentLocation();
+      setPaymentSession(session => session + 1);
+    }
+    if (outcome?.message) notify(outcome.message);
+  }
+
   return (
-    <>
+    <div className="estimator-shell">
       <header className="app-header">
         <Brand />
         <LiveContext />
-        <button id="restart" type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>
-        {access.enabled && (
-          <button type="button" className="quiet" onClick={async () => {
-            const outcome = await access.logout();
-            if (outcome?.ok) {
-              actions.restart();
-              setToast('');
-              clearPaymentLocation();
-              setPaymentSession(session => session + 1);
-            }
-            if (outcome?.message) notify(outcome.message);
-          }}>End session</button>
-        )}
+        <button type="button" className="mobile-steps-toggle" aria-expanded={mobileStepsOpen} aria-controls="mobile-calculator-steps" onClick={()=>setMobileStepsOpen(true)}>
+          <Icon name="menu" /> {contentOnly ? 'Content' : `Step ${state.step} of 8`}
+        </button>
+        <div className="header-session-actions">
+          <button id="restart" type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>
+          {access.enabled && <button type="button" className="quiet" onClick={endSession}>End session</button>}
+        </div>
       </header>
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
@@ -157,12 +167,12 @@ export default function Calculator({ access, profiles }) {
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>
-      <main className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}>
+      <main data-step={state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
         {contentOnly ? <ContentOnlySection /> : <>
-        {state.step === 1 && <div className="audit-progress" aria-label="Step 1 of 8">
-          <div><span>Step 1 of 8</span><span>One process at a time</span></div>
-          <progress value="1" max="8">Step 1 of 8</progress>
-        </div>}
+        <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
+          <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
+          <progress value={state.step} max="8">Step {state.step} of 8</progress>
+        </div>
         {state.exampleId && <div className="example-notice" role="note">
           <strong>You’re exploring an example.</strong>
           <p>The description and answers are sample data. Edit them to explore the estimate, or use this example as the starting point for your own process. Nothing is submitted while you remain in example mode.</p>
@@ -175,7 +185,7 @@ export default function Calculator({ access, profiles }) {
         <div className="workspace-heading">
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
-            <h1>{state.step === 1 ? 'Business area' : state.step === 7 ? 'Your estimate' : state.step === 8 ? 'Discovery payment' : selectedArea?.label || 'Scope your next improvement.'}</h1>
+            <h1>{sectionTitles[state.step - 1]}</h1>
             {state.step !== 1 && <p>{state.step === 7 ? 'Review the project estimate and decide whether to start discovery.' : state.step === 8 ? 'Review the discovery purchase and its terms before payment.' : 'Review the suggested answers and change anything that does not match your process.'}</p>}
           </div>
         </div>
@@ -189,10 +199,6 @@ export default function Calculator({ access, profiles }) {
             Do not enter passwords or private customer records.
           </p>
         </details>}
-        {state.step !== 1 && <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
-          <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
-          <progress value={state.step} max="8">Step {state.step} of 8</progress>
-        </div>}
         <div className="workspace">
           {state.step < 7 && <>
           <div id="mainPanel">
@@ -239,10 +245,15 @@ export default function Calculator({ access, profiles }) {
           <span>Always Open Commerce · USD · Estimates only</span>
           <span>{estimatorBank.version}</span>
         </footer>
-      </main>
+      </div></main>
       </div>
+      <MobileStepNavigation open={mobileStepsOpen} onClose={closeMobileSteps}
+        onRestart={()=>setRestartOpen(true)} onEndSession={endSession} canEndSession={access.enabled}
+        currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30}
+        hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))}
+        onNavigate={step=>{setContentOnly(false);actions.goTo(step);}} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
       <RestartDialog open={restartOpen} onCancel={() => setRestartOpen(false)} onConfirm={restart} />
       {toast && <div id="toast" role="status" className="visible">{toast}</div>}
-    </>
+    </div>
   );
 }

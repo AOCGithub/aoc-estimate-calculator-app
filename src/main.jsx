@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/calculator.css';
 import './styles/access.css';
 import './styles/audit-layout.css';
+import './styles/estimator-design.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
