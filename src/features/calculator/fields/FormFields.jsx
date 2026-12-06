@@ -114,7 +114,7 @@ export function SelectField({ id, label, options, help = '', value, filled, requ
       {help && <p id={`f_${id}_help`} className="helper">{help}</p>}
       <div className={`choice-grid${threeColumns ? ' choice-grid--three' : ''}`}>
         {choices.map(([optionValue, optionLabel], index) => {
-          const checked = value !== null && value !== undefined && String(value) === String(optionValue);
+          const checked = String(value ?? '') === String(optionValue);
           return <label key={String(optionValue)} className={`choice-card${checked ? ' choice-card--selected' : ''}`}>
             <input id={`f_${id}_${index}`} type="radio" name={id} value={String(optionValue)} checked={checked}
               required={required} onChange={event => onChange(id, event.target.value)} />

@@ -19,6 +19,13 @@ try{
  await build({stdin:{contents:"export {AppsSection} from './src/features/calculator/sections/AppsSection.jsx';export {EstimateSidebar} from './src/features/calculator/EstimateSidebar.jsx';export {createFieldProps} from './src/features/calculator/fields/FormFields.jsx';",resolveDir:process.cwd(),loader:'jsx'},outfile:path.join(dir,'views.cjs'),bundle:true,platform:'node',format:'cjs',jsx:'automatic',external:['react','react-dom','react/jsx-runtime'],loader:{'.css':'empty'}});
  const Module=require('node:module');const compiled=new Module(path.join(dir,'views.cjs'));compiled.paths=Module._nodeModulePaths(process.cwd());compiled._compile(await readFile(path.join(dir,'views.cjs'),'utf8'),path.join(dir,'views.cjs'));
  const {AppsSection,EstimateSidebar,createFieldProps}=compiled.exports;
+ const emptyFields=createFieldProps({answers:{},facts:{}},()=>{});
+ const unknownHtml=renderToStaticMarkup(emptyFields.select('steps_band','Stages',[[1,'Simple'],['','Not sure yet']]));
+ const unknownInputs=unknownHtml.match(/<input\b[^>]*>/g)||[];
+ assert.equal(unknownInputs.filter(tag=>tag.includes('checked=')).length,1);
+ assert.ok(unknownInputs.some(tag=>tag.includes('value=""')&&tag.includes('checked=')),'blank-valued Not sure retains its visible selection');
+ const unansweredHtml=renderToStaticMarkup(emptyFields.select('system_access_review','System restrictions',[['no','No'],['yes','Yes'],['unknown','Not sure']]));
+ assert.ok(!unansweredHtml.includes('checked='),'a required unanswered question must not silently choose an answer');
  for(const[area,example]of Object.entries(categoryExamples)){
   const answers={...example.answers};
   const result=globalThis.AOCJourneyEngine.calculate({...answers,area,process_confirmed:true});

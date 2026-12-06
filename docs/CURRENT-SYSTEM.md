@@ -49,7 +49,7 @@ fulfillment, sales/customer relationships, people/HR, back-office administration
 One AI Commerce™ card marked Not available for first builds replaces the retired marketing choices. Historical
 banks remain for records; inactive areas cannot calculate.
 
-The branded navy/blue desktop sidebar becomes a mobile section picker. Steps 1–6
+The branded navy/blue desktop sidebar becomes a native mobile steps dialog. Steps 1–6
 show one form at a time. Description Continue prepares editable answers; if AI is
 unavailable, manual review remains possible. Step 7 calculates once for current
 answers, uses a padded page, compact invoice rows and collapsed inclusions. There
