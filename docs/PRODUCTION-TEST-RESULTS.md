@@ -114,3 +114,12 @@ these actual values supersede the earlier comparison's incorrect 16px card claim
   No real payment, email, database write or Make/billing automation change.
 - Phone/tablet device visuals remain subject to the previously documented browser
   limitation. Rollback source: 3ef40766de5f5ea9ee7f5f4ceca6817ea9ba328a.
+
+Final desktop journey check: all six revised prompts loaded their editable samples
+and returned unchanged totals (finance 16075, orders 11525, customer service 10050,
+sales 9525, people 10050, administration 6975 USD), each with five invoice items.
+All eight steps retained the wider workspace with no horizontal overflow.
+Example payment remained a non-purchasable preview. Step changes now focus the
+main region and reset scroll consistently, including description-to-scope.
+Help bubbles reposition during scrolling so automatic keyboard focus scrolling
+does not dismiss a newly opened explanation.
