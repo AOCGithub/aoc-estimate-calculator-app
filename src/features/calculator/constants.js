@@ -5,7 +5,7 @@ export const sectionTitles = [
   'Process and scope',
   'Apps and software',
   'Documents and data',
-  'Your estimate',
+  'Your Estimate',
   'Discovery payment',
 ];
 

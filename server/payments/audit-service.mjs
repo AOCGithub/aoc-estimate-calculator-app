@@ -24,7 +24,7 @@ export const auditService = {
   nonProceeding: discoveryNonProceeding.join(' '),
   humanReview: discoveryHumanReview,
   purchaseAgreement: {
-    version: '2026-12-06-discovery-purchase-v7',
-    text: `I have reviewed the paid discovery scope, one-time fee, delivery, credit and refund terms, and agree to purchase the ${Pricing.simplified.paidServiceName}. I understand that a complete video walkthrough and the requested supporting information are required. This is a separate discovery purchase; implementation and ongoing services require separate approval. I understand that choosing not to proceed or letting the 30-day credit expire does not qualify for a discovery refund; if AOC cannot deliver a workable solution and provide an implementation quotation, the discovery fee will be refunded minus $300 to cover the feasibility review.`,
+    version: '2026-12-06-discovery-purchase-v8',
+    text: `I have reviewed the paid discovery scope, one-time fee, delivery, credit and refund terms, and agree to purchase the ${Pricing.simplified.paidServiceName}. I understand that a complete video walkthrough and the requested supporting information are required. This is a separate discovery purchase; implementation and ongoing services require separate approval. I understand that choosing not to proceed or letting the 30-day credit expire does not qualify for a discovery refund, and the credit cannot be used toward other automations; if AOC cannot deliver a workable solution and provide an implementation quotation, the discovery fee will be refunded minus $300 to cover the feasibility review.`,
   },
 };

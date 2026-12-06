@@ -336,3 +336,14 @@
 
 /* Keep the ROI required marker attached to the label's final word. */
 .estimator-shell .field-label-tail { white-space:nowrap; }
+
+/* Four distinct ROI figures in the approved Step 7 summary. */
+.estimator-shell #estimate-roi .roi-section-heading { color:var(--navy-foreground); font:600 18px/1.5 'Montserrat',sans-serif; margin:20px 0 12px; }
+.estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.estimator-shell #estimate-roi .roi-metrics--four .roi-metric-value { font-size:20px; line-height:1.5; }
+@media(max-width:1439px) and (min-width:640px) {
+ .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .estimator-shell #estimate-roi .roi-metrics--four>div:nth-child(3) { border-left:0; }
+ .estimator-shell #estimate-roi .roi-metrics--four>div:nth-child(n+3) { border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+}
+@media(max-width:639px) { .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:minmax(0,1fr); } }

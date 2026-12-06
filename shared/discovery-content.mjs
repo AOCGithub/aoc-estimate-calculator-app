@@ -1,5 +1,5 @@
 // Owner-approved client requirements and process, 5 December 2026.
-export const discoveryServiceVersion = '2026-12-06-discovery-v7';
+export const discoveryServiceVersion = '2026-12-06-discovery-v8';
 export const discoveryRequirements = [
   ['A complete video walkthrough', 'Record your screen and explain the entire process as it works today, including every step, application, file, decision, approval and exception. Loom or a similar recording tool works well.'],
   ['Supporting information', 'Provide relevant instructions, business rules, sample documents and data. Use sample or redacted records and exclude passwords and confidential information.'],
@@ -25,9 +25,9 @@ export const discoveryQuotationNotice = 'When the project is feasible and the sc
 export const discoveryDecisionNotice = 'You decide whether to proceed. Implementation starts only after you accept the separate quotation and make the required payment.';
 export const discoveryNonProceeding = [
   'There is no obligation to purchase implementation. However, choosing not to proceed does not qualify for a refund of the discovery fee. That payment covers the assessment and planning service.',
-  'If you do not accept the quotation and make its first required payment within the 30-day window, the implementation credit expires. Expiry of the credit does not qualify for a discovery refund.',
+  'If you do not accept the quotation and make its first required payment within the 30-day window, the implementation credit expires. Expiry of the credit does not qualify for a discovery refund, and the credit cannot be used toward other automations.',
 ];
-export const discoveryRefund = 'We first review your video walkthrough to check whether we can implement the proposed process. If technical limitations or other constraints mean we cannot deliver a workable solution and provide an implementation quotation, we will refund your discovery fee minus $300 to cover the time spent on the feasibility review.';
+export const discoveryRefund = 'If technical limitations or other constraints prevent us from delivering a workable solution and providing an implementation quotation, we’ll refund your discovery fee, less $300 for the feasibility assessment.';
 export const discoveryHumanReview = 'A workable solution may still require people to review outputs, approve actions or handle exceptions. Your written plan will explain what we can automate and where human involvement remains necessary.';
 
 export const discoveryGuidance = "At the start of discovery, we’ll provide detailed instructions and our own video walkthroughs to guide you through the following requirements.";

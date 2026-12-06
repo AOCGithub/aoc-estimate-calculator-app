@@ -33,7 +33,7 @@ export function createC10OrderDraft(saved, quote) {
   const draft = {
     documentType: 'C10',
     documentTitle: service.requiredFromClient ? `${service.name} Order` : 'Process Optimization & Solution Design Order',
-    version: service.version === '2026-12-06-discovery-v7' ? 'C10-2026-12-06-v6' : service.version === '2026-12-05-discovery-v6' ? 'C10-2026-12-05-v5' : service.nonProceeding ? 'C10-2026-12-05-v4' : service.requiredFromClient ? 'C10-2026-12-05-v3' : c10OrderVersion,
+    version: service.version === '2026-12-06-discovery-v8' ? 'C10-2026-12-06-v7' : service.version === '2026-12-06-discovery-v7' ? 'C10-2026-12-06-v6' : service.version === '2026-12-05-discovery-v6' ? 'C10-2026-12-05-v5' : service.nonProceeding ? 'C10-2026-12-05-v4' : service.requiredFromClient ? 'C10-2026-12-05-v3' : c10OrderVersion,
     reference: `C10-${quote.id}`,
     issuedAt: saved.created_at,
     submissionReference: saved.id,

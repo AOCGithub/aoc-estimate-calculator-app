@@ -48,6 +48,6 @@ export const stepIntros = {
   4:'Review the answers below and change anything that doesn’t match your process.',
   5:'Choose the apps involved and what needs to happen in them.',
   6:'Tell us what information is available and how ready it is to use.',
-  7:'Review your estimate and decide whether to start discovery.',
+  7:'Review your estimated investment, potential return and what happens if you decide to move forward.',
   8:'Review the discovery purchase and its terms before payment.',
 };
