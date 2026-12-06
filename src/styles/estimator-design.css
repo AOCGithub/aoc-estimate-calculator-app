@@ -184,7 +184,7 @@
 .estimator-shell .discovery-next-action .helper { margin-top:8px; }
 .estimator-shell .g2-purchase { border-radius:24px; }
 .estimator-shell input[type='checkbox'] { min-height:20px; width:20px; height:20px; padding:0; flex-shrink:0; accent-color:var(--primary); }
-.estimator-shell .session-saving-note { font-size:14px; }
+.estimator-shell .session-saving-note {font-size:14px; }
 .estimator-shell footer { display:none; }
 .estimator-shell .mobile-step-dialog { inset:0; margin:0; padding:0; width:100%; max-width:none; height:100dvh; max-height:none; border:0; background:var(--navy); color:var(--navy-foreground); }
 .estimator-shell .mobile-step-dialog::backdrop { background:var(--navy); }
@@ -293,3 +293,27 @@
 .estimator-shell .roi-predictor-preview>span { display:block; font-weight:600; }
 .estimator-shell .roi-predictor-preview>strong { display:block; margin-block:8px; font:600 24px/32px 'Lexend Exa',sans-serif; }
 .estimator-shell .roi-predictor-preview p { margin:8px 0 0; color:var(--secondary-foreground); }
+
+/* Approved Lovable ROI Predictor, adapted to production answers. */
+.estimator-shell .roi-predictor { width:100%; }
+.estimator-shell .roi-predictor-intro { padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+.estimator-shell .roi-predictor h2 { font:600 20px/1.5 'Montserrat',sans-serif; letter-spacing:normal; margin:0 0 20px; }
+.estimator-shell .roi-predictor p { font-size:15px; line-height:1.65; }
+.estimator-shell .roi-predictor section+section { border-top:1px solid var(--border); margin-top:28px; padding-top:28px; }
+.estimator-shell .roi-predictor-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; }
+.estimator-shell .roi-predictor-fields { display:grid; gap:20px; min-width:0; }
+.estimator-shell .roi-predictor-result { padding:24px; border-radius:8px; background:var(--navy); min-width:0; }
+.estimator-shell .roi-predictor-result :is(h3,p,li,dt,dd,strong,summary,span) { color:var(--navy-foreground); }
+.estimator-shell .roi-predictor-result h3 { font:600 16px/1.5 'Montserrat',sans-serif; margin:0 0 16px; }
+.estimator-shell .roi-predictor-result dl { margin:0; }
+.estimator-shell .roi-predictor-result dl>div+div { margin-top:16px; padding-top:16px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+.estimator-shell .roi-predictor-result dt,.estimator-shell .roi-predictor-amount { display:block; font:600 24px/1.5 'Lexend Exa','Montserrat',sans-serif; overflow-wrap:anywhere; }
+.estimator-shell .roi-predictor-result dd { margin:4px 0 0; font-size:14px; line-height:1.6; }
+.estimator-shell .roi-predictor-result p,.estimator-shell .roi-predictor-result li { font-size:14px; line-height:1.65; }
+.estimator-shell .roi-predictor-result details { margin-top:12px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+.estimator-shell .roi-predictor details>summary { cursor:pointer; min-height:44px; padding-block:12px; font:600 14px/1.5 'Montserrat',sans-serif; }
+.estimator-shell .roi-intro-example { margin-block:12px; }
+.estimator-shell .roi-intro-example summary { color:var(--primary); }
+.estimator-shell .roi-intro-example p { margin-top:4px; }
+@media(max-width:1199px) { .estimator-shell .roi-predictor-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:639px) { .estimator-shell .roi-predictor-result { padding:20px; } .estimator-shell .roi-predictor h2 { font-size:18px; } }

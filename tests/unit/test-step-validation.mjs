@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {firstStepIssue, requiredFields} from '../../src/features/calculator/validation.mjs';
 import {categoryExamples} from '../../src/features/calculator/examples.mjs';
-const owningStep = {people_count:4,department_count:4,consequential:4,systems:5,workspace_context:5,
+const owningStep = {team_time:3,blended_hourly_cost:3,people_count:4,department_count:4,consequential:4,systems:5,workspace_context:5,
  ai_account_context:5,system_access_review:5,system_review_name:5,system_review_actions:5,
  documentation_readiness:6,data_information_location:6,data_preparation_level:6,data_preparation_owner:6};
 for (const [area, example] of Object.entries(categoryExamples)) {
@@ -27,7 +27,8 @@ for (const [area, example] of Object.entries(categoryExamples)) {
  assert.equal(firstStepIssue(unknown),null,'explicit Not sure choices are valid');
  assert.equal(firstStepIssue({...base,answers:{...base.answers,action_mode:'automatic',consequential:null}},5)?.id,'consequential');
  assert.equal(firstStepIssue({...base,answers:{...base.answers,action_mode:'draft',consequential:null}},5),null);
- assert.equal(firstStepIssue({...base,answers:{...base.answers,team_time:null,blended_hourly_cost:null}},7),null,'optional ROI answers remain optional');
+ for(const id of ['team_time','blended_hourly_cost'])for(const value of [null,'',0,-1,'abc',Infinity])
+  assert.equal(firstStepIssue({...base,answers:{...base.answers,[id]:value}},4)?.id,id,'required ROI blocks at step 3');
  assert.equal(firstStepIssue({...base,area:''},2)?.step,1);
  assert.equal(firstStepIssue({...base,description:'short'},3)?.step,2);
 }

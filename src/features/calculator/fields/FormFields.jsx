@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../../../components/Icon.jsx';
 import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
 import { fieldCopy } from '../copy.mjs';
+import { replaceableExpense } from '../roi-illustration.mjs';
 import { requiredFields } from '../validation.mjs';
 
 function AppSelectionField({ id, label, help, value, filled, required, onChange, suggestions }) {
@@ -199,6 +200,8 @@ export function createFieldProps(state, mark) {
     : 'unknown');
   const required = requiredFields(state);
   return {
+    expense: (prefix, label) => <InputField key={prefix} id={`${prefix}_savings_estimate`} label={label} type="number"
+      value={replaceableExpense(state.answers, prefix) ?? ''} onChange={mark} placeholder="Optional" />,
     answers: state.answers,
     facts: state.facts,
     input: (id, label, help = '', type = 'text', extra = {}) => (

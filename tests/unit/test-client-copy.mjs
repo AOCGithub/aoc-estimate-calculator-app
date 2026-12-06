@@ -34,10 +34,10 @@ try {
   for(const key of ['data_material_conflict','data_material_restriction'])assert.ok(data.includes(`id="f_${key}"`));
   const value=renderToStaticMarkup(React.createElement(ValueSection,{answers:state.answers,fields}));
   assert.ok(value.includes('How many hours does your team spend on this process each month?'));
-  assert.ok(value.includes('Start with a process worth improving'));
-  assert.ok(value.includes('Potential monthly time value'));
-  assert.ok(value.includes('80% reduction in manual time'));
-  assert.ok(value.includes('If you do this work yourself'));assert.ok(!value.includes('Confirmed monthly'));
+  assert.ok(value.includes('Automate Work. Unlock Your Team'));
+  assert.ok(value.includes('Your Potential Monthly Return'));
+  assert.ok(value.includes('80% reduction in manual work'));
+  assert.ok(value.includes('reasonable value for your own time'));assert.ok(!value.includes('Confirmed monthly'));
   const radios=apps.match(/<input\b[^>]*type="radio"[^>]*>/g)||[];
   assert.ok(radios.every(tag=>/name=/.test(tag)));
  }

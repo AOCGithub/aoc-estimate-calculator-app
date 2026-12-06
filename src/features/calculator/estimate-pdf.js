@@ -5,7 +5,7 @@ import { loadPdfAssets } from '../payments/purchase-pdf.js';
 import { technicalReviewDetails, technicalReviewFeeNotice } from './technical-review.mjs';
 import { buildScopeGroups, scopeInclusions } from './build-scope.mjs';
 import { summarizeAnswers } from './answer-summary.mjs';
-import { roiIllustration, roiCopy } from './roi-illustration.mjs';
+import { roiIllustration, roiCopy, directExpenseIllustration } from './roi-illustration.mjs';
 import { discoveryDeliverables, discoveryStages, discoveryRequirements, discoveryCreditSummary, discoveryEstimateNotice, discoveryPurchaseIntro, discoveryQuotationNotice, discoveryDecisionNotice, discoveryNonProceeding, discoveryRefund, discoveryHumanReview, discoveryGuidance, discoveryDelivery } from './discovery-copy.mjs';
 
 export function createEstimatePdf(state, area, service, assets) {
@@ -109,6 +109,8 @@ export function createEstimatePdf(state, area, service, assets) {
   if(roi){paragraph(`${roi.hours} hours x 80% = ${Number(roi.reclaimed.toFixed(1))} hours reclaimed; ${Number(roi.remaining.toFixed(1))} hours remain for people. ${Number(roi.reclaimed.toFixed(1))} hours x ${money(roi.rate)}/hour = ${money(roi.monthlyValue)} monthly time value. ${money(result.build)} / ${money(roi.monthlyValue)} = ${roi.paybackMonths.toFixed(1)} months.`,{size:9.5});paragraph('Payback is counted from when the automation is live. This illustration assumes discovery is fully credited under the 30-day conditions, so it is counted once in the project investment. Otherwise discovery adds to the investment.',{size:9.5});}
   else paragraph('No ROI figures are shown because monthly hours or hourly cost were not provided.',{size:9.5});
   paragraph(roiCopy.exclusions,{size:9.5});
+  const savings=directExpenseIllustration(state.answers);
+  paragraph(`Potential direct savings: ${savings ? money(savings.total)+' / month' : 'Not provided'}. Provider and software savings are separate from time value and are not included in the capacity-based payback.${savings && !savings.complete ? ' Based only on the expense provided.' : ''}`,{size:9.5});
   paragraph(`Estimate rules reference: ${result.version}`,{size:8,color:muted});
   const count=doc.getNumberOfPages();
   for(let page=1;page<=count;page++){doc.setPage(page);doc.setDrawColor(219,225,235);doc.line(15,282,195,282);doc.setFont('AOC','normal');doc.setFontSize(8);doc.setTextColor(...muted);doc.text('Estimate only | Always Open Commerce',15,288);doc.text(`Page ${page} of ${count}`,195,288,{align:'right'});}

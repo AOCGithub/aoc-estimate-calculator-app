@@ -423,7 +423,16 @@ export function useEstimator() {
 
     requestRef.current += 1;
     setState((current) => {
-      const answers = { ...current.answers, [key]: value };
+      const expensePrefix = key === 'provider_savings_estimate' ? 'provider' : key === 'software_savings_estimate' ? 'software' : null;
+      const answers = { ...current.answers };
+      if (expensePrefix) {
+        const totalKey = expensePrefix === 'provider' ? 'replacement_provider_cost' : 'software_replaced_cost';
+        const amount = rawValue === '' || rawValue === null ? null : Number(rawValue);
+        if (amount !== null && (!Number.isFinite(amount) || amount < 0)) return current;
+        answers[totalKey] = amount;
+        answers[`${expensePrefix}_replaced_portion`] = amount === null ? null : 'all';
+        answers[`${expensePrefix}_removed_amount`] = null;
+      } else answers[key] = value;
       if (key === 'rule_count_band') delete answers.rule_count;
       if (key === 'system_access_review' && value !== 'yes') { delete answers.system_review_name; delete answers.system_review_actions; }
       const facts = { ...current.facts };
@@ -431,6 +440,11 @@ export function useEstimator() {
       delete facts[key];
       if (key === 'rule_count_band') delete facts.rule_count;
       delete profileSources[key];
+      if (expensePrefix) {
+        for (const id of [expensePrefix === 'provider' ? 'replacement_provider_cost' : 'software_replaced_cost', `${expensePrefix}_replaced_portion`, `${expensePrefix}_removed_amount`]) {
+          delete facts[id]; delete profileSources[id];
+        }
+      }
       if (key === 'rule_count_band') delete profileSources.rule_count;
       return markDirty({ ...current, answers, facts, profileSources, systemScreeningError: '', navigationIssue: null });
     });

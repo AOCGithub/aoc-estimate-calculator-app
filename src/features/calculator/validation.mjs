@@ -1,6 +1,6 @@
 // Shared by field rendering and navigation so required markers and step guards agree.
 export function requiredFields(state) {
-  const ids = new Set(['people_count', 'department_count', 'systems', 'workspace_context',
+  const ids = new Set(['team_time', 'blended_hourly_cost', 'people_count', 'department_count', 'systems', 'workspace_context',
     'ai_account_context', 'system_access_review', 'documentation_readiness',
     'data_information_location', 'data_preparation_level', 'data_preparation_owner']);
   if (state.answers.system_access_review === 'yes') {
@@ -10,11 +10,13 @@ export function requiredFields(state) {
   return ids;
 }
 const steps = {
+  3: ['team_time', 'blended_hourly_cost'],
   4: ['people_count', 'department_count', 'consequential'],
   5: ['systems', 'system_access_review', 'system_review_name', 'system_review_actions', 'workspace_context', 'ai_account_context'],
   6: ['documentation_readiness', 'data_information_location', 'data_preparation_level', 'data_preparation_owner'],
 };
 const labels = {
+  team_time: 'Enter monthly team hours greater than zero.', blended_hourly_cost: 'Enter an hourly cost greater than zero.',
   people_count: 'Enter the number of people involved.', department_count: 'Enter the number of teams or departments.',
   consequential: 'Choose whether an incorrect result could affect money, orders or sensitive records.',
   systems: 'Add the apps involved in this process.', system_access_review: 'Answer the system access question.',
@@ -40,7 +42,8 @@ export function firstStepIssue(state, targetStep = 7) {
       const value = state.answers[id];
       const invalidCount = ['people_count','department_count'].includes(id)
         && (!Number.isInteger(Number(value)) || Number(value) < 1);
-      if (!answered(value) || invalidCount || (id === 'system_access_review' && !['yes','no','unknown'].includes(value)))
+      const invalidRoi = ['team_time', 'blended_hourly_cost'].includes(id) && (!Number.isFinite(Number(value)) || Number(value) <= 0);
+      if (!answered(value) || invalidRoi || invalidCount || (id === 'system_access_review' && !['yes','no','unknown'].includes(value)))
         return {step: Number(step), id, message: labels[id]};
     }
   }
