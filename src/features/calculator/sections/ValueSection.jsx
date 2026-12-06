@@ -23,9 +23,9 @@ export function ValueSection({ answers, fields }) {
           <h3 id="capacity-result">Your Potential Monthly Return</h3>
           <div aria-live="polite" aria-atomic="true">{capacity ? <dl>
             <div><dt>{number(capacity.reclaimed)} hours reclaimed</dt><dd>Time your existing team could redirect toward higher-value work.</dd></div>
-            <div><dt>{money(capacity.monthlyValue)} USD</dt><dd>Equivalent monthly value of reclaimed time, not direct cash savings.</dd></div>
+            <div><dt>{money(capacity.monthlyValue)} USD</dt><dd>Equivalent monthly value of reclaimed time, not direct cash savings. For this illustration, we assume an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. What is achievable will be assessed during discovery.</dd></div>
           </dl> : <p>Add monthly hours and an hourly cost greater than zero to see your potential return.</p>}</div>
-          <p>For this illustration, we assume an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. What is achievable will be assessed during discovery.</p>
+          {!capacity && <p>For this illustration, we assume an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. What is achievable will be assessed during discovery.</p>}
           <details><summary>How this is calculated</summary><p>Monthly hours × 80% = reclaimed hours. Reclaimed hours × hourly cost = equivalent monthly time value.</p>{capacity && <ul><li>{number(capacity.hours)} hours × 0.8 = {number(capacity.reclaimed)} hours reclaimed.</li><li>{number(capacity.reclaimed)} hours × {money(capacity.rate)} = {money(capacity.monthlyValue)} USD / month.</li><li>{number(capacity.remaining)} hours remain for human work.</li></ul>}</details>
         </aside>
       </div>
@@ -46,11 +46,11 @@ export function ValueSection({ answers, fields }) {
         </aside>
       </div>
     </section>
-    <section className="roi-investment" aria-labelledby="investment-heading">
-      <h2 id="investment-heading">Is It Worth the Investment?</h2>
+    <details className="roi-investment">
+      <summary>Is It Worth the Investment?</summary>
       <p>Once we've estimated your build cost, we'll illustrate the potential return and payback period, distinguishing reclaimed time from direct financial savings.</p>
       <p><strong>Monthly team hours and hourly cost are required. Provider and software savings are optional. These answers do not affect your estimated build price.</strong></p>
       <p className="helper">All figures are preliminary planning estimates, not guaranteed results or final implementation quotations. Do not enter passwords or private customer records.</p>
-    </section>
+    </details>
   </div>;
 }

@@ -184,7 +184,7 @@
 .estimator-shell .discovery-next-action .helper { margin-top:8px; }
 .estimator-shell .g2-purchase { border-radius:24px; }
 .estimator-shell input[type='checkbox'] { min-height:20px; width:20px; height:20px; padding:0; flex-shrink:0; accent-color:var(--primary); }
-.estimator-shell .session-saving-note {font-size:14px; }
+.estimator-shell .session-saving-note { font-size:14px; }
 .estimator-shell footer { display:none; }
 .estimator-shell .mobile-step-dialog { inset:0; margin:0; padding:0; width:100%; max-width:none; height:100dvh; max-height:none; border:0; background:var(--navy); color:var(--navy-foreground); }
 .estimator-shell .mobile-step-dialog::backdrop { background:var(--navy); }
@@ -317,3 +317,19 @@
 .estimator-shell .roi-intro-example p { margin-top:4px; }
 @media(max-width:1199px) { .estimator-shell .roi-predictor-grid { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:639px) { .estimator-shell .roi-predictor-result { padding:20px; } .estimator-shell .roi-predictor h2 { font-size:18px; } }
+
+/* Compact ROI reading flow; no hidden generic explainer above its introduction. */
+.estimator-shell .calculator-main[data-step='3'] .workspace-heading { margin-bottom:16px; }
+.estimator-shell .roi-predictor-intro { padding-bottom:12px; margin-bottom:16px; }
+.estimator-shell .roi-predictor h2 { margin-bottom:12px; }
+.estimator-shell .roi-predictor p { margin-bottom:10px; }
+.estimator-shell .roi-predictor-intro>p:last-child { margin-bottom:0; }
+.estimator-shell .roi-predictor section+section { margin-top:16px; padding-top:16px; }
+.estimator-shell .roi-predictor-fields { gap:14px; }
+.estimator-shell .roi-predictor-fields .helper { margin:4px 0 0; }
+.estimator-shell .roi-predictor-result dl>div+div { margin-top:12px; padding-top:12px; }
+.estimator-shell .roi-predictor-result p { margin:4px 0 8px; }
+.estimator-shell .roi-predictor-result details { margin-top:8px; }
+.estimator-shell .roi-predictor .roi-investment { margin-top:16px; border-top:1px solid var(--border); }
+.estimator-shell .roi-predictor .roi-investment>summary { font-size:18px; color:var(--foreground); }
+.estimator-shell .roi-predictor .roi-investment>p:last-child { margin-bottom:0; }
