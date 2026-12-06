@@ -25,8 +25,13 @@ try{
   const html=renderToStaticMarkup(React.createElement(EstimateSidebar,{state,area:{label:example.label},service:auditService,onNavigate:()=>{},onRecalculate:()=>{}}));
   const accordions=[...html.matchAll(/<details\b[^>]*class="estimate-accordion"[^>]*>/g)].map(match=>match[0]);
   assert.equal(accordions.length,12,area+' has twelve independently expandable sections');
-  assert.deepEqual(accordions.filter(tag=>/\bopen=/.test(tag)).map(tag=>tag.match(/id="([^"]+)"/)[1]),['estimate-preview','estimate-breakdown']);
+  assert.deepEqual(accordions.filter(tag=>/\bopen=/.test(tag)).map(tag=>tag.match(/id="([^"]+)"/)[1]),['estimate-preview','estimate-roi','estimate-breakdown']);
   assert.ok(html.includes('not a final quote'));
+  assert.ok(html.indexOf('id="estimate-preview"') < html.indexOf('id="estimate-roi"'));
+  assert.ok(html.indexOf('id="estimate-roi"') < html.indexOf('id="estimate-breakdown"'));
+  assert.ok(html.includes('Time value is not guaranteed cash savings.'));
+  assert.ok(!html.includes('Current workload and potential value'));
+  assert.ok(html.includes('id="roi-math" class="roi-math" hidden=""'));
   assert.ok(html.indexOf('not a final quote')<html.indexOf('Estimated implementation breakdown'));
   assert.ok(html.includes('Separate discovery fee'));
   assert.ok(html.includes('does not qualify for a refund'));
@@ -34,6 +39,9 @@ try{
   assert.ok(html.includes('human involvement remains necessary'));
   assert.ok(html.includes('first required payment within 30 calendar days'));
   assert.equal((html.match(/class="estimate-invoice__item"/g)||[]).length,5);
+  const missing=renderToStaticMarkup(React.createElement(EstimateSidebar,{state:{...state,answers:{...state.answers,team_time:null}},area:{label:example.label},service:auditService,onNavigate:()=>{},onRecalculate:()=>{}}));
+  assert.ok(missing.includes('Add time and costs'));
+  assert.ok(!missing.includes('class="roi-metric-value"'));
   assert.ok(html.includes('Review and purchase discovery'));
   assert.ok(html.includes('Kickoff and initial Q&amp;A'));
   assert.ok(html.includes('Project coordination: setup emails'));
@@ -41,6 +49,6 @@ try{
   assert.equal(result.lines[0].amount,1500);
   assert.equal((html.match(/<summary>/g)||[]).length>=12,true);
  }
- console.log('PASS: all six categories render two open preview/breakdown sections, ten collapsed sections, preliminary/separate prices, approved refund/credit/human-review copy and five build items including the fixed foundation. Native details preserve accessible independent expansion.');
+ console.log('PASS: all six categories render three open preview/ROI/breakdown sections, nine collapsed sections, preliminary/separate prices, approved refund/credit/human-review copy and five build items including the fixed foundation. Native details preserve accessible independent expansion.');
 }finally{await rm(dir,{recursive:true,force:true});}
 function modulePaths(){return require('node:module')._nodeModulePaths(process.cwd());}

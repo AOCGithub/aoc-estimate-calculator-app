@@ -136,3 +136,20 @@ Domain suite and production build passed; six sample prices remain unchanged.
 Removed Optional from the paid-discovery preview and entry wording. The navy estimate
 explanation now uses weight 600 and the brighter foreground color.
 Rollback: 80cefe7072554fd428ee37f3161b66f4cc793f63.
+
+## Approved compact ROI section, 2026-12-06
+
+Ported Lovable reference 22ae732c2d43d74bc5375e199f2506c5bc79eeb2 to the real estimator:
+navy accordion immediately after Estimate Preview, open by default, three compact
+metrics and expandable math. Removed the duplicate lower workload section. Uses
+real hours, hourly rate and build amount, never the prototype's mock totals.
+An explicit illustrative 80% manual-time reduction is separate from the pricing
+engine and verified forecast fields. Payback is before ongoing costs, from go-live,
+assuming the existing eligible discovery credit is applied once. Required fields
+and existing commercial/refund terms are unchanged. Missing/invalid time/rate
+shows an Add time and costs action, without fabricated metrics.
+
+Domain, six-category render, required-field regression, illustration arithmetic
+and production build checks passed. Finance sample implementation remains 16075
+and discovery 2411.25 USD. No payment, email, database/schema or Make changes.
+Rollback: df201c4fa5caacb9b348fec19003730c745c2c70.

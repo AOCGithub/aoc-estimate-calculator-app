@@ -253,3 +253,31 @@
 /* Keep the estimate disclaimer readable against the navy preview. */
 .estimator-shell #estimate-preview .estimate-preview-prices+p { font-weight:600; color:var(--navy-foreground); }
 .estimator-shell .step-validation-error { padding:16px 20px; border:1px solid #b42318; border-radius:12px; background:#fff4f2; color:#8a1c13; font-weight:600; }
+
+/* Lovable ROI section, approved 22ae732: compact navy accordion, not a cash forecast. */
+.estimator-shell #estimate-roi { border:0; background:var(--navy); color:var(--navy-foreground); }
+.estimator-shell #estimate-roi>summary { padding-inline:28px; background:var(--navy); color:var(--navy-foreground); }
+.estimator-shell #estimate-roi .estimate-accordion__body { padding:0 28px 24px; }
+.estimator-shell #estimate-roi .estimate-accordion__preview,
+.estimator-shell #estimate-roi .estimate-accordion__chevron { color:var(--navy-muted); }
+.estimator-shell #estimate-roi .roi-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; border-radius:20px; background:var(--navy-2); overflow:hidden; }
+.estimator-shell #estimate-roi .roi-metrics>div { min-width:0; padding:16px; }
+.estimator-shell #estimate-roi .roi-metrics>div+div { border-left:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+.estimator-shell #estimate-roi .roi-metrics :is(dt,dd) { margin:0; color:var(--navy-muted); font:400 14px/1.5 'Montserrat',sans-serif; }
+.estimator-shell #estimate-roi .roi-metrics .roi-metric-value { color:var(--navy-foreground); font:600 24px/32px 'Lexend Exa','Montserrat',sans-serif; letter-spacing:-.025em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.estimator-shell #estimate-roi .roi-explanation { margin:16px 0 0; color:var(--navy-muted); font-size:15px; }
+.estimator-shell #estimate-roi .roi-math-toggle { display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0; margin-top:8px; border:0; border-radius:0; background:transparent; color:var(--navy-foreground); font:600 15px/1.5 'Montserrat',sans-serif; }
+.estimator-shell #estimate-roi .roi-math-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
+.estimator-shell #estimate-roi .roi-math-toggle[aria-expanded='true'] .ui-icon { transform:rotate(180deg); }
+.estimator-shell #estimate-roi .roi-math { margin:8px 0 0; padding:0 0 0 16px; list-style:none; border-left:2px solid color-mix(in oklch,var(--navy-muted) 40%,transparent); color:var(--navy-muted); font-size:15px; }
+.estimator-shell #estimate-roi .roi-math li+li { margin-top:6px; }
+.estimator-shell #estimate-roi .roi-missing { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; border-radius:20px; background:var(--navy-2); }
+.estimator-shell #estimate-roi .roi-missing p { margin:0; color:var(--navy-muted); }
+.estimator-shell #estimate-roi .roi-missing button { flex-shrink:0; min-height:44px; padding:8px 20px; border:1px solid color-mix(in oklch,var(--navy-muted) 40%,transparent); background:transparent; color:var(--navy-foreground); font-weight:600; }
+@media(max-width:639px) {
+ .estimator-shell #estimate-roi>summary { padding-inline:20px; }
+ .estimator-shell #estimate-roi .estimate-accordion__body { padding:0 20px 20px; }
+ .estimator-shell #estimate-roi .roi-metrics { grid-template-columns:minmax(0,1fr); }
+ .estimator-shell #estimate-roi .roi-metrics>div+div { border-left:0; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
+ .estimator-shell #estimate-roi .roi-missing { flex-direction:column; align-items:flex-start; }
+}
