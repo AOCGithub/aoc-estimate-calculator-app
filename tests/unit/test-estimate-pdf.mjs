@@ -22,7 +22,9 @@ for(const [area,example] of Object.entries(categoryExamples)){
    assert.ok(x>=0&&x+item.width<=viewport.width+2,area+' text within PDF width: '+item.str);
    assert.ok(y>=0&&y<=viewport.height,area+' text within PDF height');
   }
-  text+=content.items.map(item=>item.str||'').join(' ');
+  const pageText=content.items.map(item=>item.str||'').join(' ');
+  assert.ok(pageText.length>350,area+' no near-empty overflow pages');
+  text+=pageText;
  }
  assert.ok(text.includes('ILLUSTRATIVE EXAMPLE'));
  assert.ok(text.includes('Discovery & Implementation Plan'));
@@ -43,8 +45,15 @@ for(const [area,example] of Object.entries(categoryExamples)){
  assert.equal(result.lines.reduce((sum,line)=>sum+line.amount,0),result.build);
  assert.ok(text.includes('How the process works'));
  assert.ok(text.includes(auditService.refund));
- assert.ok(!/80%|payback|\.json/.test(text));
- assert.ok(pdf.numPages>=2&&pdf.numPages<=6);
+ assert.ok(text.includes('80%'));
+ assert.ok(text.includes('Illustrative payback'));
+ assert.ok(text.includes('Time value is not guaranteed cash savings'));
+ assert.ok(!text.includes('No fixed automation or savings percentage is assumed'));
+ for(const title of ['Core Process Build','Additional Implementation Complexity','Documents & Data Preparation','Approvals, Testing & Team Handover']) assert.ok(text.includes(title));
+ assert.ok(text.includes('Before') || text.includes('before ongoing costs'));
+ assert.ok(text.indexOf('Your potential return on investment') < text.indexOf('Project breakdown'));
+ assert.ok(!text.includes('.json'));
+ assert.ok(pdf.numPages>=2&&pdf.numPages<=9);
  await task.destroy();
  const flaggedAnswers={...example.answers,system_access_review:'yes',system_review_name:'Legacy ERP v8',system_review_actions:'Retrieve orders and create draft invoices'};
  const flaggedResult=Engine.calculate({...flaggedAnswers,area,process_confirmed:true});
@@ -63,4 +72,4 @@ for(const [area,example] of Object.entries(categoryExamples)){
  await flaggedTask.destroy();
 }
 assert.throws(()=>createEstimatePdf({result:{build:1000},dirty:true},{},null,assets));
-console.log('PASS: six branded estimate PDFs preserve amounts, terms and descriptions; no invented ROI; text stays on-page; stale results cannot download.');
+console.log('PASS: six branded estimate PDFs preserve amounts, terms and descriptions; explicit scenario ROI; text stays on-page; stale results cannot download.');

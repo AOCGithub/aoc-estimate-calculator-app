@@ -153,3 +153,14 @@ Domain, six-category render, required-field regression, illustration arithmetic
 and production build checks passed. Finance sample implementation remains 16075
 and discovery 2411.25 USD. No payment, email, database/schema or Make changes.
 Rollback: df201c4fa5caacb9b348fec19003730c745c2c70.
+
+## Expanded contrast and PDF alignment, 2026-12-06
+
+See ESTIMATOR-UX-PDF-AUDIT-2026-12-06.md for findings, scope and remaining review.
+Direct list-item foreground fixes the legacy ROI cascade. PDF summary includes
+approved illustrative ROI and separate discovery, with all five group inclusions,
+readable answer tables and financial terms. Shared ROI text/function prevent drift.
+Six sample PDFs are seven pages, with a compact first page and full scope/answers
+following. Rendered finance pages visually checked; bounds, missing/flagged inputs,
+amounts, terms and near-empty-page regressions checked across sample variants.
+No pricing, required-question, account-ownership or Make/billing change.

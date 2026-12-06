@@ -281,3 +281,10 @@
  .estimator-shell #estimate-roi .roi-metrics>div+div { border-left:0; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
  .estimator-shell #estimate-roi .roi-missing { flex-direction:column; align-items:flex-start; }
 }
+
+/* Set colors on text nodes themselves: legacy estimate list rules override inheritance. */
+.estimator-shell #estimate-roi .roi-math :is(li,p,strong,span),
+.estimator-shell #estimate-roi .roi-math { color:var(--navy-foreground); font-size:15px; line-height:1.65; }
+.estimator-shell #estimate-roi .roi-explanation { color:var(--navy-foreground); }
+.estimator-shell #estimate-roi .roi-metrics :is(dt,dd):not(.roi-metric-value) { color:var(--navy-foreground); }
+.estimator-shell #estimate-roi .roi-missing p { color:var(--navy-foreground); }
