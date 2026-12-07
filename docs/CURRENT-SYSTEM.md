@@ -420,3 +420,22 @@ is excluded from this release. Acceptance: sample paths, pricing ceilings,
 conditional fields, service exclusivity, origin/session/consent validation, honest
 save failures, unchanged automation regression checks and Vercel/custom-domain
 verification. No live payment, client email or billing automation.
+
+## Setup visual parity, owner approved 7 December 2026
+
+Steve requires Setup to use the existing automation estimator UI. Setup now uses
+the same `estimator-shell`, shared design tokens and typography, white AOC logo,
+Brand, StepNavigation, MobileStepNavigation, InfoTooltip and RestartDialog. The
+former green demo stylesheet is removed; Setup CSS adapts only its content shapes
+to the shared classes and tokens. Navigation accepts Setup's six titles while
+retaining the existing eight automation defaults. Labels, service combinations,
+conditional questions, examples, browser dictation, pricing, downloads, optional
+saving and Stripe deferral retain their prior behavior. No database/API/pricing
+change. The standalone display-title module avoids loading automation pricing
+just to display shared navigation.
+
+Checkpoint: reuse the established UI; no new design system or external builder.
+Owner Steve; implementation Codex; one focused visual update, no new service cost.
+Acceptance: computed-style parity for shell, navigation, logo, typography, panels
+and controls; browser sample estimate and tooltip behavior; unchanged pricing
+and automation domain checks; hosted deployment and custom-domain verification.
