@@ -1,7 +1,7 @@
 # Current system
 
 Status: authoritative
-Reviewed: 5 December 2026
+Reviewed: 7 December 2026
 Rules version: `agents-automations-2026-12-05-v17`
 
 This is the current owning summary. Git history preserves earlier layouts and pricing
@@ -25,10 +25,12 @@ PDF amounts/requirements/terms, build and exact Production source/custom domain.
 
 ## Entry and journey
 
-Visitors enter the five business fields and complete the existing reCAPTCHA.
-Profile remembering and estimate recording are independent optional choices, initially
-unchecked. Email ownership verification and mandatory AOC approval remain paused;
-entry is not proof of verified identity. Privacy and scope boundaries remain intact.
+Visitors enter name and business email and complete the existing reCAPTCHA.
+The current versioned entry retains only name/email as an access record. One
+initially unchecked saving choice authorizes the existing profile/estimate saving
+features. Email ownership verification and mandatory AOC approval remain paused;
+entry is not proof of verified identity. Older cached gates retain their original
+consent behavior. See the approved shared gate release below for details.
 
 The opening explanation covers three decisions: free estimate, optional paid
 Discovery & Implementation Plan, and separately approved implementation. No video
@@ -536,3 +538,22 @@ fields, one saving control plus real CAPTCHA, valid service links; synthetic end
 checks for minimal identity retention, opt-in/out snapshot/profile behavior, storage
 failure, forged/cross-origin requests, old-client compatibility and all six pricing
 examples. Check migration preserves RLS/grants and deploy through existing main/Vercel.
+
+QA evidence for shared gate release: code commit
+`697ed9108d1a1cbcd96d054048dedb05a16cb116`, Vercel reported success and the
+custom domain displayed the new gate. Live DOM confirmed name/email only, one
+unchecked saving choice, correct main-site nav links, working privacy accordion,
+real CAPTCHA, no horizontal overflow at the inspected 1363px viewport, Montserrat
+15px body and Lexend Exa 35.2px/600 heading. Live API rejected malformed email
+with 400 and a valid two-field request without CAPTCHA with 403; no successful
+production form submission was attempted. Synthetic Vercel/Worker tests verified
+minimal retained identity, opt-in/out estimate/profile writes, error handling and
+old-client compatibility. Domain/six-category pricing, Setup and PDF checks passed;
+27 payment integration cases and email-transport fixtures passed with no real
+transactions or email. The local payment browser suite could not launch because
+the installed Chromium binary is missing; live gate UI was inspected separately.
+Database verification: removed fields nullable, name/email still required, RLS on,
+no anon table read/write or authenticated public reads. Security advisor findings
+remained the same informational no-policy findings on intentionally private tables.
+Rollback code is `4fed18d40287c27e497adbce8d856d1545b457db`; nullable columns are
+backward compatible and should remain when reverting the UI.
