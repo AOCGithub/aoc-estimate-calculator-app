@@ -439,3 +439,23 @@ Owner Steve; implementation Codex; one focused visual update, no new service cos
 Acceptance: computed-style parity for shell, navigation, logo, typography, panels
 and controls; browser sample estimate and tooltip behavior; unchanged pricing
 and automation domain checks; hosted deployment and custom-domain verification.
+
+## Setup dictation correction, owner approved 7 December 2026
+
+Setup's retained browser SpeechRecognition demo path did not use the working
+automation estimator recording flow and provided no microphone choice. Replace
+it with the unchanged shared `useLiveDictation` hook and `VoiceInput` component.
+This uses authenticated `/api/voice/session` readiness and `/api/intake/transcribe`
+recorded-audio transcription, with the same device selection, recording status,
+Stop, retry, permission errors, privacy notice and microphone cleanup. Device
+names and selection appear after initial microphone permission permits browser
+enumeration. Text is appended to the current editable Setup description, remains
+available to prefill, and is preserved across transcription errors. Continue/Back
+are disabled while recording or transcribing. No shared voice/backend changes.
+
+Remove the entire second How it works disclosure, “How the estimate and discovery
+fee work.” Retain the first client-requirements disclosure and estimate-page fees.
+Pricing, saving, questions and Stripe deferral remain unchanged. Acceptance:
+recorded-dictation/transcription and Setup price tests; device-choice capture test;
+UI inspection; build and exact hosted release. Real user microphone/audio hardware
+requires a client-side check; mocked tests do not establish hardware operation.

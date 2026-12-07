@@ -30,3 +30,12 @@ Production still requires server-only `OPENAI_API_KEY`, `AOC_VOICE_ENABLED=true`
 `CHROME_PATH=/path/to/chromium node tests/browser/test-recorded-dictation-ui.mjs` passed on desktop and mobile viewport sizes using real browser MediaRecorder and generated audio, with a mocked transcription provider. It covers input detection, quiet pauses, explicit microphone selection, text append, microphone release and retry.
 
 These checks do not establish that a physical microphone or the production OpenAI account works. Acceptance requires a short real recording on the live estimator: speak, Stop, verify text appears, edit it, then dictate again and verify the earlier text is preserved. Also test a representative mobile browser. Never report operational solely from simulated tests.
+
+## Setup calculator
+
+The Setup description step uses the same `useLiveDictation` hook and `VoiceInput`
+controls as automation intake. Its transcript appends to the current Setup
+description and remains available to prefill. Device names/selection appear after
+microphone permission and enumeration. It no longer uses SpeechRecognition.
+Leaving the description step unmounts recording and discards temporary audio;
+Continue/Back are disabled during recording or transcription.
