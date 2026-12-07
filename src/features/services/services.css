@@ -1,35 +1,99 @@
-/* Approved Lovable selector cbd41e7e. Reuse the existing AOC tokens and local fonts. */
-.estimator-shell.estimator-shell.service-selector {display:flex;flex-direction:column;min-height:100dvh;}
-.estimator-shell.service-selector .service-site-header {border-bottom:1px solid var(--sidebar-border);background:color-mix(in oklch,var(--sidebar) 80%,transparent);backdrop-filter:blur(8px);}
-.estimator-shell.service-selector .service-site-header>div {max-width:1120px;height:64px;margin-inline:auto;padding-inline:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;}
-.estimator-shell.service-selector .brand {width:176px;min-width:0;}
-.estimator-shell.service-selector .service-site-badge {display:inline-flex;align-items:center;border:1px dashed color-mix(in oklch,var(--primary-hover) 60%,transparent);border-radius:999px;padding:4px 12px;font-size:12px;line-height:16px;font-weight:600;color:var(--secondary-foreground);}
-.estimator-shell.service-selector .service-site-main {width:100%;max-width:1120px;flex:1;margin-inline:auto;padding:56px 32px;}
-.estimator-shell.service-selector .service-introduction {max-width:768px;}
-.estimator-shell.service-selector .service-introduction>*+* {margin-top:16px;}
-.estimator-shell.service-selector .service-eyebrow {font-size:14px;line-height:20px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--link);}
-.estimator-shell.service-selector h1 {font-size:44px;line-height:55px;}
-.estimator-shell.service-selector .service-lead {font-size:18px;line-height:28px;color:var(--secondary-foreground);}
-.estimator-shell.service-selector .service-guidance {color:var(--muted-foreground);}
-.estimator-shell.service-selector .service-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px;}
-.estimator-shell.service-selector .service-option {display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
-.estimator-shell.service-selector .service-option-icon {display:grid;place-items:center;width:48px;height:48px;border-radius:20px;background:var(--gradient-accent);color:var(--primary-foreground);box-shadow:var(--shadow-glow);}
-.estimator-shell.service-selector h2 {margin-top:20px;font-size:24px;line-height:30px;}
-.estimator-shell.service-selector .service-option-description {margin-top:12px;color:var(--secondary-foreground);}
-.estimator-shell.service-selector .service-option-best {margin-top:12px;font-size:14px;line-height:20px;font-weight:500;color:var(--muted-foreground);}
-.estimator-shell.service-selector .service-option-action {margin-top:auto;padding-top:24px;}
-.estimator-shell.service-selector .service-option-link,.estimator-shell.service-selector .service-option-status {display:inline-flex;min-height:48px;align-items:center;gap:8px;padding:0 24px;border-radius:999px;font-weight:600;}
-.estimator-shell.service-selector .service-option-link {background:var(--primary);color:var(--primary-foreground);text-decoration:none;transition:background-color .15s;}
-.estimator-shell.service-selector .service-option-link:hover {background:var(--primary-hover);}
-.estimator-shell.service-selector .service-option-link:active {background:var(--primary-pressed);}
-.estimator-shell.service-selector .service-option-link svg {flex-shrink:0;}
-.estimator-shell.service-selector .service-option--unavailable {border-style:dashed;background:color-mix(in oklch,var(--card) 50%,transparent);box-shadow:none;}
-.estimator-shell.service-selector .service-option--unavailable .service-option-icon {background:var(--secondary);color:var(--secondary-foreground);box-shadow:none;}
-.estimator-shell.service-selector .service-option--unavailable h2 {color:var(--secondary-foreground);}
-.estimator-shell.service-selector .service-option-status {border:1px solid var(--border);color:var(--muted-foreground);}
-@media(max-width:767px) {.estimator-shell.service-selector .service-options {grid-template-columns:1fr;}}
-@media(max-width:639px) {
- .estimator-shell.service-selector .service-site-header>div {padding-inline:16px;}.estimator-shell.service-selector .brand {width:144px;}
- .estimator-shell.service-selector .service-site-main {padding:40px 16px;}.estimator-shell.service-selector h1 {font-size:32px;line-height:40px;}
- .estimator-shell.service-selector .service-option {padding:24px;}.estimator-shell.service-selector h2 {font-size:20px;line-height:25px;}
+/* Project Estimators design from Lovable revision 0ae3f2a2. */
+.estimator-shell.service-selector {
+  --selector-blue: #0c41f8;
+  --selector-pale-blue: #7b9ef7;
+  --selector-muted: #c8ccd0;
+  min-height: 100dvh;
+  background: #020b22;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+.estimator-shell.service-selector :is(.service-site-header, .service-site-main) {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.estimator-shell.service-selector .service-site-header { padding-top: 24px; }
+.estimator-shell.service-selector .service-site-header img { display: block; width: auto; height: 36px; max-width: 100%; }
+.estimator-shell.service-selector .service-site-main { padding-top: 32px; padding-bottom: 48px; }
+.estimator-shell.service-selector .service-introduction { max-width: 768px; }
+.estimator-shell.service-selector h1 { font-size: 30px; font-weight: 500; line-height: 1.3; letter-spacing: normal; }
+.estimator-shell.service-selector .service-lead { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--selector-muted); }
+.estimator-shell.service-selector .service-guidance { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--selector-pale-blue); }
+.estimator-shell.service-selector .service-options {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  list-style: none;
+}
+.estimator-shell.service-selector .service-options > li { min-width: 0; }
+.estimator-shell.service-selector .service-option {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  background: rgb(24 25 27 / 60%);
+}
+.estimator-shell.service-selector .service-option--unavailable {
+  border: 1px dashed rgb(123 158 247 / 35%);
+  background: rgb(18 43 107 / 25%);
+}
+.estimator-shell.service-selector .service-option-heading { display: flex; align-items: center; gap: 16px; }
+.estimator-shell.service-selector .service-option-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  place-items: center;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  background: #020b22;
+}
+.estimator-shell.service-selector .service-option-icon svg { width: 100%; }
+.estimator-shell.service-selector .service-icon-accent { color: #0092f3; }
+.estimator-shell.service-selector h2 { min-width: 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: normal; }
+.estimator-shell.service-selector :is(.service-option-description, .service-option-best) {
+  margin-top: 16px;
+  line-height: 1.5;
+  color: var(--selector-muted);
+}
+.estimator-shell.service-selector .service-option-best { font-size: 14px; }
+.estimator-shell.service-selector .service-option-best strong { color: #fff; font-weight: 600; }
+.estimator-shell.service-selector .service-option-action { margin-top: auto; padding-top: 24px; }
+.estimator-shell.service-selector :is(.service-option-link, .service-option-status) {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.estimator-shell.service-selector .service-option-link {
+  gap: 8px;
+  padding: 12px 32px;
+  background: var(--selector-blue);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color .15s;
+}
+.estimator-shell.service-selector .service-option-link:hover { background: #406bff; }
+.estimator-shell.service-selector .service-option-link:active { background: #18388b; }
+.estimator-shell.service-selector .service-option-link:focus-visible { outline: 2px solid var(--selector-pale-blue); outline-offset: 2px; }
+.estimator-shell.service-selector .service-option-link svg { flex-shrink: 0; }
+.estimator-shell.service-selector .service-option-status { padding: 12px 24px; border: 1px solid rgb(123 158 247 / 50%); font-size: 14px; }
+@media (min-width: 640px) {
+  .estimator-shell.service-selector :is(.service-site-header, .service-site-main) { padding-inline: 32px; }
+  .estimator-shell.service-selector .service-site-header img { height: 40px; }
+  .estimator-shell.service-selector h1 { font-size: 36px; }
+  .estimator-shell.service-selector h2 { font-size: 20px; }
+  .estimator-shell.service-selector .service-lead { font-size: 18px; }
+}
+@media (min-width: 768px) {
+  .estimator-shell.service-selector .service-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .estimator-shell.service-selector .service-site-main { padding-top: 36px; }
 }

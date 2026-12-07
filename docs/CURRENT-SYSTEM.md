@@ -464,12 +464,14 @@ requires a client-side check; mocked tests do not establish hardware operation.
 
 ## Service selector and automation route, owner approved 7 December 2026
 
-The `/estimators` route is the approved Lovable service selector (project ae1e5bdf-3b9c-491b-b135-12eabc874f45,
-revision cbd41e7e). The existing automation estimator, including its unnumbered
+The `/estimators` route is the Project Estimators selector from Lovable
+project `774a8410-dd71-428e-be0d-2b435764e9a2`, revision `0ae3f2a2`.
+The **What Would You Like to Build?** page lists AI Foundational Setup,
+AI Agents & Automations, Legacy Services and AI Commerce™ in that order. The existing automation estimator, including its unnumbered
 How it works introduction, now lives at `/automations`. `/setup` retains its existing
 implementation, access controls, prices and dictation. Legacy Services has a clear
 unavailable destination at `/legacy-services` until its calculator is built. AI Commerce™
-is displayed without an active action, labelled Not available for first build.
+is displayed without an active action, labelled Not available as a first build.
 
 The rejected three-column mockup and At a glance rail are not included. Production
 uses the approved selector layout and the existing automation calculator design.
@@ -486,7 +488,7 @@ unchanged setup and automation journeys, build and production routes.
 Steve approved gate-first access for the whole estimator system. The existing
 shared gate is the entry page at `/` and also protects direct visits to
 `/estimators`, `/automations`, `/setup` and `/legacy-services`. After entry at
-`/`, the URL becomes `/estimators` and displays **Select Your Service** with
+`/`, the URL becomes `/estimators` and displays **What Would You Like to Build?** with
 all four service cards. Visitors with an active session go straight to the selector.
 Direct calculator links retain their destination and use the same signed browser
 session, so switching services does not require another entry during that session.

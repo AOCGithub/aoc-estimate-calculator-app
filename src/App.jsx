@@ -5,7 +5,7 @@ import { useClientProfile } from './features/profiles/useClientProfile.js';
 import { AccessGate } from './features/access/AccessGate.jsx';
 import { Brand } from './components/Brand.jsx';
 import { loadEstimatorRules } from './lib/loadEstimatorRules.js';
-import { ServiceLanding, UnavailableService } from './features/services/ServiceLanding.jsx';
+import { ESTIMATORS_TITLE, ServiceLanding, UnavailableService } from './features/services/ServiceLanding.jsx';
 import { isPaymentStatusLocation } from './features/payments/payment-client.js';
 
 function CalculatorLoading({ failed = false }) {
@@ -60,9 +60,8 @@ const setupRoute = serviceRoute.kind === 'setup';
 const gateRoute = serviceRoute.kind === 'gate';
 const serviceSelector = gateRoute || serviceRoute.kind === 'home';
 const siteTitle = ' · Always Open Commerce';
-document.title = (({
+document.title = serviceRoute.kind === 'home' ? ESTIMATORS_TITLE : (({
   gate: 'Estimator Access',
-  home: 'Select Your Service',
   automations: 'AI Agents & Automations',
   setup: 'AI Foundational Setup',
   legacy: 'Legacy Services',
@@ -76,7 +75,7 @@ function EstimatorApp() {
     if (!gateRoute || !canEnter) return;
     const { search, hash } = window.location;
     window.history.replaceState(window.history.state, '', ESTIMATORS_PATH + search + hash);
-    document.title = 'Select Your Service' + siteTitle;
+    document.title = ESTIMATORS_TITLE;
   }, [canEnter]);
 
   if (access.loading) return <CalculatorLoading />;
