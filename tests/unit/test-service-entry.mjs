@@ -16,18 +16,25 @@ const result = await build({ entryPoints: ['src/App.jsx'], bundle: true, write: 
       ? 'export function useAccessGate(){return globalThis.testAccess;}'
       : 'export function useClientProfile(){return {enabled:false,working:false};}' }));
   }}] });
-function render(path, authenticated, configured = true, loading = false) {
+function render(path, authenticated, configured = true, loading = false, inspect) {
   const location = { pathname: path, search: '', hash: '' };
-  const context = vm.createContext({ require, module: { exports: {} }, exports: {}, console,
-    document: { title: '' }, window: { location, history: { replaceState() {} } },
+  const effects = [];
+  const replacements = [];
+  const context = vm.createContext({
+    require: id => id === 'react' ? { ...React, useEffect: effect => effects.push(effect) } : require(id),
+    module: { exports: {} }, exports: {}, console,
+    document: { title: '' }, window: { location, history: { replaceState(_state, _unused, url) { replacements.push(url); } } },
     URLSearchParams, URL, setTimeout, clearTimeout,
     testAccess: { enabled: true, authenticated, configured, loading, intakeOnly: true,
       recordsEnabled: true, savingAvailable: true } });
   context.exports = context.module.exports;
   vm.runInContext(result.outputFiles[0].text, context);
-  return renderToString(React.createElement(context.module.exports.default));
+  const html = renderToString(React.createElement(context.module.exports.default));
+  for (const effect of effects) effect();
+  inspect?.(replacements, context.document.title);
+  return html;
 }
-for (const path of ['/', '/automations', '/setup', '/legacy-services']) {
+for (const path of ['/', '/estimators', '/automations', '/setup', '/legacy-services']) {
   for (const configured of [true, false]) {
     const html = render(path, false, configured);
     assert.match(html, /Your Business Details/, path + ' requires entry');
@@ -41,10 +48,20 @@ for (const path of ['/', '/automations', '/setup', '/legacy-services']) {
   }
   assert.doesNotMatch(render(path, false, true, true), /class="service-options"/, 'No selector flash while checking access');
 }
-const home = render('/', true);
+render('/', false, true, false, (replacements, title) => {
+  assert.deepEqual(replacements, []);
+  assert.equal(title, 'Estimator Access · Always Open Commerce');
+});
+assert.match(render('/', true, true, false, (replacements, title) => {
+  assert.deepEqual(replacements, ['/estimators']);
+  assert.equal(title, 'Select Your Service · Always Open Commerce');
+}), /<h1>Select Your Service<\/h1>/, 'Returning visitors proceed directly to the estimator selection');
+const home = render('/estimators', true, true, false, replacements => assert.deepEqual(replacements, []));
 assert.match(home, /<h1>Select Your Service<\/h1>/);
 for (const href of ['/automations', '/setup', '/legacy-services']) assert.ok(home.includes('href="' + href + '"'));
 assert.match(home, /AI Commerce™/);
 assert.doesNotMatch(home, /Your Business Details/);
-assert.match(render('/legacy-services', true), /This estimator is not available yet/);
+const legacy = render('/legacy-services', true);
+assert.match(legacy, /This estimator is not available yet/);
+assert.match(legacy, /href="\/estimators">View all estimators/);
 console.log('PASS: shared gate covers every service route, loading and configuration failure stay closed, authenticated selector retains all four options.');

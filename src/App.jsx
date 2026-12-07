@@ -1,5 +1,5 @@
-import { serviceRoute } from './lib/service-routes.mjs';
-import { lazy, Suspense } from 'react';
+import { ESTIMATORS_PATH, serviceRoute } from './lib/service-routes.mjs';
+import { lazy, Suspense, useEffect } from 'react';
 import { useAccessGate } from './features/access/useAccessGate.js';
 import { useClientProfile } from './features/profiles/useClientProfile.js';
 import { AccessGate } from './features/access/AccessGate.jsx';
@@ -57,14 +57,31 @@ const PaymentStatusPage = import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED =
 
 const SetupCalculator = lazy(() => import('./features/setup/SetupCalculator.jsx'));
 const setupRoute = serviceRoute.kind === 'setup';
-document.title = (({ home: 'Select Your Service', automations: 'AI Automation Cost Estimator', setup: 'AI Foundational Setup Estimator', legacy: 'Legacy Services' })[serviceRoute.kind] || 'Cost Estimators') + ' · Always Open Commerce';
+const gateRoute = serviceRoute.kind === 'gate';
+const serviceSelector = gateRoute || serviceRoute.kind === 'home';
+const siteTitle = ' · Always Open Commerce';
+document.title = (({
+  gate: 'Estimator Access',
+  home: 'Select Your Service',
+  automations: 'AI Agents & Automations',
+  setup: 'AI Foundational Setup',
+  legacy: 'Legacy Services',
+})[serviceRoute.kind] || 'Cost Estimators') + siteTitle;
 
 function EstimatorApp() {
   const access = useAccessGate();
   const profiles = useClientProfile(access.intakeOnly, access.profilesEnabled);
+  const canEnter = !access.loading && (!access.enabled || access.authenticated);
+  useEffect(() => {
+    if (!gateRoute || !canEnter) return;
+    const { search, hash } = window.location;
+    window.history.replaceState(window.history.state, '', ESTIMATORS_PATH + search + hash);
+    document.title = 'Select Your Service' + siteTitle;
+  }, [canEnter]);
+
   if (access.loading) return <CalculatorLoading />;
-  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} calculatorKind={serviceRoute.kind === 'home' ? 'services' : setupRoute ? 'setup' : serviceRoute.kind === 'legacy' ? 'services' : 'automations'} />;
-  if (serviceRoute.kind === 'home') return <ServiceLanding />;
+  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} calculatorKind={setupRoute ? 'setup' : serviceSelector || serviceRoute.kind === 'legacy' ? 'services' : 'automations'} />;
+  if (serviceSelector) return <ServiceLanding />;
   if (serviceRoute.kind === 'legacy') return <UnavailableService />;
   return <Suspense fallback={<CalculatorLoading />}>{setupRoute ? <SetupCalculator access={access} /> : <Calculator access={access} profiles={profiles} />}</Suspense>;
 }

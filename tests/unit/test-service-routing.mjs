@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {resolveServiceLocation} from '../../src/lib/service-routes.mjs';
 import {calculatorReturnUrl,isPaymentStatusLocation} from '../../src/features/payments/payment-client.js';
 const at=path=>new URL(path,'https://estimate.example');
-for(const [path,kind] of [['/','home'],['/?utm_source=test','home'],['/automations','automations'],['/automations/','automations'],['/setup','setup'],['/setup/','setup'],['/legacy-services','legacy'],['/not-real','not-found']])assert.equal(resolveServiceLocation(at(path)).kind,kind);
+for(const [path,kind] of [['/','gate'],['/?utm_source=test','gate'],['/estimators','home'],['/estimators/','home'],['/automations','automations'],['/automations/','automations'],['/setup','setup'],['/setup/','setup'],['/legacy-services','legacy'],['/not-real','not-found']])assert.equal(resolveServiceLocation(at(path)).kind,kind);
 for(const path of ['/?audit_request=old-order','/?step=2&example=finance','/#access=unit-test-only']) {
  const url=at(path),result=resolveServiceLocation(url);assert.equal(result.kind,'automations');assert.equal(result.replacement,'/automations'+url.search+url.hash);
 }

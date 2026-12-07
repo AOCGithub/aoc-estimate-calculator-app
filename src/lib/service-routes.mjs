@@ -1,3 +1,5 @@
+export const ESTIMATORS_PATH = '/estimators';
+
 // Resolve the service before access-gate imports consume a legacy invitation hash.
 export function resolveServiceLocation(location) {
   const path = location.pathname.replace(/\/$/, '') || '/';
@@ -7,7 +9,7 @@ export function resolveServiceLocation(location) {
     || new URLSearchParams(location.hash.slice(1)).has('access'))) {
     return { kind: 'automations', replacement: '/automations' + location.search + location.hash };
   }
-  return { kind: ({ '/': 'home', '/automations': 'automations', '/setup': 'setup', '/legacy-services': 'legacy' })[path] || 'not-found' };
+  return { kind: ({ '/': 'gate', [ESTIMATORS_PATH]: 'home', '/automations': 'automations', '/setup': 'setup', '/legacy-services': 'legacy' })[path] || 'not-found' };
 }
 
 export const serviceRoute = typeof window === 'undefined' ? null : resolveServiceLocation(window.location);

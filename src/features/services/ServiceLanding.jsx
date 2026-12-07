@@ -1,5 +1,6 @@
 import { ArrowRight, Blocks, Lock, Store, Workflow } from 'lucide-react';
 import { Brand } from '../../components/Brand.jsx';
+import { ESTIMATORS_PATH } from '../../lib/service-routes.mjs';
 import './services.css';
 
 const services = [
@@ -45,6 +46,6 @@ export function UnavailableService({ notFound = false }) {
     <p className="service-eyebrow">Always Open Commerce</p>
     <h1>{notFound ? 'Page not found' : 'Legacy Services'}</h1>
     <p className="service-lead">{notFound ? 'Choose a service estimator to continue.' : 'This estimator is not available yet. You can explore our other service estimators below.'}</p>
-    <a className="service-option-link" href="/">View all estimators<ArrowRight size={16} aria-hidden="true" /></a>
+    <a className="service-option-link" href={ESTIMATORS_PATH}>View all estimators<ArrowRight size={16} aria-hidden="true" /></a>
   </section></ServiceShell>;
 }

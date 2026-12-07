@@ -464,7 +464,7 @@ requires a client-side check; mocked tests do not establish hardware operation.
 
 ## Service selector and automation route, owner approved 7 December 2026
 
-The root `/` is the approved Lovable service selector (project ae1e5bdf-3b9c-491b-b135-12eabc874f45,
+The `/estimators` route is the approved Lovable service selector (project ae1e5bdf-3b9c-491b-b135-12eabc874f45,
 revision cbd41e7e). The existing automation estimator, including its unnumbered
 How it works introduction, now lives at `/automations`. `/setup` retains its existing
 implementation, access controls, prices and dictation. Legacy Services has a clear
@@ -473,7 +473,7 @@ is displayed without an active action, labelled Not available for first build.
 
 The rejected three-column mockup and At a glance rail are not included. Production
 uses the approved selector layout and the existing automation calculator design.
-The selector is public; calculator intake/authentication and saving protections remain.
+The shared gate controls access to the selector and calculators.
 Old root invitation/saved-order links are handled before the access gate consumes
 the invitation fragment. Payment status URLs remain valid and calculator returns
 now point to `/automations`. No setup, pricing, schema, payment activation or billing
@@ -484,8 +484,10 @@ unchanged setup and automation journeys, build and production routes.
 ## Shared estimator entry gate (7 December 2026)
 
 Steve approved gate-first access for the whole estimator system. The existing
-shared gate now wraps `/`, `/automations`, `/setup` and `/legacy-services`.
-After entry, `/` displays **Select Your Service**, retaining all four service cards.
+shared gate is the entry page at `/` and also protects direct visits to
+`/estimators`, `/automations`, `/setup` and `/legacy-services`. After entry at
+`/`, the URL becomes `/estimators` and displays **Select Your Service** with
+all four service cards. Visitors with an active session go straight to the selector.
 Direct calculator links retain their destination and use the same signed browser
 session, so switching services does not require another entry during that session.
 Payment-status callbacks retain their existing separate verification flow; unknown
