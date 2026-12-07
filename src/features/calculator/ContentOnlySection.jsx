@@ -1,7 +1,7 @@
 import { Icon } from '../../components/Icon.jsx';
-import { DiscoveryRequirements } from './DiscoveryRequirements.jsx';
+import { discoveryRequirements } from './discovery-copy.mjs';
 
-// Retained website copy, separate from the eight-step calculator journey.
+// Approved Lovable website copy. Earlier wording remains in Git history.
 export function ContentOnlySection({ onBack }) {
   return <section className="content-only-page" aria-label="Content Only">
     <header>
@@ -10,15 +10,25 @@ export function ContentOnlySection({ onBack }) {
       <h1>Start With One High-Value Workflow</h1>
     </header>
     <section className="panel">
-    <p>Choose a process that matters to your business and would deliver measurable value if your team no longer had to perform it manually. We recommend starting with an opportunity that offers a clear return on investment before moving on to more complex AI solutions.</p>
-    <h2>Find Out the ROI</h2>
-    <p>Get a realistic idea of what it could cost to automate your business process and whether the potential return justifies exploring it further. No payment or video recording is required to get started.</p>
-    <ol className="journey-explainer">
-      <li><span className="journey-explainer__number">1</span><strong>Free audit and estimate</strong><p>Describe your business process and review the suggested answers to receive a preliminary implementation estimate.</p></li>
-      <li><span className="journey-explainer__number">2</span><strong>Discovery &amp; Implementation Plan</strong><p>If the estimate makes sense, paid discovery allows us to evaluate your process in detail. You’ll receive a proposed workflow, written implementation plan and fully scoped fixed-price implementation quote.</p></li>
-      <li><span className="journey-explainer__number">3</span><strong>Decide whether to build</strong><p>With a clear understanding of the proposed solution, scope and cost, you decide whether to move forward. There is no obligation to proceed. If you move forward within 30 days, your discovery fee is credited toward implementation.</p></li>
-    </ol>
-    <DiscoveryRequirements compact />
+      <p>The best first automation is a process your team repeats often, with measurable value and a clear return on investment. Choose one workflow, prove it works, then expand.</p>
+      <h2>Find Out the ROI</h2>
+      <ol className="journey-explainer">
+        {[
+          ['Free audit & estimate', 'Answer a few questions and get a preliminary estimate.'],
+          ['Discovery plan', 'We check feasibility and write a plan with a fixed-price quotation.'],
+          ['Decide whether to build', 'No obligation. Proceed only if the plan makes sense.'],
+        ].map(([title,detail],index)=><li key={title}>
+          <span className="journey-explainer__number">{index+1}</span>
+          <p className="journey-explainer__title">{title}</p><p>{detail}</p>
+        </li>)}
+      </ol>
+      <details className="estimate-disclosure discovery-requirements">
+        <summary><span>What paid discovery needs from you</span><Icon name="chevron-down" size={20} /></summary>
+        <div className="content-discovery-body">
+          <ul>{discoveryRequirements.map(([title,detail])=><li key={title}><strong>{title}:</strong> {detail}</li>)}</ul>
+          <p>Explainer video placeholder: to be added when the real video is supplied.</p>
+        </div>
+      </details>
     </section>
     <div className="actions"><button type="button" onClick={onBack}><Icon name="arrow-left" size={16} /> Back to estimator</button></div>
   </section>;

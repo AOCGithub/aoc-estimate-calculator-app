@@ -63,7 +63,7 @@ try {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow estimate '+width);await checkReadable(page);
    // Verify an actual PDF download, without external providers or payment.
    if(area==='Finance & billing'&&width===1440) {
-    const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download Estimate PDF',exact:true}).click();assert.ok((await download).suggestedFilename().endsWith('.pdf'));
+    const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download PDF',exact:true}).click();assert.ok((await download).suggestedFilename().endsWith('.pdf'));
    }
    await page.locator('.estimate-hero-actions .primary').click();
    await page.locator('main[data-step="8"]').waitFor();

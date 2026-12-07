@@ -1,5 +1,6 @@
 import { Icon } from '../../components/Icon.jsx';
-import { money } from '../../lib/format.js';
+import { money as formatMoney } from '../../lib/format.js';
+const money = value => formatMoney(value, Number.isInteger(value) ? 0 : 2);
 const scopeCopy = [
   {id:'foundation',title:'Initial Project Setup',summary:'Establish the working environment required for your automation.',included:'For future automation projects, we assess what can be reused and charge only for additional setup required. Software subscriptions are separate.',items:['Project kickoff and initial Q&A','Client-owned account setup guidance','Account access and permissions','Documentation structure','Project coordination and working procedures']},
   {id:'core',title:'Core Automation Build',summary:'Build the main workflow and its standard app actions.',items:['Process steps and handoffs','Workflow and app configuration','Build documentation']},
@@ -15,7 +16,7 @@ export function ScopeBreakdown({ answers, result }) {
     <div className="estimate-invoice estimate-breakdown-list">
       <div className="estimate-breakdown-head"><span>Implementation item</span><span>Amount (USD)</span></div>
       {groups.map((group, index) => <details className="estimate-invoice__item" key={group.id}>
-        <summary aria-label={`What’s included in ${group.title}`}><span><Icon name="chevron-down" size={16} />{index + 1}. {group.title}</span><strong>{money(result?.lines?.find(line => line.id === group.id)?.amount, 2)}</strong></summary>
+        <summary aria-label={`What’s included in ${group.title}`}><span><Icon name="chevron-down" size={16} />{group.title}</span><strong>{money(result?.lines?.find(line => line.id === group.id)?.amount)}</strong></summary>
         <div className="estimate-breakdown-detail">
           <p>{group.summary}</p>
           <p><strong>{group.listTitle || "What’s included:"}</strong></p>
@@ -23,7 +24,7 @@ export function ScopeBreakdown({ answers, result }) {
           {group.included && <p>{group.included}</p>}
         </div>
       </details>)}
-      <div className="estimate-breakdown-total"><strong>Estimated Implementation Price</strong><strong>{money(result?.build, 2)}</strong></div>
+      <div className="estimate-breakdown-total"><strong>Estimated Implementation Price</strong><strong>{money(result?.build)}</strong></div>
     </div>
 
   </section>;

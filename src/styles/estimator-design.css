@@ -53,6 +53,7 @@
   --sidebar-border: oklch(0.5 0.14 265 / 30%);
   --sidebar-ring: oklch(0.7 0.16 262);
   --ink:var(--foreground);--line:var(--border);--font-ui:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%;
   color:var(--foreground);background-color:var(--background);font:400 16px/1.5 var(--font-ui);
   background-image:radial-gradient(900px 500px at 85% -10%,oklch(.488 .276 264.6 / 18%),transparent 70%),radial-gradient(700px 400px at 0% 100%,oklch(.6 .17 245 / 8%),transparent 70%);background-attachment:fixed;min-height:100dvh;display:grid;grid-template-columns:296px minmax(0,1fr);
 }
@@ -313,7 +314,7 @@
 .estimator-shell .technical-review-notice h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
 .estimator-shell .technical-review-request {display:inline-flex;min-height:48px;align-items:center;padding:12px 24px;border:1px solid var(--warning-border);border-radius:999px;color:var(--warning-foreground);background:transparent;text-decoration:none;font-weight:600;}
 .estimator-shell .payment-step {padding:0;border:0;background:transparent;color:var(--foreground);}
-.estimator-shell .discovery-checkout-view {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;}
+.estimator-shell .discovery-checkout-view {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,384px);gap:20px;align-items:start;}
 .estimator-shell .discovery-checkout-information {min-width:0;}
 .estimator-shell .discovery-checkout-next {padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
 .estimator-shell .discovery-checkout-next h2 {font-size:20px;margin-bottom:16px;}
@@ -383,12 +384,15 @@
 .estimator-shell .journey-explainer {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;}
 .estimator-shell .journey-explainer>li {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);color:var(--foreground);}
 .estimator-shell .journey-explainer__number {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);color:white;font-size:14px;font-weight:600;}
-.estimator-shell .journey-explainer strong {display:block;margin-top:8px;font:600 16px/24px 'Montserrat',sans-serif;color:var(--foreground);}
-.estimator-shell .journey-explainer p {margin-top:8px;font-size:15px;line-height:22.5px;color:var(--muted-foreground);}
-.estimator-shell .content-only-page>.panel>.discovery-requirements {margin-top:24px;padding:0;border:1px solid var(--border);border-radius:24px;background:var(--card);}
-.estimator-shell .content-only-page .discovery-requirements>summary {padding:20px 28px;font:600 18px/22.5px 'Lexend Exa',sans-serif;letter-spacing:-.04em;color:var(--foreground);cursor:pointer;}
-.estimator-shell .content-only-page .discovery-requirements>:not(summary) {margin:0 28px 16px;color:var(--secondary-foreground);}
-.estimator-shell .content-only-page .discovery-requirements ul {display:grid;gap:12px;}
+ .estimator-shell .journey-explainer .journey-explainer__title {display:block;margin-top:8px;font:600 16px/24px 'Montserrat',sans-serif;color:var(--foreground);}
+.estimator-shell .journey-explainer p {margin:0;font-size:15px;line-height:22.5px;color:var(--muted-foreground);}
+.estimator-shell .content-only-page>.panel>.discovery-requirements {margin-top:24px;padding:0;border:1px solid var(--border);border-radius:24px;background:var(--card);box-shadow:var(--shadow-panel);}
+.estimator-shell .content-only-page .discovery-requirements>summary {padding:12px 28px;font:600 18px/28px 'Lexend Exa',sans-serif;letter-spacing:-.04em;color:var(--foreground);cursor:pointer;}
+.estimator-shell .content-discovery-body {padding:0 28px 24px;color:var(--secondary-foreground);}
+.estimator-shell .content-discovery-body ul {display:grid;gap:12px;}
+.estimator-shell .content-discovery-body li {color:var(--secondary-foreground);font-size:16px;line-height:24px;}
+.estimator-shell .content-discovery-body strong {color:var(--foreground);}
+.estimator-shell .content-discovery-body>p {margin-top:16px;color:var(--muted-foreground);}
 .estimator-shell .mobile-step-dialog {width:100%;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;padding:16px;border:0;background:var(--sidebar);color:var(--foreground);}
 .estimator-shell .mobile-step-dialog .audit-navigation {display:block;position:static;width:100%;height:auto;min-height:100%;padding:0;border:0;background:transparent;}
 .estimator-shell .mobile-step-dialog__header {display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
@@ -421,7 +425,7 @@
  .estimator-shell .app-header>.brand {width:144px;}
  .estimator-shell .calculator-main {padding:32px 16px;}
  .estimator-shell .workspace-heading h1,.estimator-shell .content-only-page h1 {font-size:28px;line-height:35px;}
- .estimator-shell :is(.panel,.question-panel,.description-fields,.roi-predictor>section,.discovery-checkout-next,.discovery-checkout-purchase,.discovery-next-action) {padding:20px;}
+ .estimator-shell :is(.panel,.question-panel,.description-fields,.roi-predictor>section,.discovery-checkout-next,.discovery-next-action) {padding:20px;}
  .estimator-shell .areas,.estimator-shell .choice-grid,.estimator-shell .choice-grid--three,.estimator-shell .grid,.estimator-shell .estimate-preview-cards,.estimator-shell .estimate-answer-summary,.estimator-shell .journey-explainer {grid-template-columns:1fr;}
  .estimator-shell .process-dictation-bar {flex-direction:column;align-items:stretch;}
  .estimator-shell .process-microphone-choice {width:100%;}
@@ -434,10 +438,10 @@
  .estimator-shell .estimate-preview-primary>strong {font-size:40px;line-height:50px;}
  .estimator-shell .estimate-breakdown-head {font-size:12px;letter-spacing:.025em;}
  .estimator-shell .estimate-invoice__item>summary {font-size:14px;}
- .estimator-shell .discovery-order-line {grid-template-columns:1fr;}
- .estimator-shell .discovery-order-total {flex-wrap:wrap;}
+
+
  .estimator-shell .content-only-page .discovery-requirements>summary {padding-inline:20px;}
- .estimator-shell .content-only-page .discovery-requirements>:not(summary) {margin-inline:20px;}
+ .estimator-shell .content-discovery-body {padding-inline:20px;}
 }
 @media(prefers-reduced-motion:reduce) {.estimator-shell * {animation:none!important;transition:none!important;}}
 @media print {
@@ -531,3 +535,46 @@
 .estimator-shell .system-access-screening>h3,.estimator-shell .calculator-main[data-step='6'] .section-transition>h3 {line-height:28px;}
 .estimator-shell .estimate-preview-primary>strong {background:none;color:var(--foreground);}
 .estimator-shell .estimate-preview-amount {background:var(--gradient-accent);background-clip:text;color:transparent;}
+
+/* Reference layout parity. Production account, audio and pricing behavior stays intact. */
+.estimator-shell .example-notice {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.estimator-shell .example-notice>strong {font-size:12px;line-height:16px;text-transform:uppercase;border:1px dashed var(--primary-hover);border-radius:999px;padding:2px 8px;}
+.estimator-shell .example-notice>button {padding:0;min-height:24px;border:0;text-decoration:underline;}
+.estimator-shell .description-character-count {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .description-character-count>span:last-child {white-space:nowrap;}
+.estimator-shell .calculator-shared-notices {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .calculator-shared-notices p {display:flex;align-items:flex-start;gap:8px;}
+.estimator-shell .calculator-shared-notices svg {flex-shrink:0;color:var(--link);}
+.estimator-shell .process-microphone-controls:has(>.info-tooltip:only-child) {position:absolute;right:16px;bottom:16px;}
+.estimator-shell .process-dictation-controls {position:relative;}
+.estimator-shell .process-dictation-bar {padding-right:44px;}
+.estimator-shell #description {min-height:338px;}
+.estimator-shell .currency-input {position:relative;}
+.estimator-shell .currency-input>span {position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted-foreground);pointer-events:none;}
+.estimator-shell .currency-input>input {padding-left:36px;}
+.estimator-shell .app-selection {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;}
+.estimator-shell .app-selection-tags {display:contents;}
+.estimator-shell .app-selection>input {flex:1;min-width:144px;width:auto;}
+.estimator-shell .estimate-human-review {font-size:15px;line-height:22.5px;color:var(--secondary-foreground);}
+.estimator-shell .roi-metrics {margin-top:0;}
+.estimator-shell .estimate-breakdown-total {border-top:2px solid color-mix(in oklch,var(--primary-hover) 50%,transparent);background:color-mix(in oklch,var(--primary) 10%,transparent);}
+.estimator-shell .discovery-next-action {text-align:center;margin-bottom:0;}
+.estimator-shell .discovery-next-action h2 {font-size:24px;line-height:32px;}
+.estimator-shell .discovery-next-action>p:not(.helper) {max-width:576px;margin-left:auto;margin-right:auto;}
+.estimator-shell .discovery-next-action>*+* {margin-top:12px;}
+@media(max-width:639px) {.estimator-shell .calculator-shared-notices {grid-template-columns:1fr;}.estimator-shell #description {min-height:338px;}}
+
+.estimator-shell .optional-indicator {display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--secondary);font-size:12px;line-height:16px;font-weight:600;color:var(--secondary-foreground);vertical-align:middle;}
+.estimator-shell .field-hint {margin-bottom:8px;font-size:15px;line-height:22.5px;}
+.estimator-shell .discovery-purchase-intro {max-width:768px;margin-bottom:20px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-checkout-terms>summary {display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:12px 28px;list-style:none;}
+.estimator-shell .discovery-checkout-terms>summary::-webkit-details-marker {display:none;}
+.estimator-shell .discovery-checkout-terms>summary svg {color:var(--muted-foreground);}
+.estimator-shell .discovery-checkout-terms[open]>summary svg {transform:rotate(180deg);}
+.estimator-shell .discovery-agreement-status {font-size:14px;line-height:20px;color:var(--warning-foreground);}
+.estimator-shell .discovery-checkout-controls:has(input:checked) .discovery-agreement-status {color:var(--muted-foreground);}
+.estimator-shell .discovery-only-note {font-size:15px;line-height:22.5px;text-align:left;color:var(--secondary-foreground);}
+
+.estimator-shell .discovery-order-line {align-items:start;}
+.estimator-shell .discovery-checkout-controls {display:grid;gap:16px;}
+.estimator-shell .discovery-checkout-controls>* {margin:0;}

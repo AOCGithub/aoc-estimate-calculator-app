@@ -21,7 +21,7 @@ try{
   if(width===390)await page.getByRole('button',{name:/Step 1 of 8/}).click();
   await page.locator('.content-only-tab:visible').click();await check(page,'content',width);
   await page.locator('.content-only-page .discovery-requirements>summary').click();
-  const contentText=await page.locator('.content-only-page .discovery-requirements').innerText();assert.ok(contentText.includes('Video walkthrough'));
+  const contentText=await page.locator('.content-only-page .discovery-requirements').innerText();assert.ok(contentText.includes('A complete video walkthrough'));
   await page.getByRole('button',{name:'Back to estimator',exact:true}).click();
   await page.getByRole('button',{name:'Finance & billing',exact:true}).click();await page.locator('.actions .primary').click();
   await page.getByRole('button',{name:'View Example',exact:true}).click();await page.getByRole('button',{name:'Use this example',exact:true}).click();await check(page,2,width);await page.locator('.description-actions .primary').click();

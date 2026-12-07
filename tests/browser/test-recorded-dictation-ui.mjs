@@ -55,7 +55,8 @@ try {
     await page.getByRole('heading', { name: 'Describe Your Process', exact: true }).waitFor();
     assert.equal(await page.locator('textarea').count(), 1);
     assert.equal(await page.getByLabel('Auto-correct spelling and punctuation').isChecked(), false);
-    assert.ok(!(await page.locator('.journey-context').textContent()).includes('Paid discovery'));
+    assert.equal(await page.locator('.journey-context').count(), 0, 'Repetitive discovery explanation stays off the description page');
+    assert.ok((await page.locator('.calculator-shared-notices').innerText()).includes('Do not enter passwords'));
     const controls = await page.locator('.process-dictation-controls').boundingBox();
     const textBox = await page.locator('#description').boundingBox();
     assert.ok(controls.y < textBox.y, 'Dictation controls precede the shared input');

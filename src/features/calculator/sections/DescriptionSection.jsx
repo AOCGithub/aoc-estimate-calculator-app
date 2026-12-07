@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLiveDictation } from '../../description/useLiveDictation.js';
 import { useDescriptionCorrection } from '../../description/useDescriptionCorrection.js';
 import { VoiceInput } from '../../description/VoiceInput.jsx';
+import { processPrompts } from '../copy.mjs';
 import { categoryExamples } from '../examples.mjs';
 import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
 import { Icon } from '../../../components/Icon.jsx';
@@ -77,6 +78,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
       <textarea
         id="description"
         ref={textareaRef}
+        rows={12}
         maxLength="18000"
         minLength="30"
         required
@@ -92,6 +94,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         onCompositionStart={() => setComposing(true)}
         onCompositionEnd={() => setComposing(false)}
       />
+      <div className="description-character-count"><span>{processPrompts[state.area]}</span><span>{state.description.length.toLocaleString()} / 18,000</span></div>
       {correction.ready && <div className="description-correction">
         <label className="correction-toggle"><input type="checkbox" checked={correction.enabled} disabled={busy}
           onChange={event => correction.toggle(event.target.checked)} /> Auto-correct spelling and punctuation</label>
@@ -124,6 +127,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         </div>
       )}
       </div>
+      <div className="calculator-shared-notices"><p><Icon name="shield" size={16} />Do not enter passwords or private customer records.</p><p><Icon name="info" size={16} />All figures are preliminary planning estimates, not final quotations.</p></div>
       <div className="actions description-actions">
         <button type="button" disabled={busy} onClick={onBack}><Icon name="arrow-left" size={16} /> Back</button>
         <button

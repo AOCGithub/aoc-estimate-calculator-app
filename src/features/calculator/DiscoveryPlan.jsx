@@ -4,7 +4,6 @@ import { discoveryNonProceeding, discoveryRefund } from './discovery-copy.mjs';
 
 export function DiscoveryPlan({ state, service, onPayment }) {
   const result = state.result;
-  const ready = result.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource);
   return <div className="discovery-plan discovery-plan--accordions">
     <EstimateAccordion id="discovery-purchase" title="Your Next Step: Discovery & Implementation Plan" preview={`${money(result.audit)} USD`}>
       <p className="discovery-fee"><strong>One-Time Discovery Fee: {money(result.audit)} USD</strong></p>
@@ -47,11 +46,16 @@ export function DiscoveryPlan({ state, service, onPayment }) {
 <p>We recommend using ChatGPT, Claude or your preferred AI assistant to perform an initial feasibility check. Describe the applications and actions involved.</p>
       <p>This can help identify potential limitations, but it does not replace our discovery assessment or guarantee feasibility.</p>
     </EstimateAccordion>
-    <div className="discovery-next-action">
+
+  </div>;
+}
+
+export function DiscoveryNextAction({state,onPayment}) {
+  const ready=state.result.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource);
+  return <div className="discovery-next-action">
       <h2>Ready to Move Forward?</h2>
       <p>Take the next step toward turning your proposed automation into a defined implementation project.</p>
       <button type="button" className="primary discovery-payment-cta" disabled={!ready} onClick={onPayment}>Review &amp; Purchase Discovery →</button>
       <p className="helper">{ready ? "You'll review the requirements, fee and terms before payment. Implementation remains a separate decision." : 'Resolve the details flagged above before continuing to discovery payment.'}{state.exampleId ? ' This example can preview the payment step but cannot submit a purchase.' : ''}</p>
-    </div>
-  </div>;
+    </div>;
 }

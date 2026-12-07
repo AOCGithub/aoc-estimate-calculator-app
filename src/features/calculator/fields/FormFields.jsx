@@ -84,7 +84,7 @@ function FieldLabel({ id, label, filled, required, help }) {
     ? <>{text.slice(0, lastSpace + 1)}<span className="field-label-tail">{text.slice(lastSpace + 1)}<RequiredMark id={id} required /></span></>
     : <>{text}<RequiredMark id={id} required={required} /></>}
     {filled && filled !== 'example' && <span className="filled">{filled==='profile' ? 'From confirmed profile' : 'From your description'}</span>}
-  </label>{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</div>;
+  </label>{!required && <span className="optional-indicator">Optional</span>}{tooltip && <InfoTooltip label={text}>{tooltip}</InfoTooltip>}</div>;
 }
 
 export function SelectField({ id, label, options, help = '', value, filled, required, onChange }) {
@@ -139,7 +139,8 @@ export function InputField({
   return (
     <div className={`field ${missing ? 'field--missing-required' : ''}`}>
       <FieldLabel id={id} label={label} filled={filled} required={required} missing={missing} help={help} />
-      <input
+      {fieldCopy[id]?.help && <p className="helper field-hint">{fieldCopy[id].help}</p>}
+      <div className={type === 'number' && ['blended_hourly_cost','provider_savings_estimate','software_savings_estimate'].includes(id) ? 'currency-input' : 'input-control'}>{type === 'number' && ['blended_hourly_cost','provider_savings_estimate','software_savings_estimate'].includes(id) && <span aria-hidden="true">$</span>}<input
         id={`f_${id}`}
         type={type}
         min={type === 'number' ? (min ?? '0') : undefined}
@@ -153,7 +154,7 @@ export function InputField({
         placeholder={placeholder || (required ? 'Enter an approximate answer' : 'Optional')}
         onChange={(event) => onChange(id, event.target.value)}
       />
-      {fieldCopy[id]?.help && <p className="helper">{fieldCopy[id].help}</p>}
+      </div>
     </div>
   );
 }

@@ -196,11 +196,6 @@ export default function Calculator({ access, profiles }) {
           <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
           <progress value={state.step} max="8">Step {state.step} of 8</progress>
         </div>
-        {state.exampleId && <div className="example-notice" role="note">
-          <strong>You’re exploring an example.</strong>
-          <p>Example only. Edit the sample or use it for your own process. Purchases are disabled.</p>
-          <button type="button" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button><button type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start a blank estimate</button>
-        </div>}
         {access.intakeOnly && !state.exampleId && <p className="session-saving-note" role="note">{access.saveData
           ? `Data saving is on. Your details${access.recordsEnabled ? ' and calculated estimates' : ''} are saved privately with AOC.`
           : profiles.enabled ? 'Estimate recording is off. Company profile details are saved separately only when you choose to remember them.'
@@ -212,16 +207,7 @@ export default function Calculator({ access, profiles }) {
             {state.step === 1 ? <p>Which business area does the process you want to improve belong to?</p> : state.step !== 3 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>
-        {state.step > 1 && state.step < 7 && state.step !== 3 && <details className="journey-context">
-          <summary>About this estimate</summary>
-          <p>
-            {state.step === 2 ? 'Your answers help us prepare a preliminary estimate. You can review and correct the pre-filled fields in the following steps.' : 'Describe one process and review a preliminary implementation estimate. Paid discovery is a separate purchase. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.'}
-          </p>
-          <p>
-            <strong>Estimate notice.</strong> Prices are estimates, not final implementation quotations. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}
-            Do not enter passwords or private customer records.
-          </p>
-        </details>}
+        {state.exampleId && state.step >= 7 && <div className="example-notice" role="note"><strong>Illustrative sample</strong><span>Example only. Edit the sample or use it for your own process. Purchases are disabled.</span><button type="button" className="quiet" onClick={actions.useExampleAsStartingPoint}>Use this as my starting point</button></div>}
         {state.navigationIssue && <p id="step-validation-error" className="step-validation-error" role="alert" tabIndex={-1}>{state.navigationIssue.message}</p>}
         <div className="workspace">
           {state.step < 7 && <>

@@ -23,7 +23,7 @@ export function VoiceInput({ voice, disabled }) {
       </button>
       <p id="voice-help" className="helper">Speak naturally, press Stop and review your text. Prefer to type? Enter your description directly below.</p>
       </div>
-      <p className="helper live-voice__status" role="status">{status}</p>
+      {(voice.active || voice.notice || !voice.secure || !voice.supported || !voice.ready) && <p className="helper live-voice__status" role="status">{status}</p>}
       <div className="process-microphone-controls">
         {voice.microphoneLabel && <p className="helper">Microphone: <strong>{voice.microphoneLabel}</strong></p>}
         {voice.devices?.length > 0 && <div className="process-microphone-choice">
@@ -34,7 +34,7 @@ export function VoiceInput({ voice, disabled }) {
             {voice.devices.map(device => <option key={device.id} value={device.id}>{device.label}</option>)}
           </select>
         </div>}
-        <InfoTooltip label="Dictation privacy">Audio is sent to OpenAI for transcription. This app does not save recordings. After a failed transcription, audio stays temporarily in this tab so you can retry; leaving this step discards it. Review names and numbers before continuing.</InfoTooltip>
+        <InfoTooltip label="Dictation privacy">Up to 2 minutes per recording. Audio is sent to OpenAI for transcription. This app does not save recordings. After a failed transcription, audio stays temporarily in this tab so you can retry; leaving this step discards it. Review names and numbers before continuing.</InfoTooltip>
       </div>
       {voice.canRetry && <button type="button" className="voice-retry" onClick={voice.retry} disabled={disabled}>Retry transcription</button>}
       {voice.error && <p className="helper error" role="alert">{voice.error}</p>}

@@ -18,11 +18,11 @@ export function RoiIllustration({answers, result, onNavigate}) {
         <div><dt>Equivalent time value</dt><dd className="roi-metric-value">{amount(roi.monthlyValue)} / month</dd><dd>{amount(roi.annualValue)} per year. Capacity, not cash saved.</dd></div>
         <div><dt>Capacity payback</dt><dd className="roi-metric-value">{roi.paybackMonths.toFixed(1)} months</dd><dd>Before ongoing costs, based on the implementation estimate.</dd></div>
       </dl>
-      <p className="roi-explanation">Reclaiming employee time is not the same as saving cash. It creates capacity for your existing team to focus on higher-value work and grow your business without necessarily increasing headcount.</p>
-      <p className="roi-explanation">This illustration assumes an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. Discovery assesses what is achievable.</p>
       <div className="roi-direct-savings"><p><strong>Direct expense savings: </strong>{savings ? `${amount(savings.total)} / month` : 'Not provided'}{savings && !savings.complete ? ' Based only on the expense provided.' : ''}<span>Only replaceable outside provider and software costs. Reclaimed staff time is not included.</span></p><button type="button" className="quiet" onClick={()=>onNavigate(3)}>Edit ROI answers</button></div>
+      <p className="roi-explanation">Assumes an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. Not guaranteed; what is achievable is assessed during discovery. ROI answers do not change the build price.</p>
       <button type="button" className="roi-math-toggle" aria-expanded={math} aria-controls="roi-math" onClick={()=>setMath(!math)}>How This Is Calculated <Icon name="chevron-down" size={16} /></button>
       <ul id="roi-math" className="roi-math" hidden={!math}>
+        <li>Reclaiming employee time is not the same as saving cash. It creates capacity for your existing team to focus on higher-value work and grow your business without necessarily increasing headcount.</li>
         <li>{roi.hours} hrs × 80% = {number(roi.reclaimed)} hrs reclaimed; {number(roi.remaining)} hrs stay with your team.</li>
         <li>{number(roi.reclaimed)} hrs × {money(roi.rate)}/hr = {amount(roi.monthlyValue)} of working capacity per month.</li>
         <li>{money(result.build)} implementation ÷ {amount(roi.monthlyValue)} = {roi.paybackMonths.toFixed(1)} months, counted from when the automation is live.</li>
