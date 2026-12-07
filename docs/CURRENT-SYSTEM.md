@@ -459,3 +459,21 @@ Pricing, saving, questions and Stripe deferral remain unchanged. Acceptance:
 recorded-dictation/transcription and Setup price tests; device-choice capture test;
 UI inspection; build and exact hosted release. Real user microphone/audio hardware
 requires a client-side check; mocked tests do not establish hardware operation.
+
+## Service selector and automation route, owner approved 7 December 2026
+
+The root `/` is the approved Lovable service selector (project ae1e5bdf-3b9c-491b-b135-12eabc874f45,
+revision cbd41e7e). The existing automation estimator, including its unnumbered
+How it works introduction, now lives at `/automations`. `/setup` retains its existing
+implementation, access controls, prices and dictation. Legacy Services has a clear
+unavailable destination at `/legacy-services` until its calculator is built. AI Commerce™
+is displayed without an active action, labelled Not available for first build.
+
+The rejected three-column mockup and At a glance rail are not included. Production
+uses the approved selector layout and the existing automation calculator design.
+The selector is public; calculator intake/authentication and saving protections remain.
+Old root invitation/saved-order links are handled before the access gate consumes
+the invitation fragment. Payment status URLs remain valid and calculator returns
+now point to `/automations`. No setup, pricing, schema, payment activation or billing
+automation changes. Validate desktop/mobile selector links, legacy root compatibility,
+unchanged setup and automation journeys, build and production routes.

@@ -1,0 +1,35 @@
+/* Approved Lovable selector cbd41e7e. Reuse the existing AOC tokens and local fonts. */
+.estimator-shell.estimator-shell.service-selector {display:flex;flex-direction:column;min-height:100dvh;}
+.estimator-shell.service-selector .service-site-header {border-bottom:1px solid var(--sidebar-border);background:color-mix(in oklch,var(--sidebar) 80%,transparent);backdrop-filter:blur(8px);}
+.estimator-shell.service-selector .service-site-header>div {max-width:1120px;height:64px;margin-inline:auto;padding-inline:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;}
+.estimator-shell.service-selector .brand {width:176px;min-width:0;}
+.estimator-shell.service-selector .service-site-badge {display:inline-flex;align-items:center;border:1px dashed color-mix(in oklch,var(--primary-hover) 60%,transparent);border-radius:999px;padding:4px 12px;font-size:12px;line-height:16px;font-weight:600;color:var(--secondary-foreground);}
+.estimator-shell.service-selector .service-site-main {width:100%;max-width:1120px;flex:1;margin-inline:auto;padding:56px 32px;}
+.estimator-shell.service-selector .service-introduction {max-width:768px;}
+.estimator-shell.service-selector .service-introduction>*+* {margin-top:16px;}
+.estimator-shell.service-selector .service-eyebrow {font-size:14px;line-height:20px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--link);}
+.estimator-shell.service-selector h1 {font-size:44px;line-height:55px;}
+.estimator-shell.service-selector .service-lead {font-size:18px;line-height:28px;color:var(--secondary-foreground);}
+.estimator-shell.service-selector .service-guidance {color:var(--muted-foreground);}
+.estimator-shell.service-selector .service-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px;}
+.estimator-shell.service-selector .service-option {display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell.service-selector .service-option-icon {display:grid;place-items:center;width:48px;height:48px;border-radius:20px;background:var(--gradient-accent);color:var(--primary-foreground);box-shadow:var(--shadow-glow);}
+.estimator-shell.service-selector h2 {margin-top:20px;font-size:24px;line-height:30px;}
+.estimator-shell.service-selector .service-option-description {margin-top:12px;color:var(--secondary-foreground);}
+.estimator-shell.service-selector .service-option-best {margin-top:12px;font-size:14px;line-height:20px;font-weight:500;color:var(--muted-foreground);}
+.estimator-shell.service-selector .service-option-action {margin-top:auto;padding-top:24px;}
+.estimator-shell.service-selector .service-option-link,.estimator-shell.service-selector .service-option-status {display:inline-flex;min-height:48px;align-items:center;gap:8px;padding:0 24px;border-radius:999px;font-weight:600;}
+.estimator-shell.service-selector .service-option-link {background:var(--primary);color:var(--primary-foreground);text-decoration:none;transition:background-color .15s;}
+.estimator-shell.service-selector .service-option-link:hover {background:var(--primary-hover);}
+.estimator-shell.service-selector .service-option-link:active {background:var(--primary-pressed);}
+.estimator-shell.service-selector .service-option-link svg {flex-shrink:0;}
+.estimator-shell.service-selector .service-option--unavailable {border-style:dashed;background:color-mix(in oklch,var(--card) 50%,transparent);box-shadow:none;}
+.estimator-shell.service-selector .service-option--unavailable .service-option-icon {background:var(--secondary);color:var(--secondary-foreground);box-shadow:none;}
+.estimator-shell.service-selector .service-option--unavailable h2 {color:var(--secondary-foreground);}
+.estimator-shell.service-selector .service-option-status {border:1px solid var(--border);color:var(--muted-foreground);}
+@media(max-width:767px) {.estimator-shell.service-selector .service-options {grid-template-columns:1fr;}}
+@media(max-width:639px) {
+ .estimator-shell.service-selector .service-site-header>div {padding-inline:16px;}.estimator-shell.service-selector .brand {width:144px;}
+ .estimator-shell.service-selector .service-site-main {padding:40px 16px;}.estimator-shell.service-selector h1 {font-size:32px;line-height:40px;}
+ .estimator-shell.service-selector .service-option {padding:24px;}.estimator-shell.service-selector h2 {font-size:20px;line-height:25px;}
+}

@@ -23,7 +23,7 @@ const server = http.createServer(async (req, res) => {
     }
     return res.end(JSON.stringify({ configured: false }));
   }
-  const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);
+  const file = path.resolve(root, ['/','/automations','/automations/'].includes(pathname) ? 'index.html' : '.' + pathname);
   if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
   try { res.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg':'image/svg+xml', '.ttf':'font/ttf' }[path.extname(file)] || 'application/octet-stream'); res.end(await readFile(file)); }
   catch { res.writeHead(404).end(); }
@@ -40,7 +40,7 @@ try {
   for(const [area,total] of [['Finance & billing',16075],['Orders, inventory & fulfillment',11525],['Customer service & returns',10050],['Sales & customer relationships',9525],['People & HR',10050],['Back-office administration',6975]]) {
    const page=await browser.newPage({viewport:{width,height:1000}}); page.setDefaultTimeout(8000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.goto('http://127.0.0.1:'+server.address().port,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+   await page.goto('http://127.0.0.1:'+server.address().port+'/automations',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator('main').getAttribute('data-step'),null,'Introduction is not a numbered step');
    assert.equal(await page.locator('.content-only-label').textContent(),'How It Works');
    await page.getByRole('button',{name:'Start My Estimate',exact:true}).click();

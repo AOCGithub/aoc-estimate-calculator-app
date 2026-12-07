@@ -23,7 +23,7 @@ const server = http.createServer(async (req, res) => {
     }
     return res.end(JSON.stringify({ configured: false }));
   }
-  const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);
+  const file = path.resolve(root, ['/','/automations','/automations/'].includes(pathname) ? 'index.html' : '.' + pathname);
   if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
   try { res.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(file)] || 'application/octet-stream'); res.end(await readFile(file)); }
   catch { res.writeHead(404).end(); }
@@ -49,7 +49,7 @@ try {
         return destination.stream;
       };
     });
-    await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:' + server.address().port + '/automations', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Start My Estimate', exact: true }).click();
     await page.getByRole('button', { name: 'Finance & billing', exact: true }).click();
     await page.locator('.actions .primary').click();

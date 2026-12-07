@@ -1,9 +1,11 @@
+import { serviceRoute } from './lib/service-routes.mjs';
 import { lazy, Suspense } from 'react';
 import { useAccessGate } from './features/access/useAccessGate.js';
 import { useClientProfile } from './features/profiles/useClientProfile.js';
 import { AccessGate } from './features/access/AccessGate.jsx';
 import { Brand } from './components/Brand.jsx';
 import { loadEstimatorRules } from './lib/loadEstimatorRules.js';
+import { ServiceLanding, UnavailableService } from './features/services/ServiceLanding.jsx';
 import { isPaymentStatusLocation } from './features/payments/payment-client.js';
 
 function CalculatorLoading({ failed = false }) {
@@ -54,8 +56,8 @@ const PaymentStatusPage = import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED =
   : null;
 
 const SetupCalculator = lazy(() => import('./features/setup/SetupCalculator.jsx'));
-const setupRoute = /^\/setup\/?$/.test(window.location.pathname);
-if(setupRoute)document.title='AI Foundational Setup Estimator · Always Open Commerce';
+const setupRoute = serviceRoute.kind === 'setup';
+document.title = (({ home: 'Cost Estimators', automations: 'AI Automation Cost Estimator', setup: 'AI Foundational Setup Estimator', legacy: 'Legacy Services' })[serviceRoute.kind] || 'Cost Estimators') + ' · Always Open Commerce';
 
 function EstimatorApp() {
   const access = useAccessGate();
@@ -69,5 +71,8 @@ export default function App() {
   if (PaymentStatusPage && isPaymentStatusLocation(window.location)) {
     return <Suspense fallback={<main className="access-shell" role="status">Checking your payment…</main>}><PaymentStatusPage /></Suspense>;
   }
+  if (serviceRoute.kind === 'home') return <ServiceLanding />;
+  if (serviceRoute.kind === 'legacy') return <UnavailableService />;
+  if (serviceRoute.kind === 'not-found') return <UnavailableService notFound />;
   return <EstimatorApp />;
 }

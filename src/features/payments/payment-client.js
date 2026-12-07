@@ -2,7 +2,7 @@ export const paymentStatusPath = '/payment/status';
 
 export function isPaymentStatusLocation(location) {
   return location.pathname === paymentStatusPath || location.pathname === paymentStatusPath + '/'
-    || (location.pathname === '/' && new URLSearchParams(location.search).has('purchase_reference'));
+    || (['/', '/automations', '/automations/'].includes(location.pathname) && new URLSearchParams(location.search).has('purchase_reference'));
 }
 
 export function paymentStatusUrl(reference, submissionReference) {
@@ -14,7 +14,7 @@ export function calculatorReturnUrl(location) {
   const params = new URLSearchParams(location.search);
   params.delete('purchase_reference');
   params.delete('checkout_result');
-  return '/' + (params.size ? '?' + params : '') + location.hash;
+  return '/automations' + (params.size ? '?' + params : '') + location.hash;
 }
 
 export function stripeLink(value, hosts) {
