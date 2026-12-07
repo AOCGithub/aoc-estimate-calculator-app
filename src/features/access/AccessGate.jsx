@@ -15,6 +15,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
   const [rememberProfile, setRememberProfile] = useState(false);
   const [reuseConfirmed, setReuseConfirmed] = useState(false);
   const busy = access.working || profiles.working;
+  const serviceSelection = calculatorKind === 'services';
 
   if (access.manualApproval) return <ManualAccessGate access={access} />;
 
@@ -39,10 +40,10 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
               mouseInteraction={false} intro={false} dpr={1} />
             <div className="access-intro">
               <div className="access-intro__content">
-                <div className="access-eyebrow"><span /> {access.intakeOnly ? (calculatorKind === 'setup' ? 'AI FOUNDATIONAL SETUP AUDIT & ESTIMATE' : 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE') : 'AOC APPROVED ACCESS'}</div>
+                <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AOC COST ESTIMATORS' : 'AOC APPROVED ACCESS'}</div>
                 <h1>A clearer picture<br />of <span>what’s next.</span></h1>
                 <p>
-                  {calculatorKind === 'setup' ? 'Get a free preliminary estimate for your AI workspace, company documents, or database setup. Paid discovery provides a written plan before you decide whether to build.' : 'Get a free preliminary estimate for one business process. Paid discovery provides a written plan before you decide whether to build.'}
+                  Explore our service estimators and get a free preliminary idea of the cost. Paid discovery provides a written plan before you decide whether to build.
                 </p>
               </div>
             </div>
@@ -60,7 +61,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 </span>
                 <h2>Your business details</h2>
                 <p>
-                  {access.intakeOnly ? 'Enter your business details to use the free calculator. No payment or video recording is required to get an estimate.' : access.requestsEnabled ? 'Enter your business details to request access. Already approved? Use your approved email.' : 'Enter your company details and the business email approved by AOC.'}
+                  {access.intakeOnly ? 'Enter your business details to access our free service estimators. No payment or video recording is required to get an estimate.' : access.requestsEnabled ? 'Enter your business details to request access. Already approved? Use your approved email.' : 'Enter your company details and the business email approved by AOC.'}
                 </p>
               </div>
               {access.pending ? (
@@ -98,7 +99,7 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
                 {access.error && <p className="access-error" role="alert">{access.error}</p>}
                 <RecaptchaNotice enabled={access.recaptcha?.enabled} />
                 <button type="submit" className="primary access-submit" disabled={busy || !access.configured}>
-                  <span>{access.checkingCaptcha ? 'Checking security…' : profiles.working ? 'Please wait…' : access.working ? (access.intakeOnly ? saveData ? 'Saving details…' : 'Opening calculator…' : access.requestsEnabled ? 'Submitting request…' : 'Checking access…') : (access.intakeOnly ? 'Continue to calculator' : access.requestsEnabled ? 'Request access / continue' : 'Continue to estimator')}</span>
+                  <span>{access.checkingCaptcha ? 'Checking security…' : profiles.working ? 'Please wait…' : access.working ? (access.intakeOnly ? saveData ? 'Saving details…' : 'Opening calculator…' : access.requestsEnabled ? 'Submitting request…' : 'Checking access…') : (access.intakeOnly ? (serviceSelection ? 'Continue to services' : 'Continue to calculator') : access.requestsEnabled ? 'Request access / continue' : 'Continue to estimator')}</span>
                   {!busy && <i aria-hidden="true">→</i>}
                 </button>
               </form>}

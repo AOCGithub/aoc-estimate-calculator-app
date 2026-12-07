@@ -19,7 +19,7 @@ export function ServiceLanding() {
   return <ServiceShell>
     <section className="service-introduction">
       <p className="service-eyebrow">Always Open Commerce</p>
-      <h1>What would you like to work on?</h1>
+      <h1>Select Your Service</h1>
       <p className="service-lead">Choose the service that best matches what your business needs. Each estimator helps you explore the scope and get a preliminary idea of the cost.</p>
       <p className="service-guidance">Not sure where to begin? Start by preparing your AI foundations or improving one business process.</p>
     </section>

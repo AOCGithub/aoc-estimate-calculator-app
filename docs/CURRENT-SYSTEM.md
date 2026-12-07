@@ -477,3 +477,23 @@ the invitation fragment. Payment status URLs remain valid and calculator returns
 now point to `/automations`. No setup, pricing, schema, payment activation or billing
 automation changes. Validate desktop/mobile selector links, legacy root compatibility,
 unchanged setup and automation journeys, build and production routes.
+
+
+## Shared estimator entry gate (7 December 2026)
+
+Steve approved gate-first access for the whole estimator system. The existing
+shared gate now wraps `/`, `/automations`, `/setup` and `/legacy-services`.
+After entry, `/` displays **Select Your Service**, retaining all four service cards.
+Direct calculator links retain their destination and use the same signed browser
+session, so switching services does not require another entry during that session.
+Payment-status callbacks retain their existing separate verification flow; unknown
+URLs display the existing not-found page. No calculator, pricing, database schema,
+CAPTCHA, optional saving consent or email-verification policy changes.
+
+Execution checkpoint: reuse the existing gate/hooks and server sessions; move the
+selector and legacy placeholder inside the gated app, with shared entry wording.
+Owner Steve; implementation Codex; expected under one hour, no new service cost.
+Acceptance: unauthenticated entry to every service path shows the gate; successful
+entry opens the requested page; shared session permits switching; missing fields
+remain required and failed access does not reveal service content. Build, focused
+access checks and deployed source must pass before reporting live completion.

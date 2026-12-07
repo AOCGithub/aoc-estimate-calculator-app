@@ -57,13 +57,15 @@ const PaymentStatusPage = import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED =
 
 const SetupCalculator = lazy(() => import('./features/setup/SetupCalculator.jsx'));
 const setupRoute = serviceRoute.kind === 'setup';
-document.title = (({ home: 'Cost Estimators', automations: 'AI Automation Cost Estimator', setup: 'AI Foundational Setup Estimator', legacy: 'Legacy Services' })[serviceRoute.kind] || 'Cost Estimators') + ' · Always Open Commerce';
+document.title = (({ home: 'Select Your Service', automations: 'AI Automation Cost Estimator', setup: 'AI Foundational Setup Estimator', legacy: 'Legacy Services' })[serviceRoute.kind] || 'Cost Estimators') + ' · Always Open Commerce';
 
 function EstimatorApp() {
   const access = useAccessGate();
   const profiles = useClientProfile(access.intakeOnly, access.profilesEnabled);
   if (access.loading) return <CalculatorLoading />;
-  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} calculatorKind={setupRoute ? 'setup' : 'automations'} />;
+  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} calculatorKind={serviceRoute.kind === 'home' ? 'services' : setupRoute ? 'setup' : serviceRoute.kind === 'legacy' ? 'services' : 'automations'} />;
+  if (serviceRoute.kind === 'home') return <ServiceLanding />;
+  if (serviceRoute.kind === 'legacy') return <UnavailableService />;
   return <Suspense fallback={<CalculatorLoading />}>{setupRoute ? <SetupCalculator access={access} /> : <Calculator access={access} profiles={profiles} />}</Suspense>;
 }
 
@@ -71,8 +73,6 @@ export default function App() {
   if (PaymentStatusPage && isPaymentStatusLocation(window.location)) {
     return <Suspense fallback={<main className="access-shell" role="status">Checking your payment…</main>}><PaymentStatusPage /></Suspense>;
   }
-  if (serviceRoute.kind === 'home') return <ServiceLanding />;
-  if (serviceRoute.kind === 'legacy') return <UnavailableService />;
   if (serviceRoute.kind === 'not-found') return <UnavailableService notFound />;
   return <EstimatorApp />;
 }
