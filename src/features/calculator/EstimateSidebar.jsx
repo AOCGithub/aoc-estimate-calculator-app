@@ -23,14 +23,19 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
   }
   return <section id="estimate" className="estimate-page" aria-label="Your estimate">
     <EstimateAccordion id="estimate-preview" title="Estimate Summary" initiallyOpen>
-      <div className="estimate-preview-prices">
-        <div><span>Estimated Implementation Price</span><strong>{money(result.build)} <small>USD</small></strong><div className="estimate-accent" /></div>
-        <div><span>Discovery &amp; Implementation Plan</span><strong>{money(result.audit)} <small>USD</small></strong></div>
+      <div className="estimate-preview-layout">
+        <div className="estimate-preview-primary">
+          <span>Estimated Implementation Price</span>
+          <strong>{money(result.build)} <small>USD</small></strong>
+          <p>This is a preliminary estimate. Discovery confirms feasibility, defines the scope and determines your final implementation quotation.</p>
+        </div>
+        <div className="estimate-hero-actions"><button type="button" className="primary" disabled={!result.auditPurchasable || state.dirty} onClick={()=>onNavigate(8)}>Review &amp; Purchase Discovery</button>
+          <button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download Estimate PDF'}</button></div>
       </div>
-      <p>Discovery is purchased separately. Your discovery fee can be credited toward implementation, subject to the conditions below.</p>
-      <p>This is a preliminary estimate. Discovery confirms feasibility, defines the scope and determines your final implementation quotation.</p>
-      <div className="estimate-hero-actions"><button type="button" className="primary" disabled={!result.auditPurchasable || state.dirty} onClick={()=>onNavigate(8)}>Review Discovery</button>
-        <button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download Estimate PDF'}</button></div>
+      <div className="estimate-preview-cards">
+        <div><span>Discovery &amp; Implementation Plan</span><strong>{money(result.audit)} <small>USD</small></strong><p>Purchased separately. Eligible for implementation credit, subject to terms.</p></div>
+        <div><span>Implementation After Eligible Credit</span><strong>{money(result.build - result.audit)} <small>USD</small></strong><p>Illustrative remaining build cost. Discovery confirms your final quotation.</p></div>
+      </div>
     </EstimateAccordion>
     <RoiIllustration answers={state.answers} result={result} onNavigate={onNavigate} />
     <TechnicalReviewNotice answers={state.answers} fee={simplifiedRules.technicalReviewFee} onNavigate={onNavigate} />

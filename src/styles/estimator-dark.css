@@ -1,0 +1,279 @@
+/* Approved Lovable dark design: ae1e5bdf, revision 49544814.
+   Production calculation, intake, recording and payment behavior stay in their owning modules. */
+.estimator-shell {
+  color-scheme: dark;
+  --radius: 1rem;
+  /* AOC navy #020B22 foundation, deep blues #122B6B #18388B #1D44AB, pale blue #D3DFFC #A7BEFA */
+  --background: oklch(0.155 0.045 265);
+  --foreground: oklch(0.985 0.004 268);
+  --card: oklch(0.2 0.06 265);
+  --card-foreground: oklch(0.985 0.004 268);
+  --surface: oklch(0.24 0.08 265);
+  --popover: oklch(0.22 0.07 265);
+  --popover-foreground: oklch(0.985 0.004 268);
+  --primary: oklch(0.488 0.276 264.6);
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: oklch(0.59 0.214 265.4);
+  --primary-pressed: oklch(0.42 0.23 265);
+  --secondary: oklch(0.3 0.12 265);
+  --secondary-foreground: oklch(0.9 0.04 268);
+  --muted: oklch(0.22 0.06 265);
+  --muted-foreground: oklch(0.82 0.08 268);
+  --accent: oklch(0.36 0.15 265);
+  --accent-foreground: oklch(1 0 0);
+  --link: oklch(0.66 0.19 265);
+  --destructive: oklch(0.72 0.17 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.5 0.14 265 / 38%);
+  --input: oklch(0.6 0.12 265 / 55%);
+  --ring: oklch(0.7 0.16 262);
+  --navy: oklch(0.13 0.04 265);
+  --navy-2: oklch(0.3 0.12 265);
+  --navy-foreground: oklch(0.985 0.004 268);
+  --navy-muted: oklch(0.82 0.08 268);
+  --warning: oklch(0.27 0.06 65);
+  --warning-border: oklch(0.72 0.14 70);
+  --warning-foreground: oklch(0.93 0.07 85);
+  --success: oklch(0.78 0.14 160);
+  --gradient-accent: linear-gradient(120deg, #0092f3, #0c41f8);
+  --gradient-surface: linear-gradient(160deg, oklch(0.24 0.08 265 / 90%), oklch(0.19 0.055 265 / 90%));
+  --shadow-panel: 0 1px 0 oklch(1 0 0 / 5%) inset, 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 10px 30px -10px rgb(12 65 248 / 0.6);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.13 0.04 265);
+  --sidebar-foreground: oklch(0.985 0.004 268);
+  --sidebar-primary: oklch(0.488 0.276 264.6);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.3 0.12 265);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.5 0.14 265 / 30%);
+  --sidebar-ring: oklch(0.7 0.16 262);
+  --ink:var(--foreground); --muted-text:var(--muted-foreground); --line:var(--border);
+  --panel-shadow:var(--shadow-panel); --glow:var(--shadow-glow);
+  grid-template-columns:296px minmax(0,1fr); grid-template-rows:48px 1fr;
+  background:var(--background); background-image:radial-gradient(900px 500px at 85% -10%,oklch(.488 .276 264.6 / 18%),transparent 70%),radial-gradient(700px 400px at 0% 100%,oklch(.6 .17 245 / 8%),transparent 70%); background-attachment:fixed;
+}
+.estimator-shell .app-header { height:48px; min-height:48px; padding:0 48px; border:0; background:transparent; }
+.estimator-shell .app-header>.brand { display:none; }
+.estimator-shell .audit-navigation { width:296px; padding:24px; border-right:1px solid var(--sidebar-border); background:color-mix(in oklch,var(--sidebar) 85%,transparent); backdrop-filter:blur(16px); }
+.estimator-shell .audit-navigation__intro>.brand { display:block; margin-bottom:32px; }
+.estimator-shell .audit-navigation__intro .brand-lockup { width:176px; max-width:100%; height:auto; }
+.estimator-shell .audit-navigation__intro h2 { font-size:18px; line-height:1.375; letter-spacing:-.045em; }
+.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button { border:1px solid transparent; border-radius:12px; }
+.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button.active { background:color-mix(in oklch,var(--primary) 20%,transparent); border-color:color-mix(in oklch,var(--primary-hover) 40%,transparent); }
+.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button.active>span:first-child,
+.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button>span:first-child:has(svg) { background:var(--gradient-accent); color:white; }
+.estimator-shell .calculator-main { padding:0 48px 48px; background:transparent; }
+.estimator-shell .calculator-main :is(h1,h2,h3) { line-height:1.25; letter-spacing:-.045em; }
+.estimator-shell .workspace-heading h1 { font-size:36px; }
+.estimator-shell .workspace-heading p { font-size:18px; color:var(--secondary-foreground); }
+.estimator-shell .audit-progress>div { color:var(--link); letter-spacing:.12em; font-weight:500; }
+.estimator-shell .calculator-main :is(a,.process-example-toggle,.required-indicator) { color:var(--link); }
+.estimator-shell .calculator-main :is(button,input,textarea,select) { font-family:'Montserrat',sans-serif; }
+.estimator-shell .calculator-main button { border-radius:999px; min-height:48px; background:transparent; border-color:color-mix(in oklch,var(--primary-hover) 70%,transparent); color:var(--foreground); }
+.estimator-shell .calculator-main button:hover:not(:disabled) { background:var(--secondary); }
+.estimator-shell .calculator-main button.primary { background:var(--gradient-accent); color:white; border:0; box-shadow:var(--shadow-glow); }
+.estimator-shell .calculator-main button.primary:hover:not(:disabled) { background:var(--gradient-accent); filter:brightness(1.1); }
+.estimator-shell .calculator-main button:disabled { opacity:.5; cursor:not-allowed; }
+.estimator-shell :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid var(--ring); outline-offset:3px; }
+.estimator-shell :is(.panel,.question-panel,.description-fields,.estimate-accordion,.discovery-order-summary) { border:1px solid var(--border); border-radius:16px; background:var(--gradient-surface); box-shadow:var(--shadow-panel); }
+.estimator-shell :is(input,select,textarea) { color:var(--foreground); border:1px solid var(--input); border-radius:12px; background:color-mix(in oklch,var(--background) 60%,transparent); }
+.estimator-shell select option { color:var(--foreground); background:var(--card); }
+.estimator-shell :is(input[type=checkbox],input[type=radio]) { accent-color:var(--primary-hover); }
+.estimator-shell .area { border:1px solid var(--border); border-radius:16px; background:var(--card); box-shadow:none; padding:16px; font-weight:500; }
+.estimator-shell .area:hover:not(:disabled) { background:var(--surface); border-color:var(--primary-hover); }
+.estimator-shell .area.selected { background:color-mix(in oklch,var(--primary) 20%,transparent); border-color:var(--primary-hover); box-shadow:var(--shadow-glow); }
+.estimator-shell .area .icon { flex:0 0 44px; height:44px; width:44px; padding:10px; border-radius:12px; color:var(--link); background:var(--secondary); }
+.estimator-shell .area--coming-soon { border-style:dashed; background:color-mix(in oklch,var(--card) 50%,transparent); }
+.estimator-shell .choice-card { background:var(--card); border-radius:12px; }
+.estimator-shell .choice-card--selected { background:color-mix(in oklch,var(--primary) 20%,transparent); border-color:var(--primary-hover); box-shadow:var(--shadow-glow); }
+.estimator-shell .choice-card--selected .choice-card__indicator { border-color:var(--primary-hover); background:var(--gradient-accent); }
+.estimator-shell .info-tooltip__body { width:min(288px,calc(100vw - 32px)); border-radius:12px; background:var(--popover); color:var(--popover-foreground); }
+.estimator-shell .info-tooltip__trigger { min-height:24px !important; border:0 !important; background:transparent !important; color:var(--muted-foreground); }
+.estimator-shell .app-selection { background:color-mix(in oklch,var(--background) 60%,transparent); border-radius:12px; border-color:var(--input); }
+.estimator-shell .app-selection-tag { background:var(--secondary); color:var(--foreground); }
+.estimator-shell .app-selection-tag button { min-height:28px; }
+.estimator-shell .app-selection-suggestions { background:var(--popover); border-color:var(--border); border-radius:12px; }
+.estimator-shell .app-selection-suggestions button { border-radius:8px; }
+.estimator-shell :is(.optional-section,.system-access-screening,.process-example-preview,.suggested-approach) { background:color-mix(in oklch,var(--background) 40%,transparent); border:1px solid var(--border); border-radius:12px; }
+.estimator-shell .process-description-section { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:24px; }
+.estimator-shell .process-description-section>div,.estimator-shell .process-description-section>p,.estimator-shell .process-description-section>textarea { grid-column:1/-1; margin:0; }
+.estimator-shell .process-description-section>.process-speaking-intro { grid-column:1; }
+.estimator-shell .process-description-section>.process-description-guidance { grid-column:2; padding:20px; border:1px solid var(--border); border-radius:12px; background:color-mix(in oklch,var(--background) 40%,transparent); }
+.estimator-shell .process-speaking-intro h2 { font:600 20px/1.25 'Lexend Exa',sans-serif; }
+.estimator-shell .process-speaking-intro p:last-child { margin-bottom:0; }
+.estimator-shell .process-description-guidance h3 { font:600 16px/1.5 'Montserrat',sans-serif; letter-spacing:0; }
+.estimator-shell .process-description-guidance li { font-size:15px; }
+.estimator-shell .process-description-guidance ul { padding-left:20px; }
+.estimator-shell .process-description-guidance li::marker { color:var(--link); }
+.estimator-shell .process-dictation-controls { padding:16px; border:1px solid var(--border); border-radius:12px; background:color-mix(in oklch,var(--background) 40%,transparent); }
+.estimator-shell .process-dictation-bar { display:flex; align-items:center; gap:16px; }
+.estimator-shell .process-dictation-bar .voice-toggle { flex:0 0 auto; width:auto; margin:0; padding:12px 24px; }
+.estimator-shell .process-dictation-bar #voice-help { margin:0; }
+.estimator-shell .process-description-heading { margin-bottom:-12px !important; }
+.estimator-shell #description { min-height:288px; border-radius:12px; }
+.estimator-shell .process-example-preview { max-height:288px; overflow:auto; }
+.estimator-shell .calculator-main[data-step='4'] #mainPanel>.panel { padding:0; border:0; background:transparent; box-shadow:none; }
+.estimator-shell .calculator-main[data-step='4'] .section-transition { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.estimator-shell .calculator-main[data-step='4'] .uncertainty-note { padding:20px; border:1px solid var(--border); border-radius:16px; background:var(--gradient-surface); margin:0; }
+.estimator-shell .calculator-main[data-step='4'] .suggested-approach { padding:20px; margin:0; }
+.estimator-shell .calculator-main[data-step='4'] .question-panel { grid-column:1/-1; }
+.estimator-shell .suggested-approach .suggested-approach__label { color:var(--link); }
+.estimator-shell .roi-predictor-intro { border:0; margin-bottom:24px; }
+.estimator-shell .roi-predictor>section { padding:28px; border:1px solid var(--border); border-radius:16px; background:var(--gradient-surface); box-shadow:var(--shadow-panel); }
+.estimator-shell .roi-predictor section+section { margin-top:24px; padding-top:28px; }
+.estimator-shell .roi-predictor h2 { font:600 20px/1.25 'Lexend Exa',sans-serif; letter-spacing:-.045em; }
+.estimator-shell .roi-predictor p { font-size:16px; line-height:1.5; }
+.estimator-shell .roi-predictor-result { border:1px solid var(--border); border-radius:12px; background:color-mix(in oklch,var(--background) 60%,transparent); }
+.estimator-shell .roi-predictor-result :is(p,dd) { color:var(--secondary-foreground); }
+.estimator-shell .roi-investment { border:1px solid var(--border) !important; border-radius:16px; background:var(--card); padding:8px 20px; }
+.estimator-shell .estimate-accordion { margin-bottom:16px; }
+.estimator-shell .estimate-accordion>summary,.estimator-shell .estimate-accordion[open]>summary { min-height:64px; padding:12px 28px; color:var(--foreground); background:transparent; }
+.estimator-shell .estimate-accordion__title { font:600 18px/1.25 'Lexend Exa',sans-serif; letter-spacing:-.045em; }
+.estimator-shell .estimate-accordion__body { padding:0 28px 24px; }
+.estimator-shell :is(#estimate-preview,#estimate-roi) { background:var(--gradient-surface); border:1px solid color-mix(in oklch,var(--primary-hover) 50%,transparent); border-radius:16px; box-shadow:var(--shadow-panel); }
+.estimator-shell :is(#estimate-preview,#estimate-roi)>summary { background:transparent; }
+.estimator-shell :is(#estimate-preview,#estimate-roi) :is(p,li,dd,.roi-explanation) { color:var(--secondary-foreground); }
+.estimator-shell .estimate-preview-layout { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center; }
+.estimator-shell .estimate-preview-primary>span { display:block; font-size:14px; text-transform:uppercase; letter-spacing:.1em; color:var(--link); }
+.estimator-shell .estimate-preview-primary>strong { display:block; margin:8px 0 16px; font:600 48px/1.2 'Lexend Exa',sans-serif; letter-spacing:-.045em; background:var(--gradient-accent); background-clip:text; color:transparent; }
+.estimator-shell .estimate-preview-primary small { font:500 16px/1.5 'Montserrat',sans-serif; color:var(--secondary-foreground); }
+.estimator-shell .estimate-preview-primary p { max-width:580px; margin:0; }
+.estimator-shell .estimate-hero-actions { display:flex; flex-direction:column; gap:12px; margin:0; }
+.estimator-shell .estimate-preview-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+.estimator-shell .estimate-preview-cards>div { padding:16px; border:1px solid var(--border); border-radius:12px; background:color-mix(in oklch,var(--background) 40%,transparent); }
+.estimator-shell .estimate-preview-cards span { display:block; font-size:14px; color:var(--secondary-foreground); }
+.estimator-shell .estimate-preview-cards strong { display:block; margin:8px 0; font:600 24px/1.25 'Lexend Exa',sans-serif; }
+.estimator-shell .estimate-preview-cards small { font:400 14px/1.5 'Montserrat',sans-serif; }
+.estimator-shell .estimate-preview-cards p { font-size:14px; margin:0; }
+.estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--border); border-radius:12px; background:color-mix(in oklch,var(--background) 40%,transparent); }
+.estimator-shell #estimate-roi .roi-metric-value { font-size:22px; }
+.estimator-shell #estimate-roi .roi-math { border-radius:12px; background:color-mix(in oklch,var(--background) 60%,transparent); color:var(--secondary-foreground); padding:16px 16px 16px 32px; }
+.estimator-shell #estimate-roi .roi-math li { color:var(--secondary-foreground); }
+.estimator-shell .estimate-invoice { background:transparent; color:var(--foreground); }
+.estimator-shell .estimate-invoice :is(th,td) { background:transparent; color:var(--foreground); border-color:var(--border); }
+.estimator-shell .estimate-invoice thead { background:color-mix(in oklch,var(--secondary) 50%,transparent); }
+.estimator-shell .estimate-invoice :is(summary,button) { color:var(--link); }
+.estimator-shell .discovery-next-action { padding:28px; border:1px solid var(--border); border-radius:16px; background:var(--gradient-surface); }
+.estimator-shell .discovery-checkout-view { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; }
+.estimator-shell .discovery-checkout-information { min-width:0; }
+.estimator-shell .discovery-checkout-purchase { position:sticky; top:24px; min-width:0; padding:24px; border:1px solid color-mix(in oklch,var(--primary-hover) 50%,transparent); border-radius:16px; background:var(--gradient-surface); box-shadow:var(--shadow-panel); }
+.estimator-shell .discovery-order-summary { padding:0 0 20px; border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; margin-bottom:24px; }
+.estimator-shell .discovery-order-summary h2 { color:var(--foreground); }
+.estimator-shell .discovery-order-line { flex-wrap:wrap; }
+.estimator-shell .discovery-order-total { gap:12px; flex-wrap:wrap; }
+.estimator-shell .discovery-order-total>strong:last-child { font-size:28px; }
+.estimator-shell .discovery-checkout-next { padding:24px; border:1px solid var(--border); border-radius:16px; background:var(--gradient-surface); }
+.estimator-shell .discovery-checkout-next ol { padding-left:24px; }
+.estimator-shell .discovery-checkout-terms { margin-top:20px; border-radius:16px; background:var(--card); }
+.estimator-shell .discovery-checkout-terms summary { color:var(--foreground); }
+.estimator-shell .discovery-checkout-view .discovery-proceed:disabled { background:var(--gradient-accent); opacity:.5; }
+.estimator-shell :is(.g2-purchase__consent,.discovery-purchase-wording,.discovery-only-note) { color:var(--secondary-foreground); }
+.estimator-shell :is(.g2-purchase__summary,.g2-purchase__customer,.g2-purchase__review,.audit-details,.profile-card) { background:var(--card); color:var(--foreground); border-color:var(--border); }
+.estimator-shell :is(.step-validation-error,.estimate-alert,.error) { color:var(--destructive); }
+.estimator-shell .step-validation-error { background:oklch(.22 .05 25); border-color:var(--destructive); }
+.estimator-shell :is(.technical-review-notice,.technical-review-notice p,.technical-review-notice h3) { color:var(--warning-foreground); }
+.estimator-shell .technical-review-notice { background:var(--warning); border-color:var(--warning-border); }
+.estimator-shell .example-notice { border-radius:12px; }
+.estimator-shell .actions { border-top:1px solid var(--border); margin-top:32px; padding-top:24px; }
+.estimator-shell .mobile-step-dialog { background:var(--sidebar); }
+.estimator-shell .mobile-step-dialog .audit-navigation { width:100%; }
+@media(min-width:1200px) { .estimator-shell .roi-predictor-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+@media(max-width:1279px) { .estimator-shell .estimate-preview-layout { grid-template-columns:1fr; } .estimator-shell .estimate-hero-actions { flex-direction:row; flex-wrap:wrap; } .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(2,minmax(0,1fr)); } .estimator-shell .discovery-checkout-view { grid-template-columns:1fr; } .estimator-shell .discovery-checkout-purchase { position:static; } }
+@media(max-width:1023px) {
+  .estimator-shell { display:block; }
+  .estimator-shell .app-header { display:flex; position:sticky; top:0; z-index:20; height:64px; min-height:64px; padding:0 16px; border-bottom:1px solid var(--border); background:color-mix(in oklch,var(--background) 90%,transparent); backdrop-filter:blur(16px); }
+  .estimator-shell .app-header>.brand { display:block; }
+  .estimator-shell .app-header .brand-lockup { width:176px; max-width:100%; height:auto; }
+  .estimator-shell .calculator-layout>.audit-navigation { display:none; }
+  .estimator-shell .app-header .header-session-actions { display:none; }
+  .estimator-shell .mobile-steps-toggle { display:flex; color:var(--foreground); background:transparent; border-color:var(--border); border-radius:999px; }
+  .estimator-shell .mobile-progress { display:block; }
+  .estimator-shell .calculator-main { padding:32px; }
+  .estimator-shell .process-description-section { grid-template-columns:1fr; }
+  .estimator-shell .process-description-section>.process-description-guidance { grid-column:1; }
+}
+@media(max-width:639px) {
+  .estimator-shell .app-header .brand-lockup { width:144px; }
+  .estimator-shell .calculator-main { padding:32px 16px; }
+  .estimator-shell .workspace-heading h1 { font-size:28px; }
+  .estimator-shell :is(.panel,.question-panel,.description-fields,.roi-predictor>section) { padding:20px; }
+  .estimator-shell .areas,.estimator-shell .choice-grid,.estimator-shell .choice-grid--three,.estimator-shell .grid,.estimator-shell .estimate-preview-cards,.estimator-shell .calculator-main[data-step='4'] .section-transition { grid-template-columns:1fr; }
+  .estimator-shell .process-dictation-bar { align-items:stretch; flex-direction:column; }
+  .estimator-shell .estimate-accordion>summary { padding-inline:20px; }
+  .estimator-shell .estimate-accordion__body { padding:0 20px 24px; }
+  .estimator-shell .estimate-preview-primary>strong { font-size:40px; }
+  .estimator-shell .estimate-preview-cards strong { font-size:22px; }
+  .estimator-shell .estimate-hero-actions { flex-direction:column; }
+  .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:1fr; }
+  .estimator-shell .discovery-checkout-purchase,.estimator-shell .discovery-checkout-next { padding:20px; }
+  .estimator-shell .discovery-next-action { padding:20px; }
+}
+@media print {
+  .estimator-shell { color-scheme:light; --foreground:#111827; --secondary-foreground:#334155; --muted-foreground:#334155; --border:#cbd5e1; --link:#1742b8; background:white !important; }
+  .estimator-shell .calculator-main :is(section,details,aside,div,summary,p,li,td,th,strong,span,dd) { background:none !important; color:#111827 !important; box-shadow:none !important; }
+  .estimator-shell .estimate-preview-primary>strong { background:none; color:#111827; }
+}
+/* Serve the same approved brand fonts locally, including restricted networks. */
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-400.ttf') format('truetype'); font-style:normal; font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-600.ttf') format('truetype'); font-style:normal; font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Lexend Exa'; src:url('/fonts/aoc/lexend-exa-500.ttf') format('truetype'); font-style:normal; font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Lexend Exa'; src:url('/fonts/aoc/lexend-exa-600.ttf') format('truetype'); font-style:normal; font-weight:600 900; font-display:swap; }
+.estimator-shell .calculator-layout { --ink:var(--foreground); --muted:oklch(.22 .06 265); }
+.estimator-shell .app-header { position:static; }
+.estimator-shell .calculator-main :is(.estimate-invoice__number,.example-notice strong) { color:var(--foreground); }
+.estimator-shell #toast { color:var(--foreground); background:var(--popover); border:1px solid var(--border); }
+.estimator-shell .restart-dialog { background:var(--popover); color:var(--foreground); }
+.estimator-shell .restart-dialog p { color:var(--secondary-foreground); }
+.estimator-shell .process-description-section>.process-description-guidance { margin-top:0; }
+.estimator-shell .process-description-section .process-description-guidance ul { padding:0; }
+.estimator-shell .process-description-guidance li::before { color:var(--link); }
+.estimator-shell .process-description-section .process-dictation-bar .voice-toggle { width:auto; border-radius:999px; }
+.estimator-shell .process-description-section .process-dictation-bar #voice-help { margin:0; }
+.estimator-shell .calculator-main :is(.g2-purchase__check-card,.g2-purchase__checkout,.g2-purchase__service,.g2-purchase__feedback) { background:var(--card); color:var(--foreground); border-color:var(--border); }
+.estimator-shell .g2-purchase__requirements,.estimator-shell .profile-company-warning { background:var(--warning); color:var(--warning-foreground); border-color:var(--warning-border); }
+@media(max-width:1023px) { .estimator-shell .app-header { position:sticky; } }
+.estimator-shell #estimate-roi .roi-metrics--three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; border-radius:0; background:transparent; overflow:visible; }
+.estimator-shell #estimate-roi .roi-metrics--three>div { border:1px solid var(--border); border-radius:12px; padding:16px; background:color-mix(in oklch,var(--background) 50%,transparent); }
+.estimator-shell #estimate-roi .roi-metrics--three dt { color:var(--link); font-size:14px; text-transform:uppercase; letter-spacing:.1em; font-weight:600; }
+.estimator-shell #estimate-roi .roi-metrics--three .roi-metric-value { font:600 24px/1.25 'Lexend Exa',sans-serif; margin:4px 0; color:var(--foreground); }
+.estimator-shell .estimate-breakdown-list { overflow:hidden; border:1px solid var(--border); border-radius:12px; }
+.estimator-shell .estimate-breakdown-head,.estimator-shell .estimate-breakdown-total { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 16px; }
+.estimator-shell .estimate-breakdown-head { background:color-mix(in oklch,var(--secondary) 50%,transparent); color:var(--secondary-foreground); font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; }
+.estimator-shell .estimate-breakdown-list>.estimate-invoice__item { border-top:1px solid var(--border); }
+.estimator-shell .estimate-breakdown-list>.estimate-invoice__item>summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:56px; padding:12px 16px; color:var(--foreground); list-style:none; cursor:pointer; }
+.estimator-shell .estimate-breakdown-list summary::-webkit-details-marker { display:none; }
+.estimator-shell .estimate-breakdown-list summary>span { display:flex; gap:8px; align-items:center; font-weight:600; }
+.estimator-shell .estimate-breakdown-list summary strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.estimator-shell .estimate-breakdown-list summary svg { flex-shrink:0; color:var(--muted-foreground); transition:transform .15s; }
+.estimator-shell .estimate-breakdown-list details[open]>summary svg { transform:rotate(180deg); }
+.estimator-shell .estimate-breakdown-detail { padding:0 16px 16px 40px; }
+.estimator-shell .estimate-breakdown-total { border-top:1px solid var(--border); }
+.estimator-shell .estimate-breakdown-detail p,.estimator-shell .estimate-breakdown-detail li { color:var(--secondary-foreground); font-size:15px; }
+@media(max-width:767px) { .estimator-shell #estimate-roi .roi-metrics--three { grid-template-columns:1fr; } .estimator-shell .estimate-breakdown-head { font-size:12px; letter-spacing:.025em; } .estimator-shell .estimate-breakdown-list summary { font-size:14px; } }
+.estimator-shell .calculator-main button.area { border:1px solid var(--border); border-radius:16px; background:var(--card); color:var(--foreground); }
+.estimator-shell .calculator-main button.area:hover:not(:disabled) { background:var(--surface); border-color:var(--primary-hover); }
+.estimator-shell .calculator-main button.area.selected { background:color-mix(in oklch,var(--primary) 20%,transparent); border-color:var(--primary-hover); }
+.estimator-shell .calculator-main button.area.area--coming-soon { border-style:dashed; background:color-mix(in oklch,var(--card) 50%,transparent); color:var(--muted-foreground); opacity:1; }
+.estimator-shell .area--coming-soon :is(small,.area-lock) { color:var(--muted-foreground); }
+.estimator-shell .payment-step { padding:0; border:0; border-radius:0; background:transparent; color:var(--foreground); }
+.estimator-shell .payment-step :is(li,dt,dd,label) { color:var(--secondary-foreground); }
+.estimator-shell .journey-context,.estimator-shell .journey-context>summary { color:var(--muted-foreground); }
+.estimator-shell .warning { color:var(--warning-foreground); border-color:var(--warning-border); background:var(--warning); border-radius:12px; padding:16px; }
+.estimator-shell .warning>div { color:inherit; }
+.estimator-shell .g2-purchase__checkout .g2-purchase__consent { background:var(--card); border-color:var(--border); }
+.estimator-shell :is(.g2-purchase__terms dd,.g2-purchase__quote-pending,.g2-purchase__references dt,.g2-purchase__check-copy span,.g2-purchase__check-time,.g2-purchase__mode,.profile-company-choice small) { color:var(--muted-foreground); }
+.estimator-shell .discovery-checkout-next h2 { font:600 20px/1.25 'Lexend Exa',sans-serif; }
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent { font-weight:400; }
+.estimator-shell .discovery-checkout-view .discovery-proceed { border-radius:999px; }
+.estimator-shell #estimate { color:var(--foreground); }
+.estimator-shell .calculator-layout .estimate-page details :is(p,li) { color:var(--secondary-foreground); }
+.estimator-shell .calculator-main .roi-intro-example summary { color:var(--link); }
+.estimator-shell .estimate-breakdown-total>strong:last-child { flex-shrink:0; white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media print {
+  .estimator-shell .calculator-layout .estimate-page details :is(p,li),.estimator-shell .payment-step :is(p,li,dt,dd,label) { color:#111827 !important; }
+}

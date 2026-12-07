@@ -14,13 +14,7 @@ export function DiscoveryCheckoutView({ amount, service, children, onBack, headi
   const termsId=useId();
   const [termsOpen,setTermsOpen]=useState(false);
   return <div className="discovery-checkout-view">
-    <section className="discovery-order-summary" aria-labelledby={`${termsId}-summary`}>
-      <h2 id={`${termsId}-summary`} ref={headingRef} tabIndex={-1}>Order Summary</h2>
-      <div className="discovery-order-line"><div><strong>Discovery &amp; Implementation Plan</strong><p>One-time payment</p></div><strong>{amount === null ? 'Not calculated' : money(amount,2)}</strong></div>
-      <div className="discovery-order-total"><strong>Total Due Today</strong><strong>{amount === null ? 'Not calculated' : money(amount)} <small>USD</small></strong></div>
-      <p className="discovery-credit-note"><Icon name="check" size={20} /> Eligible for full credit toward implementation, subject to terms.</p>
-      {order && <p className="discovery-order-reference">Order {order.reference} · Version {order.version}</p>}
-    </section>
+    <div className="discovery-checkout-information">
     <section className="discovery-checkout-next">
       <h2>What Happens Next?</h2>
       <ol><li>Complete your payment.</li><li>Receive instructions for submitting your video walkthrough and supporting information.</li><li>Receive your written plan and fixed-price quotation, subject to feasibility.</li></ol>
@@ -31,9 +25,19 @@ export function DiscoveryCheckoutView({ amount, service, children, onBack, headi
       <AuditDetails service={service || previewService} />
       {service?.purchaseAgreement?.text && <p className="discovery-purchase-wording">{service.purchaseAgreement.text}</p>}
     </details>
+    </div>
+    <aside className="discovery-checkout-purchase">
+    <section className="discovery-order-summary" aria-labelledby={`${termsId}-summary`}>
+      <h2 id={`${termsId}-summary`} ref={headingRef} tabIndex={-1}>Order Summary</h2>
+      <div className="discovery-order-line"><div><strong>Discovery &amp; Implementation Plan</strong><p>One-time payment</p></div><strong>{amount === null ? 'Not calculated' : money(amount,2)}</strong></div>
+      <div className="discovery-order-total"><strong>Total Due Today</strong><strong>{amount === null ? 'Not calculated' : money(amount)} <small>USD</small></strong></div>
+      <p className="discovery-credit-note"><Icon name="check" size={20} /> Eligible for full credit toward implementation, subject to terms.</p>
+      {order && <p className="discovery-order-reference">Order {order.reference} · Version {order.version}</p>}
+    </section>
     {typeof children === 'function' ? children({termsId,openTerms:()=>setTermsOpen(true)}) : children}
     <p className="discovery-only-note">This payment covers discovery only. There is no obligation to purchase implementation.</p>
     <button type="button" className="quiet discovery-checkout-back" onClick={onBack}><Icon name="arrow-left" size={16} /> Back to Your Estimate</button>
+    </aside>
   </div>;
 }
 export function ExampleDiscoveryCheckout({ state, onNavigate, onUseExample }) {

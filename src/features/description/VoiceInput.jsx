@@ -11,7 +11,8 @@ export function VoiceInput({ voice, disabled }) {
         : !voice.ready ? 'Voice is unavailable. You can still type.' : 'Up to 2 minutes per recording.');
   return (
     <div className="process-dictation-controls">
-      <button type="button" className="primary voice-toggle" aria-pressed={voice.phase === 'listening'}
+      <div className="process-dictation-bar">
+      <button type="button" className="voice-toggle" aria-pressed={voice.phase === 'listening'}
         disabled={disabled || (!voice.active && (!voice.supported || !voice.ready))}
         onClick={() => voice.active ? voice.stop() : voice.start()}>
         <svg className="dictation-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -21,6 +22,7 @@ export function VoiceInput({ voice, disabled }) {
         {voice.active && <span className="voice-time" aria-hidden="true">{Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, '0')}</span>}
       </button>
       <p id="voice-help" className="helper">Speak naturally, press Stop and review your text. Prefer to type? Enter your description directly below.</p>
+      </div>
       <p className="helper live-voice__status" role="status">{status}</p>
       <div className="process-microphone-controls">
         {voice.microphoneLabel && <p className="helper">Microphone: <strong>{voice.microphoneLabel}</strong></p>}

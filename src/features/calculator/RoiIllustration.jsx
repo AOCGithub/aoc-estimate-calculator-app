@@ -13,11 +13,10 @@ export function RoiIllustration({answers, result, onNavigate}) {
   return <EstimateAccordion id="estimate-roi" title="Your Potential Return on Investment" initiallyOpen>
     {roi ? <>
       <h3 className="roi-section-heading">Reclaim Your Team's Time</h3>
-      <dl className="roi-metrics roi-metrics--four">
-        <div><dt className="sr-only">Monthly hours reclaimed</dt><dd className="roi-metric-value">{number(roi.reclaimed)} hours / month</dd><dd>Reclaimed from {number(roi.hours)} hours of manual work.</dd></div>
-        <div><dt className="sr-only">Monthly time value</dt><dd className="roi-metric-value">{amount(roi.monthlyValue)} / month</dd><dd>Equivalent value of reclaimed time.</dd></div>
-        <div><dt className="sr-only">Annual time value</dt><dd className="roi-metric-value">{amount(roi.annualValue)} / year</dd><dd>Equivalent annual value of reclaimed time.</dd></div>
-        <div><dt className="sr-only">Illustrative payback</dt><dd className="roi-metric-value">{roi.paybackMonths.toFixed(1)} months</dd><dd>Illustrative capacity-based payback period, before ongoing costs.</dd></div>
+      <dl className="roi-metrics roi-metrics--three">
+        <div><dt>Hours reclaimed</dt><dd className="roi-metric-value">{number(roi.reclaimed)} / month</dd><dd>Of {number(roi.hours)} hours; {number(roi.remaining)} remain for human work.</dd></div>
+        <div><dt>Equivalent time value</dt><dd className="roi-metric-value">{amount(roi.monthlyValue)} / month</dd><dd>{amount(roi.annualValue)} per year. Capacity, not cash saved.</dd></div>
+        <div><dt>Capacity payback</dt><dd className="roi-metric-value">{roi.paybackMonths.toFixed(1)} months</dd><dd>Before ongoing costs, based on the implementation estimate.</dd></div>
       </dl>
       <p className="roi-explanation">Reclaiming employee time is not the same as saving cash. It creates capacity for your existing team to focus on higher-value work and grow your business without necessarily increasing headcount.</p>
       <p className="roi-explanation">This illustration assumes an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. Discovery assesses what is achievable.</p>
