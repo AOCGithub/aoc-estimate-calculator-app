@@ -1,6 +1,5 @@
-import {createRequire} from 'node:module';
+import options from '../../shared/setup-options.json' with {type:'json'};
 import {calculateSetup,cleanSetup,requiredSetup,SETUP_VERSION} from '../../shared/setup-engine.mjs';
-const options=createRequire(import.meta.url)('../../shared/setup-options.json');
 const multi=new Set(['departments','googleScope','features','formats','apps','databaseTypes','dbSources','trainingTopics','toolTraining']);
 const textFields=new Set(['people','otherDepartment','otherSource','otherApp','dbName','dbSourceName']);
 function invalid(message){throw new Error(message);}

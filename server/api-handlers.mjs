@@ -462,7 +462,7 @@ export async function handleSetupCalculation(request,environment=process.env){
  const parsed=await readJson(request,100000);if(parsed.response)return parsed.response;
  let calculation;
  try{const {setupCalculation}=await import('./setup/calculation.mjs');calculation=setupCalculation(parsed.body);}
- catch(error){return json({error:error.message||'Review your setup answers.'},400);}
+ catch(error){return json({error:error.code?'Setup calculation is temporarily unavailable. Please try again.':error.message||'Review your setup answers.'},error.code?503:400);}
  let record={saved:false,skipped:true};
  if(EstimateRecords.enabled(environment)){
   const session=JSON.parse(Buffer.from(accessCookie(request).split('.')[0],'base64url').toString('utf8'));
