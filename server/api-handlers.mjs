@@ -452,3 +452,31 @@ export async function handleIntakeTranscription(request, environment = process.e
     return json({ error: 'Could not transcribe the recording.' }, 502);
   }
 }
+
+// Setup has independent inputs/prices and reuses the existing verified intake session.
+export async function handleSetupCalculation(request,environment=process.env){
+ const methodError=method(request,'POST');if(methodError)return methodError;
+ if(!sameOrigin(request))return json({error:'Use this estimator page.'},403);
+ const accessError=await requireAccess(request,environment);if(accessError)return accessError;
+ if(!consumeRateLimit(request,'setup-calculation'))return json({error:'Calculation limit reached. Try again later.'},429);
+ const parsed=await readJson(request,100000);if(parsed.response)return parsed.response;
+ let calculation;
+ try{const {setupCalculation}=await import('./setup/calculation.mjs');calculation=setupCalculation(parsed.body);}
+ catch(error){return json({error:error.message||'Review your setup answers.'},400);}
+ let record={saved:false,skipped:true};
+ if(EstimateRecords.enabled(environment)){
+  const session=JSON.parse(Buffer.from(accessCookie(request).split('.')[0],'base64url').toString('utf8'));
+  if(session.saveData===true){
+   const configuration=AccessRequests.configuration(environment),id=randomUUID();
+   try{
+    if(!configuration.configured||!EstimateRecords.validId(session.requestId))throw new Error('unavailable');
+    const response=await fetch(configuration.url+'/rest/v1/setup_estimates',{
+     method:'POST',headers:{apikey:configuration.key,...(configuration.key.startsWith('sb_secret_')?{}:{Authorization:'Bearer '+configuration.key}),'Content-Type':'application/json',Prefer:'return=minimal'},
+     body:JSON.stringify({id,access_request_id:session.requestId,services:calculation.services,description:calculation.description,answers:calculation.answers,result:calculation.result,calculator_version:calculation.version,pricing_version:calculation.version}),signal:AbortSignal.timeout(8000)
+    });
+    if(!response.ok)throw new Error('unavailable');record={saved:true,id};
+   }catch{record={saved:false,error:'Your estimate was calculated, but could not be saved. Please calculate again to retry.'};}
+  }
+ }
+ return json({result:calculation.result,version:calculation.version,source:'server',record});
+}

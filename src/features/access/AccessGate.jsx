@@ -9,7 +9,7 @@ import { RecaptchaCheckbox } from './RecaptchaCheckbox.jsx';
 
 const auroraColors = ['#0C41F8', '#406BFF', '#001F7F'];
 
-export function AccessGate({ access, profiles = { enabled: false, working: false } }) {
+export function AccessGate({ access, profiles = { enabled: false, working: false }, calculatorKind = 'automations' }) {
   const [profile, setProfile] = useState(emptyAccessProfile);
   const [saveData, setSaveData] = useState(false);
   const [rememberProfile, setRememberProfile] = useState(false);
@@ -39,10 +39,10 @@ export function AccessGate({ access, profiles = { enabled: false, working: false
               mouseInteraction={false} intro={false} dpr={1} />
             <div className="access-intro">
               <div className="access-intro__content">
-                <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE' : 'AOC APPROVED ACCESS'}</div>
+                <div className="access-eyebrow"><span /> {access.intakeOnly ? (calculatorKind === 'setup' ? 'AI FOUNDATIONAL SETUP AUDIT & ESTIMATE' : 'AGENTS AND AUTOMATIONS AUDIT & ESTIMATE') : 'AOC APPROVED ACCESS'}</div>
                 <h1>A clearer picture<br />of <span>what’s next.</span></h1>
                 <p>
-                  Get a free preliminary estimate for one business process. Paid discovery provides a written plan before you decide whether to build.
+                  {calculatorKind === 'setup' ? 'Get a free preliminary estimate for your AI workspace, company documents, or database setup. Paid discovery provides a written plan before you decide whether to build.' : 'Get a free preliminary estimate for one business process. Paid discovery provides a written plan before you decide whether to build.'}
                 </p>
               </div>
             </div>

@@ -1,0 +1,175 @@
+{
+  "departments": [
+    "Sales",
+    "Marketing",
+    "Operations",
+    "Customer Support",
+    "Finance",
+    "HR",
+    "IT",
+    "Leadership",
+    "Other"
+  ],
+  "dbGoal": [
+    "New database",
+    "Improve existing database",
+    "Move to another database"
+  ],
+  "googleScope": [
+    "Account setup",
+    "Document organization"
+  ],
+  "features": [
+    "Workspace & team access",
+    "Projects & instructions",
+    "Company knowledge",
+    "App connections",
+    "Custom GPTs",
+    "Skills"
+  ],
+  "reusable": [
+    "1",
+    "2–3",
+    "4–5",
+    "6+"
+  ],
+  "readiness": [
+    "Ready to use",
+    "Needs organizing or formatting",
+    "Mostly in people’s heads"
+  ],
+  "formats": [
+    "Google Docs / Sheets",
+    "Word / Excel",
+    "PDFs",
+    "Dropbox",
+    "OneDrive",
+    "Local computers / hard drives",
+    "Business apps",
+    "Other",
+    "Not documented yet"
+  ],
+  "volume": [
+    "Up to 25",
+    "26–100",
+    "101–250",
+    "251+"
+  ],
+  "prepOwner": [
+    "Our team provides it",
+    "AOC helps prepare it",
+    "Shared effort"
+  ],
+  "emailWork": [
+    "No",
+    "Email setup",
+    "Email migration"
+  ],
+  "training": [
+    "Included handover only",
+    "One live session (90 minutes)",
+    "Two live sessions (3 hours total)"
+  ],
+  "dbDestination": [
+    "Supabase (recommended)",
+    "Keep our existing database",
+    "Another database"
+  ],
+  "databaseTypes": [
+    "Customers / contacts",
+    "Products / inventory",
+    "Sales / orders",
+    "Suppliers",
+    "Internal operations",
+    "Other"
+  ],
+  "dbTables": [
+    "1–3",
+    "4–10",
+    "11–20",
+    "21+",
+    "Help us determine this"
+  ],
+  "dbRelationships": [
+    "Independent lists",
+    "Simple links between tables",
+    "Several connected tables",
+    "Help us determine this"
+  ],
+  "dbMigration": [
+    "No import or migration",
+    "Import selected data",
+    "Migrate an existing database"
+  ],
+  "dbSources": [
+    "Sheets / Excel / CSV",
+    "Existing database",
+    "Business apps",
+    "Other"
+  ],
+  "dbRecords": [
+    "Up to 1,000",
+    "1,001–10,000",
+    "10,001–50,000",
+    "50,001–100,000",
+    "100,000+"
+  ],
+  "dbReadiness": [
+    "Clean and consistent",
+    "Needs cleanup",
+    "Several sources need combining"
+  ],
+  "dbPrepOwner": [
+    "Our team provides it",
+    "AOC helps prepare it",
+    "Shared effort"
+  ],
+  "dbOverlap": [
+    "Separate records and documents",
+    "Same information / preparation"
+  ],
+  "dbCutover": [
+    "Yes, we can pause updates",
+    "No, it must stay in use",
+    "We need help planning this"
+  ],
+  "dbAccess": [
+    "Everyone has the same access",
+    "Different roles need different access"
+  ],
+  "dbInterface": [
+    "Database dashboard",
+    "An existing app",
+    "We need a new interface"
+  ],
+  "chatgptStatus": [
+    "Starting fresh",
+    "Improving existing"
+  ],
+  "claudeStatus": [
+    "Starting fresh",
+    "Improving existing"
+  ],
+  "googleStatus": [
+    "Starting fresh",
+    "Improving existing"
+  ],
+  "projects": [
+    "1",
+    "2–5",
+    "6–10",
+    "11+"
+  ],
+  "trainingTopics": [
+    "Everyday use",
+    "Projects & knowledge",
+    "Connected apps",
+    "Documents & spreadsheets",
+    "Admin handover",
+    "Database dashboard",
+    "Managing records",
+    "Imports & exports",
+    "Access roles",
+    "Database maintenance"
+  ]
+}
