@@ -8,6 +8,7 @@
   color: #fff;
   font-family: 'Montserrat', sans-serif;
 }
+.estimator-shell.project-estimators { display: block; }
 .estimator-shell.service-selector :is(.service-site-header, .service-site-main) {
   width: 100%;
   max-width: 1200px;
@@ -18,9 +19,13 @@
 .estimator-shell.service-selector .service-site-header img { display: block; width: auto; height: 36px; max-width: 100%; }
 .estimator-shell.service-selector .service-site-main { padding-top: 32px; padding-bottom: 48px; }
 .estimator-shell.service-selector .service-introduction { max-width: 768px; }
+.estimator-shell.project-estimators .service-introduction {
+  margin-block-start: 128px;
+  margin-inline: auto;
+  text-align: center;
+}
 .estimator-shell.service-selector h1 { font-size: 30px; font-weight: 500; line-height: 1.3; letter-spacing: normal; }
 .estimator-shell.service-selector .service-lead { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--selector-muted); }
-.estimator-shell.service-selector .service-guidance { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--selector-pale-blue); }
 .estimator-shell.service-selector .service-options {
   display: grid;
   gap: 16px;
@@ -85,6 +90,7 @@
 .estimator-shell.service-selector .service-option-link svg { flex-shrink: 0; }
 .estimator-shell.service-selector .service-option-status { padding: 12px 24px; border: 1px solid rgb(123 158 247 / 50%); font-size: 14px; }
 @media (min-width: 640px) {
+  .estimator-shell.project-estimators .service-introduction { margin-block-start: 104px; }
   .estimator-shell.service-selector :is(.service-site-header, .service-site-main) { padding-inline: 32px; }
   .estimator-shell.service-selector .service-site-header img { height: 40px; }
   .estimator-shell.service-selector h1 { font-size: 36px; }
@@ -95,5 +101,6 @@
   .estimator-shell.service-selector .service-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
+  .estimator-shell.project-estimators .service-introduction { margin-block-start: 64px; }
   .estimator-shell.service-selector .service-site-main { padding-top: 36px; }
 }

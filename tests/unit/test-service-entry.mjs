@@ -65,7 +65,7 @@ for (const label of ['Estimate Your Setup', 'Estimate Your Automation', 'Estimat
   assert.ok(home.includes(label));
 }
 assert.match(home, /Not available as a first build\./);
-assert.doesNotMatch(home, /Your Business Details/);
+assert.doesNotMatch(home, /Your Business Details|New to AI\?/);
 const legacy = render('/legacy-services', true);
 assert.match(legacy, /This estimator is not available yet/);
 assert.match(legacy, /href="\/estimators">View all estimators/);

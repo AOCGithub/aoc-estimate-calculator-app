@@ -92,8 +92,8 @@ const services = [
   },
 ];
 
-function ServiceShell({ children }) {
-  return <div className="estimator-shell service-selector">
+function ServiceShell({ children, selector = false }) {
+  return <div className={'estimator-shell service-selector' + (selector ? ' project-estimators' : '')}>
     <header className="service-site-header">
       <img src="/alwaysopencommerce-fulllockup-coloredwhite.svg" alt="Always Open Commerce" width="636" height="100" fetchPriority="high" />
     </header>
@@ -119,11 +119,10 @@ function ServiceCard({ service }) {
 }
 
 export function ServiceLanding() {
-  return <ServiceShell>
+  return <ServiceShell selector>
     <section className="service-introduction">
       <h1>What Would You Like to Build?</h1>
       <p className="service-lead">Choose a service to explore your project requirements and get a free preliminary estimate of your investment.</p>
-      <p className="service-guidance">New to AI? Start by preparing your business or automating one process.</p>
     </section>
     <ul className="service-options" aria-label="Services">
       {services.map(service => <li key={service.id}><ServiceCard service={service} /></li>)}
