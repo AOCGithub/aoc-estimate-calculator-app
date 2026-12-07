@@ -36,7 +36,7 @@ or payment is required to use the free calculator. No explainer video is fabrica
 written instructions are complete and an actual video can be added when supplied.
 
 1. Business area
-2. Describe the work
+2. Describe Your Process
 3. Process and scope
 4. Apps and software
 5. Documents and data
@@ -51,7 +51,13 @@ banks remain for records; inactive areas cannot calculate.
 
 The branded navy/blue desktop sidebar becomes a native mobile steps dialog. Steps 1–6
 show one form at a time. Description Continue prepares editable answers; if AI is
-unavailable, manual review remains possible. Step 7 calculates once for current
+unavailable, manual review remains possible. The owner-approved Step 2 layout (7 December 2026)
+uses one continuous section: speaking guidance, dictation and microphone controls above
+one shared editable text box, and Back/Continue below. View Example previews the selected
+business area's sample without changing client text; Use this example retains the existing
+sample-answer behavior. Auto-correct is opt-in, and suggestions appear only when needed.
+The repeated paid-discovery explanation is omitted on this step; shared estimate/security
+and saving notices remain. Step 7 calculates once for current
 answers, uses a padded page, compact invoice rows and collapsed inclusions. There
 is no separate scope-confirmation checkbox. Step 8 is a separate discovery purchase;
 calculation does not accept a build or purchase agreement.

@@ -392,3 +392,42 @@
  .estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { padding-inline:20px; }
 }
 .estimator-shell .discovery-order-summary .discovery-order-total small { color:var(--navy-foreground); font-weight:600; }
+
+/* Step 2: one shared description surface for speaking and typing. */
+.estimator-shell .process-description-section h2 { margin:0 0 16px; font:600 24px/1.35 'Montserrat',sans-serif; color:var(--foreground); }
+.estimator-shell .process-description-section h3 { margin:0 0 12px; font:600 18px/1.5 'Montserrat',sans-serif; color:var(--foreground); }
+.estimator-shell .process-speaking-intro p { margin:0 0 16px; }
+.estimator-shell .process-description-guidance { margin-top:24px; }
+.estimator-shell .process-description-guidance ul { display:grid; gap:10px; list-style:none; margin:0 0 16px; padding:0; }
+.estimator-shell .process-description-guidance li { position:relative; padding-left:26px; }
+.estimator-shell .process-description-guidance li::before { content:'✓'; position:absolute; left:0; color:var(--primary); font-weight:600; }
+.estimator-shell .process-description-guidance p { margin:0; }
+.estimator-shell .process-dictation-controls { margin:28px 0 24px; }
+.estimator-shell .process-dictation-controls .voice-toggle { width:100%; min-height:56px; border-radius:16px; }
+.estimator-shell .dictation-button-icon { width:20px; height:24px; flex-shrink:0; }
+.estimator-shell .process-dictation-controls .helper { margin:8px 0 0; }
+.estimator-shell .process-dictation-controls .voice-time { color:inherit; margin-left:8px; font:500 14px/1.5 'Montserrat',sans-serif; }
+.estimator-shell .process-microphone-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:10px; }
+.estimator-shell .process-microphone-controls .helper { margin:0; }
+.estimator-shell .process-microphone-choice { display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
+.estimator-shell .process-microphone-choice label { font-size:14px; font-weight:500; }
+.estimator-shell .process-microphone-choice select { width:auto; max-width:100%; min-height:40px; padding:8px 12px; border-radius:12px; font-size:14px; }
+.estimator-shell .process-description-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; }
+.estimator-shell .process-description-heading label { margin:0; font-size:18px; }
+.estimator-shell .process-description-heading .process-example-toggle { flex-shrink:0; padding:8px 0 8px 12px; border:0; background:transparent; color:var(--primary); border-radius:8px; box-shadow:none; font-weight:500; }
+.estimator-shell .process-example-preview { margin:0 0 16px; padding:20px; border:1px solid var(--border); border-radius:16px; background:var(--muted); }
+.estimator-shell .process-example-preview>p { white-space:pre-line; margin:0 0 16px; }
+.estimator-shell .process-example-preview>.helper { margin:10px 0 0; }
+.estimator-shell .process-description-section textarea { width:100%; min-height:280px; border-radius:16px; }
+.estimator-shell .process-description-section .description-correction { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+.estimator-shell .process-description-section .description-correction>.helper { flex-basis:100%; margin:0; }
+.estimator-shell .process-description-section .correction-toggle { font-size:15px; font-weight:400; }
+.estimator-shell .process-description-section .process-review-note { margin:12px 0 0; }
+@media(max-width:639px) {
+  .estimator-shell .process-description-section h2 { font-size:21px; }
+  .estimator-shell .process-description-heading { align-items:flex-start; }
+  .estimator-shell .process-description-heading label { font-size:16px; }
+  .estimator-shell .process-description-heading .process-example-toggle { font-size:14px; }
+  .estimator-shell .process-microphone-choice { width:100%; }
+  .estimator-shell .process-microphone-choice select { flex:1; min-width:0; }
+}

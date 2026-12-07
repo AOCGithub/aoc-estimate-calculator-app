@@ -44,7 +44,7 @@ export const fieldCopy = {
   software_removed_amount: {label:'Monthly amount that could be removed (USD)', tooltip:''},
 };
 export const stepIntros = {
-  2:'Describe one process you want to improve. Rough notes are fine.',
+  2:'Tell us about one business process you would like to improve or automate.',
   4:'Review the answers below and change anything that doesn’t match your process.',
   5:'Choose the apps involved and what needs to happen in them.',
   6:'Tell us what information is available and how ready it is to use.',

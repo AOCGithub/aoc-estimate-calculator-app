@@ -46,6 +46,7 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
       <DescriptionSection
         state={state}
         area={area}
+        onBack={() => actions.goTo(1)}
         onDescriptionChange={actions.setDescription}
         onLoadExample={() => {
           if ((state.description || Object.keys(state.answers).length)
@@ -212,7 +213,7 @@ export default function Calculator({ access, profiles }) {
         {state.step > 1 && state.step < 7 && state.step !== 3 && <details className="journey-context">
           <summary>About this estimate</summary>
           <p>
-            Describe one process and review a preliminary implementation estimate. Paid discovery is a separate purchase. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.
+            {state.step === 2 ? 'Your answers help us prepare a preliminary estimate. You can review and correct the pre-filled fields in the following steps.' : 'Describe one process and review a preliminary implementation estimate. Paid discovery is a separate purchase. It requires a complete video walkthrough and supporting information, and provides a written plan before you decide whether to build.'}
           </p>
           <p>
             <strong>Estimate notice.</strong> Prices are estimates, not final implementation quotations. {access.enabled && !access.intakeOnly ? 'Access is limited to AOC-approved participants. ' : ''}

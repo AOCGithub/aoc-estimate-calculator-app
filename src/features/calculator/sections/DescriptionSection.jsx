@@ -3,7 +3,6 @@ import { useLiveDictation } from '../../description/useLiveDictation.js';
 import { useDescriptionCorrection } from '../../description/useDescriptionCorrection.js';
 import { VoiceInput } from '../../description/VoiceInput.jsx';
 import { categoryExamples } from '../examples.mjs';
-import { processPrompts } from '../copy.mjs';
 import { InfoTooltip } from '../../../components/InfoTooltip.jsx';
 import { Icon } from '../../../components/Icon.jsx';
 
@@ -14,10 +13,11 @@ const organizingMessages = [
   'Finishing the suggested form details.',
 ];
 
-export function DescriptionSection({ state, area, onDescriptionChange, onLoadExample, onOrganize }) {
+export function DescriptionSection({ state, area, onDescriptionChange, onLoadExample, onOrganize, onBack }) {
   const [organizingStage, setOrganizingStage] = useState(0);
   const [composing, setComposing] = useState(false);
   const [inputSource, setInputSource] = useState('typed');
+  const [exampleOpen, setExampleOpen] = useState(false);
   const textareaRef = useRef(null);
   const voice = useLiveDictation({ description: state.description, area: state.area, onChange: text => {
     setInputSource('voice');
@@ -41,17 +41,39 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
 
   return (
     <>
-      <div className="description-fields">
-      <p>{processPrompts[state.area]}</p>
-      {state.area==='area4' && <p className="helper">Payroll processing is outside this service.</p>}
-      {categoryExamples[state.area] && <div className="description-example">
-        <button id="load-example" type="button" disabled={busy} onClick={onLoadExample}>
-          Use our {categoryExamples[state.area].label} example
-        </button>
-        <InfoTooltip label="Use example">Sample answers are illustrative. Review and change them to match your business.</InfoTooltip>
-        <p className="helper">Loads an editable example with sample answers.</p>
+      <div className="description-fields process-description-section">
+      <div className="process-speaking-intro">
+        <h2>Speak Instead of Type</h2>
+        <p>One of the most useful habits when working with AI is speaking rather than typing. Throughout your AI journey, we'll need information about your business, processes and how your team works. Dictation makes sharing that information faster and easier.</p>
+        <p>Simply explain the process as if you were talking to one of our team members. Don't worry about grammar, formatting or organizing your thoughts perfectly.</p>
+        <p>We'll use your description to automatically pre-fill relevant fields throughout the calculator, saving you time and reducing the number of questions you'll need to answer manually.</p>
+      </div>
+      <div className="process-description-guidance">
+        <h3>What should you tell us?</h3>
+        <ul>
+          <li>How the process works today.</li>
+          <li>Who is involved and what they do.</li>
+          <li>Which applications, documents or data are used.</li>
+          <li>What takes the most time or creates difficulties.</li>
+          <li>What you would like to improve or automate.</li>
+        </ul>
+        <p>The more detail you provide, the better we can estimate the work involved.</p>
+        {state.area==='area4' && <p className="helper">Payroll processing is outside this service.</p>}
+      </div>
+      <VoiceInput voice={voice} disabled={state.working || (!voice.active && state.description.length >= 18000)} />
+      <div className="process-description-heading">
+        <label htmlFor="description">Your Process Description</label>
+        {categoryExamples[state.area] && <button type="button" className="process-example-toggle" disabled={busy}
+          aria-expanded={exampleOpen} aria-controls="process-example-preview" onClick={() => setExampleOpen(open => !open)}>
+          {exampleOpen ? 'Hide Example' : 'View Example'}
+        </button>}
+      </div>
+      {exampleOpen && categoryExamples[state.area] && <div id="process-example-preview" className="process-example-preview">
+        <h3>{categoryExamples[state.area].label} example</h3>
+        <p>{categoryExamples[state.area].description}</p>
+        <button id="load-example" type="button" disabled={busy} onClick={onLoadExample}>Use this example</button>
+        <p className="helper">Loads sample answers for this business area. Review and edit them to match your process.</p>
       </div>}
-      <div className="field-heading"><label htmlFor="description">Describe your process.</label><InfoTooltip label="Describe your process">Include what starts the work, the main steps, apps, people, rules and desired result. Approximate details are fine.</InfoTooltip></div>
       <textarea
         id="description"
         ref={textareaRef}
@@ -61,7 +83,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         spellCheck
         autoCorrect="on"
         autoCapitalize="sentences"
-        placeholder="For example: Each week our team downloads invoices, checks them against purchase orders and prepares them for approval…"
+        placeholder="Type your description here or use dictation above…"
         value={state.description}
         readOnly={busy}
         aria-invalid={Boolean(state.analysisError) && state.description.trim().length < 30}
@@ -74,15 +96,15 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         <label className="correction-toggle"><input type="checkbox" checked={correction.enabled} disabled={busy}
           onChange={event => correction.toggle(event.target.checked)} /> Auto-correct spelling and punctuation</label>
         <InfoTooltip label="Auto-correct">OpenAI checks spelling and punctuation after you pause. Review any unclear wording.</InfoTooltip>
-        <div className="helper" role="status">{correction.checking ? 'Checking spelling and punctuation…' : correction.message}
+        {(correction.checking || correction.message || correction.canUndo) && <div className="helper" role="status">{correction.checking ? 'Checking spelling and punctuation…' : correction.message}
           {correction.canUndo && <button type="button" className="correction-undo" disabled={busy} onClick={correction.undo}>Undo correction</button>}
-        </div>
+        </div>}
         {correction.review.map((item, index) => <p className="helper" key={index}>Please check “{item.before}” — possibly “{item.after}”.
           <button type="button" className="correction-undo" disabled={busy} onClick={() => correction.applySuggestion(item)}
             aria-label={`Use suggested wording: ${item.after}`}>Use suggestion</button>
         </p>)}
       </div>}
-      <VoiceInput voice={voice} disabled={state.working || (!voice.active && state.description.length >= 18000)} />
+      <p className="helper process-review-note">Review your description, particularly names, numbers and application names, before continuing.</p>
       {state.working && (
         <div
           id="organizing-status"
@@ -103,6 +125,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
       )}
       </div>
       <div className="actions description-actions">
+        <button type="button" disabled={busy} onClick={onBack}><Icon name="arrow-left" size={16} /> Back</button>
         <button
           type="button"
           className="primary"
@@ -113,11 +136,7 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
           {state.working ? 'Preparing your answers…' : <>Continue <Icon name="arrow-right" size={16} /></>}
         </button>
       </div>
-      <p id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">
-        {state.analysisError || (state.analysis
-          ? 'Select Continue to update the answers from your edited description.'
-          : 'We’ll turn your description into answers you can review.')}
-      </p>
+      <p hidden={!state.analysisError} id="description-help" className={`helper ${state.analysisError ? 'error' : ''}`} role="status">{state.analysisError || ''}</p>
     </>
   );
 }

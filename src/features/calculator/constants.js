@@ -1,6 +1,6 @@
 export const sectionTitles = [
   'Business area',
-  'Describe the work',
+  'Describe Your Process',
   'ROI Predictor',
   'Process and scope',
   'Apps and software',

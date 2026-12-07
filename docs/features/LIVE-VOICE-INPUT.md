@@ -1,11 +1,11 @@
 # Dictation input
 
 Updated: 7 December 2026
-Status: replacement built; real production microphone acceptance pending.
+Status: dictation confirmed by Steve on the production estimator after selecting the correct microphone; subsequent Step 2 presentation changes require release verification.
 
 ## Current behavior
 
-The calculator records audio in the browser, then transcribes it after **Stop dictation**. It does not promise live captions. The previous WebRTC implementation is retained in git history and its server session endpoint remains available, but the description field no longer depends on a realtime media connection.
+The calculator records audio in the browser, then transcribes it after **Stop dictation**. It does not promise live captions. Start Dictation and microphone selection appear immediately above the shared typed/dictated text box on Step 2. The previous WebRTC implementation is retained in git history and its server session endpoint remains available, but the description field no longer depends on a realtime media connection.
 
 - Existing typed text is preserved; recognized speech is appended as editable text.
 - Microphone input detection is shown when local Web Audio metering is available. Once input is detected, quiet pauses do not reset that result or raise a false warning. A running timer alone does not prove speech is audible.

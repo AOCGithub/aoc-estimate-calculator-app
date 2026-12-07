@@ -7,7 +7,7 @@ export function useDescriptionCorrection({ description, area, source = 'typed', 
   const checked = useRef('');
   const mounted = useRef(false);
   const [ready, setReady] = useState(false);
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
   const [feedback, setFeedback] = useState({ text: description, checking: false, message: '', undo: null, review: [] });
 
   useEffect(() => {

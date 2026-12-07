@@ -10,7 +10,7 @@ export function StepActions({ step, hasArea, onBack, onNext, onCalculate, calcul
           disabled={step === 1 && !hasArea}
           onClick={onNext}
         >
-          {step === 1 ? 'Describe the work' : step === 6 ? 'View your estimate' : 'Continue'} <Icon name="arrow-right" size={16} />
+          {step === 1 ? 'Describe Your Process' : step === 6 ? 'View your estimate' : 'Continue'} <Icon name="arrow-right" size={16} />
         </button>
       ) : (
         <button type="button" className="primary" onClick={onCalculate} disabled={calculating}>
