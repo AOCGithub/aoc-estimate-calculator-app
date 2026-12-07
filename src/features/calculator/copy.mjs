@@ -49,5 +49,5 @@ export const stepIntros = {
   5:'Choose the apps involved and what needs to happen in them.',
   6:'Tell us what information is available and how ready it is to use.',
   7:'Review your estimated investment, potential return and what happens if you decide to move forward.',
-  8:"You're one step closer to putting your automation into action.",
+  8:'Get a detailed plan for automating your business process, including workflow diagrams, software requirements, estimated running costs and a fixed-price implementation quotation.',
 };

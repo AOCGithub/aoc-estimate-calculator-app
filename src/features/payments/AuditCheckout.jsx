@@ -173,7 +173,7 @@ export function AuditCheckout({ state, profile, onNavigate, initialReview = fals
           {error && <p role="alert" className="g2-purchase__error">{error}</p>}
           <p id={checkoutHintId} className="g2-purchase__checkout-hint">{checkoutHint}</p>
           <div className="g2-purchase__actions g2-purchase__actions--audit">
-            <button className="primary discovery-proceed" type="button" disabled={!configuration.configured || (quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe…' : 'Saving…') : quotedAudit ? `Proceed to Payment · ${money(displayedAudit)} USD →` : 'Save & Review Discovery Order'}</button>
+            <button className="primary discovery-proceed" type="button" disabled={!configuration.configured || (quotedAudit ? !ready : !estimateReady) || !consent || (quotedAudit && !purchaseAgreement) || busy} aria-describedby={checkoutHintId} onClick={quotedAudit ? checkout : submitForReview}>{busy ? (quotedAudit ? 'Opening Stripe…' : 'Saving…') : quotedAudit ? 'Proceed to Payment' : 'Save & Review Discovery Order'}</button>
           </div>
           <details className="discovery-order-context"><summary>Your saved process and estimate</summary><p>{savedScope?.description || state.description}</p><p>Preliminary implementation estimate: {money((savedScope?.result || state.result)?.build)} USD. Implementation requires a separate quotation and approval.</p></details>
         </div>}

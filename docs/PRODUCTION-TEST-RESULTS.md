@@ -204,3 +204,15 @@ question tooltip opens and closes through the shared component. Build, Setup
 contract and complete automation domain suites pass. Pricing engine, server,
 Supabase schema and saved data are unchanged. Responsive layout uses the existing
 breakpoints and mobile dialog; an actual narrow-viewport browser check is pending.
+
+## Purchase Discovery checkout, 7 December 2026
+
+Approved Step 8 copy and examples from the Lovable review. The desktop and
+mobile step label is Purchase Discovery. The payment CTA omits the amount,
+which is still shown in Order Summary. The five Google Docs retain their
+existing permissions. Saved order terms, consent checks, payment handlers
+and the 20% discovery calculation are unchanged.
+
+Production and Worker builds, domain and access suites, mocked Stripe
+integration checks, and desktop (1440px) and mobile (390px) example
+journeys for all six automation categories passed. No live payment was made.

@@ -589,3 +589,23 @@
 .estimator-shell .process-help-preview {display:block;margin-top:4px;font:400 15px/22.5px 'Montserrat',sans-serif;color:var(--muted-foreground);}
 .estimator-shell .process-help-body {margin-top:16px;}
 .estimator-shell .process-description-guidance .process-help-body ul {margin-top:0;}
+
+.estimator-shell .discovery-examples-heading {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;}
+.estimator-shell .discovery-examples-heading small {border:1px solid var(--border);border-radius:999px;padding:2px 8px;font:600 12px/20px 'Montserrat',sans-serif;letter-spacing:0;}
+.estimator-shell .discovery-examples-content {padding:0 28px 24px;font-size:15px;line-height:1.5;color:var(--secondary-foreground);}
+.estimator-shell .discovery-examples-content p + p {margin-top:4px;}
+.estimator-shell .discovery-examples-content ul {display:grid;gap:8px;list-style:none;margin:12px 0 0;padding:0;}
+.estimator-shell .discovery-examples-content a {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px;color:var(--link);text-decoration:none;border:1px solid var(--border);border-radius:12px;}
+.estimator-shell .discovery-examples-content a:hover {border-color:var(--link);}
+.estimator-shell .discovery-examples-content a span span {display:block;color:var(--secondary-foreground);}
+.estimator-shell .discovery-checkout-next li strong {color:var(--foreground);}
+.estimator-shell .discovery-checkout-next li p {margin-top:2px;}
+.estimator-shell .discovery-credit-note svg {flex-shrink:0;}
+.estimator-shell .discovery-credit-note p {margin-top:4px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-sample-confirmation {display:flex;align-items:center;gap:8px;justify-self:start;margin:0 0 4px;color:var(--link);font-size:15px;font-weight:600;}
+.estimator-shell .discovery-sample-confirmation svg {flex-shrink:0;}
+.estimator-shell .discovery-checkout-terms .g2-purchase__service section p + p {margin-top:8px;}
+@media(max-width:639px) {
+ .estimator-shell .discovery-examples-content,.estimator-shell .discovery-checkout-terms>.g2-purchase__service {padding-inline:20px;}
+ .estimator-shell .discovery-checkout-terms>summary {padding-inline:20px;}
+}

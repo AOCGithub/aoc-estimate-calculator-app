@@ -203,7 +203,7 @@ export default function Calculator({ access, profiles }) {
         <div className="workspace-heading">
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
-            <h1>{state.step === 8 ? 'Purchase Your Discovery & Implementation Plan' : sectionTitles[state.step - 1]}</h1>
+            <h1>{sectionTitles[state.step - 1]}</h1>
             {state.step === 1 ? <p>Which business area does the process you want to improve belong to?</p> : state.step !== 3 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>

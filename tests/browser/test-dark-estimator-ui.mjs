@@ -69,9 +69,23 @@ try {
     const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download PDF',exact:true}).click();assert.ok((await download).suggestedFilename().endsWith('.pdf'));
    }
    await page.locator('.estimate-hero-actions .primary').click();
-   await page.locator('main[data-step="8"]').waitFor();
-   await page.locator('.discovery-checkout-terms>summary').click();
-   assert.ok(await page.getByRole('button',{name:/Proceed to Payment/}).isDisabled());
+   const checkout = page.locator('main[data-step="8"]');
+   await checkout.waitFor();
+   assert.ok(await checkout.getByRole('heading',{name:'Purchase Discovery',exact:true}).isVisible());
+   if(width===1440) assert.ok(await page.locator('[data-calculator-nav]').getByRole('button',{name:/Purchase Discovery/}).isVisible());
+   const examples = checkout.locator('.discovery-examples');
+   const terms = examples.locator('+ details');
+   assert.equal(await examples.getAttribute('open'),null);
+   assert.equal(await terms.getAttribute('open'),null);
+   await examples.locator('summary').press('Enter');
+   assert.equal(await terms.getAttribute('open'),null);
+   assert.equal(await checkout.locator('.discovery-examples a[target="_blank"]').count(),4);
+   assert.ok(await checkout.getByRole('link',{name:'View a Sample Purchase Confirmation'}).isVisible());
+   await terms.locator('summary').click();
+   assert.ok(await terms.getByRole('heading',{name:'Implementation Credit',exact:true}).isVisible());
+   assert.ok(await checkout.getByRole('button',{name:'Proceed to Payment',exact:true}).isDisabled());
+   await examples.locator('summary').press('Enter');
+   assert.ok(await terms.getByRole('heading',{name:'Implementation Credit',exact:true}).isVisible());
    if(area==='Finance & billing') await capture(page,{path:shots+'/step8-'+width+'.png',fullPage:true});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow checkout '+width);await checkReadable(page);
    assert.deepEqual(errors,[]);console.log('PASS',width,area,total);
