@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { StepNavigation } from './StepNavigation.jsx';
 import { Icon } from '../../components/Icon.jsx';
 
-export function MobileStepNavigation({ open, onClose, onRestart, onEndSession, canEndSession, ...navigation }) {
+export function MobileStepNavigation({ open, onClose, onRestart, onEndSession, canEndSession, productTitle = 'AI Automation Cost Estimator', ...navigation }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   useEffect(() => {
@@ -27,7 +27,7 @@ export function MobileStepNavigation({ open, onClose, onRestart, onEndSession, c
     onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="audit-navigation">
       <div className="mobile-step-dialog__header">
-        <h2 id="mobile-steps-title">AI Automation Cost Estimator</h2>
+        <h2 id="mobile-steps-title">{productTitle}</h2>
         <button ref={closeRef} type="button" aria-label="Close steps" onClick={onClose}><Icon name="close" /></button>
       </div>
       <StepNavigation {...navigation} navId="mobile-sections"

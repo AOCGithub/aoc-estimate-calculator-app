@@ -191,3 +191,16 @@ The additive `public.setup_estimates` migration is applied in the existing
 `aoc-estimator` Supabase project. RLS and server-insert-only privileges checked.
 No client records were modified. Live hosted form-to-record test remains pending
 until the route is deployed and an authorized intake session is available.
+
+## Setup branding parity, 7 December 2026
+
+Setup reuses the automation shell, Brand, navigation/mobile dialog, restart dialog
+and InfoTooltip. Browser comparison found identical computed font family/size,
+line height, colors, backgrounds, border radius, padding and shadows for shell,
+sidebar, logo, main, intro heading/panel and primary button. Service cards use
+the same area styles. Setup-specific copy and six-step count are retained.
+Browser example journey still calculates $3,250 with $650 separate discovery;
+question tooltip opens and closes through the shared component. Build, Setup
+contract and complete automation domain suites pass. Pricing engine, server,
+Supabase schema and saved data are unchanged. Responsive layout uses the existing
+breakpoints and mobile dialog; an actual narrow-viewport browser check is pending.
