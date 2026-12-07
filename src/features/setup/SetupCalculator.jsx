@@ -7,6 +7,7 @@ import {LiveContext} from '../../components/LiveContext.jsx';
 import {RestartDialog} from '../../components/RestartDialog.jsx';
 import {StepNavigation} from '../calculator/StepNavigation.jsx';
 import {MobileStepNavigation} from '../calculator/MobileStepNavigation.jsx';
+import {SetupDictation} from './SetupDictation.jsx';
 import {setupIcons} from './icons.mjs';
 import './setup.css';
 const titles=['Setup services','Describe Your Setup','Team & starting point','Scope & training','Your Estimate','Discovery & Implementation Plan'];
@@ -17,10 +18,13 @@ export default function SetupCalculator({access}){
  const closeMobile=useCallback(()=>setMobileOpen(false),[]);
  const scroll=useCallback(()=>{requestAnimationFrame(()=>{main.current?.focus({preventScroll:true});window.scrollTo({top:0});});},[]);
  const update=useCallback(next=>setView(next),[]);
+ const descriptionChanged=useCallback(description=>setView(previous=>({...previous,description})),[]);
+ const applyTranscript=useCallback(text=>api.current?.setDescription(text),[]);
+ const voiceActive=useCallback(active=>api.current?.setDictationActive(active),[]);
  useEffect(()=>{document.title='AI Foundational Setup Estimator · Always Open Commerce';let cancelled=false;
-  import('./runtime.mjs').then(({mountSetup})=>{if(!cancelled)api.current=mountSetup(root.current,{saveData:access.saveData,icons:setupIcons,onRender:update,onNavigate:scroll});});
+  import('./runtime.mjs').then(({mountSetup})=>{if(!cancelled)api.current=mountSetup(root.current,{saveData:access.saveData,icons:setupIcons,onRender:update,onNavigate:scroll,onDescriptionChange:descriptionChanged});});
   return()=>{cancelled=true;api.current?.destroy();api.current=null;};
- },[access.saveData,update,scroll]);
+ },[access.saveData,update,scroll,descriptionChanged]);
  const navigation={currentStep:view.step+1,contentOnly:view.intro,hasArea:!!view.services.length,hasDescription:true,hasEstimate:view.step>=4,titles,isUnavailable:index=>index>view.step,onNavigate:step=>api.current?.navigate(step-1),onShowContent:()=>api.current?.showIntro()};
  const restart=()=>{setRestartOpen(false);api.current?.restart();};
  const endSession=async()=>{await access.logout();};
@@ -40,6 +44,7 @@ export default function SetupCalculator({access}){
   </div>
   <MobileStepNavigation open={mobileOpen} onClose={closeMobile} onRestart={()=>setRestartOpen(true)} onEndSession={endSession} canEndSession={access.enabled} productTitle="AI Foundational Setup Estimator" {...navigation}/>
   <RestartDialog open={restartOpen} onCancel={()=>setRestartOpen(false)} onConfirm={restart}/>
+  {view.dictationTarget&&createPortal(<SetupDictation description={view.description||''} onChange={applyTranscript} onActive={voiceActive}/>,view.dictationTarget)}
   {view.tips.map((tip,index)=>createPortal(<InfoTooltip label={tip.label}>{tip.text}</InfoTooltip>,tip.element,index))}
  </div>;
 }

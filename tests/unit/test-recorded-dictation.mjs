@@ -5,11 +5,11 @@ import { readFile } from 'node:fs/promises';
 const source = (await readFile(new URL('../../src/features/description/useLiveDictation.js', import.meta.url), 'utf8'))
   .replace(/^import .*;\n/u, '').replace('export function useLiveDictation', 'function useLiveDictation');
 const tick = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
-function harness() {
+function harness(area = 'area10') {
   let state, slot = 0, mounted = false, cleanup, description = 'Existing typed details.';
-  const refs = [], timeouts = new Map(), intervals = new Map(), requests = [], tracks = [];
+  const refs = [], timeouts = new Map(), intervals = new Map(), requests = [], tracks = [], microphoneRequests = [];
   let sequence = 0, recording, mode = 'ok', denied = false, pending, resolveUpload;
-  const track = () => { const t = { stopped: false, onended: null, stop() { this.stopped = true; } }; tracks.push(t); return t; };
+  const track = () => { const t = { label: 'Test microphone', stopped: false, onended: null, stop() { this.stopped = true; } }; tracks.push(t); return t; };
   const stream = () => { const t = track(); return { getTracks: () => [t], getAudioTracks: () => [t] }; };
   class Recorder {
     static isTypeSupported(type) { return type === 'audio/webm;codecs=opus'; }
@@ -27,7 +27,8 @@ function harness() {
     console, Blob, FormData, AbortController, Float32Array, Error, TypeError, Date, queueMicrotask,
     window: { isSecureContext: true, MediaRecorder: Recorder }, MediaRecorder: Recorder,
     document: { hidden: false, addEventListener() {}, removeEventListener() {} },
-    navigator: { mediaDevices: { getUserMedia: async () => {
+    navigator: { mediaDevices: { enumerateDevices: async () => [{kind:'audioinput',deviceId:'mic-a',label:'Built-in microphone'},{kind:'audioinput',deviceId:'mic-b',label:'USB microphone'},{kind:'audiooutput',deviceId:'speaker',label:'Speaker'}], getUserMedia: async constraints => {
+      microphoneRequests.push(constraints);
       if (denied) { const e = new Error('denied'); e.name = 'NotAllowedError'; throw e; }
       if (mode === 'pending_permission') return new Promise(resolve => { pending = () => resolve(stream()); });
       return stream();
@@ -54,10 +55,10 @@ function harness() {
     },
   });
   vm.runInContext(source + '\nglobalThis.hook = useLiveDictation;', context);
-  function render() { slot = 0; return context.hook({ description, area: 'area10', onChange: text => { description = text; } }); }
+  function render() { slot = 0; return context.hook({ description, area, onChange: text => { description = text; } }); }
   render();
   return {
-    render, requests, tracks, timeouts, intervals,
+    render, requests, tracks, microphoneRequests, timeouts, intervals,
     text: () => description,
     setMode: value => { mode = value; }, deny: () => { denied = true; },
     grant: () => pending(), unmount: () => cleanup(), completeUpload: () => resolveUpload(),
@@ -121,3 +122,18 @@ for (const cancel of [true, false]) {
   assert.ok(h.tracks.every(t => t.stopped)); assert.equal(h.requests.length, 0);
 }
 console.log('Recorded dictation: capture, MIME, Stop, append, retry, empty input, permission denial, cancellation, timeout and cleanup passed.');
+
+// Setup shares this hook. Device choice must affect the actual recording request.
+{
+ const h=harness('setup');await tick();
+ await h.render().start();await tick();
+ assert.equal(h.render().devices.length,2,'Only input microphones are offered');
+ assert.equal(h.render().microphoneLabel,'Test microphone');
+ h.render().selectDevice('mic-b');assert.equal(h.render().deviceId,'','Cannot change input during recording');
+ h.render().stop();await tick();
+ h.render().selectDevice('mic-b');assert.equal(h.render().deviceId,'mic-b');
+ await h.render().start();
+ assert.equal(h.microphoneRequests.at(-1).audio.deviceId.exact,'mic-b','Selected microphone reaches getUserMedia');
+ h.unmount();assert.ok(h.tracks.every(track=>track.stopped),'Leaving Setup releases microphones');
+}
+console.log('PASS: Setup-context device enumeration, active-input lock, selected microphone capture and cleanup.');
