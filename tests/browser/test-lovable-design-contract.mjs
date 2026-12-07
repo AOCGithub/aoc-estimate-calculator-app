@@ -17,12 +17,11 @@ try{
   const page=await browser.newPage({viewport:{width,height:1000}});page.setDefaultTimeout(8000);
   if(process.env.AOC_VISUAL_TARGET)await page.route('**/api/**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(api(new URL(route.request().url()).pathname))}));
   await page.goto(process.env.AOC_VISUAL_TARGET||'http://127.0.0.1:'+server.address().port,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-  await check(page,1,width);
-  if(width===390)await page.getByRole('button',{name:/Step 1 of 8/}).click();
-  await page.locator('.content-only-tab:visible').click();await check(page,'content',width);
+  await check(page,'content',width);
   await page.locator('.content-only-page .discovery-requirements>summary').click();
   const contentText=await page.locator('.content-only-page .discovery-requirements').innerText();assert.ok(contentText.includes('A complete video walkthrough'));
-  await page.getByRole('button',{name:'Back to estimator',exact:true}).click();
+  await page.getByRole('button',{name:'Start My Estimate',exact:true}).click();
+  await check(page,1,width);
   await page.getByRole('button',{name:'Finance & billing',exact:true}).click();await page.locator('.actions .primary').click();
   await page.getByRole('button',{name:'View Example',exact:true}).click();await page.getByRole('button',{name:'Use this example',exact:true}).click();await check(page,2,width);await page.locator('.description-actions .primary').click();
   for(let step=3;step<=6;step++){await page.locator('main[data-step="'+step+'"]').waitFor();await check(page,step,width);await page.locator('.actions .primary').click()}

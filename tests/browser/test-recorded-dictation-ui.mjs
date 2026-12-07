@@ -50,6 +50,7 @@ try {
       };
     });
     await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Start My Estimate', exact: true }).click();
     await page.getByRole('button', { name: 'Finance & billing', exact: true }).click();
     await page.locator('.actions .primary').click();
     await page.getByRole('heading', { name: 'Describe Your Process', exact: true }).waitFor();

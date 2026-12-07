@@ -41,6 +41,9 @@ try {
    const page=await browser.newPage({viewport:{width,height:1000}}); page.setDefaultTimeout(8000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:'+server.address().port,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+   assert.equal(await page.locator('main').getAttribute('data-step'),null,'Introduction is not a numbered step');
+   assert.equal(await page.locator('.content-only-label').textContent(),'How It Works');
+   await page.getByRole('button',{name:'Start My Estimate',exact:true}).click();
    if(await page.getByRole('button',{name:area,exact:true}).count()===0) { console.log('ACTUAL AREAS',await page.locator('.area').allTextContents()); throw Error('Missing area '+area); }
    await page.getByRole('button',{name:area,exact:true}).click();
    if(area==='Finance & billing') await capture(page,{path:shots+'/step1-'+width+'.png',fullPage:true});

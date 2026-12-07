@@ -1,11 +1,11 @@
 import { Icon } from '../../components/Icon.jsx';
 import { discoveryRequirements } from './discovery-copy.mjs';
 
-// Approved Lovable website copy. Earlier wording remains in Git history.
-export function ContentOnlySection({ onBack }) {
-  return <section className="content-only-page" aria-label="Content Only">
+// Unnumbered introduction to the eight-step estimator.
+export function ContentOnlySection({ onStart, started }) {
+  return <section className="content-only-page" aria-label="How it works">
     <header>
-      <p className="content-only-label">Saved website copy · Not a calculator step</p>
+      <p className="content-only-label">How It Works</p>
       <p className="content-only-service">AI Agents &amp; Automations</p>
       <h1>Start With One High-Value Workflow</h1>
     </header>
@@ -26,10 +26,10 @@ export function ContentOnlySection({ onBack }) {
         <summary><span>What paid discovery needs from you</span><Icon name="chevron-down" size={20} /></summary>
         <div className="content-discovery-body">
           <ul>{discoveryRequirements.map(([title,detail])=><li key={title}><strong>{title}:</strong> {detail}</li>)}</ul>
-          <p>Explainer video placeholder: to be added when the real video is supplied.</p>
+          {/* Add the overall process explainer video here when available. */}
         </div>
       </details>
     </section>
-    <div className="actions"><button type="button" onClick={onBack}><Icon name="arrow-left" size={16} /> Back to estimator</button></div>
+    <div className="actions"><button type="button" className="primary" onClick={onStart}>{started ? 'Continue My Estimate' : 'Start My Estimate'} <Icon name="arrow-right" size={16} /></button></div>
   </section>;
 }

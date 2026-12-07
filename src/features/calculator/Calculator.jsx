@@ -72,7 +72,7 @@ function CurrentSection({ state, area, actions, fields, notify, onChooseArea }) 
 export default function Calculator({ access, profiles }) {
   const { state, selectedArea, actions } = useEstimator();
   const [toast, setToast] = useState('');
-  const [contentOnly, setContentOnly] = useState(false);
+  const [contentOnly, setContentOnly] = useState(true);
   const [mobileStepsOpen, setMobileStepsOpen] = useState(false);
   const closeMobileSteps = useCallback(()=>setMobileStepsOpen(false), []);
   useEffect(() => {
@@ -136,6 +136,7 @@ export default function Calculator({ access, profiles }) {
     setToast('');
     autoCalculated.current = '';
     actions.restart();
+    setContentOnly(true);
     clearPaymentLocation();
     setPaymentSession(session => session + 1);
   }
@@ -173,13 +174,13 @@ export default function Calculator({ access, profiles }) {
         <Brand inverse />
         <LiveContext />
         <button type="button" className="mobile-steps-toggle" aria-expanded={mobileStepsOpen} aria-controls="mobile-calculator-steps" onClick={()=>setMobileStepsOpen(true)}>
-          <Icon name="menu" /> {contentOnly ? 'Content' : `Step ${state.step} of 8`}
+          <Icon name="menu" /> {contentOnly ? 'How it works' : `Step ${state.step} of 8`}
         </button>
         <div className="header-session-actions">
           <button id="restart" type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>
           {access.enabled && <button type="button" className="quiet" onClick={endSession}>End session</button>}
         </div>
-        <progress className="mobile-progress" value={Math.min(state.step,8)} max="8" aria-hidden="true" />
+        {!contentOnly && <progress className="mobile-progress" value={Math.min(state.step,8)} max="8" aria-hidden="true" />}
       </header>
       <div className="calculator-layout">
         <aside className="audit-navigation" aria-label="Free audit journey">
@@ -189,9 +190,9 @@ export default function Calculator({ access, profiles }) {
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>
-      <main tabIndex={-1} data-step={state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
+      <main tabIndex={-1} data-step={contentOnly ? undefined : state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${!contentOnly && state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
         <div className="workspace-session-actions"><button type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>{access.enabled && <button type="button" className="quiet" onClick={endSession}>End session</button>}</div>
-        {contentOnly ? <ContentOnlySection onBack={()=>setContentOnly(false)} /> : <>
+        {contentOnly ? <ContentOnlySection onStart={()=>setContentOnly(false)} started={Boolean(state.area)} /> : <>
         <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
           <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
           <progress value={state.step} max="8">Step {state.step} of 8</progress>
