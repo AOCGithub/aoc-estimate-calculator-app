@@ -30,9 +30,9 @@
       body: JSON.stringify({
         ...(requestId ? { id: requestId } : {}),
         name: profile.name,
-        company: profile.company,
-        website: profile.website,
-        role: profile.role,
+        company: profile.company || null,
+        website: profile.website || null,
+        role: profile.role || null,
         business_email: profile.businessEmail,
         review_status: 'pending',
       }),

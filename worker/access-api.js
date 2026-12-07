@@ -102,7 +102,7 @@ async function accessSessionValid(request, configuration) {
   }
 }
 
-async function createAccessSession(configuration, subject, mode = 'allowlist', requestId = null, saveData) {
+async function createAccessSession(configuration, subject, mode = 'allowlist', requestId = null, saveData, entryVersion) {
   const nonce = new Uint8Array(16);
   crypto.getRandomValues(nonce);
   const payload = accessBase64Url(accessEncoder.encode(JSON.stringify({
@@ -112,6 +112,7 @@ async function createAccessSession(configuration, subject, mode = 'allowlist', r
     subject,
     mode,
     ...(typeof saveData === 'boolean' ? { saveData } : {}),
+    ...(entryVersion ? { entryVersion } : {}),
     ...(requestId ? { requestId } : {}),
   })));
   return payload + '.' + await accessSignature(payload, configuration.secret);
@@ -126,7 +127,7 @@ function accessText(value, maximumLength) {
   return typeof value === 'string' ? value.trim().slice(0, maximumLength) : '';
 }
 
-function validateAccessRequest(body) {
+function validateAccessRequest(body, identityOnly = false) {
   const profile = {
     name: accessText(body?.name, 100),
     company: accessText(body?.company, 120),
@@ -134,12 +135,13 @@ function validateAccessRequest(body) {
     role: accessText(body?.role, 100),
     businessEmail: accessText(body?.businessEmail, 254).toLowerCase(),
   };
-  if (profile.name.length < 2 || profile.company.length < 2 || profile.role.length < 2) {
-    return { error: 'Add your name, company and role.' };
+  if (profile.name.length < 2 || (!identityOnly && (profile.company.length < 2 || profile.role.length < 2))) {
+    return { error: identityOnly ? 'Enter your name.' : 'Add your name, company and role.' };
   }
-  if (!basicAccessEmail(profile.businessEmail)) {
+  if (!basicAccessEmail(profile.businessEmail) || (identityOnly && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(profile.businessEmail))) {
     return { error: 'Enter a valid business email.' };
   }
+  if (identityOnly && !profile.website) return { profile };
   try {
     const websiteValue = /^[a-z][a-z\d+.-]*:\/\//iu.test(profile.website)
       ? profile.website
@@ -213,7 +215,8 @@ async function accessVerifyAPI(request, env, url) {
   buckets.set(bucketId, bucket);
   const parsed = await readAccessRequest(request);
   if (parsed.response) return parsed.response;
-  const validated = validateAccessRequest(parsed.body);
+  const minimalEntry = configuration.intakeOnly && parsed.body.entryVersion === 'name-email-v1';
+  const validated = validateAccessRequest(parsed.body, minimalEntry);
   if (validated.error) return json({ error: validated.error }, 400);
   if (configuration.intakeOnly && parsed.body.saveData !== undefined && typeof parsed.body.saveData !== 'boolean') {
     return json({ error: 'Choose whether to save your data.' }, 400);
@@ -221,9 +224,13 @@ async function accessVerifyAPI(request, env, url) {
   const captchaError = await AOCRecaptcha.verify(request, env, parsed.body.captchaToken);
   if (captchaError) return captchaError;
   if (configuration.intakeOnly && parsed.body.saveData !== true) {
+    if (minimalEntry) {
+      try { await AOCAccessRequests.save(configuration.requests, { name: validated.profile.name, businessEmail: validated.profile.businessEmail }); }
+      catch { return json({ error: 'We could not record your access. Please try again later.' }, 503); }
+    }
     const response = json({ enabled: true, authenticated: true, saveData: false });
     response.headers.set('set-cookie', accessCookieHeader(request,
-      await createAccessSession(configuration, crypto.randomUUID(), 'intake', null, false), configuration.hours * 60 * 60));
+      await createAccessSession(configuration, crypto.randomUUID(), 'intake', null, false, minimalEntry ? 'name-email-v1' : undefined), configuration.hours * 60 * 60));
     return response;
   }
   if (configuration.intakeOnly && (!configuration.requests.enabled || !configuration.requests.configured)) {
@@ -232,7 +239,7 @@ async function accessVerifyAPI(request, env, url) {
   const requestId = AOCEstimateRecords.enabled(env) ? crypto.randomUUID() : null;
   if (configuration.requests.enabled) {
     try {
-      await AOCAccessRequests.save(configuration.requests, validated.profile, requestId);
+      await AOCAccessRequests.save(configuration.requests, minimalEntry ? { name: validated.profile.name, businessEmail: validated.profile.businessEmail } : validated.profile, requestId);
     } catch {
       return json({ error: 'We could not save your access request. Your details are still here; please try again later.' }, 503);
     }
@@ -240,7 +247,7 @@ async function accessVerifyAPI(request, env, url) {
   if (configuration.intakeOnly) {
     const response = json({ enabled: true, authenticated: true, saveData: true });
     response.headers.set('set-cookie', accessCookieHeader(request,
-      await createAccessSession(configuration, await accessSubject(validated.profile.businessEmail), 'intake', requestId, true), configuration.hours * 60 * 60));
+      await createAccessSession(configuration, await accessSubject(validated.profile.businessEmail), 'intake', requestId, true, minimalEntry ? 'name-email-v1' : undefined), configuration.hours * 60 * 60));
     return response;
   }
   const matches = await Promise.all(configuration.approvals.map(item => accessSafeEqual(item.email, validated.profile.businessEmail)));

@@ -237,7 +237,7 @@ function render(){
  $('#next').innerHTML=(state.viewIntro?(state.services.length?'Continue My Estimate':'Start My Estimate'):state.step===3?'Calculate estimate':state.step===4?'Review Discovery & Implementation Plan':state.step===5?'Start another estimate':state.step===1?'Continue & prefill answers':'Continue')+' '+context.icons['arrow-right'];
  $('#error').textContent='';
  $('#saving-status').hidden=!!state.viewIntro;
- $('#saving-status').textContent=state.record?.saved?'Estimate saved with AOC. Reference: '+state.estimateId:context.saveData?'Your answers will be saved when you calculate an estimate.':'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.';
+ $('#saving-status').textContent=state.record?.saved?'Estimate saved with AOC. Reference: '+state.estimateId:context.saveData?'Your answers will be saved when you calculate an estimate.':'Optional saving is off. Calculator answers and estimate records are not saved to AOC’s database for this session.';
  $('#setup-panel').className=state.viewIntro?'setup-intro-panel':'panel';
  if(state.viewIntro)styleIntro();
  for(const detail of root.querySelectorAll('#screen details')){detail.classList.add('estimate-accordion');const summary=detail.querySelector('summary'),body=document.createElement('div');body.className='estimate-accordion__body';summary.innerHTML='<span class="estimate-accordion__title">'+summary.innerHTML+'</span><span class="estimate-accordion__chevron">'+context.icons['chevron-down']+'</span>';while(summary.nextSibling)body.append(summary.nextSibling);detail.append(body);}

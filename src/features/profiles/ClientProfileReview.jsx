@@ -11,7 +11,7 @@ export function ClientProfileReview({ profiles, onReuse }) {
     {profiles.preview && <div>
       <h3>Review before reusing</h3>
       <p>Use the business details that still apply. Any details already entered in the form will be kept.</p>
-      <dl>{Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{profiles.preview.profile[key]}</dd></div>)}</dl>
+      <dl>{Object.entries(labels).filter(([key]) => profiles.preview.profile[key]).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{profiles.preview.profile[key]}</dd></div>)}</dl>
       <div className="client-profile-actions">
         <button type="button" disabled={profiles.working} onClick={onReuse}>Use these details</button>
         <button type="button" className="quiet" disabled={profiles.working} onClick={profiles.cancelReview}>Cancel</button>

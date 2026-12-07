@@ -30,10 +30,14 @@ function render(path, authenticated, configured = true, loading = false) {
 for (const path of ['/', '/automations', '/setup', '/legacy-services']) {
   for (const configured of [true, false]) {
     const html = render(path, false, configured);
-    assert.match(html, /Your business details/, path + ' requires entry');
+    assert.match(html, /Your Business Details/, path + ' requires entry');
     assert.match(html, /id="access-businessEmail"[^>]*required=""/, 'Business email remains required');
+    assert.equal((html.match(/required=""/g) || []).length, 2, 'Only name and email are required');
+    assert.equal((html.match(/type="checkbox"/g) || []).length, 1, 'One optional saving choice, real CAPTCHA is separate');
+    assert.doesNotMatch(html, /Design preview|Demo only|access-company|access-website|access-role|remember-client-profile/);
+    for (const path of ['https://alwaysopencommerce.com/', 'https://alwaysopencommerce.com/pricing/', 'https://alwaysopencommerce.com/contact-us/']) assert.ok(html.includes('href="' + path + '"'));
     assert.doesNotMatch(html, /class="service-options"|This estimator is not available yet/, 'No service content before entry');
-    if (!configured) assert.match(html, /class="primary access-submit" disabled=""/, 'Unavailable gate stays closed');
+    if (!configured) assert.match(html, /class="primary gate-submit" disabled=""/, 'Unavailable gate stays closed');
   }
   assert.doesNotMatch(render(path, false, true, true), /class="service-options"/, 'No selector flash while checking access');
 }
@@ -41,6 +45,6 @@ const home = render('/', true);
 assert.match(home, /<h1>Select Your Service<\/h1>/);
 for (const href of ['/automations', '/setup', '/legacy-services']) assert.ok(home.includes('href="' + href + '"'));
 assert.match(home, /AI Commerce™/);
-assert.doesNotMatch(home, /Your business details/);
+assert.doesNotMatch(home, /Your Business Details/);
 assert.match(render('/legacy-services', true), /This estimator is not available yet/);
 console.log('PASS: shared gate covers every service route, loading and configuration failure stay closed, authenticated selector retains all four options.');

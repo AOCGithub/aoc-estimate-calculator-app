@@ -497,3 +497,42 @@ Acceptance: unauthenticated entry to every service path shows the gate; successf
 entry opens the requested page; shared session permits switching; missing fields
 remain required and failed access does not reveal service content. Build, focused
 access checks and deployed source must pass before reporting live completion.
+
+
+## Approved shared gate design and consent (7 December 2026)
+
+Steve approved the final Lovable gate for production. Reference project
+`ae1e5bdf-3b9c-491b-b135-12eabc874f45`, commit
+`d322e69d111f6f6dffe833a04dc2490cecdd8a64`. Port the actual typography,
+colors and geometry, replacing preview controls with the existing real CAPTCHA
+and server-issued session. Header: AOC white logo plus Home, Pricing, Contact Us.
+The form requires only name and business email; no company/website/role inference.
+One unchecked optional choice replaces separate profile/estimate-saving choices.
+The left side explains spam prevention, future estimates and the approved privacy
+promises. Keep the owner's final copy removals; no preview/demo badges in production.
+
+Current entry contract `name-email-v1` always writes only name and email to
+`access_requests`. Absent company/website/role values are NULL, not fabricated.
+The old columns become nullable; existing records and security grants are preserved.
+Optional saving separately authorizes existing calculated-answer/estimate snapshots
+and private browser profiles, reviewed before reuse. Browser profiles remain 30 days;
+access records and immutable estimate records have separate retention behavior.
+No email-link login, cross-device retrieval, new quote-history dashboard, marketing
+enrollment, outbound email, new tracking or pricing changes. Discovery quote contact validation accepts the same
+two-field identity; purchase consent, payment amounts and purchased terms are unchanged.
+The live profile cookie retrieves saved business details and explicitly selected
+company facts; full historical estimate browsing is not introduced by this gate release.
+
+Versioned entry preserves the original opt-out promise for old cached clients.
+New opt-out sessions contain no saved-estimate ownership link and cannot save a
+profile through the new unified-consent session. Real CAPTCHA, same-origin checks,
+server limits, signed sessions, private database access and historical order rules
+remain. Legacy approval/allowlist entry keeps its existing UI/requirements.
+
+Execution checkpoint: reuse existing gate, access-record and profile services;
+no new service or tracker. Owner Steve; implementer Codex; expected under two hours
+and no new service cost. Acceptance: desktop/mobile gate source parity, two required
+fields, one saving control plus real CAPTCHA, valid service links; synthetic endpoint
+checks for minimal identity retention, opt-in/out snapshot/profile behavior, storage
+failure, forged/cross-origin requests, old-client compatibility and all six pricing
+examples. Check migration preserves RLS/grants and deploy through existing main/Vercel.

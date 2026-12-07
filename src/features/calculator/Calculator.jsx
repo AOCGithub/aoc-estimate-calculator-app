@@ -198,9 +198,8 @@ export default function Calculator({ access, profiles }) {
           <progress value={state.step} max="8">Step {state.step} of 8</progress>
         </div>
         {access.intakeOnly && !state.exampleId && <p className="session-saving-note" role="note">{access.saveData
-          ? `Data saving is on. Your details${access.recordsEnabled ? ' and calculated estimates' : ''} are saved privately with AOC.`
-          : profiles.enabled ? 'Estimate recording is off. Company profile details are saved separately only when you choose to remember them.'
-            : 'Data saving is off. Your details and estimate records are not saved to AOC’s database for this session.'}</p>}
+          ? 'Optional saving is on. Calculator answers and calculated estimates are saved privately with AOC.'
+          : 'Optional saving is off. Calculator answers and estimate records are not saved to AOC’s database for this session.'}</p>}
         <div className="workspace-heading">
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
@@ -227,7 +226,7 @@ export default function Calculator({ access, profiles }) {
                   onChooseArea={chooseArea}
                 />
                 {[5, 6].includes(state.step) && !state.exampleId && <CompanyProfilePanel key={`${state.area}-${state.step}`}
-                  profiles={profiles} identity={access.currentProfile} state={state} onApply={actions.applyProfileFacts} />}
+                  profiles={access.saveData ? profiles : { ...profiles, enabled: false }} identity={access.currentProfile} state={state} onApply={actions.applyProfileFacts} />}
               </div>
             </section>
                 {state.step !== 2 && (

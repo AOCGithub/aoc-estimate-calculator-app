@@ -79,7 +79,7 @@ function signAccessPayload(payload, secret) {
   return createHmac('sha256', secret).update(payload).digest('base64url');
 }
 
-function createAccessSession(secret, hours, subject, mode = 'allowlist', requestId = null, saveData) {
+function createAccessSession(secret, hours, subject, mode = 'allowlist', requestId = null, saveData, entryVersion) {
   const payload = Buffer.from(JSON.stringify({
     version: 1,
     expires: Date.now() + hours * 60 * 60 * 1000,
@@ -87,6 +87,7 @@ function createAccessSession(secret, hours, subject, mode = 'allowlist', request
     subject,
     mode,
     ...(typeof saveData === 'boolean' ? { saveData } : {}),
+    ...(entryVersion ? { entryVersion } : {}),
     ...(requestId ? { requestId } : {}),
   })).toString('base64url');
   return `${payload}.${signAccessPayload(payload, secret)}`;
@@ -121,7 +122,7 @@ function normalizedText(value, maximumLength) {
   return typeof value === 'string' ? value.trim().slice(0, maximumLength) : '';
 }
 
-export function validateAccessProfile(body) {
+export function validateAccessProfile(body, { identityOnly = false } = {}) {
   const profile = {
     name: normalizedText(body?.name, 100),
     company: normalizedText(body?.company, 120),
@@ -129,12 +130,13 @@ export function validateAccessProfile(body) {
     role: normalizedText(body?.role, 100),
     businessEmail: normalizedText(body?.businessEmail, 254).toLowerCase(),
   };
-  if (profile.name.length < 2 || profile.company.length < 2 || profile.role.length < 2) {
-    return { error: 'Add your name, company and role.' };
+  if (profile.name.length < 2 || (!identityOnly && (profile.company.length < 2 || profile.role.length < 2))) {
+    return { error: identityOnly ? 'Enter your name.' : 'Add your name, company and role.' };
   }
-  if (!basicEmail(profile.businessEmail)) {
+  if (!basicEmail(profile.businessEmail) || (identityOnly && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(profile.businessEmail))) {
     return { error: 'Enter a valid business email.' };
   }
+  if (identityOnly && !profile.website) return { profile };
   try {
     const websiteValue = /^[a-z][a-z\d+.-]*:\/\//iu.test(profile.website)
       ? profile.website
@@ -155,6 +157,15 @@ export async function requireAccess(request, environment = process.env) {
   if (!configuration.configured) return json({ error: 'Access verification is not configured.' }, 503);
   if (!validAccessSession(request, configuration)) return json({ error: 'Access verification is required.' }, 401);
   return null;
+}
+
+// A new unified-consent session cannot write profiles after opting out at entry.
+export function profileSavingDenied(request, environment = process.env) {
+  if (!accessEnabled(environment)) return false;
+  const configuration = accessConfiguration(environment);
+  if (!validAccessSession(request, configuration)) return false;
+  const session = JSON.parse(Buffer.from(accessCookie(request).split('.')[0], 'base64url').toString('utf8'));
+  return session.entryVersion === 'name-email-v1' && session.saveData !== true;
 }
 
 export function handleAccessStatus(request, environment = process.env) {
@@ -192,17 +203,24 @@ export async function handleAccessVerification(request, environment = process.en
   if (!consumeRateLimit(request, 'access')) return json({ error: 'Too many access attempts. Try again later.' }, 429);
   const parsed = await readJson(request, 10000);
   if (parsed.response) return parsed.response;
-  const validated = validateAccessProfile(parsed.body);
+  // Versioned entry preserves the no-retention promise made by older cached gates.
+  const minimalEntry = configuration.intakeOnly && parsed.body.entryVersion === 'name-email-v1';
+  const validated = validateAccessProfile(parsed.body, { identityOnly: minimalEntry });
   if (validated.error) return json({ error: validated.error }, 400);
   if (configuration.intakeOnly && parsed.body.saveData !== undefined && typeof parsed.body.saveData !== 'boolean') {
     return json({ error: 'Choose whether to save your data.' }, 400);
   }
   const captchaError = await Recaptcha.verify(request, environment, parsed.body.captchaToken);
   if (captchaError) return captchaError;
-  // Opting out (including an older client with no choice) never writes personal
-  // details or estimate records. Only a random session identifier is retained.
+  // New entry retains name/email only; old cached entry keeps its original policy.
+  // Opt-out sessions never authorize saving calculator answers or estimate records.
   if (configuration.intakeOnly && parsed.body.saveData !== true) {
-    const session = createAccessSession(configuration.secret, configuration.hours, randomUUID(), 'intake', null, false);
+    if (minimalEntry) {
+      try {
+        await AccessRequests.save(configuration.requests, { name: validated.profile.name, businessEmail: validated.profile.businessEmail });
+      } catch { return json({ error: 'We could not record your access. Please try again later.' }, 503); }
+    }
+    const session = createAccessSession(configuration.secret, configuration.hours, randomUUID(), 'intake', null, false, minimalEntry ? 'name-email-v1' : undefined);
     const response = json({ enabled: true, authenticated: true, saveData: false });
     response.headers.set('set-cookie', accessCookieHeader(request, session, configuration.hours * 60 * 60));
     return response;
@@ -213,13 +231,14 @@ export async function handleAccessVerification(request, environment = process.en
   const requestId = EstimateRecords.enabled(environment) ? randomUUID() : null;
   if (configuration.requests.enabled) {
     try {
-      await AccessRequests.save(configuration.requests, validated.profile, requestId);
+      await AccessRequests.save(configuration.requests, minimalEntry
+        ? { name: validated.profile.name, businessEmail: validated.profile.businessEmail } : validated.profile, requestId);
     } catch {
       return json({ error: 'We could not save your access request. Your details are still here; please try again later.' }, 503);
     }
   }
   if (configuration.intakeOnly) {
-    const session = createAccessSession(configuration.secret, configuration.hours, accessSubject(validated.profile.businessEmail), 'intake', requestId, true);
+    const session = createAccessSession(configuration.secret, configuration.hours, accessSubject(validated.profile.businessEmail), 'intake', requestId, true, minimalEntry ? 'name-email-v1' : undefined);
     const response = json({ enabled: true, authenticated: true, saveData: true });
     response.headers.set('set-cookie', accessCookieHeader(request, session, configuration.hours * 60 * 60));
     return response;

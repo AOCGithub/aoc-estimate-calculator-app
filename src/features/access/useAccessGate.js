@@ -113,7 +113,7 @@ export function useAccessGate() {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...profile, ...(token ? { captchaToken: token } : {}) }),
+        body: JSON.stringify({ ...profile, ...(state.intakeOnly ? { entryVersion: 'name-email-v1' } : {}), ...(token ? { captchaToken: token } : {}) }),
       });
       const data = await response.json().catch(() => ({}));
       if (response.status === 202 && data.pending === true && data.authenticated === false) {
@@ -145,7 +145,7 @@ export function useAccessGate() {
         setState(current => ({ ...current, captchaToken: '', captchaReset: current.captchaReset + 1 }));
       }
     }
-  }, [state.recaptcha, state.captchaToken]);
+  }, [state.recaptcha, state.captchaToken, state.intakeOnly]);
 
   const logout = useCallback(async () => {
     try {

@@ -1,132 +1,103 @@
 import { useState } from 'react';
-import { ManualAccessGate } from './ManualAccessGate.jsx';
-import { AccessDetailsFields, emptyAccessProfile } from './AccessDetailsFields.jsx';
-import Aurora from '../../components/visuals/Aurora.jsx';
+import { ArrowRight, Check, ChevronDown, AlertCircle } from 'lucide-react';
+import { LegacyAccessGate } from './LegacyAccessGate.jsx';
 import { ClientProfileReview } from '../profiles/ClientProfileReview.jsx';
-import { Brand } from '../../components/Brand.jsx';
 import { RecaptchaNotice } from './RecaptchaNotice.jsx';
 import { RecaptchaCheckbox } from './RecaptchaCheckbox.jsx';
+import './shared-access.css';
 
-const auroraColors = ['#0C41F8', '#406BFF', '#001F7F'];
+const reasons = [
+  ['Prevent Spam & Misuse', 'Every estimate uses resources that cost us money to operate. This access step and security check help prevent spam, bots and automated misuse, keeping our estimators available for qualified businesses.'],
+  ['Save Time on Future Estimates', 'Planning more than one project? Choose to save your calculator answers and estimates so you can review and reuse them for future estimates.'],
+];
+const privacy = [
+  ['Encrypted connection', 'Information sent through the estimator is protected using HTTPS.'],
+  ['Restricted storage', 'Saved information is stored in a database with access controls.'],
+  ['Spam protection', 'CAPTCHA and request limits help prevent automated misuse.'],
+  ['Protected access', 'If you choose to save, a secure browser cookie lets this browser retrieve your saved information for 30 days.'],
+];
+const nav = [['Home', 'https://alwaysopencommerce.com/'], ['Pricing', 'https://alwaysopencommerce.com/pricing/'], ['Contact Us', 'https://alwaysopencommerce.com/contact-us/']];
+const commitments = ['No remarketing', 'No emails from us', 'No selling your information', 'Optional saving'];
 
-export function AccessGate({ access, profiles = { enabled: false, working: false }, calculatorKind = 'automations' }) {
-  const [profile, setProfile] = useState(emptyAccessProfile);
+function SharedGate({ access, profiles }) {
+  const [profile, setProfile] = useState({ name: '', businessEmail: '', company: '', website: '', role: '' });
   const [saveData, setSaveData] = useState(false);
-  const [rememberProfile, setRememberProfile] = useState(false);
   const [reuseConfirmed, setReuseConfirmed] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [open, setOpen] = useState(false);
   const busy = access.working || profiles.working;
-  const serviceSelection = calculatorKind === 'services';
-
-  if (access.manualApproval) return <ManualAccessGate access={access} />;
-
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
-    const outcome = await access.verify(access.intakeOnly ? { ...profile, saveData } : profile,
-      async () => !profiles.enabled || !rememberProfile || await profiles.save(profile, reuseConfirmed));
-    if (outcome?.ok && profiles.enabled) profiles.cancelReview();
+    const next = {};
+    if (profile.name.trim().length < 2) next.name = 'Enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(profile.businessEmail.trim())) next.businessEmail = 'Enter a valid email address.';
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first) { document.getElementById('access-' + first)?.focus(); return; }
+    const outcome = await access.verify({ ...profile, saveData },
+      async () => !saveData || !profiles.enabled || await profiles.save(profile, reuseConfirmed));
+    if (outcome?.ok) profiles.cancelReview?.();
   }
-
-  return (
-    <div className="access-page access-page--aurora">
-      <header className="access-header">
-        <Brand />
-      </header>
-      <main className="access-shell">
-        <section className="access-card">
-          <div className="access-visual">
-            <Aurora colorStops={auroraColors} amplitude={0.65} blend={0.8} height={0.6}
-              speed={0.35} scale={0.7} glow={0.35} brightness={0.85} direction="bottom"
-              mouseInteraction={false} intro={false} dpr={1} />
-            <div className="access-intro">
-              <div className="access-intro__content">
-                <div className="access-eyebrow"><span /> {access.intakeOnly ? 'AOC COST ESTIMATORS' : 'AOC APPROVED ACCESS'}</div>
-                <h1>A clearer picture<br />of <span>what’s next.</span></h1>
-                <p>
-                  Explore our service estimators and get a free preliminary idea of the cost. Paid discovery provides a written plan before you decide whether to build.
-                </p>
-              </div>
-            </div>
-            <div className="access-visual-caption"><span>Always Open Commerce</span><span>Built around your business.</span></div>
+  return <div className="estimator-shell shared-access">
+    <header className="shared-access-header"><div>
+      <a className="gate-logo" href={nav[0][1]} aria-label="Always Open Commerce home"><img src="/aoc-logo-white.png" alt="Always Open Commerce" width="1908" height="301" /></a>
+      <nav aria-label="Always Open Commerce website"><ul>{nav.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>
+    </div></header>
+    <main className="shared-access-main"><div className="shared-access-columns">
+      <section className="gate-explanation">
+        <h1>Why We Ask</h1>
+        <div className="gate-reasons">{reasons.map(([heading, body]) => <div className="gate-reason" key={heading}>
+          <span className="gate-check-circle" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
+          <div><h2>{heading}</h2><p>{body}</p></div>
+        </div>)}</div>
+        <div className="gate-privacy-callout">
+          <h2>Your Information Is Not a Marketing or Sales Opportunity</h2>
+          <ul className="gate-promises">{['We will not use your information for remarketing or sales, sell your email address or sell your information.', 'Using our estimators does not subscribe you to marketing emails.'].map(text => <li key={text}><Check size={16} strokeWidth={3} aria-hidden="true" /><span>{text}</span></li>)}</ul>
+          <ul className="gate-commitments" aria-label="Plain-language commitments">{commitments.map(text => <li key={text}><span aria-hidden="true" />{text}</li>)}</ul>
+        </div>
+      </section>
+      <form noValidate onSubmit={submit} aria-labelledby="gate-form-title" className="gate-form">
+        <h2 id="gate-form-title">Your Business Details</h2>
+        <p className="gate-intro">Enter your information to access our free service estimators. No payment, discovery call or video recording is required to get an estimate.</p>
+        {Object.keys(errors).length > 0 && <p className="gate-error-summary" role="alert">Please fix {Object.keys(errors).length === 1 ? '1 item' : `${Object.keys(errors).length} items`} below to continue.</p>}
+        <ClientProfileReview profiles={profiles} onReuse={() => {
+          const reused = profiles.reuse(profile);
+          if (reused) { setProfile(reused); setReuseConfirmed(true); }
+        }} />
+        <div className="gate-fields">{[['name', 'Your name', 'text', 'name', 'Jane Smith'], ['businessEmail', 'Business email', 'email', 'email', 'jane@example.com']].map(([id,label,type,auto,placeholder]) => <div className="gate-field" key={id}>
+          <label htmlFor={'access-' + id}>{label}<span className="gate-required" aria-hidden="true">*</span></label>
+          <input id={'access-' + id} name={id} type={type} autoComplete={auto} placeholder={placeholder} required disabled={busy} maxLength={id === 'name' ? 100 : 254}
+            value={profile[id]} aria-invalid={errors[id] ? true : undefined} aria-describedby={errors[id] ? 'gate-' + id + '-error' : undefined}
+            onChange={e => { setProfile(p => ({ ...p, [id]: e.target.value })); setErrors(previous => { const next = { ...previous }; delete next[id]; return next; }); }} />
+          {errors[id] && <p className="gate-field-error" id={'gate-' + id + '-error'}><AlertCircle size={16} aria-hidden="true" />{errors[id]}</p>}
+        </div>)}</div>
+        <div className="gate-saving">
+          <div className="gate-saving-box">
+            <input id="access-save-data" name="saveData" type="checkbox" checked={saveData} disabled={busy || !access.savingAvailable || !profiles.enabled}
+              aria-describedby="access-saving-help" onChange={e => setSaveData(e.target.checked)} />
+            <div><label htmlFor="access-save-data">Save my calculator answers and estimates for future use.</label>
+              <p id="access-saving-help">Optional. If unchecked, your calculator answers and estimates won’t be saved to AOC’s database.</p></div>
           </div>
-
-          <div className="access-entry">
-            <div className="access-form-panel">
-              <div className="access-form-heading">
-                <span className="access-form-mark" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" />
-                    <path d="M6 16c0-3 6-3 6 0m3-7h3m-3 4h3" />
-                  </svg>
-                </span>
-                <h2>Your business details</h2>
-                <p>
-                  {access.intakeOnly ? 'Enter your business details to access our free service estimators. No payment or video recording is required to get an estimate.' : access.requestsEnabled ? 'Enter your business details to request access. Already approved? Use your approved email.' : 'Enter your company details and the business email approved by AOC.'}
-                </p>
-              </div>
-              {access.pending ? (
-                <div className="access-form">
-                  <div role="status" aria-live="polite">
-                    <h3>Request received</h3>
-                    <p>Your details have been saved for AOC to review. Calculator access is not yet approved.</p>
-                  </div>
-                  <button type="button" onClick={access.resetRequest}>Back to form</button>
-                </div>
-              ) : <form className="access-form" onSubmit={submit}>
-                <ClientProfileReview profiles={profiles} onReuse={() => {
-                  const reused = profiles.reuse(profile);
-                  if (reused) { setProfile(reused); setReuseConfirmed(true); }
-                }} />
-                <AccessDetailsFields profile={profile} onChange={setProfile} disabled={busy} />
-                {profiles.enabled ? <div className="access-saving-choice">
-                  <label htmlFor="remember-client-profile"><input id="remember-client-profile" type="checkbox"
-                    checked={rememberProfile} disabled={busy || !profiles.available}
-                    aria-describedby="remember-profile-help" onChange={event => setRememberProfile(event.target.checked)} />
-                    Remember my business details for next time (optional)
-                  </label>
-                  <p id="remember-profile-help">Access your saved business details from this browser for {profiles.retentionDays} days after you save, and review them before reuse. Choose company facts separately inside the calculator. Leave unchecked for this session only. You can delete the profile at any time.</p>
-                </div> : null}
-                {access.intakeOnly && <div className="access-saving-choice">
-                  <label htmlFor="access-save-data"><input id="access-save-data" name="saveData" type="checkbox"
-                    checked={saveData} disabled={access.working || !access.savingAvailable}
-                    aria-describedby="access-saving-help" onChange={event => setSaveData(event.target.checked)} />
-                    Save my details{access.recordsEnabled ? ' and estimates' : ''} with AOC (optional)
-                  </label>
-                  <p id="access-saving-help">Leave unchecked to use the calculator without saving your business details{access.recordsEnabled ? ' or estimate records' : ''} to AOC’s database.
-                    {!access.savingAvailable && ' Saving is currently unavailable; you can continue without it.'}</p>
-                </div>}
-                <RecaptchaCheckbox access={access} />
-                {access.error && <p className="access-error" role="alert">{access.error}</p>}
-                <RecaptchaNotice enabled={access.recaptcha?.enabled} />
-                <button type="submit" className="primary access-submit" disabled={busy || !access.configured}>
-                  <span>{access.checkingCaptcha ? 'Checking security…' : profiles.working ? 'Please wait…' : access.working ? (access.intakeOnly ? saveData ? 'Saving details…' : 'Opening calculator…' : access.requestsEnabled ? 'Submitting request…' : 'Checking access…') : (access.intakeOnly ? (serviceSelection ? 'Continue to services' : 'Continue to calculator') : access.requestsEnabled ? 'Request access / continue' : 'Continue to estimator')}</span>
-                  {!busy && <i aria-hidden="true">→</i>}
-                </button>
-              </form>}
-              <details className="access-privacy">
-                <summary>Access and privacy</summary>
-                <span className="access-privacy__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z" /><path d="m8 12 3 3 5-5" />
-                  </svg>
-                </span>
-                <div>
-                  <p>
-                    {profiles.enabled ? 'Profile saving and estimate recording are separate optional choices. Profiles are stored privately with AOC and accessed using a private browser cookie. Clearing that cookie removes access from this browser. AI features still process descriptions you submit. Access is currently open for preview. ' : access.intakeOnly ? 'You choose whether AOC saves your business details and estimates. Without saving, the calculator still works for your session. AI features still process descriptions you submit. Access is currently open for preview. ' : access.requestsEnabled ? 'Your name, company, website, role and business email are saved privately for access review. ' : 'These details are used to confirm access to the calculator. '}We do not request
-                    LinkedIn access or email-inbox access, {profiles.enabled ? '' : 'save a reusable profile, '}enroll you in
-                    marketing or send unsolicited follow-up.
-                  </p>
-                </div>
-              </details>
-            </div>
-            <div className="access-trust" aria-label="Access assurances">
-              <span><i>✓</i> {access.intakeOnly ? 'Private details' : access.requestsEnabled ? 'Private access review' : 'Session only'}</span>
-              <span><i>✓</i> Editable answers</span>
-              <span><i>✓</i> No marketing</span>
-            </div>
-          </div>
+          <p className="gate-retention">Saved information can be reused from this browser for 30 days.</p>
+          {!access.savingAvailable && <p className="gate-field-error">Saving is currently unavailable. You can continue without saving calculator answers or estimates.</p>}
+        </div>
+        <div className="gate-security"><h3>Security Check</h3><RecaptchaCheckbox access={access} /><RecaptchaNotice enabled={access.recaptcha?.enabled} /></div>
+        {access.error && <p className="gate-error-summary" role="alert">{access.error}</p>}
+        <button type="submit" className="primary gate-submit" disabled={busy || !access.configured} aria-busy={busy}>
+          {busy ? (access.checkingCaptcha ? 'Checking security…' : 'Checking details…') : <>Access Our Estimators<ArrowRight size={16} aria-hidden="true" /></>}
+        </button>
+        <section className="gate-disclosure">
+          <h2><button type="button" aria-expanded={open} aria-controls="gate-privacy-content" onClick={() => setOpen(v => !v)}>
+            <span><span>Access and Privacy</span>{!open && <span className="gate-disclosure-preview">How the estimators protect your information</span>}</span>
+            <ChevronDown size={20} className={open ? 'gate-chevron-open' : ''} aria-hidden="true" />
+          </button></h2>
+          <div id="gate-privacy-content" hidden={!open}><ul>{privacy.map(([lead,body]) => <li key={lead}><strong>{lead}:</strong> {body}</li>)}</ul></div>
         </section>
-      </main>
-    </div>
-  );
+      </form>
+    </div></main>
+  </div>;
+}
+export function AccessGate({access, profiles = {enabled:false,working:false}, ...props}) {
+  return access.intakeOnly ? <SharedGate access={access} profiles={profiles} /> : <LegacyAccessGate access={access} profiles={profiles} {...props} />;
 }

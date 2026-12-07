@@ -60,7 +60,7 @@ export function useClientProfile(intakeOnly, profilesEnabled) {
   }
   async function save(profile, reuseConfirmed, options = {}) {
     if (!enabled || !state.available) return false;
-    const data = await request('POST', { profile, consent: true, confirmed: true, reuseConfirmed,
+    const data = await request('POST', { profile, entryVersion: 'name-email-v1', consent: true, confirmed: true, reuseConfirmed,
       expectedRevision: state.revision, ...options });
     if (data) setState(current => ({ ...current, saved: true, revision: data.revision, preview: null }));
     return Boolean(data?.saved);

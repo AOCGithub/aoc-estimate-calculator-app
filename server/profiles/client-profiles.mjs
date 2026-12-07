@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { json, requireAccess, validateAccessProfile } from '../api-handlers.mjs';
+import { json, requireAccess, validateAccessProfile, profileSavingDenied } from '../api-handlers.mjs';
 import Recaptcha from '../access/recaptcha.cjs';
 import AccessRequests from '../access/access-requests.cjs';
 import { companyFactFields, sameProfileOwner, validateCompanyFacts } from '../../shared/client-profile.mjs';
@@ -39,6 +39,7 @@ export function createClientProfiles(store, { now = Date.now, retentionDays = 30
       const denied = await requireAccess(request, environment);
       if (denied) return denied;
     }
+    if (request.method === 'POST' && profileSavingDenied(request, environment)) return json({ error: 'Optional saving is off for this session.' }, 403);
     try {
       const time = now(), token = tokenFrom(request), hash = token ? digest(token) : null;
       if (hash) await store.expire(hash, time);
@@ -74,7 +75,7 @@ export function createClientProfiles(store, { now = Date.now, retentionDays = 30
       let body;
       try { body = JSON.parse(raw); } catch { return json({ error: 'Could not read the request.' }, 400); }
       if (body?.consent !== true || body?.confirmed !== true) return json({ error: 'Choose to remember your details and confirm them before saving.' }, 400);
-      const validated = validateAccessProfile(body.profile);
+      const validated = validateAccessProfile(body.profile, { identityOnly: body.entryVersion === 'name-email-v1' });
       if (validated.error) return json({ error: validated.error }, 400);
       if ((previous?.id || null) !== (body.expectedRevision || null)) return json({ error: 'The saved profile changed. Review it again before saving.' }, 409);
       const earlier = previous?.details;
