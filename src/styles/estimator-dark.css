@@ -219,8 +219,8 @@
   .estimator-shell .estimate-preview-primary>strong { background:none; color:#111827; }
 }
 /* Serve the same approved brand fonts locally, including restricted networks. */
-@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-400.ttf') format('truetype'); font-style:normal; font-weight:400 500; font-display:swap; }
-@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-600.ttf') format('truetype'); font-style:normal; font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-400.ttf') format('truetype'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-600.ttf') format('truetype'); font-style:normal; font-weight:600; font-display:swap; }
 @font-face { font-family:'Lexend Exa'; src:url('/fonts/aoc/lexend-exa-500.ttf') format('truetype'); font-style:normal; font-weight:400 500; font-display:swap; }
 @font-face { font-family:'Lexend Exa'; src:url('/fonts/aoc/lexend-exa-600.ttf') format('truetype'); font-style:normal; font-weight:600 900; font-display:swap; }
 .estimator-shell .calculator-layout { --ink:var(--foreground); --muted:oklch(.22 .06 265); }
@@ -277,3 +277,6 @@
 @media print {
   .estimator-shell .calculator-layout .estimate-page details :is(p,li),.estimator-shell .payment-step :is(p,li,dt,dd,label) { color:#111827 !important; }
 }
+
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-500.ttf') format('truetype'); font-style:normal; font-weight:500; font-display:swap; }
+@font-face { font-family:'Montserrat'; src:url('/fonts/aoc/montserrat-700.ttf') format('truetype'); font-style:normal; font-weight:700 900; font-display:swap; }
