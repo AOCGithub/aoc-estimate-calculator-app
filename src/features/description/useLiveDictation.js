@@ -32,7 +32,8 @@ export function useLiveDictation({ description, area, onChange }) {
   latest.current = { description, area, onChange };
   const current = useRef(null);
   const retryAudio = useRef(null);
-  const [status, setStatus] = useState({ ready: false, phase: 'idle', seconds: 0, error: '', notice: '', soundDetected: false, meterAvailable: false, canRetry: false });
+  const selectedDevice = useRef('');
+  const [status, setStatus] = useState({ ready: false, phase: 'idle', seconds: 0, error: '', notice: '', soundDetected: false, meterAvailable: false, canRetry: false, devices: [], deviceId: '', microphoneLabel: '' });
   const secure = window.isSecureContext;
   const supported = Boolean(secure && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
@@ -130,11 +131,21 @@ export function useLiveDictation({ description, area, onChange }) {
       if (current.current === session) finish('', 'Microphone access timed out. Allow microphone access in your browser, then try again.');
     }, 30000);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: selectedDevice.current ? { deviceId: { exact: selectedDevice.current } } : true, video: false,
+      });
       if (current.current !== session) { stream.getTracks().forEach(track => track.stop()); return; }
       clearTimeout(session.timeout);
       session.stream = stream;
-      if (!stream.getAudioTracks().length) throw new Error('no_microphone');
+      const audioTrack = stream.getAudioTracks()[0];
+      if (!audioTrack) throw new Error('no_microphone');
+      setStatus(state => ({ ...state, microphoneLabel: audioTrack.label || 'Browser default microphone' }));
+      navigator.mediaDevices.enumerateDevices?.().then(devices => {
+        if (current.current !== session) return;
+        setStatus(state => ({ ...state, devices: devices.filter(device => device.kind === 'audioinput'
+          && device.deviceId && !['default', 'communications'].includes(device.deviceId))
+          .map(device => ({ id: device.deviceId, label: device.label || 'Microphone' })) }));
+      }).catch(() => {});
       const mimeType = MIME_TYPES.find(type => MediaRecorder.isTypeSupported(type));
       if (!mimeType) throw new Error('unsupported_recording');
       const recorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 64000 });
@@ -172,7 +183,10 @@ export function useLiveDictation({ description, area, onChange }) {
           if (current.current !== session) return;
           analyser.getFloatTimeDomainData(samples);
           const rms = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
-          const soundDetected = rms > 0.005;
+          // Remember any detected input for this recording. Pauses must not
+          // incorrectly report that a working microphone has stopped capturing.
+          session.soundDetected ||= rms > 0.002;
+          const soundDetected = Boolean(session.soundDetected);
           setStatus(state => ({ ...state, soundDetected, meterAvailable: context.state === 'running' }));
         }, 200);
       } catch { /* Recording remains usable when local metering is unsupported. */ }
@@ -203,5 +217,11 @@ export function useLiveDictation({ description, area, onChange }) {
     transcribe(session, retryAudio.current);
   }
 
-  return { ...status, secure, supported, active: status.phase !== 'idle', start, stop, retry };
+  function selectDevice(deviceId) {
+    if (current.current) return;
+    selectedDevice.current = deviceId;
+    setStatus(state => ({ ...state, deviceId, microphoneLabel: '', soundDetected: false, meterAvailable: false }));
+  }
+
+  return { ...status, secure, supported, active: status.phase !== 'idle', start, stop, retry, selectDevice };
 }

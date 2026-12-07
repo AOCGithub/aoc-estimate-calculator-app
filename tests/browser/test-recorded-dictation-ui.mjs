@@ -35,7 +35,10 @@ try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 950 } });
     await page.addInitScript(() => {
-      navigator.mediaDevices.getUserMedia = async () => {
+      navigator.mediaDevices.enumerateDevices = async () => [{ kind: 'audioinput', deviceId: 'test-mic-1', label: 'Test microphone one' }, { kind: 'audioinput', deviceId: 'test-mic-2', label: 'Test microphone two' }];
+      const actualNow = Date.now.bind(Date); window.voiceClockOffset = 0; Date.now = () => actualNow() + window.voiceClockOffset;
+      navigator.mediaDevices.getUserMedia = async constraints => {
+        window.lastVoiceConstraints = constraints;
         const context = new AudioContext(); await context.resume();
         const oscillator = context.createOscillator(); const destination = context.createMediaStreamDestination();
         oscillator.connect(destination); oscillator.start();
@@ -49,18 +52,23 @@ try {
     await page.locator('#description').fill('Existing typed details.');
     await page.getByRole('button', { name: 'Dictate', exact: true }).click();
     await page.getByRole('button', { name: 'Stop dictation', exact: true }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'Microphone input detected' }).waitFor();
+    await page.evaluate(() => { window.recordingFixture.oscillator.disconnect(); window.voiceClockOffset += 12000; });
     await page.waitForTimeout(1200);
+    assert.equal(await page.getByText(/No input level detected/).count(), 0, 'Pausing after input must not trigger a false microphone warning');
     await page.getByRole('button', { name: 'Stop dictation', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#description').value.includes('We prepare weekly reports.'));
     assert.equal(await page.locator('#description').inputValue(), 'Existing typed details.\n\nWe prepare weekly reports.');
     assert.equal(await page.evaluate(() => window.recordingFixture.stream.getTracks().every(t => t.readyState === 'ended')), true);
     assert.equal(await page.getByRole('button', { name: /Keep.*text/i }).count(), 0);
+    await page.getByLabel('Microphone', { exact: true }).selectOption('test-mic-2');
     mode = 'fail';
     await page.getByRole('button', { name: 'Dictate', exact: true }).click();
     await page.getByRole('button', { name: 'Stop dictation', exact: true }).waitFor();
     await page.waitForTimeout(1200);
     await page.getByRole('button', { name: 'Stop dictation', exact: true }).click();
     await page.getByRole('button', { name: 'Retry transcription', exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => window.lastVoiceConstraints.audio.deviceId.exact), 'test-mic-2');
     mode = 'ok';
     await page.getByRole('button', { name: 'Retry transcription', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#description').value.match(/We prepare weekly reports\./g)?.length === 2);
@@ -68,7 +76,7 @@ try {
     await page.close();
   }
   assert.equal(uploads, 6);
-  console.log('Browser: real MediaRecorder with synthetic audio, desktop/mobile text append, microphone release and retry passed. Provider mocked.');
+  console.log('Browser: real MediaRecorder with synthetic audio, desktop/mobile text append, microphone selection, input detection, pause handling, release and retry passed. Provider mocked.');
 } finally {
   await browser?.close(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
 }

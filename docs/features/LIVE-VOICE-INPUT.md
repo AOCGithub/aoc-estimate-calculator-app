@@ -8,7 +8,8 @@ Status: replacement built; real production microphone acceptance pending.
 The calculator records audio in the browser, then transcribes it after **Stop dictation**. It does not promise live captions. The previous WebRTC implementation is retained in git history and its server session endpoint remains available, but the description field no longer depends on a realtime media connection.
 
 - Existing typed text is preserved; recognized speech is appended as editable text.
-- Microphone sound detection is shown when local Web Audio metering is available. A running timer alone does not prove speech is audible.
+- Microphone input detection is shown when local Web Audio metering is available. Once input is detected, quiet pauses do not reset that result or raise a false warning. A running timer alone does not prove speech is audible.
+- The actual captured track label is shown. After granting permission, available input devices can be selected for the next recording; device selection is held only in the current page and cannot change mid-recording. The app does not force noise-suppression or echo-cancellation settings.
 - Recording is limited to two minutes and 4 MB. Browser codec parameters are normalized for the existing server audio allowlist.
 - Stop ends recording and releases the microphone, then waits for transcription for up to 60 seconds.
 - Failed transcription keeps the recording temporarily in this tab's memory, allowing **Retry transcription** without recording again.
@@ -25,5 +26,7 @@ Production still requires server-only `OPENAI_API_KEY`, `AOC_VOICE_ENABLED=true`
 `node tests/unit/test-recorded-dictation.mjs` exercises the hook with synthetic browser devices: Stop/upload, MIME handling, text preservation, retry, empty audio/text, denied permissions, cancellation, timeout and cleanup.
 
 `node tests/unit/test-recorded-transcription.mjs` exercises the actual server handler with a mocked provider, including access/origin rejection and secret isolation.
+
+`CHROME_PATH=/path/to/chromium node tests/browser/test-recorded-dictation-ui.mjs` passed on desktop and mobile viewport sizes using real browser MediaRecorder and generated audio, with a mocked transcription provider. It covers input detection, quiet pauses, explicit microphone selection, text append, microphone release and retry.
 
 These checks do not establish that a physical microphone or the production OpenAI account works. Acceptance requires a short real recording on the live estimator: speak, Stop, verify text appears, edit it, then dictate again and verify the earlier text is preserved. Also test a representative mobile browser. Never report operational solely from simulated tests.

@@ -3,7 +3,7 @@ import { InfoTooltip } from '../../components/InfoTooltip.jsx';
 export function VoiceInput({ voice, disabled }) {
   const labels = { idle: 'Dictate', connecting: 'Cancel microphone setup', listening: 'Stop dictation', finishing: 'Cancel transcription' };
   const messages = { connecting: 'Opening your microphone. Wait for Recording before speaking.',
-    listening: voice.soundDetected ? 'Recording. Sound detected. Stop when you finish to turn your speech into text.' : voice.meterAvailable && voice.seconds >= 5 ? 'No sound detected right now. Check your selected microphone. Press Stop when finished.' : 'Recording. Speak into your microphone, then press Stop. Text appears after transcription.', finishing: 'Turning your recording into text. Your microphone is off. Please wait.' };
+    listening: voice.soundDetected ? 'Recording. Microphone input detected. Press Stop when you finish.' : voice.meterAvailable && voice.seconds >= 10 ? 'No input level detected yet. Finish this test, then check the microphone selected below.' : 'Recording. Speak into your microphone, then press Stop. Text appears after transcription.', finishing: 'Turning your recording into text. Your microphone is off. Please wait.' };
   return (
     <>
       <div className={'voice live-voice' + (voice.phase === 'listening' ? ' live-voice--listening' : '')}>
@@ -23,6 +23,15 @@ export function VoiceInput({ voice, disabled }) {
           disabled={disabled || (!voice.active && (!voice.supported || !voice.ready))}
           onClick={() => voice.active ? voice.stop() : voice.start()}>{labels[voice.phase]}</button>
       </div>
+      {voice.microphoneLabel && <p className="helper">Using: <strong>{voice.microphoneLabel}</strong></p>}
+      {voice.devices?.length > 0 && <div className="field">
+        <label htmlFor="dictation-microphone">Microphone</label>
+        <select id="dictation-microphone" value={voice.deviceId} disabled={disabled || voice.active}
+          onChange={event => voice.selectDevice(event.target.value)}>
+          <option value="">Use browser default</option>
+          {voice.devices.map(device => <option key={device.id} value={device.id}>{device.label}</option>)}
+        </select>
+      </div>}
       {voice.canRetry && <button type="button" className="voice-toggle" onClick={voice.retry} disabled={disabled}>Retry transcription</button>}
       {voice.error && <p className="helper error" role="alert">{voice.error}</p>}
       <InfoTooltip label="Dictation privacy">Audio is sent to OpenAI for transcription. This app does not save recordings. After a failed transcription, audio stays temporarily in this tab so you can retry; leaving this step discards it. Review names and numbers before continuing.</InfoTooltip>
