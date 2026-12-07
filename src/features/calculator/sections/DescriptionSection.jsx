@@ -43,14 +43,17 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
   return (
     <>
       <div className="description-fields process-description-section">
-      <div className="process-speaking-intro">
-        <h2>Speak Instead of Type</h2>
+      <details className="process-speaking-intro process-help-disclosure">
+        <summary><span><h2>Speak Instead of Type</h2><span className="process-help-preview">Explain your process naturally. We'll help organize the details.</span></span><Icon name="chevron-down" size={20} /></summary>
+        <div className="process-help-body">
         <p>One of the most useful habits when working with AI is speaking rather than typing. Throughout your AI journey, we'll need information about your business, processes and how your team works. Dictation makes sharing that information faster and easier.</p>
         <p>Simply explain the process as if you were talking to one of our team members. Don't worry about grammar, formatting or organizing your thoughts perfectly.</p>
         <p>We'll use your description to automatically pre-fill relevant fields throughout the calculator, saving you time and reducing the number of questions you'll need to answer manually.</p>
-      </div>
-      <div className="process-description-guidance">
-        <h3>What should you tell us?</h3>
+        </div>
+      </details>
+      <details className="process-description-guidance process-help-disclosure">
+        <summary><span><h3>What should you tell us?</h3><span className="process-help-preview">How it works today and what you want to improve.</span></span><Icon name="chevron-down" size={20} /></summary>
+        <div className="process-help-body">
         <ul>
           <li>How the process works today.</li>
           <li>Who is involved and what they do.</li>
@@ -60,7 +63,8 @@ export function DescriptionSection({ state, area, onDescriptionChange, onLoadExa
         </ul>
         <p>The more detail you provide, the better we can estimate the work involved.</p>
         {state.area==='area4' && <p className="helper">Payroll processing is outside this service.</p>}
-      </div>
+        </div>
+      </details>
       <VoiceInput voice={voice} disabled={state.working || (!voice.active && state.description.length >= 18000)} />
       <div className="process-description-heading">
         <label htmlFor="description">Your Process Description</label>

@@ -172,7 +172,7 @@
 .estimator-shell .description-fields>div,.estimator-shell .description-fields>textarea,.estimator-shell .description-fields>p {grid-column:1/-1;}
 .estimator-shell .description-fields>.process-speaking-intro {grid-column:1;}
 .estimator-shell .description-fields>.process-description-guidance {grid-column:2;}
-.estimator-shell .process-speaking-intro>:not(:last-child) {margin-bottom:12px;}
+.estimator-shell .process-speaking-intro .process-help-body>:not(:last-child) {margin-bottom:12px;}
 .estimator-shell .process-speaking-intro p {color:var(--secondary-foreground);}
 .estimator-shell .process-description-guidance {padding:20px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
 .estimator-shell .process-description-guidance h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
@@ -578,3 +578,14 @@
 .estimator-shell .discovery-order-line {align-items:start;}
 .estimator-shell .discovery-checkout-controls {display:grid;gap:16px;}
 .estimator-shell .discovery-checkout-controls>* {margin:0;}
+
+/* Step 2 explanations are optional disclosures; recording and entry stay visible. */
+.estimator-shell .process-help-disclosure {align-self:start;min-width:0;}
+.estimator-shell .process-help-disclosure>summary {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-height:48px;cursor:pointer;list-style:none;border-radius:12px;}
+.estimator-shell .process-help-disclosure>summary::-webkit-details-marker {display:none;}
+.estimator-shell .process-help-disclosure>summary:focus-visible {outline:3px solid var(--ring);outline-offset:6px;}
+.estimator-shell .process-help-disclosure>summary>svg {flex-shrink:0;margin-top:4px;color:var(--muted-foreground);transition:transform .15s;}
+.estimator-shell .process-help-disclosure[open]>summary>svg {transform:rotate(180deg);}
+.estimator-shell .process-help-preview {display:block;margin-top:4px;font:400 15px/22.5px 'Montserrat',sans-serif;color:var(--muted-foreground);}
+.estimator-shell .process-help-body {margin-top:16px;}
+.estimator-shell .process-description-guidance .process-help-body ul {margin-top:0;}
