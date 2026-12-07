@@ -423,13 +423,13 @@ export async function handleIntakeAnalysis(request) {
   }
 }
 
-export async function handleIntakeTranscription(request) {
+export async function handleIntakeTranscription(request, environment = process.env) {
   const methodError = method(request, 'POST');
   if (methodError) return methodError;
   if (!sameOrigin(request)) return json({ error: 'Use this estimator page.' }, 403);
-  const accessError = await requireAccess(request);
+  const accessError = await requireAccess(request, environment);
   if (accessError) return accessError;
-  if (!process.env.OPENAI_API_KEY) return json({ error: 'Voice transcription is not configured.' }, 503);
+  if (!environment.OPENAI_API_KEY) return json({ error: 'Voice transcription is not configured.' }, 503);
   try {
     const form = await request.formData();
     const file = form.get('file');
@@ -441,7 +441,7 @@ export async function handleIntakeTranscription(request) {
     providerForm.append('file', file, file.name || 'process.webm');
     const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+      headers: { Authorization: `Bearer ${environment.OPENAI_API_KEY}` },
       body: providerForm,
       signal: AbortSignal.timeout(55000),
     });

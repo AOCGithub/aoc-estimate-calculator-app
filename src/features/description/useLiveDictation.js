@@ -1,32 +1,48 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createLiveTranscript } from './liveTranscript.mjs';
 
-function release(session) {
-  session.controller.abort();
+const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_SECONDS = 120;
+const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'];
+
+function stopMicrophone(session) {
   clearInterval(session.clock);
-  clearTimeout(session.connectTimeout);
-  clearTimeout(session.prepareTimeout);
-  clearTimeout(session.commitTimeout);
-  clearTimeout(session.finalTimeout);
+  clearInterval(session.meter);
   session.stream?.getTracks().forEach(track => { track.onended = null; track.stop(); });
-  if (session.channel) { session.channel.onopen = null; session.channel.onmessage = null; session.channel.onclose = null; session.channel.close(); }
-  if (session.peer) { session.peer.onconnectionstatechange = null; session.peer.close(); }
+  session.source?.disconnect();
+  session.audioContext?.close().catch(() => {});
 }
 
+function release(session) {
+  clearTimeout(session.timeout);
+  session.controller?.abort();
+  if (session.recorder) {
+    session.recorder.ondataavailable = null;
+    session.recorder.onstop = null;
+    session.recorder.onerror = null;
+    if (session.recorder.state !== 'inactive') session.recorder.stop();
+  }
+  stopMicrophone(session);
+  session.chunks = [];
+}
+
+// Keep the public hook name stable for DescriptionSection. Audio is held in memory
+// only, then sent to the existing authenticated transcription endpoint on Stop.
 export function useLiveDictation({ description, area, onChange }) {
   const latest = useRef({ description, area, onChange });
   latest.current = { description, area, onChange };
   const current = useRef(null);
-  const [status, setStatus] = useState({ ready: false, phase: 'idle', seconds: 0, error: '', notice: '' });
+  const retryAudio = useRef(null);
+  const [status, setStatus] = useState({ ready: false, phase: 'idle', seconds: 0, error: '', notice: '', soundDetected: false, meterAvailable: false, canRetry: false });
   const secure = window.isSecureContext;
-  const supported = Boolean(secure && navigator.mediaDevices?.getUserMedia && window.RTCPeerConnection);
+  const supported = Boolean(secure && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
-  const finish = useCallback((notice = '', error = '') => {
+  const finish = useCallback((notice = '', error = '', retainAudio = false) => {
     const session = current.current;
     if (!session) return;
     current.current = null;
     release(session);
-    setStatus(state => ({ ...state, phase: 'idle', notice, error }));
+    if (!retainAudio) retryAudio.current = null;
+    setStatus(state => ({ ...state, phase: 'idle', notice, error, canRetry: retainAudio && Boolean(retryAudio.current) }));
   }, []);
 
   useEffect(() => {
@@ -35,10 +51,13 @@ export function useLiveDictation({ description, area, onChange }) {
     if (supported) fetch('/api/voice/session', { credentials: 'same-origin', signal: controller.signal })
       .then(async response => {
         const data = await response.json();
-        if (!disposed) setStatus(state => ({ ...state, ready: response.ok && data.enabled && data.configured }));
-      }).catch(() => { /* Typing remains available when voice is unconfigured/offline. */ });
+        if (!disposed) setStatus(state => ({ ...state, ready: Boolean(response.ok && data.enabled && data.configured),
+          error: response.ok ? '' : 'Dictation could not be checked. Refresh this page or type your description.' }));
+      }).catch(error => {
+        if (!disposed && error.name !== 'AbortError') setStatus(state => ({ ...state, error: 'Dictation could not be checked. Refresh this page or type your description.' }));
+      });
     const leave = () => {
-      if (document.hidden) finish('Voice stopped when you left this tab. Captured text is kept.');
+      if (document.hidden && current.current?.phase !== 'finishing') finish('Dictation cancelled when you left this tab. Your existing text is unchanged.');
     };
     document.addEventListener('visibilitychange', leave);
     return () => {
@@ -48,147 +67,141 @@ export function useLiveDictation({ description, area, onChange }) {
       const session = current.current;
       current.current = null;
       if (session) release(session);
+      retryAudio.current = null;
     };
   }, [finish, supported]);
 
-  function stop(notice = '') {
+  async function transcribe(session, blob) {
+    if (current.current !== session) return;
+    session.phase = 'finishing';
+    session.controller = new AbortController();
+    retryAudio.current = blob;
+    setStatus(state => ({ ...state, phase: 'finishing', error: '', notice: '', canRetry: false }));
+    session.timeout = setTimeout(() => {
+      if (current.current === session) finish('', 'Transcription timed out. Retry transcription without recording again, or type your description.', true);
+    }, 60000);
+    try {
+      const form = new FormData();
+      const type = blob.type.split(';')[0];
+      const extension = type === 'audio/mp4' ? 'm4a' : type === 'audio/ogg' ? 'ogg' : 'webm';
+      // Remove codec parameters so the existing server MIME allowlist accepts the recording.
+      form.append('file', new Blob([blob], { type }), 'description.' + extension);
+      const response = await fetch('/api/intake/transcribe', { method: 'POST', credentials: 'same-origin', body: form, signal: session.controller.signal });
+      const data = await response.json();
+      if (current.current !== session) return;
+      if (!response.ok || typeof data.text !== 'string') {
+        throw new Error(response.status === 401 ? 'Your session has expired. Sign in again before retrying dictation.'
+          : response.status === 429 ? 'Transcription is temporarily busy. Retry transcription shortly.'
+            : data.error || 'Could not transcribe this recording. Retry transcription or type your description.');
+      }
+      const text = data.text.trim();
+      if (!text) return finish('', 'No speech was recognized. Check your selected microphone and try recording again.');
+      const prefix = latest.current.description;
+      const combined = prefix + (prefix && !/\s$/u.test(prefix) ? '\n\n' : '') + text;
+      latest.current.onChange(combined.slice(0, 18000));
+      finish(combined.length > 18000 ? 'Description limit reached. The last words were shortened; review your text.'
+        : 'Dictation added. Review names, numbers and wording before continuing.');
+    } catch (error) {
+      if (current.current !== session) return;
+      finish('', error instanceof TypeError ? 'Could not reach transcription. Retry transcription without recording again.'
+        : error.message || 'Could not transcribe this recording. Retry transcription or type your description.', true);
+    }
+  }
+
+  function stop() {
     const session = current.current;
     if (!session) return;
-    if (session.phase !== 'listening') {
-      finish(session.phase === 'finishing' ? 'Captured text kept. Review the last words before continuing.' : 'Voice cancelled. Captured text is kept.');
-      return;
-    }
+    if (session.phase !== 'listening') return finish('Dictation cancelled. Your existing text is unchanged.');
     session.phase = 'finishing';
-    session.notice = notice;
-    session.finalItem = null;
+    setStatus(state => ({ ...state, phase: 'finishing' }));
     clearInterval(session.clock);
-    // Stop the microphone immediately; leave the data channel open for final corrections.
-    session.stream.getTracks().forEach(track => { track.onended = null; track.stop(); });
-    setStatus(state => ({ ...state, phase: 'finishing', notice }));
-    session.commitTimeout = setTimeout(() => {
-      if (current.current !== session) return;
-      if (session.channel.readyState !== 'open') return finish('Captured text kept. Review the last words before continuing.');
-      try {
-        session.commitSent = true;
-        session.channel.send(JSON.stringify({ type: 'input_audio_buffer.commit' }));
-      } catch {
-        finish('Voice could not finish sending. Captured text is kept; please review or retry.');
-      }
-    }, 250);
-    session.finalTimeout = setTimeout(() => {
-      if (current.current === session) finish('Final confirmation timed out. Captured text is kept; please review it.');
-    }, 12000);
+    // Stop the recorder first, allowing its final dataavailable event to complete.
+    session.recorder.stop();
+    stopMicrophone(session);
   }
 
   async function start() {
     if (current.current || !supported || !status.ready || latest.current.description.length >= 18000) return;
-    const session = { controller: new AbortController(), phase: 'connecting', prefix: latest.current.description,
-      transcript: createLiveTranscript(latest.current.description) };
+    retryAudio.current = null;
+    const session = { phase: 'connecting', chunks: [], bytes: 0 };
     current.current = session;
-    setStatus(state => ({ ...state, phase: 'connecting', seconds: 0, error: '', notice: '' }));
-    session.connectTimeout = setTimeout(() => {
-      if (current.current === session) finish('', 'Voice could not connect. Your description is preserved; retry or type.');
-    }, 35000);
+    setStatus(state => ({ ...state, phase: 'connecting', seconds: 0, error: '', notice: '', soundDetected: false, meterAvailable: false, canRetry: false }));
+    session.timeout = setTimeout(() => {
+      if (current.current === session) finish('', 'Microphone access timed out. Allow microphone access in your browser, then try again.');
+    }, 30000);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
       if (current.current !== session) { stream.getTracks().forEach(track => track.stop()); return; }
+      clearTimeout(session.timeout);
       session.stream = stream;
-      const tracks = stream.getAudioTracks();
-      if (!tracks.length) throw new Error('no_microphone');
-      tracks.forEach(track => { track.enabled = false; });
-      const peer = new RTCPeerConnection();
-      session.peer = peer;
-      tracks.forEach(track => {
-        peer.addTrack(track, stream);
-        track.onended = () => {
-          if (current.current === session) finish('Microphone stopped. Captured text is kept. Check your microphone or type.');
-        };
-      });
-      const channel = peer.createDataChannel('oai-events');
-      session.channel = channel;
-      // Session metadata can arrive before the media transport is fully connected.
-      // Enable audio first, then leave a short settling period before inviting speech.
-      function prepareMicrophone() {
-        if (current.current !== session || session.phase !== 'connecting' || !session.verified || !session.remoteReady
-          || peer.connectionState !== 'connected' || channel.readyState !== 'open') return;
-        session.phase = 'preparing';
-        tracks.forEach(track => { track.enabled = true; });
-        setStatus(state => ({ ...state, phase: 'preparing' }));
-        session.prepareTimeout = setTimeout(() => {
-          if (current.current !== session || session.phase !== 'preparing') return;
-          clearTimeout(session.connectTimeout);
-          session.phase = 'listening';
-          session.started = Date.now();
-          setStatus(state => ({ ...state, phase: 'listening' }));
-          session.clock = setInterval(() => {
-            if (current.current !== session) return;
-            const seconds = Math.floor((Date.now() - session.started) / 1000);
-            setStatus(state => ({ ...state, seconds }));
-            if (seconds >= 120) stop('Two-minute recording limit reached. You can start again to add more.');
-          }, 1000);
-        }, 400);
-      }
-      channel.onopen = prepareMicrophone;
-      peer.onconnectionstatechange = () => {
-        if (current.current === session && ['failed', 'disconnected', 'closed'].includes(peer.connectionState)) {
-          finish('', 'Voice connection lost. Captured text is kept; you can type or retry.');
-        }
-        prepareMicrophone();
+      if (!stream.getAudioTracks().length) throw new Error('no_microphone');
+      const mimeType = MIME_TYPES.find(type => MediaRecorder.isTypeSupported(type));
+      if (!mimeType) throw new Error('unsupported_recording');
+      const recorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 64000 });
+      session.recorder = recorder;
+      recorder.ondataavailable = event => {
+        if (current.current !== session || !event.data.size) return;
+        session.chunks.push(event.data);
+        session.bytes += event.data.size;
+        if (session.bytes > MAX_BYTES) finish('', 'Recording is too large. Please make a shorter recording.');
       };
-      channel.onclose = () => {
-        if (current.current === session) finish('Voice disconnected. Captured text is kept.');
-      };
-      channel.onmessage = message => {
+      recorder.onerror = () => finish('', 'Your microphone could not record. Check your input device and try again.');
+      recorder.onstop = () => {
         if (current.current !== session) return;
-        let event;
-        try { event = JSON.parse(message.data); } catch { return; }
-        if (!event || typeof event !== 'object') return;
-        if (event.type === 'session.created' || event.type === 'transcription_session.created') {
-          if (session.phase !== 'connecting' || session.verified) return;
-          if (event.session?.type !== 'transcription') return finish('', 'Voice session could not be verified. Please type or retry.');
-          session.verified = true;
-          prepareMicrophone();
-        }
-        if (event.type === 'error' || event.type === 'conversation.item.input_audio_transcription.failed') {
-          return finish('', 'Voice could not finish this speech. Captured text is kept; please review or type.');
-        }
-        if (['input_audio_buffer.committed', 'conversation.item.input_audio_transcription.delta', 'conversation.item.input_audio_transcription.completed'].includes(event.type)) {
-          session.transcript.update(event);
-          latest.current.onChange(session.transcript.text());
-          if (event.type === 'input_audio_buffer.committed' && session.commitSent) session.finalItem = event.item_id;
-          if (session.phase === 'finishing' && session.finalItem && session.transcript.completed(session.finalItem)) {
-            finish(session.transcript.text() === session.prefix
-              ? 'No words were captured. Try again closer to your microphone, or type your description.'
-              : session.notice || 'Voice stopped. Review names, numbers and unclear wording before organizing.');
-          } else if (session.phase === 'listening' && session.transcript.text().length >= 18000) stop('Description limit reached. Review or shorten the captured text.');
-        }
+        const blob = new Blob(session.chunks, { type: recorder.mimeType || mimeType });
+        session.chunks = [];
+        if (!blob.size) return finish('', 'No audio was captured. Check your microphone and record again.');
+        transcribe(session, blob);
       };
-      const offer = await peer.createOffer();
+      stream.getAudioTracks().forEach(track => { track.onended = () => {
+        if (current.current === session && session.phase === 'listening') stop();
+      }; });
+      // Metering is a local hint only; it never stores or logs microphone audio.
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const context = new AudioContext();
+        session.audioContext = context;
+        context.resume().catch(() => {});
+        if (current.current !== session) { context.close().catch(() => {}); return; }
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 512;
+        session.source = context.createMediaStreamSource(stream);
+        session.source.connect(analyser);
+        const samples = new Float32Array(analyser.fftSize);
+        session.meter = setInterval(() => {
+          if (current.current !== session) return;
+          analyser.getFloatTimeDomainData(samples);
+          const rms = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+          const soundDetected = rms > 0.005;
+          setStatus(state => ({ ...state, soundDetected, meterAvailable: context.state === 'running' }));
+        }, 200);
+      } catch { /* Recording remains usable when local metering is unsupported. */ }
       if (current.current !== session) return;
-      await peer.setLocalDescription(offer);
-      const response = await fetch('/api/voice/session', {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ area: latest.current.area, sdp: peer.localDescription.sdp, context: latest.current.description.slice(-600) }), signal: session.controller.signal,
-      });
-      const data = await response.json();
-      if (current.current !== session) return;
-      if (!response.ok || typeof data.sdp !== 'string') {
-        const error = new Error('connection_failed');
-        error.voiceMessage = typeof data.error === 'string' ? data.error : '';
-        throw error;
-      }
-      await peer.setRemoteDescription({ type: 'answer', sdp: data.sdp });
-      session.remoteReady = true;
-      prepareMicrophone();
+      recorder.start(1000);
+      session.phase = 'listening';
+      session.started = Date.now();
+      setStatus(state => ({ ...state, phase: 'listening' }));
+      session.clock = setInterval(() => {
+        if (current.current !== session) return;
+        const seconds = Math.floor((Date.now() - session.started) / 1000);
+        setStatus(state => ({ ...state, seconds }));
+        if (seconds >= MAX_SECONDS) stop();
+      }, 1000);
     } catch (error) {
       if (current.current !== session) return;
       const denied = ['NotAllowedError', 'SecurityError'].includes(error.name);
-      const unavailable = ['NotFoundError', 'NotReadableError', 'AbortError'].includes(error.name) || error.message === 'no_microphone';
-      finish('', denied ? 'Microphone permission was denied. Allow it in your browser or type your description.'
-        : unavailable ? 'Your microphone is unavailable. Connect it or close other apps using it, then retry. You can also type.'
-          : error.voiceMessage || 'Could not start live voice. Your description is preserved; check your microphone or try again.');
+      finish('', denied ? 'Microphone permission was denied. Allow it in your browser and try again.'
+        : error.message === 'unsupported_recording' ? 'Audio recording is not supported in this browser. Try an updated Chrome, Edge or Safari browser.'
+          : 'Your microphone is unavailable. Check your selected input device or close other apps using it, then retry.');
     }
   }
 
-  return { ...status, secure, supported, active: status.phase !== 'idle', start, stop };
+  function retry() {
+    if (current.current || !retryAudio.current) return;
+    const session = { phase: 'finishing', chunks: [] };
+    current.current = session;
+    transcribe(session, retryAudio.current);
+  }
+
+  return { ...status, secure, supported, active: status.phase !== 'idle', start, stop, retry };
 }

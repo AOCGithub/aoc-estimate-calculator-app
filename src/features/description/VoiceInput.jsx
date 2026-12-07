@@ -1,11 +1,9 @@
 import { InfoTooltip } from '../../components/InfoTooltip.jsx';
 
 export function VoiceInput({ voice, disabled }) {
-  const labels = { idle: 'Dictate', connecting: 'Cancel voice connection',
-    preparing: 'Cancel voice connection', listening: 'Stop dictation', finishing: 'Keep captured text' };
-  const messages = { connecting: 'Connecting your microphone. Wait for Listening before speaking.',
-    preparing: 'Preparing your microphone. Please wait for Listening before speaking.',
-    listening: 'Listening. you can speak now. Live text is a draft.', finishing: 'Finishing the last words. Your microphone is off.' };
+  const labels = { idle: 'Dictate', connecting: 'Cancel microphone setup', listening: 'Stop dictation', finishing: 'Cancel transcription' };
+  const messages = { connecting: 'Opening your microphone. Wait for Recording before speaking.',
+    listening: voice.soundDetected ? 'Recording. Sound detected. Stop when you finish to turn your speech into text.' : voice.meterAvailable && voice.seconds >= 5 ? 'No sound detected right now. Check your selected microphone. Press Stop when finished.' : 'Recording. Speak into your microphone, then press Stop. Text appears after transcription.', finishing: 'Turning your recording into text. Your microphone is off. Please wait.' };
   return (
     <>
       <div className={'voice live-voice' + (voice.phase === 'listening' ? ' live-voice--listening' : '')}>
@@ -14,10 +12,10 @@ export function VoiceInput({ voice, disabled }) {
         </svg>
         <div className="live-voice__copy">
           <strong>Prefer to speak?</strong>
-          <small id="voice-help">Speak naturally, then review the text.</small>
+          <small id="voice-help">Speak naturally, press Stop, then review your text.</small>
           <small className="live-voice__status" role="status">{messages[voice.phase] || voice.notice
             || (!voice.secure ? 'Microphone access is unavailable on this page. You can still type your description.'
-              : !voice.supported ? 'Live voice is not supported here. You can still type.'
+              : !voice.supported ? 'Dictation is not supported in this browser. You can still type.'
               : !voice.ready ? 'Voice is unavailable. You can still type.' : 'Up to 2 minutes per recording.')}</small>
         </div>
         {voice.active && <span className="voice-time" aria-hidden="true">{Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, '0')}</span>}
@@ -25,8 +23,9 @@ export function VoiceInput({ voice, disabled }) {
           disabled={disabled || (!voice.active && (!voice.supported || !voice.ready))}
           onClick={() => voice.active ? voice.stop() : voice.start()}>{labels[voice.phase]}</button>
       </div>
+      {voice.canRetry && <button type="button" className="voice-toggle" onClick={voice.retry} disabled={disabled}>Retry transcription</button>}
       {voice.error && <p className="helper error" role="alert">{voice.error}</p>}
-      <InfoTooltip label="Dictation privacy">Audio is sent to OpenAI for transcription. This app does not save recordings. Review names and numbers before continuing.</InfoTooltip>
+      <InfoTooltip label="Dictation privacy">Audio is sent to OpenAI for transcription. This app does not save recordings. After a failed transcription, audio stays temporarily in this tab so you can retry; leaving this step discards it. Review names and numbers before continuing.</InfoTooltip>
     </>
   );
 }

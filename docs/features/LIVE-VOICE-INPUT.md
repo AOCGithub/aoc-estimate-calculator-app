@@ -1,26 +1,29 @@
-# Live voice input
+# Dictation input
 
-Status: operational optional feature
-Reviewed: 2 December 2026
+Updated: 7 December 2026
+Status: replacement built; real production microphone acceptance pending.
 
-Voice input writes a transcript into the editable work-description field. It does not fill missing prices or approve inferred business facts. Users must review names, amounts and uncertain wording.
+## Current behavior
 
-## Behavior
+The calculator records audio in the browser, then transcribes it after **Stop dictation**. It does not promise live captions. The previous WebRTC implementation is retained in git history and its server session endpoint remains available, but the description field no longer depends on a realtime media connection.
 
-- Start waits for the transcription session, audio transport and microphone settling before showing **Listening**.
-- Existing typed text is preserved.
-- Stop waits for the final transcript associated with the current recording.
-- Silence, device errors, timeouts and released-session callbacks fail safely without replacing newer text.
-- Audio is streamed for transcription and is not saved by this application.
-- Optional correction proposes small text fixes and preserves quantities, names, negations, approvals and unknowns; uncertain changes require user review.
-- Manual edits and Undo take precedence over late provider responses.
+- Existing typed text is preserved; recognized speech is appended as editable text.
+- Microphone sound detection is shown when local Web Audio metering is available. A running timer alone does not prove speech is audible.
+- Recording is limited to two minutes and 4 MB. Browser codec parameters are normalized for the existing server audio allowlist.
+- Stop ends recording and releases the microphone, then waits for transcription for up to 60 seconds.
+- Failed transcription keeps the recording temporarily in this tab's memory, allowing **Retry transcription** without recording again.
+- Cancellation, navigating away from the description step, or closing the page discards temporary audio. Late responses cannot overwrite text.
+- Audio is sent through `/api/intake/transcribe` to OpenAI. The application does not persist recordings. Provider data handling is governed separately by the OpenAI account's settings and terms.
+- Optional spelling correction remains separate. Dictation does not invent missing business facts, prices or scope answers.
 
-## Configuration
+## Configuration and controls
 
-Production uses server-only `OPENAI_API_KEY` with `AOC_VOICE_ENABLED=true`. Text correction is controlled separately by `AOC_DESCRIPTION_CORRECTION_ENABLED=true`. HTTPS or localhost and browser microphone permission are required.
-
-Provider failure must leave the description editable and must not block manual continuation.
+Production still requires server-only `OPENAI_API_KEY`, `AOC_VOICE_ENABLED=true`, HTTPS and browser microphone permission. The authenticated `/api/voice/session` GET checks readiness. The existing transcription route retains its access/session check, same-origin check, MIME and size limits, server-only key, sanitized errors and provider timeout. No Make, pricing, checkout or billing automation is involved.
 
 ## Verification
 
-Run `npm run test:live-voice` for synthetic logic and browser coverage. Paid/provider checks are opt-in and must use synthetic audio. A scripted recording does not establish accuracy for every microphone, accent or noisy environment; perform representative human-device checks before making such claims.
+`node tests/unit/test-recorded-dictation.mjs` exercises the hook with synthetic browser devices: Stop/upload, MIME handling, text preservation, retry, empty audio/text, denied permissions, cancellation, timeout and cleanup.
+
+`node tests/unit/test-recorded-transcription.mjs` exercises the actual server handler with a mocked provider, including access/origin rejection and secret isolation.
+
+These checks do not establish that a physical microphone or the production OpenAI account works. Acceptance requires a short real recording on the live estimator: speak, Stop, verify text appears, edit it, then dictate again and verify the earlier text is preserved. Also test a representative mobile browser. Never report operational solely from simulated tests.
