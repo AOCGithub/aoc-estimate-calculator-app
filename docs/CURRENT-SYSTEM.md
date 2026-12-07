@@ -380,3 +380,43 @@ new positions. Description organization now leads to ROI Predictor at step 3.
 
 ## Discovery terms update, 6 December 2026
 Steve approved a separate discovery fee of 20% of the estimated build price (v18). The 30-day conditional implementation credit remains unchanged. If AOC cannot deliver a workable solution and provide an implementation quotation, the refund is the discovery fee less $300 for the feasibility review. Clients are advised to check app feasibility with their preferred LLM before purchase; this is not a guarantee. New service/agreement versions preserve prior purchased terms and saved rates. No refunds or external billing automations are executed by this change. Earlier entries above describe historical releases.
+
+## AI Foundational Setup, owner approved 7 December 2026
+
+Add `/setup` alongside the existing automation calculator. The root automation
+journey, rules and payment behavior are unchanged. The shared landing page,
+`/automations` move and legacy services calculator are later work.
+
+Setup retains the approved six-step Sites demo: services, description, team, scope,
+estimate and discovery information. Choose ChatGPT Business or Claude Team, plus
+optional Google Workspace and database setup. No ROI predictor. Use question-level
+tooltips, conditional document/database questions and the searchable app bank.
+The current prefill uses selected-service examples and keyword matching, explicitly
+disclosed; provider AI prefill is pending. Browser speech-service dictation remains
+where supported. Discovery purchasing, Stripe changes and video upload are deferred.
+
+Setup pricing authority: `shared/setup-engine.mjs`, version `setup-2026-12-07-v1`.
+AI-only minimum $1,000; AI plus Workspace minimum $3,000 and ceiling $5,000.
+Standalone Workspace $500 account or documents, $800 both. Documentation condition
+and volume add up to $1,000, adjusted by preparation share. Live training is $500
+for one 90-minute session or $1,000 for two; recorded handover is included. Apps,
+users, departments and feature counts do not add fees. Counts above the initial
+scope flag review. Database has its own $1,000–$5,000 budget, added to the foundation
+subtotal for an overall maximum $10,000. Shared preparation and training are charged
+once. Discovery is shown separately at 20% with the approved conditional full credit.
+A budget ceiling bounds an agreed scope; it does not promise unlimited work.
+
+`/api/setup/calculate` validates and calculates on the server using the same engine.
+It reuses existing origin checks, rate limits and signed intake sessions. Only
+consented results write immutable snapshots into `public.setup_estimates`, linked
+to `access_requests`. No browser read/write permission or new history endpoint.
+A failed save reports failure while leaving the calculation visible. The existing
+`estimates` table and automation calculation path are untouched.
+
+Execution checkpoint: one route, independent UI/engine, one API and one additive
+table in the existing project. Owner Steve; implementation Codex. Expected one
+focused build session with no new infrastructure subscription; provider AI work
+is excluded from this release. Acceptance: sample paths, pricing ceilings,
+conditional fields, service exclusivity, origin/session/consent validation, honest
+save failures, unchanged automation regression checks and Vercel/custom-domain
+verification. No live payment, client email or billing automation.

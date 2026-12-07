@@ -8,7 +8,8 @@ Database saving is optional and independent from profile remembering. The **Save
 ## Tables
 
 - `public.access_requests`: one entry submission with the five business/contact fields.
-- `public.estimates`: immutable server-calculated snapshots linked by `access_request_id`.
+- `public.estimates`: immutable automation snapshots linked by `access_request_id`.
+- `public.setup_estimates`: separate immutable Setup snapshots, including selected services, description, answers, result and version, linked by `access_request_id`.
 - `public.client_profiles`: separately consented same-browser profile details.
 
 Each successful saved calculation creates a new estimate row; editing and recalculating does not overwrite an earlier snapshot. Local fallback results are not saved. A requested write failure leaves the visible calculation available but must say it was not saved.

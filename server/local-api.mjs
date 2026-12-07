@@ -2,7 +2,7 @@ import { Readable } from 'node:stream';
 import { handleClientProfile, handleProfileCleanup } from './profiles/client-profiles.mjs';
 import {
   handleAccessStatus, handleAccessVerification, handleAccessLogout, handleAccessRedemption,
-  handleJourneyCalculation, handleJourneyAnalysis, handleLiveVoice, handleDescriptionCorrection, handleIntakeTranscription, json,
+  handleSetupCalculation, handleJourneyCalculation, handleJourneyAnalysis, handleLiveVoice, handleDescriptionCorrection, handleIntakeTranscription, json,
 } from './api-handlers.mjs';
 
 const routes = {
@@ -11,6 +11,7 @@ const routes = {
   '/api/access/logout': handleAccessLogout,
   '/api/access/redeem': handleAccessRedemption,
   '/api/journey/calculate': handleJourneyCalculation,
+  '/api/setup/calculate': handleSetupCalculation,
   '/api/journey/analyze': handleJourneyAnalysis,
   '/api/voice/session': handleLiveVoice,
   '/api/intake/transcribe': handleIntakeTranscription,

@@ -174,3 +174,20 @@ profile panels, checkout detail routing and final-page return links remapped.
 ROI questions stay optional and do not affect build pricing. Domain/build checks
 pass, including all six category prices, PDFs and required-field regressions.
 Rollback: bd8aa6f58705eeddec92f90b8b9829479951ceca.
+
+## Setup route release, 7 December 2026
+
+Pre-release: Setup browser journey verified for ChatGPT + Workspace ($3,250,
+$650 discovery) and database-only import ($1,600, $320 discovery). Verified example
+prefill, conditional questions and estimate-to-discovery navigation. Build,
+automation domain, access/session/record and Setup contract tests pass.
+
+The existing `test:vercel` suite fails its old discovery fixture: expected $2,407.50
+(15%), actual $3,210 (20%). Reproduced on untouched main at `26fda40`, so this is
+a pre-existing test inconsistency, not a Setup regression. Automation pricing and
+that test remain unchanged. Setup uses its independently approved 20% calculation.
+
+The additive `public.setup_estimates` migration is applied in the existing
+`aoc-estimator` Supabase project. RLS and server-insert-only privileges checked.
+No client records were modified. Live hosted form-to-record test remains pending
+until the route is deployed and an authorized intake session is available.

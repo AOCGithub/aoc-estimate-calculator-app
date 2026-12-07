@@ -48,7 +48,8 @@
     "profiles:db:check": "npx --yes vercel@65.7.0 env run -e production --scope aocs-projects-b933e3ab -- node scripts/database/client-profile-database.mjs check",
     "test:profiles:database": "npx --yes vercel@65.7.0 env run -e production --scope aocs-projects-b933e3ab -- node tests/database/test-client-profiles-database.mjs --database",
     "test:profiles:cloud-ui": "npx --yes vercel@65.7.0 env run -e production --scope aocs-projects-b933e3ab -- node tests/database/test-client-profiles-cloud-ui.mjs --database",
-    "dev:profiles:database": "npx --yes vercel@65.7.0 env run -e production --scope aocs-projects-b933e3ab -- node scripts/dev/dev-profiles.mjs --database"
+    "dev:profiles:database": "npx --yes vercel@65.7.0 env run -e production --scope aocs-projects-b933e3ab -- node scripts/dev/dev-profiles.mjs --database",
+    "test:setup": "node tests/unit/test-setup.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

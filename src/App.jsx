@@ -53,12 +53,16 @@ const PaymentStatusPage = import.meta.env.VITE_AOC_STRIPE_TEST_HANDOFF_ENABLED =
   ? lazy(() => import('./features/payments/PaymentStatusPage.jsx'))
   : null;
 
+const SetupCalculator = lazy(() => import('./features/setup/SetupCalculator.jsx'));
+const setupRoute = /^\/setup\/?$/.test(window.location.pathname);
+if(setupRoute)document.title='AI Foundational Setup Estimator · Always Open Commerce';
+
 function EstimatorApp() {
   const access = useAccessGate();
   const profiles = useClientProfile(access.intakeOnly, access.profilesEnabled);
   if (access.loading) return <CalculatorLoading />;
-  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} />;
-  return <Suspense fallback={<CalculatorLoading />}><Calculator access={access} profiles={profiles} /></Suspense>;
+  if (access.enabled && !access.authenticated) return <AccessGate access={access} profiles={profiles} calculatorKind={setupRoute ? 'setup' : 'automations'} />;
+  return <Suspense fallback={<CalculatorLoading />}>{setupRoute ? <SetupCalculator access={access} /> : <Calculator access={access} profiles={profiles} />}</Suspense>;
 }
 
 export default function App() {
