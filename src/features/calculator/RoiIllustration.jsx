@@ -20,8 +20,7 @@ export function RoiIllustration({answers, result, onNavigate}) {
       </dl>
       <p className="roi-explanation">Reclaiming employee time is not the same as saving cash. It creates capacity for your existing team to focus on higher-value work and grow your business without necessarily increasing headcount.</p>
       <p className="roi-explanation">This illustration assumes an 80% reduction in manual work, leaving 20% for human oversight, approvals and exceptions. Discovery assesses what is achievable.</p>
-      <h3 className="roi-section-heading">Potential Direct Expense Savings</h3>
-      <p className="roi-explanation"><strong>{savings ? `${amount(savings.total)} / month` : 'N/A'}</strong>{savings && !savings.complete ? ' Based only on the expense provided.' : ''}</p>
+      <div className="roi-direct-savings"><p><strong>Direct expense savings: </strong>{savings ? `${amount(savings.total)} / month` : 'Not provided'}{savings && !savings.complete ? ' Based only on the expense provided.' : ''}<span>Only replaceable outside provider and software costs. Reclaimed staff time is not included.</span></p><button type="button" className="quiet" onClick={()=>onNavigate(3)}>Edit ROI answers</button></div>
       <button type="button" className="roi-math-toggle" aria-expanded={math} aria-controls="roi-math" onClick={()=>setMath(!math)}>How This Is Calculated <Icon name="chevron-down" size={16} /></button>
       <ul id="roi-math" className="roi-math" hidden={!math}>
         <li>{roi.hours} hrs × 80% = {number(roi.reclaimed)} hrs reclaimed; {number(roi.remaining)} hrs stay with your team.</li>

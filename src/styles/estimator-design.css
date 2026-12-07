@@ -1,433 +1,533 @@
-/* Lovable c21cb8f: exact design tokens, type scale and component styles.
-   Owner exceptions: 1120px workspace, real questions/terms, production actions. */
+/* Lovable 49544814: single production calculator presentation layer.
+   Exact token values and typography from the approved source. */
 .estimator-shell {
-  --background: oklch(.977 .003 286); --foreground: oklch(.211 .004 286);
-  --card: white; --primary: oklch(.488 .276 264.6); --primary-hover: oklch(.59 .214 265.4); --primary-pressed: oklch(.366 .15 265.5);
-  --secondary: oklch(.9 .04 268); --secondary-foreground: oklch(.32 .13 265);
-  --muted: oklch(.977 .003 286); --muted-foreground: oklch(.47 .012 260); --border: oklch(.84 .008 250);
-  --navy: oklch(.155 .04 266); --navy-2: oklch(.29 .11 266); --navy-foreground: oklch(.96 .02 268); --navy-muted: oklch(.8 .07 268);
-  --warning: oklch(.96 .05 85); --warning-border: oklch(.78 .14 75); --warning-foreground: oklch(.38 .09 60);
-  --gradient-accent: linear-gradient(120deg,#0092f3,#0c41f8);
-  --panel-shadow: 0 1px 2px rgb(2 11 34 / .06),0 12px 32px -12px rgb(2 11 34 / .18);
-  --glow: 0 10px 30px -12px rgb(12 65 248 / .45);
-  --ink: var(--foreground); --muted-text: var(--muted-foreground); --line: var(--border);
-  display:grid; grid-template-columns:304px minmax(0,1fr); grid-template-rows:64px 1fr; min-height:100dvh;
-  background:var(--background); color:var(--foreground); font:400 16px/1.5 'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  color-scheme: dark;
+  --radius: 1rem;
+  /* AOC navy #020B22 foundation, deep blues #122B6B #18388B #1D44AB, pale blue #D3DFFC #A7BEFA */
+  --background: oklch(0.155 0.045 265);
+  --foreground: oklch(0.985 0.004 268);
+  --card: oklch(0.2 0.06 265);
+  --card-foreground: oklch(0.985 0.004 268);
+  --surface: oklch(0.24 0.08 265);
+  --popover: oklch(0.22 0.07 265);
+  --popover-foreground: oklch(0.985 0.004 268);
+  --primary: oklch(0.488 0.276 264.6);
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: oklch(0.59 0.214 265.4);
+  --primary-pressed: oklch(0.42 0.23 265);
+  --secondary: oklch(0.3 0.12 265);
+  --secondary-foreground: oklch(0.9 0.04 268);
+  --muted: oklch(0.22 0.06 265);
+  --muted-foreground: oklch(0.82 0.08 268);
+  --accent: oklch(0.36 0.15 265);
+  --accent-foreground: oklch(1 0 0);
+  --link: oklch(0.66 0.19 265);
+  --destructive: oklch(0.72 0.17 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.5 0.14 265 / 38%);
+  --input: oklch(0.6 0.12 265 / 55%);
+  --ring: oklch(0.7 0.16 262);
+  --navy: oklch(0.13 0.04 265);
+  --navy-2: oklch(0.3 0.12 265);
+  --navy-foreground: oklch(0.985 0.004 268);
+  --navy-muted: oklch(0.82 0.08 268);
+  --warning: oklch(0.27 0.06 65);
+  --warning-border: oklch(0.72 0.14 70);
+  --warning-foreground: oklch(0.93 0.07 85);
+  --success: oklch(0.78 0.14 160);
+  --gradient-accent: linear-gradient(120deg, #0092f3, #0c41f8);
+  --gradient-surface: linear-gradient(160deg, oklch(0.24 0.08 265 / 90%), oklch(0.19 0.055 265 / 90%));
+  --shadow-panel: 0 1px 0 oklch(1 0 0 / 5%) inset, 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 10px 30px -10px rgb(12 65 248 / 0.6);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.13 0.04 265);
+  --sidebar-foreground: oklch(0.985 0.004 268);
+  --sidebar-primary: oklch(0.488 0.276 264.6);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.3 0.12 265);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.5 0.14 265 / 30%);
+  --sidebar-ring: oklch(0.7 0.16 262);
+  --ink:var(--foreground);--line:var(--border);--font-ui:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  color:var(--foreground);background-color:var(--background);font:400 16px/1.5 var(--font-ui);
+  background-image:radial-gradient(900px 500px at 85% -10%,oklch(.488 .276 264.6 / 18%),transparent 70%),radial-gradient(700px 400px at 0% 100%,oklch(.6 .17 245 / 8%),transparent 70%);background-attachment:fixed;min-height:100dvh;display:grid;grid-template-columns:296px minmax(0,1fr);
 }
-.estimator-shell *, .estimator-shell *::before, .estimator-shell *::after { box-sizing:border-box; }
-.estimator-shell .calculator-layout { display:contents; font:inherit; }
-.estimator-shell .app-header { grid-column:2; grid-row:1; display:flex; align-items:center; flex-wrap:nowrap; gap:16px; width:100%; height:64px; min-height:64px; padding:0 64px; border-bottom:1px solid var(--border); background:rgb(255 255 255 / .95); }
-.estimator-shell .brand-lockup { display:block; width:auto; max-width:230px; height:24px; }
-.estimator-shell .brand { flex-shrink:0; }
-.estimator-shell .live-context { display:none; }
-.estimator-shell .header-session-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
-.estimator-shell .app-header .quiet { min-height:44px; padding:8px 16px; color:var(--muted-foreground); border-radius:999px; font-size:14px; }
-.estimator-shell .mobile-steps-toggle, .estimator-shell .mobile-progress { display:none; }
-.estimator-shell .audit-navigation { grid-column:1; grid-row:1 / span 2; position:sticky; top:0; align-self:start; height:100dvh; overflow-y:auto; padding:24px; border:0; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell .audit-navigation__intro { margin-bottom:32px; }
-.estimator-shell .audit-navigation__intro h2 { margin:0; color:var(--navy-foreground); font:600 18px/1.375 'Lexend Exa','Montserrat',sans-serif; letter-spacing:-.025em; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections) { display:flex; flex-direction:column; gap:4px; margin:0; padding:0; border:0; }
-.estimator-shell .audit-navigation .section-picker { display:none; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 12px; margin:0; border:0; border-radius:20px; text-align:left; background:transparent; color:var(--navy-muted); font:500 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button>span:first-child { display:grid; place-items:center; flex:0 0 32px; height:32px; border:1px solid color-mix(in oklch,var(--navy-muted) 40%,transparent); border-radius:50%; font-size:14px; font-weight:600; color:inherit; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button:hover:not(:disabled) { background:color-mix(in oklch,var(--navy-2) 60%,transparent); }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button.active { background:var(--navy-2); color:var(--navy-foreground); font-weight:500; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button.active>span:first-child { border-color:transparent; background:var(--primary); color:white; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button:disabled { opacity:.5; color:var(--navy-muted); cursor:not-allowed; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button>span:first-child:has(svg) { background:var(--secondary); color:var(--secondary-foreground); border-color:transparent; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>.content-only-tab { min-height:64px; margin-top:16px; padding:16px 12px 0; border-top:1px solid rgb(255 255 255 / .1); border-radius:0; font-size:15px; }
-.estimator-shell .audit-navigation :is(#sections,#mobile-sections)>.content-only-tab>span:first-child { flex-basis:16px; height:16px; border:0; border-radius:0; background:transparent; color:inherit; }
-.estimator-shell .content-only-tab small { display:block; color:inherit; opacity:.8; font:400 14px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .calculator-main { grid-column:2; grid-row:2; min-width:0; width:100%; max-width:none; margin:0; padding:48px 64px; background:var(--background); animation:none; }
-.estimator-shell .calculator-workspace { width:100%; max-width:1120px; min-width:0; margin-inline:auto; }
-.estimator-shell :is(h1,h2,h3) { font-family:'Lexend Exa','Montserrat',sans-serif; line-height:1.3; letter-spacing:-.04em; font-weight:600; color:var(--foreground); }
-.estimator-shell h1, .estimator-shell .workspace-heading h1 { margin:0 0 8px; font-size:32px; text-wrap:balance; }
-.estimator-shell h2 { font-size:20px; }
-.estimator-shell h3 { font-size:18px; }
-.estimator-shell .calculator-main :is(p,li,dd,dt) { font-family:'Montserrat',sans-serif; font-size:16px; line-height:1.5; }
-.estimator-shell .calculator-main p { margin:0 0 16px; color:var(--muted-foreground); }
-.estimator-shell .calculator-main strong { font-weight:600; }
-.estimator-shell .workspace-heading { display:block; margin:0 0 24px; }
-.estimator-shell .workspace-heading p { margin:0; }
-.estimator-shell .workspace-heading .eyebrow, .estimator-shell .section-kicker { display:none; }
-.estimator-shell .audit-progress { margin:0 0 8px; }
-.estimator-shell .audit-progress>div { margin:0; color:var(--primary); font-size:14px; font-weight:600; line-height:20px; letter-spacing:.025em; text-transform:uppercase; }
-.estimator-shell .audit-progress>div>span:last-child { display:none; }
-.estimator-shell .audit-progress progress, .estimator-shell .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-.estimator-shell .workspace { display:block; }
-.estimator-shell .section-transition { animation:none; }
-.estimator-shell .panel, .estimator-shell .question-panel { min-width:0; min-height:0; padding:28px; border:1px solid var(--border); border-radius:24px; background:var(--card); box-shadow:var(--panel-shadow); }
-.estimator-shell .calculator-main[data-step='1'] #mainPanel .panel, .estimator-shell .calculator-main[data-step='3'] #mainPanel .panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
-.estimator-shell .calculator-main[data-step='1'] .section-transition>h3 { margin:0 0 24px; font:400 18px/1.5 'Montserrat',sans-serif; letter-spacing:0; }
-.estimator-shell .areas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 20px; }
-.estimator-shell .area { display:flex; align-items:center; gap:16px; min-height:80px; padding:16px 20px; border:2px solid transparent; border-radius:24px; background:white; color:var(--foreground); box-shadow:var(--panel-shadow); text-align:left; font-size:16px; font-weight:600; line-height:1.5; }
-.estimator-shell .area:hover:not(:disabled) { border-color:var(--primary-hover); background:white; }
-.estimator-shell .area.selected { border-color:var(--primary); background:color-mix(in oklch,var(--secondary) 50%,transparent); box-shadow:var(--panel-shadow); }
-.estimator-shell .area .icon { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border:0; border-radius:20px; background:var(--secondary); color:var(--secondary-foreground); }
-.estimator-shell .area.selected .icon { background:var(--primary); color:white; }
-.estimator-shell .area .area-arrow { display:block; margin-left:auto; width:20px; height:20px; color:var(--primary); }
-.estimator-shell .area--coming-soon:disabled { grid-column:1 / -1; opacity:1; border:2px dashed var(--border); background:var(--muted); color:var(--muted-foreground); box-shadow:none; }
-.estimator-shell .area--coming-soon .icon { background:white; color:var(--muted-foreground); }
-.estimator-shell .area--coming-soon small { display:block; margin:0; color:var(--muted-foreground); font-size:15px; font-weight:400; }
-.estimator-shell .area-lock { margin-left:auto; width:16px; height:16px; color:var(--muted-foreground); }
-.estimator-shell .area-helper { display:flex; align-items:center; gap:8px; margin-top:20px; font-size:16px; }
-.estimator-shell .area-helper .ui-icon { width:16px; height:16px; }
-.estimator-shell button { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px; padding:10px 16px; border:1px solid var(--border); border-radius:999px; background:white; color:var(--foreground); font:600 15px/1.5 'Montserrat',sans-serif; }
-.estimator-shell button:disabled { opacity:.5; cursor:not-allowed; }
-.estimator-shell button.primary, .estimator-shell .technical-review-request { min-height:48px; padding:12px 24px; border:0; border-radius:999px; background:var(--primary); color:white; box-shadow:var(--glow); font:600 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell button.primary:hover:not(:disabled), .estimator-shell .technical-review-request:hover { background:var(--primary-hover); }
-.estimator-shell button.primary:active:not(:disabled) { background:var(--primary-pressed); }
-.estimator-shell :focus-visible { outline:3px solid var(--primary-hover); outline-offset:3px; }
-.estimator-shell .actions { display:flex; align-items:center; justify-content:flex-end; gap:12px; margin-top:32px; padding-top:24px; border-top:1px solid var(--border); }
-.estimator-shell .actions>button:first-child:not(:last-child) { margin-right:auto; background:transparent; border-color:transparent; }
-.estimator-shell .description-example { padding:0; margin:24px 0; border:0; background:transparent; }
-.estimator-shell .description-example button { min-height:44px; padding:8px 16px; border-color:transparent; background:var(--secondary); color:var(--secondary-foreground); }
-.estimator-shell .description-example .helper { margin:8px 0 0; }
-.estimator-shell .field { min-width:0; margin:0 0 28px; }
-.estimator-shell .field:last-child { margin-bottom:0; }
-.estimator-shell .field-heading { display:flex; align-items:baseline; gap:8px; margin:0 0 8px; }
-.estimator-shell .field-heading label { margin:0; }
-.estimator-shell label, .estimator-shell .choice-field legend { color:var(--foreground); font:600 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell :is(input,select,textarea) { min-height:48px; padding:12px 16px; border:1px solid var(--border); border-radius:20px; background:white; color:var(--foreground); font:400 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell :is(input,textarea)::placeholder { color:var(--muted-foreground); opacity:1; }
-.estimator-shell textarea { min-height:256px; resize:vertical; }
-.estimator-shell .calculator-main :is(.helper,.small,.field-help,small) { color:var(--muted-foreground); font-size:15px; line-height:1.5; }
-.estimator-shell .required-indicator { margin-left:4px; padding:0; border:0; background:transparent; color:var(--primary); font:600 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .field .filled { color:var(--muted-foreground); font-size:13px; font-weight:400; }
-.estimator-shell .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-.estimator-shell .grid>.field { margin-bottom:0; }
-.estimator-shell .choice-field { min-width:0; padding:0; border:0; }
-.estimator-shell .choice-field legend { display:flex; align-items:baseline; gap:8px; float:none; width:100%; margin:0 0 12px; padding:0; }
-.estimator-shell .choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.estimator-shell .choice-grid--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.estimator-shell .choice-option { position:relative; display:flex; min-width:0; }
-.estimator-shell .choice-option>.info-tooltip { position:absolute; top:12px; right:10px; }
-.estimator-shell .choice-option:has(>.info-tooltip) .choice-card { padding-right:42px; }
-.estimator-shell .choice-card { display:flex; align-items:flex-start; gap:12px; position:relative; width:100%; min-height:48px; margin:0; padding:12px 16px; border:1px solid var(--border); border-radius:20px; background:white; color:var(--foreground); cursor:pointer; font:500 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .choice-card:hover { border-color:var(--primary-hover); }
-.estimator-shell .choice-card--selected { border-color:var(--primary); background:color-mix(in oklch,var(--secondary) 60%,transparent); }
-.estimator-shell .choice-card>input[type='radio'] { position:absolute; width:1px; height:1px; min-height:0; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); border:0; }
-.estimator-shell .choice-card:has(input:focus-visible) { outline:3px solid var(--primary-hover); outline-offset:3px; }
-.estimator-shell .choice-card__indicator { display:grid; place-items:center; flex:0 0 20px; height:20px; margin-top:2px; border:2px solid var(--border); border-radius:50%; background:transparent; }
-.estimator-shell .choice-card--selected .choice-card__indicator { border-color:var(--primary); background:var(--primary); color:white; }
-.estimator-shell .choice-card__indicator .ui-icon { width:12px; height:12px; stroke-width:3; }
-.estimator-shell .choice-card__label { display:block; font-weight:500; }
-.estimator-shell .choice-card__description { display:block; margin-top:2px; }
-.estimator-shell .choice-card>span:last-child { min-width:0; }
-.estimator-shell .suggested-approach { padding:28px; margin:0 0 20px; border:1px solid color-mix(in oklch,var(--primary) 30%,transparent); border-radius:24px; background:color-mix(in oklch,var(--secondary) 30%,transparent); box-shadow:var(--panel-shadow); }
-.estimator-shell .suggested-approach p:last-child { margin:0; }
-.estimator-shell .suggested-approach .suggested-approach__label { margin:0 0 4px; color:var(--primary); font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.025em; }
-.estimator-shell .uncertainty-note { font-size:15px; margin-bottom:20px; }
-.estimator-shell .system-access-screening, .estimator-shell .optional-section { padding:20px; margin:28px 0; border:0; border-radius:20px; background:var(--muted); }
-.estimator-shell .system-access-screening h3 { font:600 16px/1.5 'Montserrat',sans-serif; letter-spacing:0; margin:0 0 16px; }
-.estimator-shell .journey-context { margin-bottom:24px; font-size:14px; }
-.estimator-shell .journey-context>summary { font-size:14px; }
-.estimator-shell .journey-context p { margin:12px 0; font-size:14px; }
-.estimator-shell .example-notice { padding:12px 16px; margin:16px 0 24px; border:1px dashed color-mix(in oklch,var(--primary) 40%,transparent); border-radius:20px; background:color-mix(in oklch,var(--secondary) 40%,transparent); color:var(--secondary-foreground); }
-.estimator-shell .example-notice p { margin:4px 0 8px; color:var(--secondary-foreground); font-size:15px; }
-.estimator-shell .example-notice button { min-height:36px; padding:4px 12px; font-size:14px; }
-.estimator-shell .app-selection { border:1px solid var(--border); border-radius:20px; padding:8px; }
-.estimator-shell .app-selection-tag { border:0; border-radius:999px; background:var(--secondary); color:var(--secondary-foreground); font-size:15px; }
-.estimator-shell .app-selection-tag button { min-height:28px; width:28px; height:28px; padding:0; border:0; background:transparent; font-size:20px; }
-.estimator-shell .app-selection input { min-height:36px; height:36px; padding:4px 8px; border:0; background:transparent; }
-.estimator-shell .app-selection-suggestions { z-index:5; border-radius:20px; border-color:var(--border); box-shadow:var(--panel-shadow); }
-.estimator-shell .voice { display:flex; align-items:center; flex-wrap:wrap; padding:16px; border:1px solid var(--border); border-radius:20px; background:var(--muted); }
-.estimator-shell .voice small { font-size:14px; }
-.estimator-shell .voice button { font-size:15px; }
-.estimator-shell .info-tooltip { display:inline-flex; position:relative; vertical-align:middle; flex-shrink:0; line-height:1; }
-.estimator-shell .info-tooltip__trigger { display:inline-grid; place-items:center; width:24px; min-height:24px; height:24px; padding:2px; border:0; background:transparent; color:var(--muted-foreground); border-radius:50%; }
-.estimator-shell .info-tooltip__trigger .ui-icon { width:16px; height:16px; }
-.estimator-shell .info-tooltip__body { position:fixed; top:16px; left:16px; z-index:50; display:block; width:min(320px,calc(100vw - 48px)); padding:14px 16px; border:1px solid var(--border); border-radius:20px; background:white; color:var(--foreground); box-shadow:var(--panel-shadow); text-align:left; font:400 15px/1.5 'Montserrat',sans-serif; white-space:normal; }
-
-.estimator-shell #estimate { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
-.estimator-shell .estimate-accordion { margin:0 0 12px; border:1px solid var(--border); border-radius:24px; overflow:hidden; background:white; box-shadow:var(--panel-shadow); }
-.estimator-shell .estimate-accordion>summary { display:flex; align-items:center; gap:16px; min-height:56px; margin:0; padding:16px 24px; border:0; background:white; color:var(--foreground); list-style:none; }
-.estimator-shell .estimate-accordion[open]>summary { border:0; background:white; }
-.estimator-shell .estimate-accordion__heading { display:block; min-width:0; flex:1; }
-.estimator-shell .estimate-accordion__title { display:block; color:inherit; font:600 18px/28px 'Lexend Exa','Montserrat',sans-serif; letter-spacing:-.025em; }
-.estimator-shell .estimate-accordion__preview { display:block; margin-top:0; text-align:left; color:var(--muted-foreground); font:400 15px/1.5 'Montserrat',sans-serif; letter-spacing:normal; }
-.estimator-shell .estimate-accordion__chevron { flex:0 0 9px; width:9px; height:9px; margin:0 3px 4px 0; border-right:2px solid currentColor; border-bottom:2px solid currentColor; color:var(--muted-foreground); transform:rotate(45deg); }
-.estimator-shell .estimate-accordion[open]>summary .estimate-accordion__chevron { margin:4px 3px 0 0; transform:rotate(225deg); }
-.estimator-shell .estimate-accordion__body { padding:0 24px 24px; }
-.estimator-shell #estimate-preview { border:0; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell #estimate-preview>summary { padding-inline:28px; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell #estimate-preview .estimate-accordion__body { padding:0 28px 24px; }
-.estimator-shell #estimate-preview .estimate-accordion__chevron { color:var(--navy-muted); }
-.estimator-shell #estimate-preview p { color:var(--navy-muted); }
-.estimator-shell .estimate-preview-prices { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:end; margin:0; }
-.estimator-shell .estimate-preview-prices>div { padding:0; border:0; background:transparent; }
-.estimator-shell .estimate-preview-prices>div:last-child { border-radius:20px; padding:16px; background:var(--navy-2); }
-.estimator-shell .estimate-preview-prices span { display:block; color:var(--navy-muted); font:400 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .estimate-preview-prices strong { display:block; margin:0; color:var(--navy-foreground); font:600 48px/1 'Lexend Exa','Montserrat',sans-serif; letter-spacing:-.05em; }
-.estimator-shell .estimate-preview-prices strong small { color:inherit; font:400 12px/1.5 'Montserrat',sans-serif; letter-spacing:normal; }
-.estimator-shell .estimate-preview-prices>div:last-child strong { font-size:24px; line-height:32px; letter-spacing:-.025em; }
-.estimator-shell .estimate-preview-prices>div:last-child>span { font-size:14px; }
-.estimator-shell .estimate-preview-prices .estimate-discovery-title { margin:0; color:var(--navy-foreground) !important; font-size:16px; font-weight:600; }
-.estimator-shell .estimate-accent { height:4px; width:96px; margin-top:12px; border-radius:999px; background:var(--gradient-accent); }
-.estimator-shell #estimate-preview .estimate-preview-prices+p { margin:20px 0 0; }
-.estimator-shell .estimate-hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
-.estimator-shell .estimate-hero-actions>button:not(.primary) { min-height:48px; padding:12px 20px; border-color:color-mix(in oklch,var(--navy-muted) 40%,transparent); background:transparent; color:var(--navy-foreground); font-size:16px; }
-.estimator-shell .estimate-invoice { width:100%; text-align:left; }
-.estimator-shell .estimate-invoice th,.estimator-shell .estimate-invoice td { padding:12px 12px 0 0; color:var(--foreground); font:600 16px/1.5 'Montserrat',sans-serif; vertical-align:top; }
-.estimator-shell .estimate-invoice thead th { padding:8px 0; color:var(--muted-foreground); font-size:14px; }
-.estimator-shell .estimate-invoice :is(th,td):last-child { padding-right:0; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.estimator-shell .estimate-invoice__detail td { padding:0 0 12px; border-bottom:1px solid var(--border); text-align:left !important; white-space:normal !important; }
-.estimator-shell .estimate-invoice__detail summary { display:inline-flex; align-items:center; min-height:32px; color:var(--primary); font:600 15px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .estimate-invoice__detail :is(p,li) { font-size:15px; font-weight:400; }
-.estimator-shell .estimate-invoice tfoot :is(th,td) { padding-top:16px; border-top:0; font-family:'Lexend Exa',sans-serif; }
-.estimator-shell .estimate-invoice tfoot td { font-size:20px; }
-.estimator-shell .technical-review-notice { padding:20px 24px; margin-bottom:12px; border:2px solid var(--warning-border); border-radius:24px; background:var(--warning); color:var(--warning-foreground); }
-.estimator-shell .technical-review-notice :is(p,h3,li) { color:var(--warning-foreground); }
-.estimator-shell .technical-review-notice h3 { font-size:18px; letter-spacing:-.025em; }
-.estimator-shell .technical-review-request { display:inline-flex; text-decoration:none; }
-.estimator-shell .discovery-next-action, .estimator-shell .estimate-page__actions { margin-top:24px; }
-.estimator-shell .discovery-next-action .helper { margin-top:8px; }
-.estimator-shell .g2-purchase { border-radius:24px; }
-.estimator-shell input[type='checkbox'] { min-height:20px; width:20px; height:20px; padding:0; flex-shrink:0; accent-color:var(--primary); }
-.estimator-shell .session-saving-note { font-size:14px; }
-.estimator-shell footer { display:none; }
-.estimator-shell .mobile-step-dialog { inset:0; margin:0; padding:0; width:100%; max-width:none; height:100dvh; max-height:none; border:0; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell .mobile-step-dialog::backdrop { background:var(--navy); }
-.estimator-shell .mobile-step-dialog .audit-navigation { display:block; position:static; height:auto; min-height:100%; width:100%; padding:16px; }
-.estimator-shell .mobile-step-dialog__header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:24px; }
-.estimator-shell .mobile-step-dialog__header h2 { margin:0; color:var(--navy-foreground); font:600 18px/1.375 'Lexend Exa',sans-serif; letter-spacing:-.025em; }
-.estimator-shell .mobile-step-dialog__header button { display:grid; place-items:center; flex-shrink:0; width:44px; min-height:44px; padding:0; border:0; background:transparent; color:var(--navy-foreground); }
-.estimator-shell .mobile-step-dialog__actions { display:flex; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid rgb(255 255 255 / .1); }
-.estimator-shell .mobile-step-dialog__actions button { color:var(--navy-foreground); background:transparent; border-color:color-mix(in oklch,var(--navy-muted) 40%,transparent); }
+.estimator-shell *,.estimator-shell *::before,.estimator-shell *::after {box-sizing:border-box;border:0 solid var(--border);}
+.estimator-shell * {margin:0;padding:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;}
+.estimator-shell :is(h1,h2,h3,h4,p,ul,ol,dl,dt,dd,fieldset,legend) {margin:0;padding:0;color:inherit;}
+.estimator-shell :is(ul,ol) {list-style:none;}
+.estimator-shell :is(h1,h2,h3) {font:600 20px/1.25 'Lexend Exa','Montserrat',sans-serif;letter-spacing:-.045em;text-wrap:balance;}
+.estimator-shell :is(button,input,textarea,select) {font:inherit;color:inherit;letter-spacing:inherit;}
+.estimator-shell button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid color-mix(in oklch,var(--primary-hover) 70%,transparent);border-radius:999px;background:transparent;color:var(--foreground);font-weight:600;font-size:16px;line-height:24px;cursor:pointer;transition:background-color .15s,color .15s;}
+.estimator-shell button:hover:not(:disabled) {background:var(--secondary);}
+.estimator-shell button.primary {background:var(--gradient-accent);color:var(--primary-foreground);border:0;box-shadow:var(--shadow-glow);}
+.estimator-shell button.primary:hover:not(:disabled) {background:var(--gradient-accent);filter:brightness(1.1);}
+.estimator-shell button:disabled {cursor:not-allowed;opacity:.5;}
+.estimator-shell :is(button,input,textarea,select,summary,a):focus-visible {outline:3px solid var(--ring);outline-offset:2px;}
+.estimator-shell button.quiet {background:transparent;border-color:transparent;color:var(--secondary-foreground);}
+.estimator-shell button.quiet:hover:not(:disabled) {background:var(--secondary);}
+.estimator-shell strong {font-weight:600;}
+.estimator-shell a {color:var(--link);}
+.estimator-shell :is(.helper,.small,.field-help) {font:400 15px/1.5 'Montserrat',sans-serif;color:var(--muted-foreground);}
+.estimator-shell small {font-size:14px;}
+.estimator-shell .ui-icon {flex-shrink:0;vertical-align:middle;}
+.estimator-shell .calculator-layout {display:contents;--ink:var(--foreground);--muted:oklch(.22 .06 265);font:inherit;}
+.estimator-shell .app-header {display:none;}
+.estimator-shell .audit-navigation {position:sticky;top:0;align-self:start;grid-column:1;grid-row:1;width:296px;height:100dvh;padding:24px;overflow-y:auto;border-right:1px solid var(--sidebar-border);background:color-mix(in oklch,var(--sidebar) 85%,transparent);backdrop-filter:blur(8px);color:var(--foreground);}
+.estimator-shell .audit-navigation__intro {display:flex;flex-direction:column;gap:28px;margin-bottom:28px;}
+.estimator-shell .brand {display:block;width:176px;line-height:1;}
+.estimator-shell .brand-lockup {display:block;width:100%;height:auto;max-width:none;}
+.estimator-shell .estimator-product-title {font:600 18px/1.375 'Lexend Exa','Montserrat',sans-serif;letter-spacing:-.045em;color:var(--foreground);}
+.estimator-shell [data-calculator-nav] {display:flex;flex-direction:column;gap:4px;padding:0;border:0;margin:0;}
+.estimator-shell .section-picker {display:none;}
+.estimator-shell [data-calculator-nav]>button {display:flex;justify-content:flex-start;gap:12px;min-height:48px;width:100%;padding:6px 12px;border:1px solid transparent;border-radius:20px;background:transparent;text-align:left;font:500 15px/1.5 'Montserrat',sans-serif;color:var(--muted-foreground);}
+.estimator-shell [data-calculator-nav]>button>span:first-child {display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid color-mix(in oklch,var(--muted-foreground) 40%,transparent);border-radius:50%;font-size:14px;font-weight:600;}
+.estimator-shell [data-calculator-nav]>button.active {background:color-mix(in oklch,var(--primary) 25%,transparent);color:var(--foreground);outline:1px solid color-mix(in oklch,var(--primary-hover) 60%,transparent);outline-offset:0;}
+.estimator-shell [data-calculator-nav]>button.active>span:first-child,.estimator-shell [data-calculator-nav]>button>span:first-child:has(svg) {background:var(--gradient-accent);border-color:transparent;color:white;}
+.estimator-shell [data-calculator-nav]>button:disabled {opacity:.5;}
+ .estimator-shell .content-only-section {margin-top:16px;padding-top:16px;border-top:1px solid var(--sidebar-border);}
+.estimator-shell button.content-only-tab {display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:20px;background:transparent;color:var(--secondary-foreground);font-size:15px;font-weight:500;text-align:left;}
+.estimator-shell button.content-only-tab.active {background:color-mix(in oklch,var(--primary) 25%,transparent);color:var(--foreground);}
+.estimator-shell .content-only-tab>span:first-child {display:grid;place-items:center;flex:0 0 16px;height:16px;border:0;border-radius:0;background:transparent;}
+.estimator-shell .content-only-tab small {display:block;font-size:14px;font-weight:400;color:var(--muted-foreground);}
+.estimator-shell .calculator-main {grid-column:2;grid-row:1;min-width:0;max-width:none;width:100%;margin:0;padding:48px;background:transparent;outline:none;}
+.estimator-shell .calculator-workspace {width:100%;max-width:1120px;margin-inline:auto;min-width:0;}
+.estimator-shell .workspace-session-actions {display:flex;justify-content:flex-end;gap:8px;min-height:26px;margin-bottom:24px;}
+.estimator-shell .workspace-session-actions button {min-height:26px;padding:0 12px;font-size:12px;line-height:18px;}
+.estimator-shell .audit-progress {margin:0 0 12px;}
+.estimator-shell .audit-progress>div {display:block;font:600 14px/20px 'Montserrat',sans-serif;color:var(--link);text-transform:uppercase;letter-spacing:.12em;}
+.estimator-shell .audit-progress>div>span:last-child,.estimator-shell .audit-progress progress,.estimator-shell .section-kicker,.estimator-shell .workspace-heading .eyebrow {display:none;}
+.estimator-shell .workspace-heading {display:block;margin:0 0 28px;}
+.estimator-shell .workspace-heading h1 {font-size:36px;line-height:45px;margin:0;max-width:none;}
+.estimator-shell .workspace-heading p {font-size:18px;line-height:28px;color:var(--secondary-foreground);margin-top:12px;max-width:768px;}
+.estimator-shell .workspace {display:block;}
+.estimator-shell .section-transition {animation:none;}
+.estimator-shell :is(.panel,.question-panel,.description-fields) {min-height:0;min-width:0;padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .panel .panel {box-shadow:none;}
+.estimator-shell .calculator-main:is([data-step='1'],[data-step='2'],[data-step='3'],[data-step='4']) #mainPanel>.panel {padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.estimator-shell .section-transition>.field,.estimator-shell .question-panel>.field,.estimator-shell .section-transition>div:has(>.field),.estimator-shell .question-panel>div:has(>.field),.estimator-shell .section-transition>.system-access-screening {margin-bottom:32px;}
+.estimator-shell .section-transition>:last-child,.estimator-shell .question-panel>:last-child {margin-bottom:0;}
+.estimator-shell .areas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.estimator-shell button.area {display:flex;align-items:center;justify-content:flex-start;gap:16px;min-height:80px;padding:16px 20px;border:1px solid var(--border);border-radius:24px;background:var(--card);box-shadow:none;text-align:left;font-size:16px;line-height:24px;font-weight:400;}
+.estimator-shell button.area:hover:not(:disabled) {border-color:var(--primary-hover);background:color-mix(in oklch,var(--secondary) 60%,transparent);}
+.estimator-shell button.area.selected {border-color:var(--primary-hover);background:color-mix(in oklch,var(--primary) 20%,transparent);box-shadow:var(--shadow-glow);}
+.estimator-shell .area>span:nth-child(2) {flex:1;min-width:0;font-weight:600;}
+.estimator-shell .area .icon {display:grid;place-items:center;flex:0 0 44px;height:44px;padding:0;border-radius:20px;background:var(--secondary);color:var(--secondary-foreground);}
+.estimator-shell .area .icon svg {width:20px;height:20px;stroke-width:1.75;}
+.estimator-shell .area.selected .icon {background:var(--gradient-accent);color:white;}
+.estimator-shell .area-arrow {margin-left:auto;color:var(--link);width:20px;height:20px;}
+.estimator-shell button.area.area--coming-soon {grid-column:1/-1;opacity:1;border-style:dashed;background:color-mix(in oklch,var(--background) 40%,transparent);color:var(--secondary-foreground);}
+.estimator-shell .area--coming-soon .icon {background:var(--muted);color:var(--muted-foreground);}
+.estimator-shell .area--coming-soon small {display:block;font:400 15px/22.5px 'Montserrat',sans-serif;color:var(--muted-foreground);}
+.estimator-shell .area-lock {margin-left:auto;width:16px;height:16px;color:var(--muted-foreground);}
+.estimator-shell label,.estimator-shell legend {font-size:16px;line-height:24px;font-weight:600;color:var(--foreground);}
+.estimator-shell .field {margin:0;min-width:0;}
+.estimator-shell .field>label {display:block;margin-bottom:8px;}
+.estimator-shell .field-heading {margin-bottom:8px;}
+.estimator-shell .field-heading>label {display:inline;}
+.estimator-shell .field-heading>.info-tooltip {margin-left:6px;vertical-align:top;transform:translateY(3px);}
+.estimator-shell .field-label-tail {white-space:nowrap;}
+.estimator-shell .field .helper {margin-top:8px;}
+.estimator-shell .required-indicator {display:inline;margin-left:4px;color:var(--link);font-size:16px;}
+.estimator-shell .filled {display:inline-block;margin-left:8px;font-size:12px;line-height:18px;font-weight:400;color:var(--muted-foreground);}
+.estimator-shell :is(input,textarea,select) {width:100%;min-height:48px;padding:0 16px;border:1px solid var(--input);border-radius:20px;background:color-mix(in oklch,var(--background) 60%,transparent);color:var(--foreground);font:400 16px/24px 'Montserrat',sans-serif;}
+.estimator-shell :is(input,textarea)::placeholder {color:color-mix(in oklch,var(--muted-foreground) 80%,transparent);opacity:1;}
+.estimator-shell :is(input,textarea,select):hover {border-color:var(--primary-hover);}
+.estimator-shell :is(input,textarea,select):focus-visible {border-color:var(--primary-hover);outline-offset:1px;}
+.estimator-shell :is(input[type=checkbox],input[type=radio]) {width:20px;min-width:20px;height:20px;min-height:0;padding:0;accent-color:var(--primary);}
+.estimator-shell select option {background:var(--card);color:var(--foreground);}
+.estimator-shell textarea {min-height:288px;resize:vertical;padding:12px 16px;}
+.estimator-shell .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.estimator-shell .choice-field {min-width:0;padding:0;border:0;}
+.estimator-shell .choice-field legend {float:none;width:100%;margin-bottom:12px;}
+.estimator-shell .choice-field legend>.info-tooltip {margin-left:6px;}
+.estimator-shell .choice-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.estimator-shell .choice-grid--three {grid-template-columns:repeat(3,minmax(0,1fr));}
+.estimator-shell .choice-option {position:relative;display:flex;min-width:0;}
+.estimator-shell .choice-card {display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;margin:0;padding:12px 16px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--foreground);cursor:pointer;font:500 16px/24px 'Montserrat',sans-serif;}
+.estimator-shell .choice-card:hover {border-color:var(--primary-hover);background:color-mix(in oklch,var(--secondary) 60%,transparent);}
+.estimator-shell .choice-card--selected {border-color:var(--primary-hover);background:color-mix(in oklch,var(--primary) 20%,transparent);box-shadow:var(--shadow-glow);}
+.estimator-shell .choice-card input[type=radio] {position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;border:0;margin:-1px;clip-path:inset(50%);overflow:hidden;}
+.estimator-shell .choice-card:has(input:focus-visible) {outline:3px solid var(--ring);outline-offset:2px;}
+.estimator-shell .choice-card__indicator {display:grid;place-items:center;flex:0 0 20px;height:20px;margin-top:2px;border:2px solid color-mix(in oklch,var(--muted-foreground) 60%,transparent);border-radius:50%;}
+.estimator-shell .choice-card--selected .choice-card__indicator {border-color:transparent;background:var(--gradient-accent);color:white;}
+.estimator-shell .choice-card__indicator svg {width:12px;height:12px;stroke-width:3;}
+.estimator-shell .choice-card__label {font-weight:500;}
+.estimator-shell .choice-card__description {display:block;font:400 15px/22.5px 'Montserrat',sans-serif;color:var(--muted-foreground);}
+.estimator-shell .choice-option>.info-tooltip {position:absolute;right:8px;top:12px;}
+.estimator-shell .choice-option:has(>.info-tooltip) .choice-card {padding-right:40px;}
+.estimator-shell .info-tooltip {display:inline-flex;position:relative;vertical-align:middle;line-height:1;flex-shrink:0;}
+.estimator-shell .info-tooltip__trigger {display:inline-grid;place-items:center;min-height:24px;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--muted-foreground);border-radius:50%;}
+.estimator-shell .info-tooltip__trigger svg {width:16px;height:16px;}
+.estimator-shell .info-tooltip__body {position:fixed;z-index:60;display:block;width:min(288px,calc(100vw - 32px));padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--popover);color:var(--popover-foreground);font:400 15px/1.625 'Montserrat',sans-serif;text-align:left;white-space:normal;box-shadow:var(--shadow-panel);}
+.estimator-shell .actions {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+.estimator-shell .actions>.primary:only-child {margin-left:auto;}
+.estimator-shell .actions>button:not(.primary) {border:0;color:var(--secondary-foreground);}
+.estimator-shell .description-fields {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 24px;}
+.estimator-shell .description-fields>div,.estimator-shell .description-fields>textarea,.estimator-shell .description-fields>p {grid-column:1/-1;}
+.estimator-shell .description-fields>.process-speaking-intro {grid-column:1;}
+.estimator-shell .description-fields>.process-description-guidance {grid-column:2;}
+.estimator-shell .process-speaking-intro>:not(:last-child) {margin-bottom:12px;}
+.estimator-shell .process-speaking-intro p {color:var(--secondary-foreground);}
+.estimator-shell .process-description-guidance {padding:20px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
+.estimator-shell .process-description-guidance h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
+.estimator-shell .process-description-guidance ul {margin-top:12px;display:grid;gap:8px;font-size:15px;line-height:22.5px;}
+.estimator-shell .process-description-guidance li {position:relative;padding-left:24px;}
+.estimator-shell .process-description-guidance li::before {content:'✓';position:absolute;left:0;color:var(--link);font-weight:600;}
+.estimator-shell .process-description-guidance p {margin-top:12px;font-size:15px;line-height:22.5px;color:var(--muted-foreground);}
+.estimator-shell .process-dictation-bar {display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
+.estimator-shell .voice-toggle {flex-shrink:0;}
+.estimator-shell .dictation-button-icon {width:16px;height:16px;}
+.estimator-shell #voice-help {font-size:15px;color:var(--secondary-foreground);}
+.estimator-shell .live-voice__status {margin-top:8px;font-size:14px;}
+.estimator-shell .process-microphone-controls {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:8px;}
+.estimator-shell .process-microphone-choice {display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;}
+.estimator-shell .process-microphone-choice label {font-size:14px;font-weight:500;}
+.estimator-shell .process-microphone-choice select {width:auto;min-height:40px;max-width:100%;padding:8px 12px;font-size:14px;}
+.estimator-shell .process-description-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-16px;}
+.estimator-shell .process-description-heading button {min-height:40px;padding:0 12px;color:var(--link);border:0;}
+.estimator-shell .process-example-preview {padding:16px;border:1px solid color-mix(in oklch,var(--primary-hover) 40%,transparent);border-radius:20px;background:color-mix(in oklch,var(--primary) 10%,transparent);max-height:350px;overflow:auto;}
+.estimator-shell .process-example-preview>*+* {margin-top:12px;}
+.estimator-shell .process-example-preview h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
+.estimator-shell .process-example-preview p {font-size:15px;color:var(--secondary-foreground);white-space:pre-line;}
+.estimator-shell #description {line-height:26px;}
+.estimator-shell .description-correction {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.estimator-shell .correction-toggle {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;}
+.estimator-shell .description-correction>.helper {flex-basis:100%;}
+.estimator-shell .correction-undo {min-height:32px;padding:0 12px;font-size:14px;}
+.estimator-shell .process-review-note {font-size:15px;color:var(--muted-foreground);}
+.estimator-shell .organizing-status {display:flex;gap:12px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--card);}
+.estimator-shell .organizing-status p {color:var(--secondary-foreground);}
+.estimator-shell .calculator-main[data-step='4'] .section-transition {display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;}
+.estimator-shell .calculator-main[data-step='4'] .section-transition>p.uncertainty-note {padding:12px 16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--secondary) 40%,transparent);color:var(--secondary-foreground);font-size:15px;line-height:22.5px;}
+.estimator-shell .suggested-approach {margin:0;padding:12px 16px;border:1px solid color-mix(in oklch,var(--primary-hover) 40%,transparent);border-radius:20px;background:color-mix(in oklch,var(--primary) 10%,transparent);}
+.estimator-shell .suggested-approach p+p {margin-top:4px;}
+.estimator-shell .suggested-approach__label {font-size:14px;line-height:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--link);}
+.estimator-shell .question-panel {grid-column:1/-1;}
+.estimator-shell .warning {grid-column:1/-1;padding:16px;border:1px solid var(--warning-border);border-radius:20px;background:var(--warning);color:var(--warning-foreground);font-size:15px;}
+.estimator-shell .system-access-screening {padding:20px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
+.estimator-shell .system-access-screening>h3 {font-size:18px;margin-bottom:20px;}
+.estimator-shell .system-access-screening>.field+.field {margin-top:20px;}
+.estimator-shell .app-selection {padding:8px;border:1px solid var(--input);border-radius:20px;background:color-mix(in oklch,var(--background) 60%,transparent);position:relative;}
+.estimator-shell .app-selection-tags {display:flex;gap:8px;flex-wrap:wrap;}
+.estimator-shell .app-selection-tag {display:inline-flex;align-items:center;min-height:36px;gap:4px;padding-left:12px;padding-right:4px;border:1px solid color-mix(in oklch,var(--primary-hover) 50%,transparent);border-radius:999px;background:color-mix(in oklch,var(--primary) 20%,transparent);font-size:15px;font-weight:500;}
+.estimator-shell .app-selection-tag button {min-height:28px;width:28px;height:28px;padding:0;border:0;}
+.estimator-shell .app-selection input {padding:8px;min-height:40px;border:0;background:transparent;}
+.estimator-shell .app-selection-suggestions {position:absolute;left:0;right:0;top:100%;z-index:10;margin-top:8px;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--popover);box-shadow:var(--shadow-panel);}
+.estimator-shell .app-selection-suggestions button {width:100%;border:0;border-radius:0;text-align:left;justify-content:flex-start;font-weight:400;padding:12px 16px;}
+.estimator-shell .app-selection-suggestions .is-active {background:var(--secondary);}
+.estimator-shell .system-access-screening .grid {margin-top:20px;}
+.estimator-shell .roi-predictor {display:grid;gap:24px;}
+.estimator-shell .roi-predictor-intro {display:grid;gap:12px;margin:0;padding:0;border:0;}
+.estimator-shell .roi-predictor-intro p {color:var(--secondary-foreground);}
+.estimator-shell .roi-intro-example {padding:0;}
+.estimator-shell .roi-intro-example summary {min-height:40px;color:var(--link);font-size:14px;line-height:20px;font-weight:600;padding:8px 0;cursor:pointer;}
+.estimator-shell .roi-intro-example p {margin-top:8px;}
+.estimator-shell .roi-predictor>section {padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .roi-predictor>section>h2 {margin-bottom:24px;}
+.estimator-shell .roi-predictor-grid {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;}
+.estimator-shell .roi-predictor-fields {display:grid;gap:24px;}
+.estimator-shell .roi-predictor-result {padding:20px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 50%,transparent);}
+.estimator-shell .roi-predictor-result h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;margin-bottom:16px;}
+.estimator-shell .roi-predictor-result dt,.estimator-shell .roi-predictor-amount {display:block;font:600 24px/30px 'Lexend Exa',sans-serif;letter-spacing:-.04em;}
+.estimator-shell .roi-predictor-result dd,.estimator-shell .roi-predictor-result p,.estimator-shell .roi-predictor-result li {font-size:15px;line-height:24px;color:var(--secondary-foreground);}
+.estimator-shell .roi-predictor-result dd {margin-top:4px;}
+.estimator-shell .roi-predictor-result dl>div+div {margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.estimator-shell .roi-predictor-result details {margin-top:16px;padding-top:12px;border-top:1px solid var(--border);}
+.estimator-shell .roi-predictor-result summary {font-size:14px;font-weight:600;line-height:20px;padding:8px 0;cursor:pointer;}
+.estimator-shell .roi-predictor-result details p,.estimator-shell .roi-predictor-result details ul {margin-top:8px;}
+.estimator-shell .roi-investment {padding:0;border:1px solid var(--border);border-radius:24px;background:var(--card);}
+.estimator-shell .roi-investment>summary {padding:20px 28px;cursor:pointer;font:600 18px/24px 'Lexend Exa',sans-serif;letter-spacing:-.04em;}
+.estimator-shell .roi-investment>p {margin:0 28px 16px;color:var(--secondary-foreground);}
+.estimator-shell .estimate-page {padding:0;border:0;background:transparent;color:var(--foreground);box-shadow:none;}
+.estimator-shell .estimate-accordion {padding:0;border:1px solid var(--border);border-radius:24px;background:var(--card);box-shadow:var(--shadow-panel);margin-bottom:16px;overflow:hidden;}
+.estimator-shell :is(#estimate-preview,#estimate-roi) {border-color:color-mix(in oklch,var(--primary-hover) 50%,transparent);background:var(--gradient-surface);}
+.estimator-shell .estimate-accordion>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;list-style:none;min-height:64px;padding:12px 28px;border:0;cursor:pointer;}
+.estimator-shell .estimate-accordion>summary::-webkit-details-marker {display:none;}
+.estimator-shell .estimate-accordion__title {display:block;font:600 18px/22.5px 'Lexend Exa',sans-serif;letter-spacing:-.04em;color:var(--foreground);}
+.estimator-shell .estimate-accordion__preview {display:block;margin-top:2px;font:500 15px/22.5px 'Montserrat',sans-serif;color:var(--muted-foreground);text-align:left;}
+.estimator-shell .estimate-accordion[open] .estimate-accordion__preview {display:none;}
+.estimator-shell .estimate-accordion__chevron {transform:none;display:grid;place-items:center;width:20px;height:20px;color:var(--muted-foreground);}
+.estimator-shell .estimate-accordion__chevron svg {width:20px;height:20px;transition:transform .15s;}
+.estimator-shell .estimate-accordion[open]>.estimate-accordion__chevron,.estimator-shell .estimate-accordion[open]>summary .estimate-accordion__chevron svg {transform:rotate(180deg);}
+.estimator-shell .estimate-accordion__body {padding:0 28px 24px;overflow-wrap:break-word;color:var(--secondary-foreground);}
+.estimator-shell .estimate-accordion__body>*+* {margin-top:16px;}
+.estimator-shell .estimate-accordion__body strong {color:var(--foreground);}
+.estimator-shell .estimate-accordion__body h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
+.estimator-shell .estimate-accordion__body ul {display:grid;gap:6px;}
+.estimator-shell .estimate-accordion__body li {position:relative;padding-left:24px;}
+.estimator-shell .estimate-accordion__body li::before {content:'✓';position:absolute;left:0;color:var(--link);font-weight:600;}
+.estimator-shell .estimate-preview-layout {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;}
+.estimator-shell .estimate-preview-primary>span {display:block;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--link);}
+.estimator-shell .estimate-preview-primary>strong {display:block;margin-top:4px;font:600 48px/1.25 'Lexend Exa',sans-serif;letter-spacing:-.05em;color:transparent;background:var(--gradient-accent);background-clip:text;}
+.estimator-shell .estimate-preview-primary small {font-size:20px;line-height:28px;color:var(--secondary-foreground);font-weight:600;letter-spacing:-.05em;}
+.estimator-shell .estimate-preview-primary p {margin-top:8px;color:var(--secondary-foreground);max-width:672px;}
+.estimator-shell .estimate-hero-actions {display:flex;flex-direction:column;gap:8px;}
+.estimator-shell .estimate-preview-cards {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.estimator-shell .estimate-preview-cards>div {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 50%,transparent);}
+.estimator-shell .estimate-preview-cards span {display:block;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .estimate-preview-cards strong {display:block;font-size:16px;line-height:24px;color:var(--foreground);font-weight:600;}
+.estimator-shell .estimate-preview-cards small {font-size:16px;}
+.estimator-shell .estimate-preview-cards p {font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .roi-section-heading {display:none;}
+.estimator-shell .roi-metrics--three {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.estimator-shell .roi-metrics>div {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 50%,transparent);}
+.estimator-shell .roi-metrics dt {font-size:14px;line-height:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--link);}
+.estimator-shell .roi-metrics dd {margin-top:4px;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .roi-metrics .roi-metric-value {font:600 24px/32px 'Lexend Exa',sans-serif;letter-spacing:-.04em;color:var(--foreground);}
+.estimator-shell .roi-explanation {font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .roi-math-toggle {min-height:40px;padding:0 12px;border:0;color:var(--secondary-foreground);font-size:14px;}
+.estimator-shell .roi-math {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);color:var(--secondary-foreground);font-size:15px;}
+.estimator-shell .estimate-invoice {width:100%;color:var(--foreground);font-size:16px;border-collapse:collapse;table-layout:auto;}
+.estimator-shell .estimate-invoice th,.estimator-shell .estimate-invoice td {padding:12px 16px;border-bottom:1px solid var(--border);text-align:left;font-weight:400;}
+.estimator-shell .estimate-invoice :is(th,td):last-child {text-align:right;font-variant-numeric:tabular-nums;}
+.estimator-shell .estimate-invoice tfoot {font-weight:600;border-top:1px solid var(--border);}
+.estimator-shell .estimate-breakdown-list {border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.estimator-shell .estimate-breakdown-head {display:flex;justify-content:space-between;gap:12px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:color-mix(in oklch,var(--secondary) 50%,transparent);color:var(--secondary-foreground);}
+.estimator-shell .estimate-invoice__item {border-top:1px solid var(--border);}
+.estimator-shell .estimate-invoice__item>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:12px 16px;list-style:none;cursor:pointer;font-weight:600;color:var(--foreground);}
+.estimator-shell .estimate-invoice__item>summary::-webkit-details-marker {display:none;}
+.estimator-shell .estimate-invoice__item>summary>span {display:flex;align-items:center;gap:8px;}
+.estimator-shell .estimate-invoice__item>summary strong {white-space:nowrap;font-variant-numeric:tabular-nums;}
+.estimator-shell .estimate-invoice__item>summary svg {color:var(--muted-foreground);flex-shrink:0;}
+.estimator-shell .estimate-invoice__item[open]>summary svg {transform:rotate(180deg);}
+.estimator-shell .estimate-breakdown-detail {padding:0 16px 16px 40px;font-size:15px;line-height:22.5px;color:var(--secondary-foreground);}
+.estimator-shell .estimate-breakdown-detail>*+* {margin-top:12px;}
+.estimator-shell .estimate-breakdown-total {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px;border-top:1px solid var(--border);}
+.estimator-shell .estimate-breakdown-total>strong:last-child {white-space:nowrap;font-variant-numeric:tabular-nums;}
+.estimator-shell .estimate-answer-summary {display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;}
+.estimator-shell .estimate-answer-summary dt {font-size:14px;color:var(--muted-foreground);}
+.estimator-shell .estimate-answer-summary dd {font-weight:500;overflow-wrap:anywhere;color:var(--foreground);}
+.estimator-shell .estimate-process-description {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);white-space:pre-line;font-size:15px;color:var(--secondary-foreground);}
+.estimator-shell .estimate-page__actions {margin-top:32px;}
+.estimator-shell .discovery-next-action {padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);margin-bottom:16px;}
+.estimator-shell .discovery-next-action>*+* {margin-top:16px;}
+.estimator-shell .discovery-next-action p {color:var(--secondary-foreground);}
+.estimator-shell .discovery-next-action .helper {font-size:14px;line-height:20px;}
+.estimator-shell .technical-review-notice {padding:20px;margin-bottom:16px;border:1px solid var(--warning-border);border-radius:20px;background:var(--warning);color:var(--warning-foreground);}
+.estimator-shell .technical-review-notice>*+* {margin-top:12px;}
+.estimator-shell .technical-review-notice h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;}
+.estimator-shell .technical-review-request {display:inline-flex;min-height:48px;align-items:center;padding:12px 24px;border:1px solid var(--warning-border);border-radius:999px;color:var(--warning-foreground);background:transparent;text-decoration:none;font-weight:600;}
+.estimator-shell .payment-step {padding:0;border:0;background:transparent;color:var(--foreground);}
+.estimator-shell .discovery-checkout-view {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;}
+.estimator-shell .discovery-checkout-information {min-width:0;}
+.estimator-shell .discovery-checkout-next {padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .discovery-checkout-next h2 {font-size:20px;margin-bottom:16px;}
+.estimator-shell .discovery-checkout-next ol {list-style:decimal;padding-left:24px;display:grid;gap:12px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-delivery-note {display:flex;gap:12px;align-items:flex-start;margin-top:24px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-delivery-note svg {width:20px;height:20px;margin-top:2px;color:var(--link);flex-shrink:0;}
+.estimator-shell .discovery-delivery-note strong {color:var(--foreground);}
+.estimator-shell .discovery-delivery-note p {font-size:15px;margin-top:4px;}
+.estimator-shell .discovery-checkout-terms {margin-top:20px;border:1px solid var(--border);border-radius:24px;background:var(--card);}
+.estimator-shell .discovery-checkout-terms>summary {padding:20px 28px;cursor:pointer;font:600 18px/24px 'Lexend Exa',sans-serif;letter-spacing:-.04em;}
+.estimator-shell .discovery-checkout-terms>.g2-purchase__service {padding:0 28px 24px;color:var(--secondary-foreground);}
+.estimator-shell .g2-purchase__service>*+* {margin-top:16px;}
+.estimator-shell .g2-purchase__service h3 {font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;color:var(--foreground);}
+.estimator-shell .g2-purchase__service ul {display:grid;gap:8px;list-style:disc;padding-left:20px;}
+.estimator-shell .g2-purchase__terms>div+div {margin-top:12px;}
+.estimator-shell .g2-purchase__terms dt {font-weight:600;color:var(--foreground);}
+.estimator-shell .g2-purchase__terms dd {margin-top:4px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-checkout-purchase {position:sticky;top:24px;min-width:0;padding:28px;border:1px solid color-mix(in oklch,var(--primary-hover) 50%,transparent);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .discovery-order-summary {padding:0;border:0;border-radius:0;background:transparent;color:var(--foreground);box-shadow:none;}
+.estimator-shell .discovery-order-summary h2 {font-size:20px;margin-bottom:20px;}
+.estimator-shell .discovery-order-line {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.estimator-shell .discovery-order-line p {margin-top:4px;font-size:14px;color:var(--muted-foreground);}
+.estimator-shell .discovery-order-line>strong {white-space:nowrap;}
+.estimator-shell .discovery-order-total {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;}
+.estimator-shell .discovery-order-total>strong:last-child {font:600 30px/36px 'Lexend Exa',sans-serif;letter-spacing:-.04em;}
+.estimator-shell .discovery-order-total small {font:500 16px/24px 'Montserrat',sans-serif;color:var(--secondary-foreground);}
+.estimator-shell .discovery-credit-note {display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:15px;color:var(--secondary-foreground);}
+.estimator-shell .discovery-credit-note svg {width:16px;height:16px;margin-top:3px;color:var(--success);flex-shrink:0;}
+.estimator-shell .discovery-checkout-controls {padding-top:24px;}
+.estimator-shell .g2-purchase__consent {display:flex;align-items:flex-start;gap:12px;padding:0;border:0;background:transparent;font-weight:400;color:var(--secondary-foreground);}
+.estimator-shell .g2-purchase__consent input {flex:0 0 20px;margin-top:2px;}
+.estimator-shell .g2-purchase__consent a {text-decoration:underline;text-underline-offset:3px;}
+.estimator-shell .g2-purchase__consent small {display:block;font-size:14px;color:var(--muted-foreground);}
+.estimator-shell .discovery-proceed {width:100%;margin-top:20px;}
+.estimator-shell .discovery-only-note {text-align:center;font-size:14px;line-height:20px;color:var(--muted-foreground);margin-top:16px;}
+.estimator-shell .discovery-checkout-back {margin-top:20px;padding-left:0;min-height:40px;font-size:15px;}
+.estimator-shell .discovery-checkout-controls>.helper {margin:12px 0;color:var(--muted-foreground);}
+.estimator-shell .g2-purchase--checkout {margin:0;padding:0;border:0;background:transparent;box-shadow:none;}
+.estimator-shell .g2-purchase__checkout {background:transparent;padding:0;border:0;}
+.estimator-shell .g2-purchase__check-card,.estimator-shell .g2-purchase__customer {background:var(--card);border-color:var(--border);color:var(--foreground);}
+.estimator-shell .g2-purchase__check-copy span,.estimator-shell .g2-purchase__check-time {color:var(--muted-foreground);}
+.estimator-shell .g2-purchase__error,.estimator-shell .helper.error,.estimator-shell .error {color:var(--destructive);}
+.estimator-shell .g2-purchase__requirements {background:var(--warning);color:var(--warning-foreground);border-color:var(--warning-border);}
+.estimator-shell .g2-purchase__requirements>span {color:inherit;}
+.estimator-shell .journey-context {margin-bottom:20px;font-size:14px;color:var(--muted-foreground);}
+.estimator-shell .journey-context summary {color:var(--muted-foreground);padding:8px 0;min-height:36px;cursor:pointer;}
+.estimator-shell .journey-context p {margin-top:8px;color:var(--secondary-foreground);}
+.estimator-shell .session-saving-note {margin:0 0 16px;font-size:14px;color:var(--muted-foreground);}
+.estimator-shell .example-notice {margin:0 0 20px;padding:12px 16px;border:1px dashed color-mix(in oklch,var(--primary-hover) 60%,transparent);border-radius:20px;background:color-mix(in oklch,var(--primary) 10%,transparent);font-size:15px;color:var(--secondary-foreground);}
+.estimator-shell .example-notice p {margin:4px 0 8px;}
+.estimator-shell .example-notice button {min-height:36px;padding:4px 12px;font-size:14px;}
+.estimator-shell .step-validation-error,.estimator-shell .estimate-alert {margin:16px 0;padding:16px;border:1px solid var(--destructive);border-radius:20px;background:color-mix(in oklch,var(--destructive) 8%,var(--background));color:var(--destructive);}
+.estimator-shell .profile-company-panel {margin-top:24px;padding-top:24px;border-top:1px solid var(--border);color:var(--secondary-foreground);}
+.estimator-shell .profile-company-choice small {color:var(--muted-foreground);}
+.estimator-shell .profile-company-warning {background:var(--warning);color:var(--warning-foreground);border-color:var(--warning-border);}
+.estimator-shell .restart-dialog {padding:28px;border-radius:24px;background:var(--popover);color:var(--foreground);border-color:var(--border);}
+.estimator-shell .restart-dialog p {color:var(--secondary-foreground);}
+.estimator-shell #toast {padding:12px 20px;border-radius:12px;font-size:14px;line-height:20px;background:var(--popover);color:var(--foreground);border:1px solid var(--border);}
+.estimator-shell .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.estimator-shell .content-only-page>header {margin-bottom:24px;}
+.estimator-shell .content-only-label {font-size:14px;line-height:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);}
+.estimator-shell .content-only-service {margin-top:8px;font-size:18px;line-height:28px;font-weight:600;color:var(--link);}
+.estimator-shell .content-only-page h1 {margin-top:8px;font-size:36px;line-height:45px;}
+.estimator-shell .content-only-page>.panel>*+* {margin-top:24px;}
+.estimator-shell .content-only-page>.panel>p {color:var(--secondary-foreground);}
+.estimator-shell .content-only-page h2 {font-size:20px;line-height:25px;}
+.estimator-shell .journey-explainer {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;}
+.estimator-shell .journey-explainer>li {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);color:var(--foreground);}
+.estimator-shell .journey-explainer__number {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gradient-accent);color:white;font-size:14px;font-weight:600;}
+.estimator-shell .journey-explainer strong {display:block;margin-top:8px;font:600 16px/24px 'Montserrat',sans-serif;color:var(--foreground);}
+.estimator-shell .journey-explainer p {margin-top:8px;font-size:15px;line-height:22.5px;color:var(--muted-foreground);}
+.estimator-shell .content-only-page>.panel>.discovery-requirements {margin-top:24px;padding:0;border:1px solid var(--border);border-radius:24px;background:var(--card);}
+.estimator-shell .content-only-page .discovery-requirements>summary {padding:20px 28px;font:600 18px/22.5px 'Lexend Exa',sans-serif;letter-spacing:-.04em;color:var(--foreground);cursor:pointer;}
+.estimator-shell .content-only-page .discovery-requirements>:not(summary) {margin:0 28px 16px;color:var(--secondary-foreground);}
+.estimator-shell .content-only-page .discovery-requirements ul {display:grid;gap:12px;}
+.estimator-shell .mobile-step-dialog {width:100%;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;padding:16px;border:0;background:var(--sidebar);color:var(--foreground);}
+.estimator-shell .mobile-step-dialog .audit-navigation {display:block;position:static;width:100%;height:auto;min-height:100%;padding:0;border:0;background:transparent;}
+.estimator-shell .mobile-step-dialog__header {display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
+.estimator-shell .mobile-step-dialog__header h2 {font-size:18px;}
+.estimator-shell .mobile-step-dialog__header button {min-height:44px;width:44px;padding:0;border:0;flex-shrink:0;}
+.estimator-shell .mobile-step-dialog__actions {display:flex;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);}
+@media(max-width:1199px) {.estimator-shell .estimate-preview-layout {grid-template-columns:minmax(0,1fr);}.estimator-shell .estimate-hero-actions {flex-direction:row;flex-wrap:wrap;}}
 @media(max-width:1023px) {
-  .estimator-shell { display:block; }
-  .estimator-shell .audit-navigation { display:none; }
-  .estimator-shell .app-header { padding:0 32px; }
-  .estimator-shell .header-session-actions { display:none; }
-  .estimator-shell .mobile-steps-toggle { display:inline-flex; min-height:44px; margin-left:auto; padding:8px 16px; font-size:16px; }
-  .estimator-shell .mobile-progress { display:block; position:absolute; left:0; top:64px; width:100%; height:4px; padding:0; border:0; appearance:none; background:var(--muted); }
-  .estimator-shell .mobile-progress::-webkit-progress-bar { background:var(--muted); }
-  .estimator-shell .mobile-progress::-webkit-progress-value { background:var(--gradient-accent); }
-  .estimator-shell .mobile-progress::-moz-progress-bar { background:var(--gradient-accent); }
-  .estimator-shell .calculator-main { padding:32px; }
-
+ .estimator-shell {display:block;}
+ .estimator-shell .calculator-layout>.audit-navigation {display:none;}
+ .estimator-shell .app-header {display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;height:64px;min-height:64px;width:100%;padding:0 32px;border-bottom:1px solid var(--sidebar-border);background:color-mix(in oklch,var(--sidebar) 90%,transparent);backdrop-filter:blur(8px);}
+ .estimator-shell .app-header>.brand {width:176px;}
+ .estimator-shell .app-header .live-context,.estimator-shell .header-session-actions {display:none;}
+ .estimator-shell .mobile-steps-toggle {display:inline-flex;min-height:44px;padding:0 16px;margin-left:auto;border-color:var(--border);font-size:15px;}
+ .estimator-shell .mobile-progress {display:block;position:absolute;top:64px;left:0;width:100%;height:4px;padding:0;border:0;appearance:none;background:var(--secondary);}
+ .estimator-shell .mobile-progress::-webkit-progress-bar {background:var(--secondary);}
+ .estimator-shell .mobile-progress::-webkit-progress-value {background:var(--gradient-accent);}
+ .estimator-shell .mobile-progress::-moz-progress-bar {background:var(--gradient-accent);}
+ .estimator-shell .calculator-main {padding:32px;}
+ .estimator-shell .workspace-session-actions {display:none;}
+ .estimator-shell .description-fields {grid-template-columns:1fr;}
+ .estimator-shell .description-fields>.process-description-guidance {grid-column:1;}
+ .estimator-shell .roi-predictor-grid {grid-template-columns:1fr;}
+ .estimator-shell .discovery-checkout-view {grid-template-columns:1fr;}
+ .estimator-shell .discovery-checkout-purchase {position:static;}
 }
+@media(max-width:767px) {.estimator-shell .roi-metrics--three {grid-template-columns:1fr;}.estimator-shell .calculator-main[data-step='4'] .section-transition {grid-template-columns:1fr;}}
 @media(max-width:639px) {
-  .estimator-shell .app-header { padding-inline:16px; }
-  .estimator-shell .brand-lockup { height:20px; max-width:145px; }
-  .estimator-shell .calculator-main { padding:32px 16px; }
-  .estimator-shell h1,.estimator-shell .workspace-heading h1 { font-size:24px; }
-  .estimator-shell .panel,.estimator-shell .question-panel,.estimator-shell .suggested-approach { padding:20px; }
-  .estimator-shell .areas,.estimator-shell .grid,.estimator-shell .choice-grid,.estimator-shell .choice-grid--three { grid-template-columns:minmax(0,1fr); }
-  .estimator-shell .estimate-preview-prices { grid-template-columns:minmax(0,1fr); }
-  .estimator-shell .estimate-preview-prices strong { font-size:36px; }
-  .estimator-shell .estimate-accordion>summary { padding-inline:20px; }
-  .estimator-shell .estimate-accordion__body { padding:0 20px 20px; }
-  .estimator-shell #estimate-preview>summary { padding-inline:20px; }
-  .estimator-shell #estimate-preview .estimate-accordion__body { padding:0 20px 20px; }
-  .estimator-shell .estimate-invoice th,.estimator-shell .estimate-invoice td { font-size:14px; }
-  .estimator-shell .actions { flex-direction:column-reverse; align-items:stretch; }
-  .estimator-shell .actions>button:first-child:not(:last-child) { margin-right:0; }
+ .estimator-shell .app-header {padding-inline:16px;}
+ .estimator-shell .app-header>.brand {width:144px;}
+ .estimator-shell .calculator-main {padding:32px 16px;}
+ .estimator-shell .workspace-heading h1,.estimator-shell .content-only-page h1 {font-size:28px;line-height:35px;}
+ .estimator-shell :is(.panel,.question-panel,.description-fields,.roi-predictor>section,.discovery-checkout-next,.discovery-checkout-purchase,.discovery-next-action) {padding:20px;}
+ .estimator-shell .areas,.estimator-shell .choice-grid,.estimator-shell .choice-grid--three,.estimator-shell .grid,.estimator-shell .estimate-preview-cards,.estimator-shell .estimate-answer-summary,.estimator-shell .journey-explainer {grid-template-columns:1fr;}
+ .estimator-shell .process-dictation-bar {flex-direction:column;align-items:stretch;}
+ .estimator-shell .process-microphone-choice {width:100%;}
+ .estimator-shell .process-microphone-choice select {flex:1;min-width:0;}
+ .estimator-shell .actions {flex-direction:column-reverse;align-items:stretch;}
+ .estimator-shell .actions>.primary:only-child {margin-left:0;}
+ .estimator-shell .estimate-hero-actions {flex-direction:column;}
+ .estimator-shell .estimate-accordion>summary {padding-inline:20px;}
+ .estimator-shell .estimate-accordion__body {padding:0 20px 24px;}
+ .estimator-shell .estimate-preview-primary>strong {font-size:40px;line-height:50px;}
+ .estimator-shell .estimate-breakdown-head {font-size:12px;letter-spacing:.025em;}
+ .estimator-shell .estimate-invoice__item>summary {font-size:14px;}
+ .estimator-shell .discovery-order-line {grid-template-columns:1fr;}
+ .estimator-shell .discovery-order-total {flex-wrap:wrap;}
+ .estimator-shell .content-only-page .discovery-requirements>summary {padding-inline:20px;}
+ .estimator-shell .content-only-page .discovery-requirements>:not(summary) {margin-inline:20px;}
 }
-@media(max-width:360px) { .estimator-shell .mobile-steps-toggle { padding-inline:10px; font-size:14px; } .estimator-shell .brand-lockup { max-width:120px; } }
-@media print { .estimator-shell { display:block; } .estimator-shell .audit-navigation,.estimator-shell .app-header,.estimator-shell .mobile-step-dialog { display:none; } .estimator-shell .calculator-main { padding:0; background:white; } }
-
-/* Match the reference's card and footer separation on every form step. */
-.estimator-shell .calculator-main:focus { outline:none; }
-.estimator-shell .question-panel { display:flex; flex-direction:column; gap:28px; }
-.estimator-shell .question-panel .field { margin-bottom:0; }
-.estimator-shell .description-fields { padding:28px; border:1px solid var(--border); border-radius:24px; background:white; box-shadow:var(--panel-shadow); }
-.estimator-shell .calculator-main[data-step='2'] #mainPanel .panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
-.estimator-shell .actions>button { min-height:48px; padding:12px 24px; font-size:16px; }
-@media(max-width:639px) { .estimator-shell .description-fields { padding:20px; } }
-
-/* Isolate reference tokens and alignment from inherited legacy rules. */
-.estimator-shell .calculator-layout { --muted:oklch(.977 .003 286); --ink:var(--foreground); --line:var(--border); }
-.estimator-shell .area, .estimator-shell .audit-navigation :is(#sections,#mobile-sections)>button { justify-content:flex-start; }
-.estimator-shell .app-header .quiet { background:transparent; border-color:transparent; }
-
-.estimator-shell .app-header { z-index:20; }
-.estimator-shell .estimate-accordion__chevron { display:block; width:16px; height:16px; flex-basis:16px; border:0; transform:none; margin:0; opacity:.5; }
-.estimator-shell .estimate-accordion[open]>summary .estimate-accordion__chevron { transform:rotate(180deg); margin:0; }
-.estimator-shell .estimate-invoice__detail summary { gap:4px; margin-top:4px; list-style:none; }
-.estimator-shell .estimate-invoice__detail summary::-webkit-details-marker { display:none; }
-.estimator-shell .estimate-invoice__detail details[open]>summary>.ui-icon { transform:rotate(180deg); }
-
-.estimator-shell #estimate-preview .estimate-preview-prices strong small { color:var(--navy-foreground); }
-
-/* Keep the estimate disclaimer readable against the navy preview. */
-.estimator-shell #estimate-preview .estimate-preview-prices+p { font-weight:600; color:var(--navy-foreground); }
-.estimator-shell .step-validation-error { padding:16px 20px; border:1px solid #b42318; border-radius:12px; background:#fff4f2; color:#8a1c13; font-weight:600; }
-
-/* Lovable ROI section, approved 22ae732: compact navy accordion, not a cash forecast. */
-.estimator-shell #estimate-roi { border:0; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell #estimate-roi>summary { padding-inline:28px; background:var(--navy); color:var(--navy-foreground); }
-.estimator-shell #estimate-roi .estimate-accordion__body { padding:0 28px 24px; }
-.estimator-shell #estimate-roi .estimate-accordion__preview,
-.estimator-shell #estimate-roi .estimate-accordion__chevron { color:var(--navy-muted); }
-.estimator-shell #estimate-roi .roi-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; border-radius:20px; background:var(--navy-2); overflow:hidden; }
-.estimator-shell #estimate-roi .roi-metrics>div { min-width:0; padding:16px; }
-.estimator-shell #estimate-roi .roi-metrics>div+div { border-left:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
-.estimator-shell #estimate-roi .roi-metrics :is(dt,dd) { margin:0; color:var(--navy-muted); font:400 14px/1.5 'Montserrat',sans-serif; }
-.estimator-shell #estimate-roi .roi-metrics .roi-metric-value { color:var(--navy-foreground); font:600 24px/32px 'Lexend Exa','Montserrat',sans-serif; letter-spacing:-.025em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-.estimator-shell #estimate-roi .roi-explanation { margin:16px 0 0; color:var(--navy-muted); font-size:15px; }
-.estimator-shell #estimate-roi .roi-math-toggle { display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0; margin-top:8px; border:0; border-radius:0; background:transparent; color:var(--navy-foreground); font:600 15px/1.5 'Montserrat',sans-serif; }
-.estimator-shell #estimate-roi .roi-math-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
-.estimator-shell #estimate-roi .roi-math-toggle[aria-expanded='true'] .ui-icon { transform:rotate(180deg); }
-.estimator-shell #estimate-roi .roi-math { margin:8px 0 0; padding:0 0 0 16px; list-style:none; border-left:2px solid color-mix(in oklch,var(--navy-muted) 40%,transparent); color:var(--navy-muted); font-size:15px; }
-.estimator-shell #estimate-roi .roi-math li+li { margin-top:6px; }
-.estimator-shell #estimate-roi .roi-missing { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; border-radius:20px; background:var(--navy-2); }
-.estimator-shell #estimate-roi .roi-missing p { margin:0; color:var(--navy-muted); }
-.estimator-shell #estimate-roi .roi-missing button { flex-shrink:0; min-height:44px; padding:8px 20px; border:1px solid color-mix(in oklch,var(--navy-muted) 40%,transparent); background:transparent; color:var(--navy-foreground); font-weight:600; }
-@media(max-width:639px) {
- .estimator-shell #estimate-roi>summary { padding-inline:20px; }
- .estimator-shell #estimate-roi .estimate-accordion__body { padding:0 20px 20px; }
- .estimator-shell #estimate-roi .roi-metrics { grid-template-columns:minmax(0,1fr); }
- .estimator-shell #estimate-roi .roi-metrics>div+div { border-left:0; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
- .estimator-shell #estimate-roi .roi-missing { flex-direction:column; align-items:flex-start; }
+@media(prefers-reduced-motion:reduce) {.estimator-shell * {animation:none!important;transition:none!important;}}
+@media print {
+ .estimator-shell {display:block;color-scheme:light;background:white;--foreground:#111827;--secondary-foreground:#334155;--muted-foreground:#475569;--border:#cbd5e1;}
+ .estimator-shell .audit-navigation,.estimator-shell .app-header,.estimator-shell .workspace-session-actions {display:none;}
+ .estimator-shell .calculator-main {padding:0;}
+ .estimator-shell .calculator-main :is(section,details,aside,div,summary,p,li,td,th,strong,span,dd) {background:none!important;color:#111827!important;box-shadow:none!important;}
 }
 
-/* Set colors on text nodes themselves: legacy estimate list rules override inheritance. */
-.estimator-shell #estimate-roi .roi-math :is(li,p,strong,span),
-.estimator-shell #estimate-roi .roi-math { color:var(--navy-foreground); font-size:15px; line-height:1.65; }
-.estimator-shell #estimate-roi .roi-explanation { color:var(--navy-foreground); }
-.estimator-shell #estimate-roi .roi-metrics :is(dt,dd):not(.roi-metric-value) { color:var(--navy-foreground); }
-.estimator-shell #estimate-roi .roi-missing p { color:var(--navy-foreground); }
+@font-face {font-family:'Montserrat';src:url('/fonts/aoc/montserrat-400.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap;}
 
-.estimator-shell .roi-predictor-preview { margin-block:20px; padding:20px; border-radius:20px; background:var(--secondary); color:var(--secondary-foreground); }
-.estimator-shell .roi-predictor-preview>span { display:block; font-weight:600; }
-.estimator-shell .roi-predictor-preview>strong { display:block; margin-block:8px; font:600 24px/32px 'Lexend Exa',sans-serif; }
-.estimator-shell .roi-predictor-preview p { margin:8px 0 0; color:var(--secondary-foreground); }
+@font-face {font-family:'Montserrat';src:url('/fonts/aoc/montserrat-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap;}
 
-/* Approved Lovable ROI Predictor, adapted to production answers. */
-.estimator-shell .roi-predictor { width:100%; }
-.estimator-shell .roi-predictor-intro { padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:28px; }
-.estimator-shell .roi-predictor h2 { font:600 20px/1.5 'Montserrat',sans-serif; letter-spacing:normal; margin:0 0 20px; }
-.estimator-shell .roi-predictor p { font-size:15px; line-height:1.65; }
-.estimator-shell .roi-predictor section+section { border-top:1px solid var(--border); margin-top:28px; padding-top:28px; }
-.estimator-shell .roi-predictor-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; }
-.estimator-shell .roi-predictor-fields { display:grid; gap:20px; min-width:0; }
-.estimator-shell .roi-predictor-result { padding:24px; border-radius:8px; background:var(--navy); min-width:0; }
-.estimator-shell .roi-predictor-result :is(h3,p,li,dt,dd,strong,summary,span) { color:var(--navy-foreground); }
-.estimator-shell .roi-predictor-result h3 { font:600 16px/1.5 'Montserrat',sans-serif; margin:0 0 16px; }
-.estimator-shell .roi-predictor-result dl { margin:0; }
-.estimator-shell .roi-predictor-result dl>div+div { margin-top:16px; padding-top:16px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
-.estimator-shell .roi-predictor-result dt,.estimator-shell .roi-predictor-amount { display:block; font:600 24px/1.5 'Lexend Exa','Montserrat',sans-serif; overflow-wrap:anywhere; }
-.estimator-shell .roi-predictor-result dd { margin:4px 0 0; font-size:14px; line-height:1.6; }
-.estimator-shell .roi-predictor-result p,.estimator-shell .roi-predictor-result li { font-size:14px; line-height:1.65; }
-.estimator-shell .roi-predictor-result details { margin-top:12px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
-.estimator-shell .roi-predictor details>summary { cursor:pointer; min-height:44px; padding-block:12px; font:600 14px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .roi-intro-example { margin-block:12px; }
-.estimator-shell .roi-intro-example summary { color:var(--primary); }
-.estimator-shell .roi-intro-example p { margin-top:4px; }
-@media(max-width:1199px) { .estimator-shell .roi-predictor-grid { grid-template-columns:minmax(0,1fr); } }
-@media(max-width:639px) { .estimator-shell .roi-predictor-result { padding:20px; } .estimator-shell .roi-predictor h2 { font-size:18px; } }
+@font-face {font-family:'Montserrat';src:url('/fonts/aoc/montserrat-600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap;}
 
-/* Compact ROI reading flow; no hidden generic explainer above its introduction. */
-.estimator-shell .calculator-main[data-step='3'] .workspace-heading { margin-bottom:16px; }
-.estimator-shell .roi-predictor-intro { padding-bottom:12px; margin-bottom:16px; }
-.estimator-shell .roi-predictor h2 { margin-bottom:12px; }
-.estimator-shell .roi-predictor p { margin-bottom:10px; }
-.estimator-shell .roi-predictor-intro>p:last-child { margin-bottom:0; }
-.estimator-shell .roi-predictor section+section { margin-top:16px; padding-top:16px; }
-.estimator-shell .roi-predictor-fields { gap:14px; }
-.estimator-shell .roi-predictor-fields .helper { margin:4px 0 0; }
-.estimator-shell .roi-predictor-result dl>div+div { margin-top:12px; padding-top:12px; }
-.estimator-shell .roi-predictor-result p { margin:4px 0 8px; }
-.estimator-shell .roi-predictor-result details { margin-top:8px; }
-.estimator-shell .roi-predictor .roi-investment { margin-top:16px; border-top:1px solid var(--border); }
-.estimator-shell .roi-predictor .roi-investment>summary { font-size:18px; color:var(--foreground); }
-.estimator-shell .roi-predictor .roi-investment>p:last-child { margin-bottom:0; }
+@font-face {font-family:'Montserrat';src:url('/fonts/aoc/montserrat-700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap;}
 
-/* Keep the ROI required marker attached to the label's final word. */
-.estimator-shell .field-label-tail { white-space:nowrap; }
+@font-face {font-family:'Lexend Exa';src:url('/fonts/aoc/lexend-exa-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap;}
 
-/* Four distinct ROI figures in the approved Step 7 summary. */
-.estimator-shell #estimate-roi .roi-section-heading { color:var(--navy-foreground); font:600 18px/1.5 'Montserrat',sans-serif; margin:20px 0 12px; }
-.estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.estimator-shell #estimate-roi .roi-metrics--four .roi-metric-value { font-size:20px; line-height:1.5; }
-@media(max-width:1439px) and (min-width:640px) {
- .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .estimator-shell #estimate-roi .roi-metrics--four>div:nth-child(3) { border-left:0; }
- .estimator-shell #estimate-roi .roi-metrics--four>div:nth-child(n+3) { border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
-}
-@media(max-width:639px) { .estimator-shell #estimate-roi .roi-metrics--four { grid-template-columns:minmax(0,1fr); } }
+@font-face {font-family:'Lexend Exa';src:url('/fonts/aoc/lexend-exa-600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap;}
 
-/* Step 8 uses the same AOC navy summary and readable content rhythm as Step 7. */
-.estimator-shell .g2-purchase--checkout { padding:0; margin:0; border:0; background:transparent; box-shadow:none; }
-.estimator-shell .discovery-checkout-view { width:100%; }
-.estimator-shell .discovery-order-summary { background:var(--navy); color:var(--navy-foreground); border-radius:24px; padding:28px; box-shadow:var(--panel-shadow); }
-.estimator-shell .discovery-order-summary :is(h2,p,strong,small,span) { color:var(--navy-foreground); }
-.estimator-shell .discovery-order-summary h2 { margin:0 0 20px; font-size:20px; }
-.estimator-shell .discovery-order-line,.estimator-shell .discovery-order-total { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-block:20px; border-top:1px solid color-mix(in oklch,var(--navy-muted) 25%,transparent); }
-.estimator-shell .discovery-order-line>strong { flex-shrink:0; font-size:20px; }
-.estimator-shell .discovery-order-line p { margin:4px 0 0; }
-.estimator-shell .discovery-order-total>strong:last-child { font:600 32px/1.4 'Lexend Exa','Montserrat',sans-serif; }
-.estimator-shell .discovery-order-total small { font:600 16px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .discovery-order-summary .discovery-credit-note { display:flex; align-items:flex-start; gap:10px; margin:0; }
-.estimator-shell .discovery-credit-note svg { flex-shrink:0; margin-top:2px; color:#8bdbb0; }
-.estimator-shell .discovery-order-reference { margin:16px 0 0; font-size:13px; overflow-wrap:anywhere; }
-.estimator-shell .discovery-checkout-next { padding:28px 0; }
-.estimator-shell .discovery-checkout-next h2 { margin:0 0 16px; font:600 20px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .discovery-checkout-next ol { margin:0 0 24px; padding-left:26px; }
-.estimator-shell .discovery-checkout-next li { padding-left:8px; margin-bottom:12px; }
-.estimator-shell .discovery-delivery-note { display:flex; align-items:flex-start; gap:12px; }
-.estimator-shell .discovery-delivery-note svg { flex-shrink:0; margin-top:2px; }
-.estimator-shell .discovery-delivery-note p { margin:4px 0 0; }
-.estimator-shell .discovery-checkout-terms { padding:0; margin-bottom:20px; border:1px solid var(--border); border-radius:20px; background:white; }
-.estimator-shell .discovery-checkout-terms>summary { padding:18px 24px; cursor:pointer; font-weight:600; }
-.estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { margin:0; padding:0 24px 24px; }
-.estimator-shell .discovery-checkout-controls { border-top:1px solid var(--border); padding-top:20px; }
-.estimator-shell .discovery-checkout-controls .g2-purchase__consent { margin:0 0 16px; padding:0; border:0; background:transparent; align-items:flex-start; }
-.estimator-shell .discovery-checkout-controls .g2-purchase__consent input { flex-shrink:0; margin-top:3px; }
-.estimator-shell .discovery-checkout-controls .g2-purchase__consent small { display:block; margin-top:6px; color:var(--muted-foreground); font-size:14px; }
-.estimator-shell .discovery-checkout-view a { color:var(--primary); text-decoration:underline; text-underline-offset:3px; }
-.estimator-shell .discovery-checkout-view .discovery-proceed { width:100%; min-height:56px; padding:16px 24px; border-radius:20px; font-size:17px; }
-.estimator-shell .discovery-checkout-view .discovery-proceed:disabled { background:#747985; color:white; opacity:1; border-color:transparent; cursor:not-allowed; box-shadow:none; }
-.estimator-shell .discovery-only-note { text-align:center; margin:20px 0; }
-.estimator-shell .discovery-checkout-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 0; }
-.estimator-shell .discovery-saved-order { margin-bottom:20px; }
-.estimator-shell .discovery-order-context { margin-top:16px; }
-@media(max-width:639px) {
- .estimator-shell .discovery-order-summary { padding:20px; }
- .estimator-shell .discovery-order-line { align-items:flex-start; flex-direction:column; gap:12px; }
- .estimator-shell .discovery-order-total { flex-wrap:wrap; gap:12px; }
- .estimator-shell .discovery-order-total>strong:last-child { font-size:26px; overflow-wrap:anywhere; }
- .estimator-shell .discovery-checkout-terms>summary { padding:16px 20px; }
- .estimator-shell .discovery-checkout-terms>.g2-purchase__service,.estimator-shell .discovery-purchase-wording { padding-inline:20px; }
-}
-.estimator-shell .discovery-order-summary .discovery-order-total small { color:var(--navy-foreground); font-weight:600; }
+@font-face {font-family:'Lexend Exa';src:url('/fonts/aoc/lexend-exa-700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap;}
 
-/* Step 2: one shared description surface for speaking and typing. */
-.estimator-shell .process-description-section h2 { margin:0 0 16px; font:600 24px/1.35 'Montserrat',sans-serif; color:var(--foreground); }
-.estimator-shell .process-description-section h3 { margin:0 0 12px; font:600 18px/1.5 'Montserrat',sans-serif; color:var(--foreground); }
-.estimator-shell .process-speaking-intro p { margin:0 0 16px; }
-.estimator-shell .process-description-guidance { margin-top:24px; }
-.estimator-shell .process-description-guidance ul { display:grid; gap:10px; list-style:none; margin:0 0 16px; padding:0; }
-.estimator-shell .process-description-guidance li { position:relative; padding-left:26px; }
-.estimator-shell .process-description-guidance li::before { content:'✓'; position:absolute; left:0; color:var(--primary); font-weight:600; }
-.estimator-shell .process-description-guidance p { margin:0; }
-.estimator-shell .process-dictation-controls { margin:28px 0 24px; }
-.estimator-shell .process-dictation-controls .voice-toggle { width:100%; min-height:56px; border-radius:16px; }
-.estimator-shell .dictation-button-icon { width:20px; height:24px; flex-shrink:0; }
-.estimator-shell .process-dictation-controls .helper { margin:8px 0 0; }
-.estimator-shell .process-dictation-controls .voice-time { color:inherit; margin-left:8px; font:500 14px/1.5 'Montserrat',sans-serif; }
-.estimator-shell .process-microphone-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:10px; }
-.estimator-shell .process-microphone-controls .helper { margin:0; }
-.estimator-shell .process-microphone-choice { display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
-.estimator-shell .process-microphone-choice label { font-size:14px; font-weight:500; }
-.estimator-shell .process-microphone-choice select { width:auto; max-width:100%; min-height:40px; padding:8px 12px; border-radius:12px; font-size:14px; }
-.estimator-shell .process-description-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; }
-.estimator-shell .process-description-heading label { margin:0; font-size:18px; }
-.estimator-shell .process-description-heading .process-example-toggle { flex-shrink:0; padding:8px 0 8px 12px; border:0; background:transparent; color:var(--primary); border-radius:8px; box-shadow:none; font-weight:500; }
-.estimator-shell .process-example-preview { margin:0 0 16px; padding:20px; border:1px solid var(--border); border-radius:16px; background:var(--muted); }
-.estimator-shell .process-example-preview>p { white-space:pre-line; margin:0 0 16px; }
-.estimator-shell .process-example-preview>.helper { margin:10px 0 0; }
-.estimator-shell .process-description-section textarea { width:100%; min-height:280px; border-radius:16px; }
-.estimator-shell .process-description-section .description-correction { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
-.estimator-shell .process-description-section .description-correction>.helper { flex-basis:100%; margin:0; }
-.estimator-shell .process-description-section .correction-toggle { font-size:15px; font-weight:400; }
-.estimator-shell .process-description-section .process-review-note { margin:12px 0 0; }
-@media(max-width:639px) {
-  .estimator-shell .process-description-section h2 { font-size:21px; }
-  .estimator-shell .process-description-heading { align-items:flex-start; }
-  .estimator-shell .process-description-heading label { font-size:16px; }
-  .estimator-shell .process-description-heading .process-example-toggle { font-size:14px; }
-  .estimator-shell .process-microphone-choice { width:100%; }
-  .estimator-shell .process-microphone-choice select { flex:1; min-width:0; }
-}
+.estimator-shell [hidden] {display:none!important;}
+.estimator-shell .calculator-main footer {display:none;}
+.estimator-shell .content-only-page .discovery-requirements>summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-block:12px;list-style:none;}
+.estimator-shell .content-only-page .discovery-requirements>summary::-webkit-details-marker {display:none;}
+.estimator-shell .content-only-page .discovery-requirements>summary svg {color:var(--muted-foreground);flex-shrink:0;}
+.estimator-shell .content-only-page .discovery-requirements[open]>summary svg {transform:rotate(180deg);}
+@media(max-width:1023px) {.estimator-shell .app-header {height:69px;min-height:69px;padding-bottom:4px;}}
+.estimator-shell .roi-predictor-disclosures {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.estimator-shell .roi-predictor-disclosures>details {padding:0;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);align-self:start;}
+.estimator-shell .roi-predictor-disclosures summary,.estimator-shell .roi-predictor-result details summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;font:600 16px/24px 'Montserrat',sans-serif;letter-spacing:0;color:var(--foreground);list-style:none;cursor:pointer;}
+.estimator-shell .roi-predictor summary::-webkit-details-marker {display:none;}
+.estimator-shell .roi-predictor-disclosures summary svg,.estimator-shell .roi-predictor-result details summary svg {color:var(--muted-foreground);flex-shrink:0;}
+.estimator-shell .roi-predictor details[open]>summary svg {transform:rotate(180deg);}
+.estimator-shell .roi-predictor-disclosures details>p {margin:0 16px 8px;font-size:15px;line-height:22.5px;color:var(--secondary-foreground);}
+.estimator-shell .roi-predictor-disclosures details>p:last-child {margin-bottom:16px;}
+.estimator-shell .roi-predictor>section>h2 {margin-bottom:20px;}
+.estimator-shell .roi-predictor-grid {grid-template-columns:minmax(0,1fr) minmax(0,352px);}
+.estimator-shell .roi-predictor-result {border-radius:24px;}
+.estimator-shell .roi-predictor-result h3 {font:600 14px/20px 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--link);margin-bottom:12px;}
+.estimator-shell .roi-predictor-result dl>div+div {border:0;padding-top:0;}
+.estimator-shell .roi-predictor-result dl>div+div dt {background:var(--gradient-accent);background-clip:text;color:transparent;}
+.estimator-shell .roi-predictor-result .roi-capacity-assumption {margin-top:16px;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .roi-predictor-result details {padding:0;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
+.estimator-shell .roi-predictor-result details p,.estimator-shell .roi-predictor-result details ul {padding:0 16px 12px;margin:0;}
+.estimator-shell .roi-predictor-fields input {max-width:288px;}
+@media(max-width:1023px) {.estimator-shell .roi-predictor-grid {grid-template-columns:1fr;}}
+@media(max-width:767px) {.estimator-shell .roi-predictor-disclosures {grid-template-columns:1fr;}}
+/* Checkout uses the same two separate panels as the approved design. */
+.estimator-shell .discovery-checkout-purchase {position:sticky;top:96px;display:grid;gap:16px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.estimator-shell .discovery-order-summary {padding:28px;border:1px solid color-mix(in oklch,var(--primary-hover) 50%,transparent);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .discovery-order-summary h2 {margin-bottom:16px;}
+.estimator-shell .discovery-order-line {padding:0 0 16px;border-top:0;}
+.estimator-shell .discovery-order-total {margin-top:16px;}
+.estimator-shell .discovery-order-total small {font-size:14px;line-height:20px;color:var(--muted-foreground);}
+.estimator-shell .discovery-credit-note {color:var(--success);}
+.estimator-shell .discovery-checkout-controls {padding:28px;border:1px solid var(--border);border-radius:24px;background:var(--gradient-surface);box-shadow:var(--shadow-panel);}
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent {padding:16px;border:1px solid color-mix(in oklch,var(--warning-border) 70%,transparent);border-radius:20px;font-size:15px;line-height:22.5px;color:var(--foreground);cursor:pointer;}
+.estimator-shell .discovery-checkout-controls .g2-purchase__consent:has(input:checked) {border-color:var(--primary-hover);background:color-mix(in oklch,var(--primary) 10%,transparent);}
+.estimator-shell .discovery-checkout-next ol {list-style:none;padding:0;counter-reset:purchase-next;}
+.estimator-shell .discovery-checkout-next li {display:flex;align-items:flex-start;gap:12px;counter-increment:purchase-next;}
+.estimator-shell .discovery-checkout-next li::before {content:counter(purchase-next);display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--gradient-accent);color:white;font-size:14px;font-weight:600;}
+.estimator-shell .discovery-delivery-note {padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 50%,transparent);margin-top:20px;}
+.estimator-shell .discovery-checkout-terms .g2-purchase__service {font-size:15px;line-height:22.5px;}
+.estimator-shell .discovery-only-note {text-align:left;font-size:15px;line-height:22.5px;margin-top:0;color:var(--secondary-foreground);}
+.estimator-shell .discovery-checkout-back {justify-self:start;border:0;padding-inline:24px;margin-top:0;color:var(--secondary-foreground);}
+@media(max-width:1023px) {.estimator-shell .discovery-checkout-purchase {position:static;}}
+@media(max-width:639px) {.estimator-shell .discovery-order-summary,.estimator-shell .discovery-checkout-controls {padding:20px;}}
+.estimator-shell .roi-direct-savings {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:20px;background:color-mix(in oklch,var(--background) 40%,transparent);}
+.estimator-shell .roi-direct-savings p {color:var(--foreground);}
+.estimator-shell .roi-direct-savings p>span {display:block;font-size:14px;line-height:20px;color:var(--muted-foreground);}
+@media(max-width:639px) {.estimator-shell .roi-direct-savings {grid-template-columns:1fr;}.estimator-shell .roi-direct-savings button {justify-self:start;}}
+.estimator-shell [data-calculator-nav]>button {color:var(--secondary-foreground);}
+.estimator-shell [data-calculator-nav]>button:disabled {opacity:.45;}
+.estimator-shell [data-calculator-nav]>button>span:first-child:has(svg) {background:var(--secondary);color:var(--secondary-foreground);}
+.estimator-shell [data-calculator-nav]>button.active {color:var(--foreground);}
+.estimator-shell [data-calculator-nav]>button.active>span:first-child {background:var(--gradient-accent);color:white;}
+.estimator-shell .calculator-main[data-step='3'] .workspace-heading {margin-bottom:12px;}
+.estimator-shell .roi-predictor-intro>h2 {font-size:20px;line-height:28px;letter-spacing:-.04em;}
+.estimator-shell .roi-predictor-intro>p {max-width:768px;font-size:18px;line-height:28px;}
+.estimator-shell .roi-predictor-result dt,.estimator-shell .roi-predictor-amount {line-height:32px;}
+.estimator-shell :is(#f_people_count,#f_department_count) {max-width:224px;}
+.estimator-shell .calculator-main[data-step='6'] .section-transition>h3 {font-size:18px;line-height:22.5px;}
+
+/* Measured against the rendered Tailwind reference, including utility line heights. */
+.estimator-shell h2,.estimator-shell .content-only-page h2 {line-height:28px;}
+.estimator-shell .estimate-accordion__title,.estimator-shell .discovery-checkout-terms>summary,.estimator-shell .content-only-page .discovery-requirements>summary {line-height:28px;}
+.estimator-shell .discovery-order-summary h2,.estimator-shell .discovery-checkout-next h2 {line-height:28px;}
+.estimator-shell .system-access-screening>h3,.estimator-shell .calculator-main[data-step='6'] .section-transition>h3 {line-height:28px;}
+.estimator-shell .estimate-preview-primary>strong {background:none;color:var(--foreground);}
+.estimator-shell .estimate-preview-amount {background:var(--gradient-accent);background-clip:text;color:transparent;}

@@ -1,3 +1,4 @@
+@layer legacy {
 .profile-company-panel { margin-top: 24px; }
 .profile-company-panel p { font-size: 13px; }
 .profile-company-panel h3 { margin: 22px 0 12px; font-size: 16px; }
@@ -12,4 +13,6 @@
 @media (max-width: 700px) {
   .profile-company-panel button { min-height: 44px; }
   .profile-company-panel .profile-company-choice { min-height: 44px; }
+}
+
 }

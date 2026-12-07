@@ -3,12 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import App from './App.jsx';
 import { performanceOrigin, sanitizePerformanceEvent } from './lib/speedInsights.js';
-import './styles/base.css';
-import './styles/calculator.css';
-import './styles/access.css';
-import './styles/audit-layout.css';
+import './styles/legacy.css';
 import './styles/estimator-design.css';
-import './styles/estimator-dark.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

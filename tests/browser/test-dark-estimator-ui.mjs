@@ -44,7 +44,7 @@ try {
    if(await page.getByRole('button',{name:area,exact:true}).count()===0) { console.log('ACTUAL AREAS',await page.locator('.area').allTextContents()); throw Error('Missing area '+area); }
    await page.getByRole('button',{name:area,exact:true}).click();
    if(area==='Finance & billing') await capture(page,{path:shots+'/step1-'+width+'.png',fullPage:true});
-   await page.getByRole('button',{name:/^Describe Your Process/}).click();
+   await page.locator('.actions .primary').click();
    await page.getByRole('button',{name:'View Example',exact:true}).click();
    await page.getByRole('button',{name:'Use this example',exact:true}).click();
    if(area==='Finance & billing') await capture(page,{path:shots+'/step2-'+width+'.png',fullPage:true});

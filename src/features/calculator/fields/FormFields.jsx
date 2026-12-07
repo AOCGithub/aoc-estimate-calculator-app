@@ -93,7 +93,7 @@ export function SelectField({ id, label, options, help = '', value, filled, requ
   const text=copy?.label || label;
   const tooltip=copy ? copy.tooltip : help;
   const choices = options.map(option => Array.isArray(option) ? option : [option, option]);
-  const threeColumns = ['steps_band', 'variation_band', 'rule_count_band', 'cadence', 'consequential', 'system_access_review', 'workspace_context', 'ai_account_context'].includes(id);
+  const threeColumns = ['rule_count_band', 'cadence', 'consequential', 'approval_depth', 'system_access_review', 'workspace_context', 'data_information_location', 'data_material_conflict', 'data_material_restriction'].includes(id);
   const descriptions = missing ? `f_${id}_requirement` : undefined;
   return (
     <fieldset id={`f_${id}`} tabIndex={-1} className={`field choice-field ${missing ? 'field--missing-required' : ''}`}

@@ -51,7 +51,7 @@ try {
     });
     await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Finance & billing', exact: true }).click();
-    await page.getByRole('button', { name: /^Describe Your Process/ }).click();
+    await page.locator('.actions .primary').click();
     await page.getByRole('heading', { name: 'Describe Your Process', exact: true }).waitFor();
     assert.equal(await page.locator('textarea').count(), 1);
     assert.equal(await page.getByLabel('Auto-correct spelling and punctuation').isChecked(), false);
@@ -97,7 +97,7 @@ try {
   await examplesPage.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'networkidle' });
   for (let index = 0; index < 6; index++) {
     await examplesPage.locator('button.area:not(:disabled)').nth(index).click();
-    await examplesPage.getByRole('button', { name: /^Describe Your Process/ }).click();
+    await examplesPage.locator('.actions .primary').click();
     await examplesPage.getByRole('button', { name: 'View Example', exact: true }).click();
     const preview = await examplesPage.locator('#process-example-preview p').first().textContent();
     assert.ok(preview.length > 100);

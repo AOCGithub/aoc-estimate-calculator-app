@@ -26,15 +26,15 @@ export function EstimateSidebar({ state, area, service, onNavigate, onRecalculat
       <div className="estimate-preview-layout">
         <div className="estimate-preview-primary">
           <span>Estimated Implementation Price</span>
-          <strong>{money(result.build)} <small>USD</small></strong>
+          <strong><span className="estimate-preview-amount">{money(result.build)}</span> <small>USD</small></strong>
           <p>This is a preliminary estimate. Discovery confirms feasibility, defines the scope and determines your final implementation quotation.</p>
         </div>
         <div className="estimate-hero-actions"><button type="button" className="primary" disabled={!result.auditPurchasable || state.dirty} onClick={()=>onNavigate(8)}>Review &amp; Purchase Discovery</button>
           <button type="button" onClick={download} disabled={downloading || state.dirty || result.build === null || result.errors.length > 0}>{downloading ? 'Preparing PDF…' : 'Download Estimate PDF'}</button></div>
       </div>
       <div className="estimate-preview-cards">
-        <div><span>Discovery &amp; Implementation Plan</span><strong>{money(result.audit)} <small>USD</small></strong><p>Purchased separately. Eligible for implementation credit, subject to terms.</p></div>
-        <div><span>Implementation After Eligible Credit</span><strong>{money(result.build - result.audit)} <small>USD</small></strong><p>Illustrative remaining build cost. Discovery confirms your final quotation.</p></div>
+        <div><span>Separate one-time service</span><strong>Discovery &amp; Implementation Plan: {money(result.audit)} USD</strong><p>20% of the implementation estimate. Not part of the build price.</p></div>
+        <div><span>If the full credit conditions are met</span><strong>Remaining implementation: {money(result.build - result.audit)} USD</strong><p>Credit applies once, only toward this implementation.</p></div>
       </div>
     </EstimateAccordion>
     <RoiIllustration answers={state.answers} result={result} onNavigate={onNavigate} />

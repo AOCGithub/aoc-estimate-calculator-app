@@ -1,0 +1,883 @@
+{
+  "source": "Lovable ae1e5bdf-3b9c-491b-b135-12eabc874f45",
+  "revision": "49544814fd4207212267c84885a81fb6d20008dd",
+  "method": "Computed browser styles from unchanged approved components and Tailwind 4.3.5 CSS; configured Google Fonts files served locally.",
+  "records": [
+    {
+      "step": 1,
+      "width": 1440,
+      "name": "page heading",
+      "selector": "h1",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "45px",
+        "letterSpacing": "-1.62px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 1440,
+      "name": "intro",
+      "selector": ".workspace-heading p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 1440,
+      "name": "area label",
+      "selector": ".area>span:nth-child(2)",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 1440,
+      "name": "area card",
+      "selector": ".area",
+      "expected": {
+        "backgroundColor": "8,20,49,255",
+        "borderRadius": "24px",
+        "padding": "16px 20px"
+      }
+    },
+    {
+      "step": 1,
+      "width": 1440,
+      "name": "navigation",
+      "selector": ".audit-navigation [data-calculator-nav]>button",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "lineHeight": "22.5px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 1440,
+      "name": "speak heading",
+      "selector": ".process-speaking-intro h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.9px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 1440,
+      "name": "speak copy",
+      "selector": ".process-speaking-intro p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 1440,
+      "name": "guidance heading",
+      "selector": ".process-description-guidance h3",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 1440,
+      "name": "description label",
+      "selector": ".process-description-heading label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 1440,
+      "name": "textarea",
+      "selector": "#description",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "26px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 1440,
+      "name": "ROI introduction",
+      "selector": ".roi-predictor-intro h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.8px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 1440,
+      "name": "ROI result heading",
+      "selector": "#capacity-result",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.68px",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 1440,
+      "name": "ROI result value",
+      "selector": ".roi-predictor-result dt",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.96px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 1440,
+      "name": "ROI field label",
+      "selector": "label[for=f_team_time]",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 1440,
+      "name": "scope label",
+      "selector": "fieldset legend",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 1440,
+      "name": "scope option",
+      "selector": ".choice-card__label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 1440,
+      "name": "scope card",
+      "selector": ".choice-card",
+      "expected": {
+        "borderRadius": "20px",
+        "padding": "12px 16px"
+      }
+    },
+    {
+      "step": 5,
+      "width": 1440,
+      "name": "app label",
+      "selector": "label[for=f_systems]",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 6,
+      "width": 1440,
+      "name": "readiness label",
+      "selector": "fieldset legend",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 1440,
+      "name": "accordion title",
+      "selector": ".estimate-accordion__title",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.72px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 1440,
+      "name": "implementation price",
+      "selector": ".estimate-preview-primary>strong",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "48px",
+        "fontWeight": "600",
+        "lineHeight": "60px",
+        "letterSpacing": "-2.4px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 1440,
+      "name": "ROI metric label",
+      "selector": ".roi-metrics dt",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.4px",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 1440,
+      "name": "ROI metric value",
+      "selector": ".roi-metric-value",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.96px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 8,
+      "width": 1440,
+      "name": "order heading",
+      "selector": ".discovery-order-summary h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.9px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 8,
+      "width": 1440,
+      "name": "terms heading",
+      "selector": ".discovery-checkout-terms>summary",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.72px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content heading",
+      "selector": ".content-only-page h1",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "45px",
+        "letterSpacing": "-1.62px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content label",
+      "selector": ".content-only-label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.68px",
+        "color": "174,195,249,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content service",
+      "selector": ".content-only-service",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content paragraph",
+      "selector": ".content-only-page>.panel>p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content card title",
+      "selector": ".journey-explainer strong",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content card copy",
+      "selector": ".journey-explainer li p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "22.5px",
+        "letterSpacing": "normal",
+        "color": "174,195,249,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 1440,
+      "name": "content panel",
+      "selector": ".content-only-page>.panel",
+      "expected": {
+        "backgroundImage": "linear-gradient(160deg, oklch(0.24 0.08 265 / 0.9), oklch(0.19 0.055 265 / 0.9))",
+        "borderRadius": "24px",
+        "padding": "28px"
+      }
+    },
+    {
+      "step": 1,
+      "width": 390,
+      "name": "page heading",
+      "selector": "h1",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "28px",
+        "fontWeight": "600",
+        "lineHeight": "35px",
+        "letterSpacing": "-1.26px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 390,
+      "name": "intro",
+      "selector": ".workspace-heading p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 390,
+      "name": "area label",
+      "selector": ".area>span:nth-child(2)",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 1,
+      "width": 390,
+      "name": "area card",
+      "selector": ".area",
+      "expected": {
+        "backgroundColor": "8,20,49,255",
+        "borderRadius": "24px",
+        "padding": "16px 20px"
+      }
+    },
+    {
+      "step": 1,
+      "width": 390,
+      "name": "navigation",
+      "selector": ".audit-navigation [data-calculator-nav]>button",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "15px",
+        "fontWeight": "500",
+        "lineHeight": "22.5px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 390,
+      "name": "speak heading",
+      "selector": ".process-speaking-intro h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.9px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 390,
+      "name": "speak copy",
+      "selector": ".process-speaking-intro p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 390,
+      "name": "guidance heading",
+      "selector": ".process-description-guidance h3",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 390,
+      "name": "description label",
+      "selector": ".process-description-heading label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 2,
+      "width": 390,
+      "name": "textarea",
+      "selector": "#description",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "26px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 390,
+      "name": "ROI introduction",
+      "selector": ".roi-predictor-intro h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.8px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 390,
+      "name": "ROI result heading",
+      "selector": "#capacity-result",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.68px",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 390,
+      "name": "ROI result value",
+      "selector": ".roi-predictor-result dt",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.96px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 3,
+      "width": 390,
+      "name": "ROI field label",
+      "selector": "label[for=f_team_time]",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 390,
+      "name": "scope label",
+      "selector": "fieldset legend",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 390,
+      "name": "scope option",
+      "selector": ".choice-card__label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 4,
+      "width": 390,
+      "name": "scope card",
+      "selector": ".choice-card",
+      "expected": {
+        "borderRadius": "20px",
+        "padding": "12px 16px"
+      }
+    },
+    {
+      "step": 5,
+      "width": 390,
+      "name": "app label",
+      "selector": "label[for=f_systems]",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 6,
+      "width": 390,
+      "name": "readiness label",
+      "selector": "fieldset legend",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 390,
+      "name": "accordion title",
+      "selector": ".estimate-accordion__title",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.72px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 390,
+      "name": "implementation price",
+      "selector": ".estimate-preview-primary>strong",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "40px",
+        "fontWeight": "600",
+        "lineHeight": "50px",
+        "letterSpacing": "-2px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 390,
+      "name": "ROI metric label",
+      "selector": ".roi-metrics dt",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.4px",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": 7,
+      "width": 390,
+      "name": "ROI metric value",
+      "selector": ".roi-metric-value",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.96px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 8,
+      "width": 390,
+      "name": "order heading",
+      "selector": ".discovery-order-summary h2",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.9px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": 8,
+      "width": 390,
+      "name": "terms heading",
+      "selector": ".discovery-checkout-terms>summary",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "-0.72px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content heading",
+      "selector": ".content-only-page h1",
+      "expected": {
+        "fontFamily": "Lexend Exa",
+        "fontSize": "28px",
+        "fontWeight": "600",
+        "lineHeight": "35px",
+        "letterSpacing": "-1.26px",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content label",
+      "selector": ".content-only-label",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "1.68px",
+        "color": "174,195,249,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content service",
+      "selector": ".content-only-service",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "28px",
+        "letterSpacing": "normal",
+        "color": "88,138,255,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content paragraph",
+      "selector": ".content-only-page>.panel>p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "210,222,250,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content card title",
+      "selector": ".journey-explainer strong",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "249,250,253,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content card copy",
+      "selector": ".journey-explainer li p",
+      "expected": {
+        "fontFamily": "Montserrat",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "22.5px",
+        "letterSpacing": "normal",
+        "color": "174,195,249,255"
+      }
+    },
+    {
+      "step": "content",
+      "width": 390,
+      "name": "content panel",
+      "selector": ".content-only-page>.panel",
+      "expected": {
+        "backgroundImage": "linear-gradient(160deg, oklch(0.24 0.08 265 / 0.9), oklch(0.19 0.055 265 / 0.9))",
+        "borderRadius": "24px",
+        "padding": "20px"
+      }
+    }
+  ]
+}

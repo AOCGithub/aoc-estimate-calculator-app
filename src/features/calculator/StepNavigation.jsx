@@ -36,9 +36,9 @@ export function StepNavigation({ currentStep, hasArea, hasDescription, hasEstima
           </button>
         );
       })}
-      <button type="button" className={`content-only-tab ${contentOnly ? 'active' : ''}`} aria-current={contentOnly ? 'page' : undefined} onClick={onShowContent}>
+      <div className="content-only-section"><button type="button" className={`content-only-tab ${contentOnly ? 'active' : ''}`} aria-current={contentOnly ? 'page' : undefined} onClick={onShowContent}>
         <span aria-hidden="true"><Icon name="content" size={16} /></span><span>Content Only<small>Saved website copy</small></span>
-      </button>
+      </button></div>
     </nav>
   );
 }

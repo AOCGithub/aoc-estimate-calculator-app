@@ -185,12 +185,13 @@ export default function Calculator({ access, profiles }) {
         <aside className="audit-navigation" aria-label="Free audit journey">
           <div className="audit-navigation__intro">
             <Brand inverse />
-            <h2>AI Automation Cost Estimator</h2>
+            <p className="estimator-product-title">AI Automation Cost Estimator</p>
           </div>
           <StepNavigation currentStep={state.step} hasArea={Boolean(state.area)} hasDescription={state.description.trim().length >= 30} hasEstimate={Boolean(state.result?.auditPurchasable && !state.dirty && ['server','example'].includes(state.calculationSource))} onNavigate={step => { setContentOnly(false); actions.goTo(step); }} contentOnly={contentOnly} onShowContent={()=>setContentOnly(true)} />
         </aside>
       <main tabIndex={-1} data-step={state.step} data-content-only={contentOnly || undefined} className={`calculator-main calculator-main--ready${state.step >= 7 ? ' calculator-main--final' : ''}`}><div className="calculator-workspace">
-        {contentOnly ? <ContentOnlySection /> : <>
+        <div className="workspace-session-actions"><button type="button" className="quiet" onClick={() => setRestartOpen(true)}>Start over</button>{access.enabled && <button type="button" className="quiet" onClick={endSession}>End session</button>}</div>
+        {contentOnly ? <ContentOnlySection onBack={()=>setContentOnly(false)} /> : <>
         <div className="audit-progress" aria-label={`Step ${state.step} of 8`}>
           <div><span>Step {state.step} of 8</span><span>One process at a time</span></div>
           <progress value={state.step} max="8">Step {state.step} of 8</progress>
@@ -208,7 +209,7 @@ export default function Calculator({ access, profiles }) {
           <div>
             {state.step !== 1 && <div className="eyebrow">{simplifiedRules.freeServiceName}</div>}
             <h1>{state.step === 8 ? 'Purchase Your Discovery & Implementation Plan' : sectionTitles[state.step - 1]}</h1>
-            {state.step !== 1 && state.step !== 3 && <p>{stepIntros[state.step]}</p>}
+            {state.step === 1 ? <p>Which business area does the process you want to improve belong to?</p> : state.step !== 3 && <p>{stepIntros[state.step]}</p>}
           </div>
         </div>
         {state.step > 1 && state.step < 7 && state.step !== 3 && <details className="journey-context">
