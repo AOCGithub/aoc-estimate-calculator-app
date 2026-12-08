@@ -42,10 +42,11 @@ function SharedGate({ access, profiles }) {
   return <div className="estimator-shell shared-access">
     <header className="shared-access-header"><div>
       <a className="gate-logo" href={nav[0][1]} aria-label="Always Open Commerce home"><img src="/aoc-logo-white.png" alt="Always Open Commerce" width="1908" height="301" /></a>
-      <h1 className="gate-title">FREE Project Estimator</h1>
       <nav aria-label="Always Open Commerce website"><ul>{nav.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>
     </div></header>
-    <main className="shared-access-main"><div className="shared-access-columns">
+    <main className="shared-access-main">
+      <h1 className="gate-title">Free Project Estimator</h1>
+      <div className="shared-access-columns">
       <section className="gate-explanation">
         <h2>Why We Ask</h2>
         <div className="gate-reasons">{reasons.map(([heading, body]) => <div className="gate-reason" key={heading}>
