@@ -42,17 +42,18 @@ function SharedGate({ access, profiles }) {
   return <div className="estimator-shell shared-access">
     <header className="shared-access-header"><div>
       <a className="gate-logo" href={nav[0][1]} aria-label="Always Open Commerce home"><img src="/aoc-logo-white.png" alt="Always Open Commerce" width="1908" height="301" /></a>
+      <h1 className="gate-title">FREE Project Estimator</h1>
       <nav aria-label="Always Open Commerce website"><ul>{nav.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>
     </div></header>
     <main className="shared-access-main"><div className="shared-access-columns">
       <section className="gate-explanation">
-        <h1>Why We Ask</h1>
+        <h2>Why We Ask</h2>
         <div className="gate-reasons">{reasons.map(([heading, body]) => <div className="gate-reason" key={heading}>
           <span className="gate-check-circle" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
-          <div><h2>{heading}</h2><p>{body}</p></div>
+          <div><h3>{heading}</h3><p>{body}</p></div>
         </div>)}</div>
         <div className="gate-privacy-callout">
-          <h2>Your Information Is Not a Marketing or Sales Opportunity</h2>
+          <h3>Your Information Is Not a Marketing or Sales Opportunity</h3>
           <ul className="gate-promises">{['We will not use your information for remarketing or sales, sell your email address or sell your information.', 'Using our estimators does not subscribe you to marketing emails.'].map(text => <li key={text}><Check size={16} strokeWidth={3} aria-hidden="true" /><span>{text}</span></li>)}</ul>
           <ul className="gate-commitments" aria-label="Plain-language commitments">{commitments.map(text => <li key={text}><span aria-hidden="true" />{text}</li>)}</ul>
         </div>
