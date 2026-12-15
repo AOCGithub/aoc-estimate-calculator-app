@@ -23,8 +23,32 @@ function home(){
  const card=(id,art,h,p,action)=>btn(id,`<div class="art">${art.map(i=>`<i>${icon(i)}</i>`).join('<b></b>')}</div><h2>${h}</h2><p>${p}</p><span class="primary">${action} ${''}</span>`,'card')
  return `<div class="intro"><div class="eyebrow">Free project estimator</div>${title('What would you like to build?','Choose a service to explore your options and get a preliminary estimate.')}</div><div class="landing">${card('areas',['Mail','Workflow','FileText'],'AI Agents & Automations','Start with a simple alert, set up your AI workspace or connect a process across teams. See the price change as you build.','Explore automations')}${card('legacy',['Package','Store','ShoppingCart'],'Legacy Services','Plan an ecommerce migration, a new store or improvements to your existing site. One-off projects are open to everyone.','View project options')}</div><p class="center">${icon('ShieldCheck')} Private preview. Sample inputs stay in this tab. Requests and payments are disabled.</p>`
 }
+const samples=[
+ ['Catalog cleanup','Each week, check 200 supplier records against our catalog. Flag inconsistent variants, improve product titles, generate draft images and stage the changes for merchandising approval. Keep live prices unchanged.','Shopify, Google Sheets, Google Drive, ChatGPT','Weekly',4,20,32,3,'Supplier feed and catalog export','A parent product with three sizes, a missing SKU and one discontinued variant.',[0,1,2,3],{services:['sop'],rules:'some'}],
+ ['Content Machine','Turn an approved brief into a researched blog draft, social variations and images. Route everything to the editor and create a WordPress draft. Our team publishes manually.','Google Docs, ChatGPT, WordPress','Weekly',4,16,35,2,'Approved briefs and brand guidelines in Google Drive','One approved article, a style guide and a list of approved sources.',[0,1,2,4,5],{}],
+ ['Return eligibility','For each incoming return request, retrieve the order, check the return window and prepare a response. Route exceptions to a supervisor. Staff decide whether to issue a refund.','Help Scout, Shopify, Slack','As events happen',180,28,27,4,'Return policy and sample tickets','One standard return, one late return and one final-sale item.',[0,1,2],{training:'operator'}],
+ ['Work summaries and invoices','At month end, group work logs by client, apply approved rates and reconcile totals. Route draft invoices and work summaries to finance for review. Never send invoices or collect payments.','Hubstaff, Google Sheets, Wave','Monthly',40,55,40,4,'Client rate sheets and approved work logs','Redacted work logs, one capped budget and a rate exception.',[0,1,2,3],{approvals:'multiple',rules:'large',teamCount:2,details:'Finance verifies each total. Account managers review disputed work before release.',services:['map','sop'],meeting:'meet'}],
+ ['Multi-warehouse fulfillment','Reconcile inventory across warehouses, route shipments and prepare fulfillment requests. Require operations approval before updating stock. Stop on conflicting counts or missing SKUs.','Shopify, ERP, ShipStation, Slack','Hourly',720,120,36,12,'Warehouse exports, ERP records and shipping logs','Two conflicting counts and a split shipment with one backordered item.',[0,1,2,3,4],{app:'custom',teamCount:3,approvals:'staged',blocks:['Restricted system access','Inconsistent data'],rules:'many',source:'missing',prep:'aoc',action:'approved',details:'IT must verify ERP write access. Warehouse leads confirm the source of truth before operations signs off.'}],
+ ['Sales lead follow-up','When a qualified inquiry arrives, enrich and score the lead, check for duplicates, assign a territory and draft a proposal. Sales approves all outbound communication.','HubSpot, Gmail, Google Docs','As events happen',90,24,35,3,'Territory matrix and CRM field definitions','A repeat inquiry, a missing postcode and an approved proposal.',[0,1,2,3],{rules:'some',services:['video']}],
+ ['Employee onboarding','When HR confirms a hire, assign onboarding tasks, collect signed forms and track training. Restrict records to authorized staff. HR approves each release.','Google Workspace, Hubstaff Tasks, DocuSign','As events happen',8,15,30,3,'Restricted onboarding folder','A redacted checklist, role-specific training plan and missing-form example.',[0,1,2],{risk:'high',action:'approved',details:'HR owns the restricted folder. Verify permissions with redacted records before launch.',training:'team'}],
+ ['Approved notification tracker','When an approved notification arrives, copy its reference, date and status into the existing tracker. Ignore duplicates and leave incomplete messages for review.','Gmail, Google Sheets','As events happen',100,4,25,1,'Approved notifications and the existing spreadsheet','One approved notification and a duplicate.',[],{}]
+]
+function sample(i){
+ const [label,description,apps,frequency,monthly,hours,rate,people,sources,examples,indices,extra]=samples[i]
+ const state=fresh(i,indices.length?'full':'quick')
+ return {...state,description,apps,frequency,monthly,hours,rate,people,sources,examples,features:indices.map(j=>areas[i].features[j][0]),...extra,
+ quickExample:indices.length?'':description,sample:true,sampleLabel:label,partner:'member',spent:0,plan:3200,software:0,outside:0,contact:'Sample project lead',email:'review@example.com',date:'Next available start',notes:'Please confirm requirements and the price before beginning work.'}
+}
+function sampleNav(){
+ const a=areas[s.area]
+ return '<section class="note"><b>Illustrative sample · '+esc(s.sampleLabel)+'</b><p>'+esc(s.description)+'</p><div class="row">'+btn('go:build','Edit answers')+btn('sample:'+s.area,'Reset example')+btn('sample:'+((s.area+1)%8),'Next example')+btn('areas','All examples')+'</div></section>'
+}
+function sampleCard(a,i){
+ return '<article class="card example-card">'+btn('area:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+a.name+'</h3><small>'+a.summary+'</small><span class="row link">From '+usd(a.low)+'</span>','open-area')+
+ '<small>'+samples[i][0]+' · '+usd(estimate(sample(i)).total)+'</small><button class="secondary" data-act="sample:'+i+'" aria-label="Preview this example for '+esc(a.name)+'">Preview this example</button></article>'
+}
 function categories(){
- return `<div class="row top">${btn('home',''+' All estimators')}<small>AI Agents & Automations</small></div>${title('What would you like to automate?','Choose a business area to explore quick wins and more involved builds.')}<div class="areas">${areas.map((a,i)=>btn('area:'+i,`<i class="icon">${icon(a.icon)}</i><h3>${a.name}</h3><small>${a.summary}</small><span class="row link">From ${usd(a.low)} ${''}</span>`,'card')).join('')}</div>
+ return `<div class="row top">${btn('home',''+' All estimators')}<small>AI Agents & Automations</small></div>${title('What would you like to automate?','Choose an area to build your own estimate or preview a completed example.')}<div class="areas">${areas.map(sampleCard).join("")}</div>
  <div class="start"><i class="icon">${icon('Layers')}</i><div class="grow"><h3>Just need initial setup?</h3><p class="small">Set up ChatGPT Business, Claude Team, Google Workspace or a database. You can also add setup to any build.</p></div>${btn('setup','Estimate setup '+'','secondary')}</div>
  <p class="center">Estimates are free. Custom automations, agents and AI Commerce System builds require an active monthly partnership.</p>`
 }
@@ -36,7 +60,7 @@ function appsText(){
 function build(){
  const a=areas[s.area],f=s.features
  return title(a.name,'Pick the closest starting point and adjust what the automation handles.')+
- btn('expanded','Load a more involved example','link top')+
+ btn('sample:'+s.area,'Preview this example','link top')+
  group('Where should we start?',options('mode',[['quick',a.quick,usd(a.low),'One trigger, one straightforward action.'],['full',a.full,usd(a.base),a.desc],['custom','Describe my own process','From '+usd(a.low),'Start with one action. We’ll confirm your requirements.']]))+
  (fast()?notice('<b>Quick estimate</b><br>Assumes '+esc(s.apps)+', working connections, one straightforward rule and no sensitive actions. Testing, basic instructions and launch assistance are included.<br><br>'+btn('go:estimate','These details fit. View estimate '+'','secondary')):'')+
  field('description','Describe the process','textarea','placeholder="What starts it, what should happen and who reviews the result?"')+
@@ -113,7 +137,7 @@ function fast(){
  return s.mode==='quick'&&s.description===areas[s.area].short&&!needsData(s)&&s.foundation==='ready'&&s.teamCount===1&&s.people<=4&&!s.services.length&&s.meeting==='none'&&s.training==='none'
 }
 function summary(r){
- return title('Your estimate','Review your selections. This preliminary estimate is free and subject to scope confirmation.')+
+ return title('Your estimate','Review your selections. This preliminary estimate is free and subject to scope confirmation.')+(s.sample?sampleNav():'')+
  `<div class="start"><i class="icon">${icon(s.mode==='setup'?'Layers':areas[s.area].icon)}</i><div><h3>${s.mode==='setup'?'Initial setup':areas[s.area].name}</h3><p class="small">${r.tier} · ${s.mode==='setup'?'Workspace and data services':esc(appsText())}</p></div></div>${breakdown(r)}${line('Full project estimate',usd(r.total),'sum')}<div id="summaryBudget">${notice('<b>'+(s.partner==='member'?'Proposed allocation':'Illustration only')+'</b>'+allocation(r))}</div>`+
  (r.flags.length?notice('<b>Before we quote</b><br>'+r.flags.map(esc).join('<br>')+'<br>Unresolved work could change this subtotal.','warn'):'')+
  `<details><summary>Scope, responsibilities and testing</summary><pre>${esc(scopeText())}</pre><p>Testing covers the agreed workflow, exceptions and handover. Larger builds may require architecture review, founder oversight and phase-by-phase approval. The quote specifies responsibilities, dependencies, exclusions, acceptance tests, dates and payment milestones.</p></details>
@@ -134,7 +158,7 @@ function scopeText(){
 }
 function report(){
  const r=estimate(s)
- return ['AOC | Preliminary project estimate (USD)',new Date().toLocaleDateString('en-US'),'',scopeText(),'',...r.items.map(x=>x.name+'    '+usd(x.price)),'Total estimate    '+usd(r.total),'',s.partner==='member'?'Proposed partner allocation':'Illustration only • monthly partnership required for builds','Plan '+usd(s.plan)+' / previously allocated '+usd(s.spent),'Available '+usd(r.available)+' / applied '+usd(r.applied),'Remaining '+usd(r.left)+' / additional approval '+usd(r.extra),...r.flags.map(x=>'Review needed • '+x),'','Seven days of launch assistance included. Further help uses regular partnership hours. Defects follow the agreed warranty.','Software and usage are separate. Testing, basic instructions and safeguards included.','No payment, budget reservation or work starts with this request. Subject to confirmation of scope, dates, responsibilities, testing, exclusions and payment milestones.',s.contact,s.email,s.date,s.notes].join('\n')
+ return ['AOC | Preliminary project estimate (USD)',s.sample?'Illustrative sample • '+s.sampleLabel:'',new Date().toLocaleDateString('en-US'),'',scopeText(),'',...r.items.map(x=>x.name+'    '+usd(x.price)),'Total estimate    '+usd(r.total),'',s.partner==='member'?'Proposed partner allocation':'Illustration only • monthly partnership required for builds','Plan '+usd(s.plan)+' / previously allocated '+usd(s.spent),'Available '+usd(r.available)+' / applied '+usd(r.applied),'Remaining '+usd(r.left)+' / additional approval '+usd(r.extra),...r.flags.map(x=>'Review needed • '+x),'','Seven days of launch assistance included. Further help uses regular partnership hours. Defects follow the agreed warranty.','Software and usage are separate. Testing, basic instructions and safeguards included.','No payment, budget reservation or work starts with this request. Subject to confirmation of scope, dates, responsibilities, testing, exclusions and payment milestones.',s.contact,s.email,s.date,s.notes].join('\n')
 }
 const views={build,apps,scope,data,delivery,estimate:summary,request}
 function render(scroll=false){
@@ -225,12 +249,9 @@ document.addEventListener('click',e=>{
  if(cmd==='preview')return go('preview')
  if(cmd==='print'){if(dialog.open)dialog.close();$('#print').innerHTML='<h2>Always Open Commerce</h2><pre>'+esc(report())+'</pre>';window.print();return}
  if(cmd==='mobile'){mobile=!mobile;return render()}
- if(cmd==='expanded'&&s.mode!=='setup'){
- const area=s.area;start(area,'full')
- for(const j of [[0,1,2,3],[0,1,2,4,5],[0,1,2],[0,1,2,3],[0,1,2,3,4],[0,1,2,3],[0,1,2],[0,1,2,3]][area])toggleFeature(areas[area].features[j][0],true)
- if(area===3){s.approvals='multiple';s.rules='large';s.teamCount=2}
- if(area===4){s.app='custom';s.teamCount=3;s.approvals='staged';s.blocks=['Restricted system access','Inconsistent data'];s.rules='many';s.source='missing';s.prep='aoc'}
- return go('build')
+ if(cmd==='sample'){
+ s=sample(Number(k));previous=0;answer=''
+ return go('estimate')
  }
  if(cmd==='remove'){
  if(s.features.includes(k))toggleFeature(k,false)
@@ -245,6 +266,7 @@ function update(el){
  if(k==='jump')return go(v)
  if(k==='risk')s.autoRisk=false
  if(k==='mode'){
+ if(s.sample){start(s.area,v);return}
  s.autoBase=false
  const current=areas[s.area],old=s.description
  const n=fresh(s.area,v)
