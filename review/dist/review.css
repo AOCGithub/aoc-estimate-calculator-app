@@ -74,3 +74,12 @@ aside .lines .line>span{min-width:0;overflow-wrap:anywhere}
 .note .row{flex-wrap:wrap;margin-top:12px}
 .note p{margin-top:6px}
 @media(max-width:600px){.areas{grid-template-columns:1fr}}
+#description{min-height:170px}
+.tools{justify-content:space-between;margin:12px 0}
+.lines .small{margin:12px 0 4px}
+main details{border-top:1px solid var(--line);padding-top:16px}
+main details[open]>summary{color:var(--blue)}
+main details>.choices{margin-top:14px}
+main details .field{margin-top:5px}
+main .title+.small{margin-top:12px}
+main .note p{margin:6px 0}
