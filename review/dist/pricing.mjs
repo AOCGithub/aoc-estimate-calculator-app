@@ -21,7 +21,7 @@ export function fresh(area=1,mode='quick'){
  const a=areas[area],setup=mode==='setup',quick=mode==='quick'
  return {area,mode,description:setup?'':quick?a.short:mode==='custom'?'':a.desc,apps:setup?'':quick&&area===1?'WordPress, Slack':a.apps,
  features:[],channels:1,foundation:setup?'configure':'ready',ai:'',google:false,database:false,workspace:'Account setup',docs:false,volume:'Up to 25',readiness:'Ready to use',owner:'Our team provides it',dbGoal:'Create a new database',dbOverlap:'Separate data',dbPrepOwner:'AOC',dbTables:'1–3',dbRelationships:'Independent lists',dbMigration:'No import or migration',dbAccess:'Same access',dbReadiness:'Clean and consistent',dbRecords:'Up to 1,000',dbCutover:'Yes, we can pause updates',
- app:'native',rules:'simple',approvals:'one',action:'review',risk:'low',source:'ready',prep:'client',blocks:[],details:'',teamCount:1,people:1,meeting:'none',training:'none',services:[],partner:'prospect',plan:3200,spent:0,hours:'',rate:'',frequency:'As events happen',monthly:'',solution:'workflow',date:'',notes:'',contact:'',email:'',...(!setup&&area===3&&!quick?{risk:'high',apps:'Hubstaff, Google Sheets, Wave'}:{})}
+ app:'native',rules:'simple',approvals:'one',action:'review',risk:'low',source:'ready',prep:'client',blocks:[],details:'',teamCount:1,people:1,meeting:'none',training:'none',services:[],hours:'',rate:'',frequency:'As events happen',monthly:'',solution:'workflow',date:'',notes:'',contact:'',email:'',...(!setup&&area===3&&!quick?{risk:'high',apps:'Hubstaff, Google Sheets, Wave'}:{})}
 }
 export function needsData(s){return s.mode!=='setup'&&(s.mode!=='quick'||s.features.length>0||s.app!=='native'||s.rules!=='simple'||s.risk!=='low'||s.action!=='review'||s.blocks.length>0||s.source!=='ready'||s.solution==='agent'||s.approvals!=='one'||s.teamCount>1||s.people>4)}
 export const hasSetup=s=>s.foundation==='configure'&&(s.ai||s.google||s.database)
@@ -64,9 +64,9 @@ export function estimate(s){
  let build=items.reduce((t,x)=>t+x.price,0)
  if(build>=12000||s.teamCount>=3&&s.app==='custom')flags.push('Architecture, dependencies and phased sign-off need a planning review.')
  for(let id of [s.meeting,s.training,...s.services])if(extras[id]&&!(id==='video'&&hasSetup(s)))add('delivery',...extras[id],id)
- const total=items.reduce((t,x)=>t+x.price,0),available=Math.max(0,s.plan-s.spent),applied=Math.min(total,available)
+ const total=items.reduce((t,x)=>t+x.price,0)
  const tier=setup?'Initial setup':tiers[build>=12000?4:build>=5000?3:build>=2000?2:build>=750?1:0]
- const route=s.partner==='member'?'support@alwaysopencommerce.com':'solutions@alwaysopencommerce.com'
- const cta=s.partner!=='member'?'Ask about partnership':build>=12000||s.app==='custom'||s.blocks.length?'Request a planning review':flags.length||setup||build>=2000?'Request a scoped quote':build>=750?'Request price confirmation':'Request this automation'
- return {items,flags,total,build,tier,available,applied,extra:Math.round((total-applied)*100)/100,left:Math.round((available-applied)*100)/100,cta,route}
+ const route='support@alwaysopencommerce.com'
+ const cta=build>=12000||s.app==='custom'||s.blocks.length?'Request a planning review':flags.length||setup||build>=2000?'Request a scoped quote':build>=750?'Request price confirmation':'Request this automation'
+ return {items,flags,total,build,tier,cta,route}
 }
