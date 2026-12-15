@@ -60,7 +60,7 @@ export function estimate(s){
  }
  if(hasSetup(s)){let p=setupCost(s);for(const row of p.lines)add('apps',row.label,row.amount);if(p.reviewRequired||p.flags.length)flags.push('Confirm setup assumptions and any work beyond the package limits.')}
  else if(s.foundation==='configure')flags.push('Select at least one setup service.')
- if(!setup&&(s.mode==='custom'||s.mode==='quick'&&s.description!==area.short))flags.push('Confirm that the custom description matches these selections.')
+ if(!setup&&(s.mode==='custom'||s.mode==='quick'&&s.description!==area.short&&s.description!==s.quickExample))flags.push('Confirm that the custom description matches these selections.')
  let build=items.reduce((t,x)=>t+x.price,0)
  if(build>=12000||s.teamCount>=3&&s.app==='custom')flags.push('Architecture, dependencies and phased sign-off need a planning review.')
  for(let id of [s.meeting,s.training,...s.services])if(extras[id]&&!(id==='video'&&hasSetup(s)))add('delivery',...extras[id],id)
