@@ -23,7 +23,7 @@ const option=(key,value,label,price='',desc='')=>{
 const options=(key,rows)=>rows.map(row=>option(key,...row)).join('')
 function home(){
  const card=(id,art,h,p,action)=>btn(id,`<div class="art">${art.map(i=>`<i>${icon(i)}</i>`).join('<b></b>')}</div><h2>${h}</h2><p>${p}</p><span class="primary">${action} ${''}</span>`,'card')
- return `<div class="intro"><div class="eyebrow">Free project estimator</div>${title('What would you like to build?','Choose a service to explore your options and get a preliminary estimate.')}</div><div class="landing">${card('areas',['Mail','Workflow','FileText'],'AI Agents & Automations','Start with a simple alert, set up your AI workspace or connect a process across teams. Get an estimate as you finish each section.','Explore automations')}${card('legacy',['Package','Store','ShoppingCart'],'Legacy Services','Plan an ecommerce migration, a new store or improvements to your existing site. One-off projects are open to everyone.','View project options')}</div><p class="center">${icon('ShieldCheck')} Private preview. Sample inputs stay in this tab. Requests and payments are disabled.</p>`
+ return `<div class="intro"><div class="eyebrow">Free project estimator</div>${title('What would you like to build?','Choose a service to explore your options and get a preliminary estimate.')}</div><div class="landing">${card('areas',['Mail','Workflow','FileText'],'AI Agents & Automations','Start with a simple alert, set up your AI workspace or connect a process across teams. See your estimate update as you choose.','Explore automations')}${card('legacy',['Package','Store','ShoppingCart'],'Legacy Services','Plan an ecommerce migration, a new store or improvements to your existing site. One-off projects are open to everyone.','View project options')}</div><p class="center">${icon('ShieldCheck')} Private preview. Sample inputs stay in this tab. Requests and payments are disabled.</p>`
 }
 const samples=[
  ['Catalog cleanup','Each week, check 200 supplier records against our catalog. Flag inconsistent variants, improve product titles, generate draft images and stage the changes for merchandising approval. Keep live prices unchanged.','Shopify, Google Sheets, Google Drive, ChatGPT','Weekly',4,20,32,3,'Supplier feed and catalog export','A parent product with three sizes, a missing SKU and one discontinued variant.',[0,1,2,3],{services:['sop'],rules:'some'}],
@@ -74,6 +74,58 @@ function build(){
  (s.sample?notice('Illustrative sample loaded. Review or edit the answers before continuing.'):'')+
  more('Optional ROI predictor','<p>Estimate the value of time saved. This does not affect your build price.</p><div class="pair">'+field('hours','Monthly hours','number','min=0')+field('rate','Hourly cost ($)','number','min=0')+'</div>')
 }
+function modeField(){
+ return select('mode','How involved is the process?',[['quick','One straightforward action'],['full','Several steps or handoffs'],['custom','Other or not sure yet']])+
+ (s.savedScope?notice((s.mode==='quick'?'<b>Single action</b><p>'+esc(s.description)+'</p>':'')+btn('restoreScope','Restore previous workflow')):'')
+}
+function confirmScope(mode){
+ const quick=mode==='quick',a=areas[s.area],n=s.features.length
+ const sampleQuick=s.sample&&s.topic==null
+ const desc=sampleQuick?a.short:s.topic!=null&&s.task!=='Not sure yet'?s.task:''
+ const apps=sampleQuick?fresh(s.area).apps:s.apps
+ const reduced={...s,features:[],additional:[],mode}
+ modal(quick?'Simplify your automation?':'Set aside the selected steps?',
+ '<p>'+(n?'This removes '+n+' selected '+(n===1?'step':'steps')+' from the estimate. ':'')+'You can restore the previous workflow by choosing “Several steps or handoffs”.</p>'+
+ (n?'<ul>'+s.features.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>':'')+
+ (quick?'<label class="field">What single action should it perform?<textarea id="singleTask" maxlength="4000" placeholder="'+esc(a.short)+'">'+esc(desc)+'</textarea></label><label class="field">Apps involved<input id="singleApps" type="text" value="'+esc(apps)+'"></label>':'')+
+ notice('Preliminary estimate if you switch <b>'+usd(estimate(reduced).total)+'</b>')+
+ '<div class="actions">'+btn('close','Keep current scope','secondary')+btn('switchScope:'+mode,quick?'Simplify automation':'Set aside steps','primary')+'</div>')
+}
+function switchScope(mode){
+ const quick=mode==='quick'
+ if(quick&&!$('#singleTask').value.trim()){
+ const input=$('#singleTask')
+ input.setCustomValidity('Describe one action to continue.')
+ input.reportValidity()
+ input.oninput=()=>input.setCustomValidity('')
+ return
+ }
+ if(!s.savedScope){
+ const keys=['description','apps','features','channels','sampleLabel','inferred','quickExample','autoBase','additional','task','output','origin','destination','livePrice','ecoTitle','frequency','monthly','sources','examples','hours','rate']
+ s.savedScope=Object.fromEntries(keys.map(key=>[key,s[key]]))
+ }
+ s.mode=mode;s.features=[];s.autoBase=false
+ if(s.topic!=null)s.additional=[]
+ if(quick){
+ s.description=$('#singleTask').value.trim()
+ s.apps=$('#singleApps').value.trim()
+ s.inferred=s.description
+ s.quickExample=s.description===areas[s.area].short?s.description:''
+ if(s.sample){
+ s.sampleLabel=s.description===areas[s.area].short?areas[s.area].quick:'Single action'
+ s.hours='';s.rate='';s.monthly='';s.frequency='As events happen';s.sources='';s.examples=''
+ }
+ }
+ if(s.topic!=null)reconcile(s)
+ answer='';dialog.close();render()
+}
+function restoreScope(){
+ Object.assign(s,s.savedScope)
+ delete s.savedScope
+ s.mode='full'
+ if(s.topic!=null)reconcile(s)
+ answer='Previous workflow restored.'
+}
 function ecommerceScope(){
  const a=topics[s.topic],extra=choices(s)
  const locked=s.features.some(k=>!s.additional.includes(k))||s.output==='channels'
@@ -85,7 +137,7 @@ function ecommerceScope(){
  (s.output==='channels'?field('destination','Which channels?'):'')+
  (s.topic===8&&s.action!=='review'?option('livePrice','yes','Update live prices'):'')+
  select('products','About how many products or SKUs per run?',volumes)+
- (locked?notice('This selection requires a multi-step workflow. Change the task or result above to simplify it.'):select('mode','How involved is the process?',[['quick','One straightforward action'],['full','Several steps or handoffs'],['custom','Other or not sure yet']]))+
+ (locked?notice('This selection requires a multi-step workflow. Change the task or result above to simplify it.'):modeField())+
  (s.mode==='full'&&extra.length?more('Additional steps',extra.map(k=>option('additional',k,k)).join('')):'')+
  (s.features.some(k=>riskKeys.includes(k))?notice('This action requires sensitive operation testing. The allowance is applied once.'):select('risk','Could an error affect money, inventory, orders or sensitive records?',[['low','No'],['high','Yes, enhanced safeguards required'],['unknown','Not sure, review required']]))+
  scopeDetails()
@@ -95,7 +147,7 @@ function scope(){
  const a=areas[s.area],f=s.features
  return title('Process and scope','Check the suggested answers and change anything that doesn’t fit.')+
  (answer?'<p class="small muted">'+esc(answer)+'</p>':'')+
- select('mode','How involved is the process?',[['quick','One straightforward action'],['full','Several steps or handoffs'],['custom','Other or not sure yet']])+
+ modeField()+
  (s.mode==='full'||f.length?'<p class="small muted">'+a.full+' · '+a.desc+'</p>':'')+
  more('What should it do?'+(f.length?' ('+f.length+' selected)':''),'<p>Choose any additional steps. These use the multi-step workflow.</p>'+
  a.features.map(([k])=>option('features',k,k,'',k==='Publish approved WordPress drafts'?'Also creates a WordPress draft.':'')).join('')+
@@ -158,8 +210,14 @@ function sidebar(){
  const value=r?.total?usd(r.total):'To estimate'
  return '<div class="total"><h2>Your build</h2><strong aria-live="polite">'+value+'</strong><br><small>Preliminary estimate · USD</small></div><div class="lines">'+
  (r?.total?grouped(r).map(([label,cost])=>line(label,usd(cost))).join(''):'')+
- '<p class="small muted">'+(page==='estimate'||page==='request'?'Final pricing follows review.':r?.total?'Updates when you leave this section.':'Complete the first section to see an estimate.')+'</p>'+
+ '<p class="small muted">'+(page==='estimate'||page==='request'?'Final pricing follows review.':r?.total?'Updates as you change your selections.':'Complete the first section to see an estimate.')+'</p>'+
  (r?.flags.length?'<p class="small">Some details need review.</p>':'')+'</div>'
+}
+function refreshPrice(){
+ if(!completed||!$('aside'))return
+ completed=estimate(s)
+ $('aside').innerHTML=sidebar()
+ $('button.mobile b').innerHTML=(completed.total?usd(completed.total):'Your estimate')+' '+icon('ChevronDown')
 }
 function roi(){
  let t=Number(s.hours)*.8,v=t*Number(s.rate),cash=Number(s.outside||0)+Number(s.software||0)
@@ -195,6 +253,7 @@ function report(){
 const views={build,apps,scope,data,delivery,estimate:summary,request}
 function render(scroll=false){
  let r=estimate(s),all=steps(),i=all.indexOf(page),next=all[i+1]
+ if(completed||s.mode==='setup'&&page==='apps')completed=r
  $('#reset').hidden=page==='home'
  if(page==='home')app.innerHTML=home()
  else if(page==='areas')app.innerHTML=categories()
@@ -277,6 +336,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile&&!dialog.ope
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return
  const [cmd,k]=el.dataset.act.split(':')
+ if(cmd==='switchScope')return switchScope(k)
+ if(cmd==='restoreScope'){restoreScope();return render()}
  if(cmd==='close')return dialog.close()
  if(cmd==='home'||cmd==='areas'||cmd==='legacy')return go(cmd)
  if(cmd==='go')return go(k)
@@ -318,8 +379,15 @@ function update(el){
  let k=el.name||el.id,v=el.value
  if(k==='jump')return go(v)
  if(k==='risk')s.autoRisk=false
+ if(s.savedScope&&(k==='features'||k==='task'||k==='output'))delete s.savedScope
  if(k==='mode'){
 
+ if(v==='full'&&s.savedScope)return restoreScope()
+ if(v!=='full'&&(s.features.length||v==='quick'&&(s.mode==='full'||s.savedScope))){
+ el.value=s.mode
+ confirmScope(v)
+ return
+ }
  if(v!=='full')s.features=[]
  if(s.topic!=null&&v!=='full')s.additional=[]
  s.mode=v;s.autoBase=false
@@ -336,8 +404,10 @@ function update(el){
 
 document.addEventListener('input',e=>{
  const el=e.target
+ if(dialog.contains(el))return
  if(['number','textarea','text','email'].includes(el.type)){
  update(el)
+ if(el.type==='number')refreshPrice()
  if(['rate','hours','outside','software'].includes(el.id)&&$('#roi'))$('#roi').innerHTML=roi()
  }
 })
@@ -346,8 +416,8 @@ document.addEventListener('change',e=>{
  if(['text','email','textarea'].includes(el.type))return
  const opened=[...document.querySelectorAll('main details')].map(d=>d.open)
  update(el)
- if(el.id==='jump')return
- if(el.type==='number'){el.value=s[el.id];return}
+ if(el.id==='jump'||dialog.open)return
+ if(el.type==='number'){el.value=s[el.id];refreshPrice();return}
  render()
  document.querySelectorAll('main details').forEach((d,i)=>d.open=!!opened[i])
  if(el.id)document.getElementById(el.id)?.focus({preventScroll:true})
