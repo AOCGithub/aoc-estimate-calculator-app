@@ -41,23 +41,22 @@ function sample(i){
  return {...state,description,apps,frequency,monthly,hours,rate,people,sources,examples,features:indices.map(j=>areas[i].features[j][0]),...extra,
  quickExample:indices.length?'':description,sample:true,sampleLabel:label,software:0,outside:0,contact:'Sample project lead',email:'review@example.com',date:'Next available start',notes:'Please confirm requirements and the price before beginning work.'}
 }
-function sampleNav(){
- if(s.topic!=null&&!s.rootSample)return '<section class="note"><b>Illustrative sample · '+esc(s.sampleLabel)+'</b><p>'+esc(s.description)+'</p><div class="row">'+btn('go:build','Edit answers')+btn('demo:'+s.topic,'Reset example')+btn('demo:'+((s.topic+1)%topics.length),'Next example')+btn('go:topics','All ecommerce examples')+'</div></section>'
- return '<section class="note"><b>Illustrative sample · '+esc(s.sampleLabel)+'</b><p>'+esc(s.description)+'</p><div class="row">'+btn('go:build','Edit answers')+btn('sample:'+s.area,'Reset example')+btn('sample:'+((s.area+1)%8),'Next example')+btn('areas','All examples')+'</div></section>'
+function areaCard(a,i){
+ return btn('area:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+a.name+'</h3><small>'+a.summary+'</small><span class="row link">From '+usd(a.low)+'</span>','card')
 }
-function sampleCard(a,i){
- return '<article class="card example-card">'+btn('area:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+a.name+'</h3><small>'+a.summary+'</small><span class="row link">From '+usd(a.low)+'</span>','open-area')+
- '<small>'+samples[i][0]+'</small><button class="secondary" data-act="sample:'+i+'" aria-label="Preview this example for '+esc(a.name)+'">Preview this example</button></article>'
+function examplePanel(){
+ const topic=topics[s.topic],label=topic?.label||samples[s.area][0],description=topic?.description||samples[s.area][1]
+ return '<button class="link" data-act="toggleExample" aria-expanded="false" aria-controls="examplePanel">View Example</button><section id="examplePanel" hidden><div class="note"><h3>'+esc(label)+' example</h3><p>'+esc(description)+'</p>'+btn('useExample','Use this example','secondary')+'<p class="small">Loads sample answers for you to review and edit.</p></div></section>'
 }
 function categories(){
- return `<div class="row top">${btn('home',''+' All estimators')}<small>AI Agents & Automations</small></div>${title('What would you like to automate?','Choose an area to build your own estimate or preview a completed example.')}<div class="areas">${areas.map(sampleCard).join("")}</div>
+ return `<div class="row top">${btn('home',''+' All estimators')}<small>AI Agents & Automations</small></div>${title('What would you like to automate?','Choose the business area that best fits your process.')}<div class="areas">${areas.map(areaCard).join("")}</div>
  <div class="start"><i class="icon">${icon('Layers')}</i><div class="grow"><h3>Just need initial setup?</h3><p class="small">Set up ChatGPT Business, Claude Team, Google Workspace or a database. You can also add setup to any build.</p></div>${btn('setup','Estimate setup '+'','secondary')}</div>
  <p class="center">Estimates are free. Custom automations, agents and AI Commerce System builds require an active monthly partnership.</p>`
 }
 function topicMenu(){
- const card=(a,i)=>'<article class="card example-card">'+btn('topic:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+esc(a.name)+'</h3><small>'+esc(a.summary)+'</small>','open-area')+'<small>'+esc(a.label)+'</small><button class="secondary" data-act="demo:'+i+'" aria-label="Preview this example for '+esc(a.name)+'">Preview this example</button></article>'
+ const card=(a,i)=>btn('topic:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+esc(a.name)+'</h3><small>'+esc(a.summary)+'</small>','card')
  const other=topics[8]
- return '<div class="row top">'+btn('areas','Business areas')+'<small>Ecommerce Operations</small></div>'+title('What would you like to automate?','Choose the closest match or preview a completed example.')+'<div class="areas">'+topics.slice(0,8).map(card).join('')+'</div><div class="start"><i class="icon">'+icon(other.icon)+'</i><div class="grow">'+btn('topic:8','<h3>'+other.name+'</h3><small>'+other.summary+'</small>','open-area')+'</div>'+btn('demo:8','Preview this example','secondary')+'</div>'
+ return '<div class="row top">'+btn('areas','Business areas')+'<small>Ecommerce Operations</small></div>'+title('What would you like to automate?','Choose the closest match to describe your process.')+'<div class="areas">'+topics.slice(0,8).map(card).join('')+'</div>'+btn('topic:8','<i class="icon">'+icon(other.icon)+'</i><div class="grow"><h3>'+other.name+'</h3><small>'+other.summary+'</small></div>','start')
 }
 function appsText(){
  const list=s.apps.split(',').map(k=>k.trim()).filter(Boolean)
@@ -68,11 +67,11 @@ function appsText(){
 function build(){
  const topic=topics[s.topic],a=topic?{...topic,short:topic.description}:areas[s.area]
  return title('Describe your process',topic?.guide||'Tell us what starts the work, what happens next and what you want to automate.')+
- '<div class="row top"><b>'+a.name+'</b>'+(topic?btn('go:topics','Change selection')+btn('demo:'+s.topic,'Preview this example'):btn('sample:'+s.area,'Preview this example'))+'</div>'+
- field('description','Your process description','textarea','placeholder="For example, '+esc(a.short)+'"')+
- '<div class="row tools">'+(topic?btn('useTopic','Use this example'):btn('quick','Use quick example'))+(window.SpeechRecognition||window.webkitSpeechRecognition?btn('voice',icon('Mic')+' Dictate'):'')+'</div>'+
+ '<div class="row top"><b>'+a.name+'</b>'+(topic?btn('go:topics','Change selection'):'')+'</div>'+examplePanel()+
+ field('description','Your process description','textarea','placeholder="Describe your process here…"')+
+ '<div class="row tools">'+(window.SpeechRecognition||window.webkitSpeechRecognition?btn('voice',icon('Mic')+' Dictate'):'')+'</div>'+
  '<p class="small muted">Use sample information only. Leave out passwords and private records.</p>'+
- (s.mode==='quick'&&s.description===a.short&&(!topic||s.sample)&&s.foundation==='ready'&&!needsData(s)?notice('Assumes working connections to '+esc(s.apps)+' and no special handling. '+btn('go:estimate','View quick estimate')):'')+
+ (s.sample?notice('Illustrative sample loaded. Review or edit the answers before continuing.'):'')+
  more('Optional ROI predictor','<p>Estimate the value of time saved. This does not affect your build price.</p><div class="pair">'+field('hours','Monthly hours','number','min=0')+field('rate','Hourly cost ($)','number','min=0')+'</div>')
 }
 function ecommerceScope(){
@@ -167,7 +166,7 @@ function roi(){
  return (cash?notice('Potential direct expense reduction of '+usd(cash)+' per month if fully replaced. Verify before counting savings.'):'')+(t&&v?notice(`Assuming 80% of manual time is reclaimed, you could redirect ${+t.toFixed(1)} hours each month, worth ${usd(v)}. Estimated capacity payback is ${(estimate(s).total/v).toFixed(1)} months before software costs. This is illustrative capacity, not cash savings.`):'')
 }
 function summary(r){
- return title('Your estimate','Review your selections. This preliminary estimate is free and subject to scope confirmation.')+(s.sample?sampleNav():'')+
+ return title('Your estimate','Review your selections. This preliminary estimate is free and subject to scope confirmation.')+(s.sample?notice('Illustrative sample · '+esc(s.sampleLabel)+' '+btn('go:build','Edit answers')):'')+
 
  '<div class="start"><i class="icon">'+icon(s.mode==='setup'?'Layers':areas[s.area].icon)+'</i><div><small>Estimated implementation price</small><h2>'+usd(r.total)+'</h2></div></div>'+
  (r.flags.length?notice('<b>Details to confirm</b><br>'+r.flags.map(esc).join('<br>'),'warn'):'')+
@@ -212,7 +211,7 @@ function render(scroll=false){
 function selectNav(all){return `<select aria-label="Estimate steps" id="jump">${all.map(k=>`<option value="${k}" ${page===k?'selected':''}>${names[k]}</option>`).join('')}</select>`}
 function modal(title,html){dialog.innerHTML=`<div class="pricehead"><h2>${title}</h2>${btn('close','Close '+icon('X'))}</div>${html}`;dialog.showModal()}
 function go(to){
- if(page==='build'&&s.mode!=='setup'&&['scope','apps','delivery'].includes(to)&&!s.description.trim())return modal('Describe your process','<p>Enter a short description or use the quick example.</p>')
+ if(page==='build'&&s.mode!=='setup'&&['scope','apps','delivery'].includes(to)&&!s.description.trim())return modal('Describe your process','<p>Enter a short description or choose View Example.</p>')
  if(page==='build'&&s.description.trim()&&s.inferred!==s.description&&!['home','areas','topics','build'].includes(to)){
  if(s.topic!=null){s=infer(s);answer='Suggested from your description using local matching. Check these answers before continuing.'}
  else  if(!s.sample&&s.mode!=='setup'&&s.description!==areas[s.area].short)suggest()
@@ -282,13 +281,27 @@ document.addEventListener('click',e=>{
  if(cmd==='home'||cmd==='areas'||cmd==='legacy')return go(cmd)
  if(cmd==='go')return go(k)
  if(cmd==='reset')return modal('Start over?',`<p>Clear this estimate?</p><div class="actions">${btn('close','Keep editing')}${btn('clear','Clear estimate','primary')}</div>`)
- if(cmd==='clear'){s=fresh();return go('home')}
+ if(cmd==='clear'){s=fresh();answer='';completed=null;$('#print').innerHTML='';return go('home')}
  if(cmd==='area'&&+k===0)return go('topics')
  if(cmd==='topic'){s=initTopic(+k);answer='';return go('build')}
- if(cmd==='demo'||cmd==='useTopic'){s=example(cmd==='demo'?+k:s.topic);answer='';return go(cmd==='demo'?'estimate':'build')}
+ if(cmd==='toggleExample'){
+ const panel=$('#examplePanel')
+ panel.hidden=!panel.hidden
+ el.setAttribute('aria-expanded',String(!panel.hidden))
+ el.textContent=panel.hidden?'View Example':'Hide Example'
+ return
+ }
+ if(cmd==='useExample'&&s.description.trim())return modal('Replace your answers?', '<p>This will replace your description and current selections with the sample.</p><div class="actions">'+btn('close','Keep editing')+btn('replaceExample','Use this example','primary')+'</div>')
+ if(cmd==='useExample'||cmd==='replaceExample'){
+ if(dialog.open)dialog.close()
+ s=s.topic!=null?example(s.topic):sample(s.area)
+ s.inferred=s.description
+ completed=null;answer='';mobile=false
+ return render(true)
+ }
  if(cmd==='area'){start(+k,'custom');return go('build')}
  if(cmd==='setup'){start(1,'setup');return go('apps')}
- if(cmd==='quick'){start(s.area,'quick');render();return}
+
  if(cmd==='voice'){
  let x=new (window.SpeechRecognition||window.webkitSpeechRecognition)()
  x.onresult=e=>{s.description=e.results[0][0].transcript;render()};x.onerror=()=>{answer='Dictation unavailable. Enter your description directly.';render()};x.start();el.textContent='Listening…';x.onend=()=>{el.textContent='Dictate'};return
@@ -296,10 +309,10 @@ document.addEventListener('click',e=>{
  if(cmd==='preview')return go('preview')
  if(cmd==='print'){if(dialog.open)dialog.close();$('#print').innerHTML='<h2>Always Open Commerce</h2><pre>'+esc(report())+'</pre>';window.print();return}
  if(cmd==='mobile'){mobile=!mobile;return render()}
- if(cmd==='sample'){
- s=+k===0?{...example(8),rootSample:true}:sample(Number(k));completed=null;answer=''
- return go('estimate')
- }
+
+
+
+
  })
 function update(el){
  let k=el.name||el.id,v=el.value
