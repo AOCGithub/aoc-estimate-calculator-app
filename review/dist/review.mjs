@@ -1,3 +1,4 @@
+import {topics,initTopic,example,infer,reconcile,choices,origins,outputs,volumes,scopeInfo} from './ecommerce.mjs'
 import {areas,extras,estimate,fresh,needsData,hasSetup,riskKeys} from './pricing.mjs'
 import {icons} from './icons.mjs'
 const $=q=>document.querySelector(q),app=$('#app'),dialog=$('#dialog')
@@ -41,6 +42,7 @@ function sample(i){
  quickExample:indices.length?'':description,sample:true,sampleLabel:label,software:0,outside:0,contact:'Sample project lead',email:'review@example.com',date:'Next available start',notes:'Please confirm requirements and the price before beginning work.'}
 }
 function sampleNav(){
+ if(s.topic!=null&&!s.rootSample)return '<section class="note"><b>Illustrative sample · '+esc(s.sampleLabel)+'</b><p>'+esc(s.description)+'</p><div class="row">'+btn('go:build','Edit answers')+btn('demo:'+s.topic,'Reset example')+btn('demo:'+((s.topic+1)%topics.length),'Next example')+btn('go:topics','All ecommerce examples')+'</div></section>'
  return '<section class="note"><b>Illustrative sample · '+esc(s.sampleLabel)+'</b><p>'+esc(s.description)+'</p><div class="row">'+btn('go:build','Edit answers')+btn('sample:'+s.area,'Reset example')+btn('sample:'+((s.area+1)%8),'Next example')+btn('areas','All examples')+'</div></section>'
 }
 function sampleCard(a,i){
@@ -52,6 +54,11 @@ function categories(){
  <div class="start"><i class="icon">${icon('Layers')}</i><div class="grow"><h3>Just need initial setup?</h3><p class="small">Set up ChatGPT Business, Claude Team, Google Workspace or a database. You can also add setup to any build.</p></div>${btn('setup','Estimate setup '+'','secondary')}</div>
  <p class="center">Estimates are free. Custom automations, agents and AI Commerce System builds require an active monthly partnership.</p>`
 }
+function topicMenu(){
+ const card=(a,i)=>'<article class="card example-card">'+btn('topic:'+i,'<i class="icon">'+icon(a.icon)+'</i><h3>'+esc(a.name)+'</h3><small>'+esc(a.summary)+'</small>','open-area')+'<small>'+esc(a.label)+'</small><button class="secondary" data-act="demo:'+i+'" aria-label="Preview this example for '+esc(a.name)+'">Preview this example</button></article>'
+ const other=topics[8]
+ return '<div class="row top">'+btn('areas','Business areas')+'<small>Ecommerce Operations</small></div>'+title('What would you like to automate?','Choose the closest match or preview a completed example.')+'<div class="areas">'+topics.slice(0,8).map(card).join('')+'</div><div class="start"><i class="icon">'+icon(other.icon)+'</i><div class="grow">'+btn('topic:8','<h3>'+other.name+'</h3><small>'+other.summary+'</small>','open-area')+'</div>'+btn('demo:8','Preview this example','secondary')+'</div>'
+}
 function appsText(){
  const list=s.apps.split(',').map(k=>k.trim()).filter(Boolean)
  if(s.features.some(k=>k.includes('WordPress'))&&!list.some(k=>k.toLowerCase()==='wordpress'))list.push('WordPress')
@@ -59,16 +66,33 @@ function appsText(){
 }
 
 function build(){
- const a=areas[s.area]
- return title('Describe your process','Tell us what starts the work, what happens next and what you want to automate.')+
- '<div class="row top"><b>'+a.name+'</b>'+btn('sample:'+s.area,'Preview this example')+'</div>'+
+ const topic=topics[s.topic],a=topic?{...topic,short:topic.description}:areas[s.area]
+ return title('Describe your process',topic?.guide||'Tell us what starts the work, what happens next and what you want to automate.')+
+ '<div class="row top"><b>'+a.name+'</b>'+(topic?btn('go:topics','Change selection')+btn('demo:'+s.topic,'Preview this example'):btn('sample:'+s.area,'Preview this example'))+'</div>'+
  field('description','Your process description','textarea','placeholder="For example, '+esc(a.short)+'"')+
- '<div class="row tools">'+btn('quick','Use quick example')+(window.SpeechRecognition||window.webkitSpeechRecognition?btn('voice',icon('Mic')+' Dictate'):'')+'</div>'+
+ '<div class="row tools">'+(topic?btn('useTopic','Use this example'):btn('quick','Use quick example'))+(window.SpeechRecognition||window.webkitSpeechRecognition?btn('voice',icon('Mic')+' Dictate'):'')+'</div>'+
  '<p class="small muted">Use sample information only. Leave out passwords and private records.</p>'+
- (s.mode==='quick'&&s.description===a.short&&s.foundation==='ready'&&!needsData(s)?notice('Assumes working connections to '+esc(s.apps)+' and no special handling. '+btn('go:estimate','View quick estimate')):'')+
+ (s.mode==='quick'&&s.description===a.short&&(!topic||s.sample)&&s.foundation==='ready'&&!needsData(s)?notice('Assumes working connections to '+esc(s.apps)+' and no special handling. '+btn('go:estimate','View quick estimate')):'')+
  more('Optional ROI predictor','<p>Estimate the value of time saved. This does not affect your build price.</p><div class="pair">'+field('hours','Monthly hours','number','min=0')+field('rate','Hourly cost ($)','number','min=0')+'</div>')
 }
+function ecommerceScope(){
+ const a=topics[s.topic],extra=choices(s)
+ const locked=s.features.some(k=>!s.additional.includes(k))||s.output==='channels'
+ return title('Process and scope',a.name)+
+ (answer?'<p class="small muted">'+esc(answer)+'</p>':'')+
+ select('task',a.question,[...a.tasks,'Not sure yet'])+
+ select('origin','Where does the information come from?',origins)+
+ select('output','What should happen to the result?',outputs)+
+ (s.output==='channels'?field('destination','Which channels?'):'')+
+ (s.topic===8&&s.action!=='review'?option('livePrice','yes','Update live prices'):'')+
+ select('products','About how many products or SKUs per run?',volumes)+
+ (locked?notice('This selection requires a multi-step workflow. Change the task or result above to simplify it.'):select('mode','How involved is the process?',[['quick','One straightforward action'],['full','Several steps or handoffs'],['custom','Other or not sure yet']]))+
+ (s.mode==='full'&&extra.length?more('Additional steps',extra.map(k=>option('additional',k,k)).join('')):'')+
+ (s.features.some(k=>riskKeys.includes(k))?notice('This action requires sensitive operation testing. The allowance is applied once.'):select('risk','Could an error affect money, inventory, orders or sensitive records?',[['low','No'],['high','Yes, enhanced safeguards required'],['unknown','Not sure, review required']]))+
+ scopeDetails()
+}
 function scope(){
+ if(s.topic!=null)return ecommerceScope()
  const a=areas[s.area],f=s.features
  return title('Process and scope','Check the suggested answers and change anything that doesn’t fit.')+
  (answer?'<p class="small muted">'+esc(answer)+'</p>':'')+
@@ -79,7 +103,10 @@ function scope(){
  (f.includes('Publish to social channels')?field('channels','Social channels','number','min=1 max=30'):''))+
  select('action','What happens before an action is taken?',[['review','Draft, notify or update a simple tracker'],['approved','A person approves the action'],['automatic','Execute automatically within agreed limits']])+
  (s.features.some(k=>riskKeys.includes(k))?notice('This action requires sensitive operation testing. The allowance is applied once.'):select('risk','Could an error affect money, inventory, orders or sensitive records?',[['low','No'],['high','Yes, enhanced safeguards required'],['unknown','Not sure, review required']]))+
- more('Rules, approvals and team size',
+ scopeDetails()
+}
+function scopeDetails(){
+ return more('Rules, approvals and team size',
  select('solution','How should decisions be made?',[['workflow','Follow defined steps'],['agent','Let an AI agent choose actions']])+
  select('rules','Additional business rules or exceptions',[['simple','Straightforward rules, up to 10'],['some','11–30 additional rules'],['many','31–100 additional rules'],['large','101 or more'],['unknown','Not sure, review a sample']])+
  select('approvals','Extra approval paths beyond those already selected',[['one','None or one standard review'],['multiple','Different reviewers by situation'],['staged','Multiple approval stages']])+
@@ -159,7 +186,7 @@ function request(r){
 }
 function scopeText(){
  let setup=s.mode==='setup',a=areas[s.area]
- return [setup?'Initial setup':a.name,s.description,!setup&&'Apps · '+appsText(),!setup&&'Timing · '+s.frequency+(s.monthly?', '+s.monthly+' runs per month':''),!setup&&'Approach · '+s.solution+' / '+s.action+' / '+s.approvals+' review path(s)',!setup&&'Team · '+s.people+' people across '+s.teamCount+' team(s)',!setup&&'Rules · '+s.rules+' / Risk · '+(s.features.some(k=>riskKeys.includes(k))?'high':s.risk)+' / Connector · '+s.app,!setup&&'Information · '+s.source+(s.source==='ready'?'':' / preparation by '+s.prep),!setup&&needsData(s)&&s.sources,!setup&&needsData(s)&&s.examples,s.details,'Setup · '+s.foundation,hasSetup(s)&&[s.ai,s.google&&s.workspace,s.database&&'Database '+s.dbTables+' tables, '+s.dbMigration].filter(Boolean).join(', '),s.area===1&&!setup&&!s.features.some(k=>k.startsWith('Publish'))&&'Publishing stays with your team.'].filter(Boolean).join('\n')
+ return [setup?'Initial setup':a.name,scopeInfo(s),s.description,!setup&&'Apps · '+appsText(),!setup&&'Timing · '+s.frequency+(s.monthly?', '+s.monthly+' runs per month':''),!setup&&'Approach · '+s.solution+' / '+s.action+' / '+s.approvals+' review path(s)',!setup&&'Team · '+s.people+' people across '+s.teamCount+' team(s)',!setup&&'Rules · '+s.rules+' / Risk · '+(s.features.some(k=>riskKeys.includes(k))?'high':s.risk)+' / Connector · '+s.app,!setup&&'Information · '+s.source+(s.source==='ready'?'':' / preparation by '+s.prep),!setup&&needsData(s)&&s.sources,!setup&&needsData(s)&&s.examples,s.details,'Setup · '+s.foundation,hasSetup(s)&&[s.ai,s.google&&s.workspace,s.database&&'Database '+s.dbTables+' tables, '+s.dbMigration].filter(Boolean).join(', '),s.area===1&&!setup&&!s.features.some(k=>k.startsWith('Publish'))&&'Publishing stays with your team.'].filter(Boolean).join('\n')
 }
 function report(){
  const r=estimate(s)
@@ -172,11 +199,12 @@ function render(scroll=false){
  $('#reset').hidden=page==='home'
  if(page==='home')app.innerHTML=home()
  else if(page==='areas')app.innerHTML=categories()
+ else if(page==='topics')app.innerHTML=topicMenu()
  else if(page==='legacy')app.innerHTML=`<div class="intro">${title('Legacy Services','One-off ecommerce projects remain open to non-members.')}</div><div class="sheet" style="max-width:680px;margin:auto"><h2>Request a project quote</h2><p>Store builds, platform migrations, CRO and accessibility work are quoted separately. Prepaid on-call support is $1,500 for 10 hours at $150 per hour.</p>${notice('The Legacy estimator is outside this automation preview. For one-off projects, contact solutions@alwaysopencommerce.com.')}<div class="actions">${btn('home','Back to estimators')}</div></div>`
  else {
 
  const nav=all.map((k,j)=>`<button class="nav ${page===k?'active':''}" data-act="go:${k}" ${page===k?'aria-current="step"':''}><span class="num">${j<i?icon('Check'):j+1}</span>${names[k]}</button>`).join('')
- app.innerHTML=`<div class="layout"><nav>${btn('areas',''+' Business areas')}${nav}<hr><small>Preview only. Nothing is saved or submitted.</small></nav><main class="sheet"><div class="mobilenav">${btn('areas',''+' Business areas')}${selectNav(all)}</div><div class="eyebrow">Step ${i+1} of ${all.length} · ${names[page]}</div>${views[page](r)}<div class="actions">${btn('go:'+(all[i-1]||'areas'),''+' Back','secondary')}${btn(next?'go:'+next:'preview',(page==='estimate'?r.cta:page==='request'?'Preview request':next==='estimate'?'View estimate':'Continue')+' '+'','primary')}</div></main><aside class="${mobile?'open':''}">${sidebar()}</aside><button class="mobile" aria-expanded="${mobile}" data-act="mobile"><span>${icon('Calculator')} ${mobile?'Close build':'Your build'}</span><b>${completed?.total?usd(completed.total):"Your estimate"} ${icon('ChevronDown')}</b></button></div>`
+ app.innerHTML=`<div class="layout"><nav>${btn('areas',''+' Business areas')}${nav}<hr><small>Preview only. Nothing is saved or submitted.</small></nav><main class="sheet"><div class="mobilenav">${btn('areas',''+' Business areas')}${selectNav(all)}</div><div class="eyebrow">Step ${i+1} of ${all.length} · ${names[page]}</div>${views[page](r)}<div class="actions">${btn('go:'+(all[i-1]||(s.topic!=null?'topics':'areas')),''+' Back','secondary')}${btn(next?'go:'+next:'preview',(page==='estimate'?r.cta:page==='request'?'Preview request':next==='estimate'?'View estimate':'Continue')+' '+'','primary')}</div></main><aside class="${mobile?'open':''}">${sidebar()}</aside><button class="mobile" aria-expanded="${mobile}" data-act="mobile"><span>${icon('Calculator')} ${mobile?'Close build':'Your build'}</span><b>${completed?.total?usd(completed.total):"Your estimate"} ${icon('ChevronDown')}</b></button></div>`
  
  }
  if(scroll)window.scrollTo(0,0)
@@ -185,8 +213,9 @@ function selectNav(all){return `<select aria-label="Estimate steps" id="jump">${
 function modal(title,html){dialog.innerHTML=`<div class="pricehead"><h2>${title}</h2>${btn('close','Close '+icon('X'))}</div>${html}`;dialog.showModal()}
 function go(to){
  if(page==='build'&&s.mode!=='setup'&&['scope','apps','delivery'].includes(to)&&!s.description.trim())return modal('Describe your process','<p>Enter a short description or use the quick example.</p>')
- if(page==='build'&&s.description.trim()&&s.inferred!==s.description&&!['home','areas','build'].includes(to)){
- if(!s.sample&&s.mode!=='setup'&&s.description!==areas[s.area].short)suggest()
+ if(page==='build'&&s.description.trim()&&s.inferred!==s.description&&!['home','areas','topics','build'].includes(to)){
+ if(s.topic!=null){s=infer(s);answer='Suggested from your description using local matching. Check these answers before continuing.'}
+ else  if(!s.sample&&s.mode!=='setup'&&s.description!==areas[s.area].short)suggest()
  s.inferred=s.description
  }
 
@@ -196,7 +225,7 @@ function go(to){
  }
  if(to==='preview'){let r=estimate(s);modal('Request preview',`<p class="note">To ${r.route}<br>${r.cta} · No message sent</p><pre>${esc(report())}</pre>${btn('print','Print / save PDF','secondary')}`);return}
  if(dialog.open)dialog.close()
- completed=['home','areas'].includes(to)||(page==='areas'&&['build','apps'].includes(to))?null:estimate(s)
+ completed=['home','areas','topics'].includes(to)||(['areas','topics'].includes(page)&&['build','apps'].includes(to))?null:estimate(s)
  mobile=false;page=to;render(true)
 }
 function toggleFeature(k,on){
@@ -254,6 +283,9 @@ document.addEventListener('click',e=>{
  if(cmd==='go')return go(k)
  if(cmd==='reset')return modal('Start over?',`<p>Clear this estimate?</p><div class="actions">${btn('close','Keep editing')}${btn('clear','Clear estimate','primary')}</div>`)
  if(cmd==='clear'){s=fresh();return go('home')}
+ if(cmd==='area'&&+k===0)return go('topics')
+ if(cmd==='topic'){s=initTopic(+k);answer='';return go('build')}
+ if(cmd==='demo'||cmd==='useTopic'){s=example(cmd==='demo'?+k:s.topic);answer='';return go(cmd==='demo'?'estimate':'build')}
  if(cmd==='area'){start(+k,'custom');return go('build')}
  if(cmd==='setup'){start(1,'setup');return go('apps')}
  if(cmd==='quick'){start(s.area,'quick');render();return}
@@ -265,7 +297,7 @@ document.addEventListener('click',e=>{
  if(cmd==='print'){if(dialog.open)dialog.close();$('#print').innerHTML='<h2>Always Open Commerce</h2><pre>'+esc(report())+'</pre>';window.print();return}
  if(cmd==='mobile'){mobile=!mobile;return render()}
  if(cmd==='sample'){
- s=sample(Number(k));completed=null;answer=''
+ s=+k===0?{...example(8),rootSample:true}:sample(Number(k));completed=null;answer=''
  return go('estimate')
  }
  })
@@ -276,6 +308,7 @@ function update(el){
  if(k==='mode'){
 
  if(v!=='full')s.features=[]
+ if(s.topic!=null&&v!=='full')s.additional=[]
  s.mode=v;s.autoBase=false
  answer=''
  }else if(k==='features')toggleFeature(v,el.checked)
@@ -285,6 +318,7 @@ function update(el){
  else if(el.type==='number'){s[k]=Math.min(+el.max||1e8,Math.max(+el.min||0,el.step==='0.01'?Math.round(Number(v)*100)/100:Math.floor(+v)))}
  else s[k]=v
  if(hasSetup(s))s.services=s.services.filter(x=>x!=='video')
+ if(s.topic!=null){if(k==='task')s.additional=[];if(s.output==='file'||s.output==='review'||s.output==='unknown')s.livePrice=false;reconcile(s)}
 }
 
 document.addEventListener('input',e=>{
