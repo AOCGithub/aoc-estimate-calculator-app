@@ -36,3 +36,27 @@ assert.equal(cost({...setup,database:true,dbMigration:'Import selected data',dbR
 assert.equal(cost({...setup,google:true,workspace:'Both'}),800)
 assert.equal(estimate({...s,app:'custom',approvals:'staged',risk:'high',rules:'large'}).tier,'Complex')
 console.log(count,'feature and setup combinations passed, plus quick, setup, content, ROI, risk and routing assertions.')
+
+import {topics,example,initTopic,volumes,infer,reconcile,scopeInfo} from './dist/ecommerce.mjs'
+assert.equal(topics.length,9)
+for(const [i,t] of topics.entries()){
+ const draft=example(i)
+ assert.equal(cost(draft),[1500,750,750,750,1500,1350,750,300,3925][i])
+ assert.ok(scopeInfo(draft).includes(t.name)&&draft.apps&&draft.description&&draft.contact)
+ assert.equal(cost(initTopic(i)),300)
+ for(const products of volumes){
+  assert.equal(cost({...draft,products}),cost(draft))
+  assert.equal(cost({...draft,products,ai:'chatgpt',docs:true}),cost({...draft,ai:'chatgpt',docs:true}))
+ }
+ assert.equal(new Set(draft.features).size,draft.features.length)
+}
+const simple=infer({...initTopic(7),description:'Every Friday check 900 Shopify products for missing descriptions and list the affected SKUs in Google Sheets.'})
+assert.equal(simple.products,volumes[1])
+assert.equal(simple.frequency,'Weekly')
+assert.equal(estimate(simple).total,300)
+assert.equal(needsData(simple),false)
+const prices=example(3)
+assert.equal(cost(reconcile({...prices,output:'automatic'})),3675)
+assert.equal(cost(reconcile({...prices,output:'file'})),750)
+assert.equal(cost(infer({...example(8),description:'Flag missing details in Shopify.'})),300)
+console.log('All ecommerce examples, product counts, setup separation, quick path and price update checks passed.')
