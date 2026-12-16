@@ -33,7 +33,11 @@ export function estimate(s){
  const area=areas[s.area],items=[],flags=[],setup=s.mode==='setup',f=s.features,add=(step,name,price,key='')=>{if(price)items.push({step,name,price,key})}
  const expanded=f.length||s.mode==='full',high=s.risk==='high'||f.some(k=>riskKeys.includes(k))
  if(!setup){
- add('build',expanded?area.full:s.mode==='custom'?'Single trigger and action':area.quick,expanded?area.base:area.low)
+ if(s.topic!=null){
+ if(s.output==='unknown'||s.origin==='unknown'||s.task==='Not sure yet')flags.push('Confirm the source, task and intended result.')
+ if(s.output==='channels')flags.push('Review channel requirements and publishing permissions.')
+ }
+ add('build',s.ecoTitle||(expanded?area.full:s.mode==='custom'?'Single trigger and action':area.quick),expanded?area.base:area.low)
  for(const [label,n] of area.features)if(f.includes(label))add('build',label+(label==='Publish to social channels'?' × '+s.channels:''),label==='Publish to social channels'?s.channels*n:n,label)
  if(s.features.includes('Schedule posts')&&!s.features.some(k=>k.startsWith('Publish')))flags.push('Confirm scheduling destination. Publishing is excluded.')
  if(s.solution==='agent')add('build','Agent decisions and tool checks',1250)
