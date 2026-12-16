@@ -37,7 +37,7 @@ export function estimate(s){
  if(s.output==='unknown'||s.origin==='unknown'||s.task==='Not sure yet')flags.push('Confirm the source, task and intended result.')
  if(s.output==='channels')flags.push('Review channel requirements and publishing permissions.')
  }
- add('build',s.ecoTitle||(expanded?area.full:s.mode==='custom'?'Single trigger and action':area.quick),expanded?area.base:area.low)
+ add('build',s.ecoTitle||(expanded?area.full:s.mode==='custom'||s.mode==='quick'&&s.description!==area.short?'Single trigger and action':area.quick),expanded?area.base:area.low)
  for(const [label,n] of area.features)if(f.includes(label))add('build',label+(label==='Publish to social channels'?' × '+s.channels:''),label==='Publish to social channels'?s.channels*n:n,label)
  if(s.features.includes('Schedule posts')&&!s.features.some(k=>k.startsWith('Publish')))flags.push('Confirm scheduling destination. Publishing is excluded.')
  if(s.solution==='agent')add('build','Agent decisions and tool checks',1250)
