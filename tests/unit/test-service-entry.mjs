@@ -34,7 +34,7 @@ function render(path, authenticated, configured = true, loading = false, inspect
   inspect?.(replacements, context.document.title);
   return html;
 }
-for (const path of ['/', '/estimators', '/automations', '/setup', '/legacy-services']) {
+for (const path of ['/', '/estimators', '/automations', '/setup', '/growth-services']) {
   for (const configured of [true, false]) {
     const html = render(path, false, configured);
     assert.match(html, /Your Business Details/, path + ' requires entry');
@@ -58,15 +58,15 @@ assert.match(render('/', true, true, false, (replacements, title) => {
 }), /<h1>What Would You Like to Build\?<\/h1>/, 'Returning visitors proceed directly to the estimator selection');
 const home = render('/estimators', true, true, false, replacements => assert.deepEqual(replacements, []));
 assert.match(home, /<h1>What Would You Like to Build\?<\/h1>/);
-assert.deepEqual([...home.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(match => match[1]), ['/setup', '/automations', '/legacy-services']);
+assert.deepEqual([...home.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(match => match[1]), ['/setup', '/automations', '/growth-services']);
 assert.deepEqual([...home.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match => match[1]),
-  ['AI Foundational Setup', 'AI Agents &amp; Automations', 'Legacy Services', 'AI Commerce™']);
+  ['AI Foundational Setup', 'AI Agents &amp; Automations', 'Growth Services', 'AI Commerce™']);
 for (const label of ['Estimate Your Setup', 'Estimate Your Automation', 'Estimate Your Project']) {
   assert.ok(home.includes(label));
 }
 assert.match(home, /Not available as a first build\./);
 assert.doesNotMatch(home, /Your Business Details|New to AI\?/);
-const legacy = render('/legacy-services', true);
+const legacy = render('/growth-services', true);
 assert.match(legacy, /This estimator is not available yet/);
 assert.match(legacy, /href="\/estimators">View all estimators/);
 console.log('PASS: shared gate covers every service route, loading and configuration failure stay closed, authenticated selector retains all four options.');

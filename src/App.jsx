@@ -64,7 +64,7 @@ document.title = serviceRoute.kind === 'home' ? ESTIMATORS_TITLE : (({
   gate: 'Estimator Access',
   automations: 'AI Agents & Automations',
   setup: 'AI Foundational Setup',
-  legacy: 'Legacy Services',
+  legacy: 'Growth Services',
 })[serviceRoute.kind] || 'Cost Estimators') + siteTitle;
 
 function EstimatorApp() {

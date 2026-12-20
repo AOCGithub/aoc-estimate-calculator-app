@@ -9,7 +9,7 @@ export function resolveServiceLocation(location) {
     || new URLSearchParams(location.hash.slice(1)).has('access'))) {
     return { kind: 'automations', replacement: '/automations' + location.search + location.hash };
   }
-  return { kind: ({ '/': 'gate', [ESTIMATORS_PATH]: 'home', '/automations': 'automations', '/setup': 'setup', '/legacy-services': 'legacy' })[path] || 'not-found' };
+  return { kind: ({ '/': 'gate', [ESTIMATORS_PATH]: 'home', '/automations': 'automations', '/setup': 'setup', '/growth-services': 'legacy' })[path] || 'not-found' };
 }
 
 export const serviceRoute = typeof window === 'undefined' ? null : resolveServiceLocation(window.location);

@@ -75,11 +75,11 @@ const services = [
   },
   {
     id: "legacy",
-    title: "Legacy Services",
+    title: "Growth Services",
     body: "Estimate your next ecommerce project, from website builds and platform migrations to theme updates, custom development and integrations.",
     bestFor: "Businesses looking to build or improve their ecommerce website.",
     cta: "Estimate Your Project",
-    href: "/legacy-services",
+    href: "/growth-services",
     icon: LegacyIcon,
   },
   {
@@ -132,7 +132,7 @@ export function ServiceLanding() {
 
 export function UnavailableService({ notFound = false }) {
   return <ServiceShell><section className="service-introduction">
-    <h1>{notFound ? 'Page not found' : 'Legacy Services'}</h1>
+    <h1>{notFound ? 'Page not found' : 'Growth Services'}</h1>
     <p className="service-lead">{notFound ? 'Choose a service estimator to continue.' : 'This estimator is not available yet. You can explore our other service estimators below.'}</p>
     <div className="service-option-action">
       <a className="service-option-link" href={ESTIMATORS_PATH}>View all estimators<ArrowRight size={16} aria-hidden="true" /></a>
